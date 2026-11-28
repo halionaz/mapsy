@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
+  AccessibilityInfo,
   ActivityIndicator,
   Alert,
   Pressable,
@@ -16,27 +17,31 @@ import { errorMessage, useToday } from '@mapsy/core/lib'
 import { isSupabaseConfigured } from '@mapsy/core/supabase'
 import { applyFilters, EMPTY_FILTERS } from '@mapsy/core/wardrobe-filter'
 import { attachWears, useWears } from '@mapsy/core/wear'
+import { useKnownWears, useWearSelection, type WearSubmitOutcome } from '@mapsy/core/wear-log'
 import { useSignOut } from '@/auth/signIn'
 import { subscribeAppResume } from '@/lib/appResume'
 import { Button } from '@/ui/Button'
 import { EmptyState } from '@/ui/EmptyState'
 import { PreviewNotice } from '@/ui/PreviewNotice'
 import { WardrobeGrid } from '@/wardrobe/WardrobeGrid'
+import { useDockInset, WearDock } from '@/wear-log/WearDock'
 
 /** 이 화면이 될 수 있는 넷. 검색·필터가 오면 웹처럼 `noMatches`가 붙는다. */
 type ScreenState = 'loading' | 'failed' | 'empty' | 'grid'
 
 /**
- * 내 옷장 — 홈 화면 (PRD §6.1). 웹의 `pages/wardrobe`에서 읽기만 옮겼다.
+ * 내 옷장 — 홈 화면 (PRD §6.1). 웹의 `pages/wardrobe`에서 읽기와 착용 기록을 옮겼다.
  *
- * 검색·칩·필터 시트·착용 기록·등록은 다음 브랜치다. 그래도 목록은 웹과 같은 길로 짓는다 —
+ * 검색·칩·필터 시트·등록은 다음 브랜치다. 그래도 목록은 웹과 같은 길로 짓는다 —
  * 착용 이력을 붙이고(`attachWears`), 기본 필터로 거르고 정렬한 뒤(`applyFilters` —
  * 보유한 옷만, 최근 등록순), 카테고리 구획으로 나눈다(`groupSections`). 필터가 오면 이
  * 자리에 값 하나가 들어갈 뿐이다.
  */
 export default function WardrobeScreen() {
   const { data, isLoading, isFetching, error, refetch } = useWardrobe()
-  const { data: wearData, refetch: refetchWears } = useWears()
+  const { refetch: refetchWears } = useWears()
+  // 이 기기가 아는 옷의 착용 기록 — 왜 거르는지는 `useKnownWears`.
+  const { wears } = useKnownWears()
   // 착용 기록도 함께 — 다른 기기에서 남긴 착용이 카드의 캡션에 바로 보이도록.
   // 스피너는 사용자가 당긴 동안만 — `isRefetching`은 앱이 앞으로 돌아올 때의 백그라운드 갱신에도
   // 켜지고, iOS의 RefreshControl은 그때 목록을 스피너 높이만큼 끌어내린다. 보고 있던 자리가 이유
@@ -48,7 +53,7 @@ export default function WardrobeScreen() {
   }
   const today = useToday(subscribeAppResume)
 
-  const entries = useMemo(() => attachWears(data ?? [], wearData ?? []), [data, wearData])
+  const entries = useMemo(() => attachWears(data ?? [], wears), [data, wears])
   const visible = useMemo(() => applyFilters(entries, EMPTY_FILTERS), [entries])
   const sections = useMemo(() => groupSections(visible), [visible])
   // 구획이 하나뿐이면 제목은 화면 위 타이틀이 이미 하는 말이다.
@@ -64,6 +69,24 @@ export default function WardrobeScreen() {
       : visible.length === 0
         ? 'empty'
         : 'grid'
+
+  // 무엇을 골랐고 낼 수 있는지는 웹과 같은 `useWearSelection`이 정한다. 이 화면이 답하는 것은
+  // 고를 옷을 보여주고 있는지뿐이다.
+  const wearLog = useWearSelection({ today, screenReady: view === 'grid' })
+  const { canRecord, selecting, recordedIds, selectedIds } = wearLog
+  const dockInset = useDockInset()
+
+  // 모드에 들어가고 나가는 것이 카드를 누르면 무엇이 되는지를 바꾸는데, 그것을 소리 내어 말하는
+  // 것이 달리 없다.
+  const isSelecting = selecting !== null
+  useEffect(() => {
+    if (isSelecting) AccessibilityInfo.announceForAccessibility('오늘 입은 옷을 고르는 중이에요.')
+  }, [isSelecting])
+
+  async function submitSelection() {
+    const outcome = await wearLog.submit()
+    if (outcome !== null) reportSubmit(outcome)
+  }
 
   return (
     <View style={styles.screen}>
@@ -81,6 +104,9 @@ export default function WardrobeScreen() {
           today={today}
           refreshing={pulling}
           onRefresh={refresh}
+          selectedIds={selectedIds}
+          onToggleItem={wearLog.toggle}
+          bottomInset={canRecord ? dockInset : 0}
           // 옷장 대신이 아니라 옷장 위에. 화면의 행은 진짜이고 몇 분 지났을 뿐이다.
           // 미리보기 안내는 여기 없다 — 미리보기 모드에는 그릴 행이 없어 격자에 닿지 않는다.
           header={
@@ -127,8 +153,47 @@ export default function WardrobeScreen() {
           )}
         </View>
       )}
+
+      {canRecord && (
+        <WearDock
+          wornOn={selecting?.wornOn ?? null}
+          selectedCount={selectedIds?.size ?? 0}
+          recordedCount={recordedIds.size}
+          submitting={wearLog.submitting}
+          onOpen={wearLog.start}
+          onSubmit={() => void submitSelection()}
+          onCancel={wearLog.cancel}
+        />
+      )}
     </View>
   )
+}
+
+/**
+ * 제출이 어떻게 끝났는지 알린다. 성공은 바가 닫히고 버튼이 `오늘 N벌`이 되는 것으로 보이므로
+ * 화면에는 더하지 않고 읽어 주기만 한다. 실패는 고른 것이 그대로 남은 화면 위에 알림창으로.
+ */
+function reportSubmit(outcome: WearSubmitOutcome) {
+  switch (outcome.kind) {
+    case 'saved':
+      AccessibilityInfo.announceForAccessibility(
+        outcome.count > 0
+          ? `오늘 입은 옷 ${outcome.count}벌을 기록했어요.`
+          : '오늘 기록을 지웠어요.',
+      )
+      return
+    case 'stale':
+      Alert.alert(
+        '기록하지 못했어요',
+        outcome.reloaded
+          ? '옷장에 없는 옷이 섞여 있었어요. 그 옷을 빼고 목록을 새로 불러왔어요.'
+          : '옷장을 새로 불러오지 못했어요. 연결을 확인한 뒤 다시 시도해주세요.',
+      )
+      return
+    case 'failed':
+      Alert.alert('기록하지 못했어요', errorMessage(outcome.error, '잠시 후 다시 시도해주세요.'))
+      return
+  }
 }
 
 /** "내 옷장 41" — 보유한 옷의 수가 제목 옆에 붙는다(PRD §6.1). */

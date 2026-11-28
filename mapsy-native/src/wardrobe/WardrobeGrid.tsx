@@ -31,6 +31,11 @@ interface WardrobeGridProps {
   header?: React.ReactElement | null
   refreshing: boolean
   onRefresh: () => void
+  /** 착용 기록을 고르는 중이면 고른 옷, 아니면 null — 카드가 링크인지 토글인지가 여기 달렸다. */
+  selectedIds: Set<string> | null
+  onToggleItem: (itemId: string) => void
+  /** 아래에 떠 있는 버튼이 가리는 높이. 마지막 줄이 그 밑에 숨지 않게 그만큼 더 내린다. */
+  bottomInset: number
 }
 
 export function WardrobeGrid({
@@ -40,6 +45,9 @@ export function WardrobeGrid({
   header,
   refreshing,
   onRefresh,
+  selectedIds,
+  onToggleItem,
+  bottomInset,
 }: WardrobeGridProps) {
   const rows = useMemo(
     () =>
@@ -68,9 +76,10 @@ export function WardrobeGrid({
       overrideItemLayout={(layout, row) => {
         if (row.type === 'heading') layout.span = COLUMNS
       }}
-      extraData={today}
+      // 셀이 읽는 것 중 `rows` 밖의 것. 빠지면 FlashList가 셀을 다시 그리지 않아 체크가 안 바뀐다.
+      extraData={{ today, selectedIds }}
       ListHeaderComponent={header}
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[styles.content, { paddingBottom: bottomInset }]}
       contentInsetAdjustmentBehavior="automatic"
       refreshing={refreshing}
       onRefresh={onRefresh}
@@ -85,6 +94,14 @@ export function WardrobeGrid({
             <ItemCard
               item={row.item}
               wornLabel={row.item.lastWornOn ? formatDayAgo(row.item.lastWornOn, today) : null}
+              selection={
+                selectedIds
+                  ? {
+                      selected: selectedIds.has(row.item.id),
+                      onToggle: () => onToggleItem(row.item.id),
+                    }
+                  : undefined
+              }
             />
           </View>
         )
@@ -104,7 +121,6 @@ const CELL_GUTTER = 6
 const styles = StyleSheet.create((theme) => ({
   content: {
     paddingHorizontal: theme.space(5) - CELL_GUTTER,
-    paddingBottom: theme.space(8),
   },
   cell: {
     paddingHorizontal: CELL_GUTTER,
