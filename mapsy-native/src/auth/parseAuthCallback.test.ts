@@ -63,11 +63,19 @@ describe('isAuthCallbackUrl', () => {
 
 describe('linkPath', () => {
   it('스킴으로 오든 /로 오든 같은 경로다', () => {
-    // 라우터는 같은 링크를 `mapsy://login`으로도 `/login`으로도 넘긴다. 한쪽만 걸리면 로그인
-    // 링크의 처리가 들어온 길에 따라 달라진다(`+native-intent.tsx`).
-    for (const url of ['mapsy://login', '/login', 'login', 'mapsy://login/?from=mail#x']) {
+    // 라우터는 이 모두를 같은 로그인 화면으로 연다. 하나라도 놓치면 그 모양의 링크만 게이트를
+    // 거치지 않는다(`+native-intent.tsx`).
+    for (const url of [
+      'mapsy://login',
+      'mapsy:///login',
+      'mapsy:////login',
+      '/login',
+      'login',
+      'mapsy://login/?from=mail#x',
+    ]) {
       expect(linkPath(url)).toBe('login')
     }
     expect(linkPath('mapsy://items/login')).toBe('items/login')
+    expect(linkPath('mapsy://items//x')).toBe('items/x')
   })
 })

@@ -28,10 +28,12 @@ export function isAuthCallbackUrl(url: string): boolean {
 
 /** 딥링크의 경로만 — 스킴·앞뒤 `/`·쿼리·프래그먼트를 뗀다. `mapsy://login?x` → `login`. */
 export function linkPath(url: string): string {
-  const afterScheme = url.includes('://')
-    ? url.slice(url.indexOf('://') + 3)
-    : url.replace(/^\/+/, '')
-  return afterScheme.split(/[?#]/, 1)[0].replace(/\/+$/, '')
+  // `mapsy:///login`도 흔하다(`Linking.createURL('/login')`). 라우터처럼 겹친 `/`도 하나로 본다.
+  const path = url
+    .replace(/^[^:/?#]+:\/\//, '')
+    .split(/[?#]/, 1)[0]
+    .replace(/\/{2,}/g, '/')
+  return path.replace(/^\/|\/$/g, '')
 }
 
 export type AuthCallback =
