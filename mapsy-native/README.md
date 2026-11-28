@@ -51,6 +51,13 @@ Expo 서버의 권장 목록과 비교하는데, 그 목록은 SDK 58 패치가 
 "타입이 런타임보다 앞서는 것"은 루트의 `pnpm check:react-types`가 막는다 — 패키지마다 설치된
 `react`와 `@types/react`의 major.minor가 같은지 본다. `typescript` 버전은 검사하지 않는다.
 
+**`tsconfig.json`의 `paths`에 `react`가 있는 이유.** expo-router·react-native-screens 같은
+패키지는 자기 옆에 `@types/react`가 없어서, TypeScript가 그 패키지들의 `import 'react'`를 pnpm이
+숨겨 끌어올린 폴더에서 찾는다. 거기엔 웹의 19.2가 있어서 네이티브 typecheck에 `@types/react`가
+두 벌(19.3.3·19.2.18) 섞여 들어갔다. `paths`로 이 패키지의 것 하나로 고정한다. 타입만 바꾸는
+설정이라 번들에 들어가는 모듈 목록은 그대로임을 소스맵으로 확인했다. 주석으로 못 적는 건 `customize`가 이 파일을
+다시 쓸 때 주석을 지우기 때문이다.
+
 **typecheck가 `expo customize tsconfig.json`을 먼저 부르는 이유.** typed routes의 타입
 (`.expo/types/router.d.ts`)은 gitignore된 생성물이고, 원래는 `expo start`만 만든다. 그대로
 `tsc`만 돌리면 깨끗한 CI에서는 없는 경로로 가는 `<Link href>`가 통과하고, 개발 서버를 한 번

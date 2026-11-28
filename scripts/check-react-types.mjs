@@ -43,7 +43,12 @@ const gaps = []
 let checked = 0
 for (const p of packages) {
   const manifest = JSON.parse(readFileSync(join(p.path, 'package.json'), 'utf8'))
-  const declared = { ...manifest.dependencies, ...manifest.devDependencies }
+  // peer도 본다 — packages/core 같은 라이브러리는 react를 peer로, @types/react를 dev로 둔다.
+  const declared = {
+    ...manifest.peerDependencies,
+    ...manifest.dependencies,
+    ...manifest.devDependencies,
+  }
   const require = createRequire(join(p.path, 'package.json'))
   const installed = (name) => require(`${name}/package.json`).version
 
