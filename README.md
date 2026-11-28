@@ -12,13 +12,14 @@ pnpm workspace 모노레포다.
 ```
 mapsy/
 ├── mapsy-frontend/   Vite + React SPA (PWA)
+├── mapsy-native/     Expo (React Native) iOS·Android 앱
 ├── supabase/         스키마 마이그레이션 · RLS · DB 회귀 테스트
 ├── scripts/          저장소 도구
 ├── .githooks/        git 훅 — pnpm install이 core.hooksPath로 연결한다
 └── docs/PRD.md       제품 명세
 ```
 
-`mapsy-native`, `mapsy-server`가 생기면 형제 디렉토리로 붙는다 — 워크스페이스 글롭이
+`mapsy-server`가 생기면 형제 디렉토리로 붙는다 — 워크스페이스 글롭이
 `mapsy-*`라 파일을 고칠 필요 없이 잡힌다.
 
 ## 시작하기
@@ -52,8 +53,9 @@ pnpm dev
 | 명령 | 설명 |
 |---|---|
 | `pnpm dev` | 개발 서버 |
+| `pnpm dev:native` | 네이티브 앱 개발 서버 (Metro) |
 | `pnpm build` | 타입 체크 후 프로덕션 빌드 |
-| `pnpm typecheck` | 전체 패키지 `tsc -b` |
+| `pnpm typecheck` | 전체 패키지 타입 검사 |
 | `pnpm lint` | oxlint |
 | `pnpm format` | oxfmt — 레포 전체 코드 포맷 (아래 참고) |
 | `pnpm test` | vitest — 순수 로직 단위 테스트 |

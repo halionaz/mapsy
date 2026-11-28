@@ -11,6 +11,23 @@ coverage/
 # wrangler dev의 로컬 상태·캐시. 배포 설정은 wrangler.jsonc이고, 이 디렉토리는 생성물이다.
 .wrangler/
 
+# Expo — ios/·android/는 prebuild가 app.json에서 만드는 생성물이다(CNG). 손으로 고치지 않는다.
+.expo/
+expo-env.d.ts
+.metro-health-check*
+mapsy-native/ios/
+mapsy-native/android/
+.kotlin/
+*.tsbuildinfo
+
+# 서명 키·프로비저닝 — 저장소에 들어오면 안 된다
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+
 # Panda CSS codegen output — regenerate with `pnpm codegen`, never commit or hand-edit
 styled-system/
 
