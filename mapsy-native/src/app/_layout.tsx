@@ -1,10 +1,10 @@
-import { useEffect } from 'react'
-import { AppState } from 'react-native'
+import { useEffect, useState } from 'react'
+import { ActivityIndicator, AppState, View } from 'react-native'
 import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router'
 import * as SplashScreen from 'expo-splash-screen'
 import { StatusBar } from 'expo-status-bar'
-import { useUnistyles } from 'react-native-unistyles'
+import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
 import { useAuthListener, useSession } from '@mapsy/core/auth'
 import { getSupabase, isSupabaseConfigured } from '@mapsy/core/supabase'
@@ -13,10 +13,20 @@ import { setupSupabase } from '@/lib/supabase'
 
 export { ErrorBoundary } from 'expo-router'
 
+// 딥링크로 상세 화면에서 콜드 스타트해도 그 아래에 옷장이 깔린다 — 없으면 뒤로 갈 곳이 없다.
+export const unstable_settings = { anchor: 'index' }
+
 setupSupabase()
 
 // 저장된 세션을 읽는 동안 로그인 화면이 한 프레임 비치지 않도록 스플래시를 붙들어 둔다.
 void SplashScreen.preventAutoHideAsync()
+
+/**
+ * 스플래시를 붙드는 한도. 저장된 토큰이 살아 있으면 세션은 거의 즉시 읽힌다. 만료됐으면
+ * auth-js가 먼저 갱신을 서버에 묻는데, 오프라인이면 재시도를 거쳐 25초쯤 걸린다 — 그동안
+ * 멈춘 스플래시는 앱이 죽은 것처럼 보인다. 이 시간이 지나면 스피너로 바꾼다.
+ */
+const SPLASH_LIMIT_MS = 1000
 
 /**
  * 웹의 `AppProviders`와 같은 기본값 — 옷장은 한 번 통째로 받아 클라이언트에서 거른다(PRD §8.4).
@@ -89,14 +99,26 @@ function RootStack() {
   const { theme, rt } = useUnistyles()
   const loading = session.status === 'loading'
   const canEnter = session.status === 'authenticated' || session.status === 'unconfigured'
+  const [waitedLong, setWaitedLong] = useState(false)
 
   useEffect(() => {
-    if (!loading) SplashScreen.hide()
-  }, [loading])
+    const timer = setTimeout(() => setWaitedLong(true), SPLASH_LIMIT_MS)
+    return () => clearTimeout(timer)
+  }, [])
 
-  // 스피너가 아니라 스플래시를 그대로 둔다. 저장된 토큰을 읽는 것은 거의 즉시라 한 프레임
-  // 깜빡이는 스피너는 덜컹거림으로 읽힌다.
-  if (loading) return null
+  useEffect(() => {
+    if (!loading || waitedLong) SplashScreen.hide()
+  }, [loading, waitedLong])
+
+  // 처음에는 스피너가 아니라 스플래시를 그대로 둔다 — 대개 거의 즉시 끝나서, 한 프레임
+  // 깜빡이는 스피너는 덜컹거림으로 읽힌다. 길어질 때만 스피너다(`SPLASH_LIMIT_MS`).
+  if (loading) {
+    return waitedLong ? (
+      <View style={styles.loading} accessible accessibilityLabel="로그인 정보를 확인하는 중이에요.">
+        <ActivityIndicator color={theme.colors.fg.muted} />
+      </View>
+    ) : null
+  }
 
   const navigationTheme = rt.colorScheme === 'dark' ? DarkTheme : DefaultTheme
 
@@ -127,3 +149,12 @@ function RootStack() {
     </ThemeProvider>
   )
 }
+
+const styles = StyleSheet.create((theme) => ({
+  loading: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: theme.colors.bg.DEFAULT,
+  },
+}))
