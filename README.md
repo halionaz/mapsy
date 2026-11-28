@@ -44,7 +44,7 @@ Supabase 읽기와 react-query 훅, 필터·정렬·날짜 포맷 같은 순수 
   `configureSupabase(() => createClient(…))`로 만드는 법을 등록하고, core는 `getSupabase()`·
   `isSupabaseConfigured()`로 그것을 쓴다. 아무것도 등록하지 않은 것이 미리보기 모드다.
 - **DOM·브라우저 API를 쓰지 않는다.** `File`·`Blob`·`Worker`가 필요한 것(사진 처리, 업로드 대기열,
-  쓰기 뮤테이션)은 아직 웹에 있다.
+  옷 쓰기 뮤테이션)은 아직 웹에 있다. 착용 기록 뮤테이션은 플랫폼과 무관해 core에 있다.
 - **별칭을 쓰지 않는다.** 소스를 컴파일하는 앱마다 따로 설정해야 해서, 안에서는 상대 경로만
   쓰고 다른 영역은 그 `index.ts`(`../supabase`)로만 닿는다 — core의 lint가 강제한다. 웹
   테스트가 `@mapsy/core/<영역>`을 목으로 바꾸면 index를 거친 import만 그 목을 보기 때문이다.
@@ -210,7 +210,9 @@ git worktree add ../mapsy-feature -b feat/something
   한 곳에 둔다. 패키지마다 적으면 언젠가 어긋난다. 지금은 oxlint, 그리고 `@mapsy/core`의 peer인
   `@tanstack/react-query`·`@supabase/supabase-js`다. 이 둘은 어긋나면 core가 자기 devDependency
   사본을, 앱이 자기 사본을 집어 `QueryClient` 타입이 서로 맞지 않고 런타임에는 컨텍스트가 둘이
-  된다. `typescript`·`@types/react`처럼 SDK가 고르는 것은 넣지 않는다 — 네이티브 쪽은
+  된다. 다만 catalog는 버전만 맞춘다 — pnpm은 같은 버전도 묶인 React마다 다른 디렉토리에 풀어서,
+  core의 개발용 React가 앱의 것과 다르면 여전히 둘이 된다. 그래서 두 앱의 번들러가 core에서 온
+  이 패키지들을 앱 쪽에서 다시 푼다(웹은 Vite `resolve.dedupe`, 네이티브는 `metro.config.js`). `typescript`·`@types/react`처럼 SDK가 고르는 것은 넣지 않는다 — 네이티브 쪽은
   `expo install`이 버전을 정하므로 catalog와 싸우게 된다.
 - **`onlyBuiltDependencies`·`ignoredBuiltDependencies`** — pnpm 10은 postinstall 스크립트를
   기본으로 막고, 건너뛴 것마다 경고한다. esbuild·workerd는 둘 다 플랫폼별

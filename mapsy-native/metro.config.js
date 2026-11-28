@@ -11,9 +11,9 @@ const { withUnistylesConfig } = require('react-native-unistyles/metro')
  * 하나라, core의 `useQuery`가 이 앱의 `QueryClientProvider`를 보지 못해 "No QueryClient
  * set"으로 죽는다.
  *
- * react·react-native는 Expo의 워크스페이스 해석(`autolinkingModuleResolution`)이 이미 한
- * 벌로 묶지만 목록에 함께 둔다 — 그 해석은 실험 플래그 뒤에 있고, 꺼지는 날 React가 둘이 되어
- * 모든 훅이 "Invalid hook call"로 죽는다.
+ * react·react-native는 Expo의 워크스페이스 해석(`autolinkingModuleResolution`, 모노레포에서
+ * 기본으로 켜짐)이 이미 한 벌로 묶지만 목록에 함께 둔다 — 그 해석이 바뀌거나 꺼지는 날 React가
+ * 둘이 되어 모든 훅이 "Invalid hook call"로 죽는다.
  *
  * 요청이 core에서 왔을 때만 출발점을 이 앱의 루트로 바꿔 다시 푼다. 그 다음부터는 앱의 사본
  * 안에서 풀리므로(react-query → react) 한 번의 치환으로 트리 전체가 맞는다. 목록 밖의 것은

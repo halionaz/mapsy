@@ -6,7 +6,7 @@ import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 import { categoryLabel } from '@mapsy/core/config'
 import { useWardrobe } from '@mapsy/core/item'
 import { useItemPhotos } from '@mapsy/core/item-photos'
-import { useToday } from '@mapsy/core/lib'
+import { errorMessage, useToday } from '@mapsy/core/lib'
 import { attachWears, useWears } from '@mapsy/core/wear'
 import { ItemFields } from '@/item-detail/ItemFields'
 import { PhotoPager } from '@/item-detail/PhotoPager'
@@ -23,7 +23,7 @@ import { EmptyState } from '@/ui/EmptyState'
  */
 export default function ItemDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
-  const { data, isLoading } = useWardrobe()
+  const { data, isLoading, error } = useWardrobe()
   const { data: wearData } = useWears()
   const today = useToday(subscribeAppResume)
 
@@ -39,6 +39,16 @@ export default function ItemDetailScreen() {
   const { photos, slots, markUnloadable } = useItemPhotos(item?.images)
 
   if (isLoading) return <LoadingState />
+
+  // 받은 적이 없는데 실패했다 — "삭제됐다"고 말하면 안 된다. 오프라인에서 콜드 스타트로 이
+  // 화면에 딥링크된 경우다. 받은 목록이 있으면 그것을 계속 보여준다(옷장 화면과 같다).
+  if (error != null && data === undefined) {
+    return (
+      <View style={styles.screen}>
+        <EmptyState title="옷을 불러오지 못했어요" description={errorMessage(error)} />
+      </View>
+    )
+  }
 
   if (!item) {
     return (

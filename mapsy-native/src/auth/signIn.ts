@@ -1,10 +1,11 @@
+import { useEffect } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Image } from 'expo-image'
 import * as Linking from 'expo-linking'
 import * as WebBrowser from 'expo-web-browser'
 
 import { authKeys } from '@mapsy/core/auth'
-import { getSupabase } from '@mapsy/core/supabase'
+import { getSupabase, isSupabaseConfigured } from '@mapsy/core/supabase'
 import { AUTH_CALLBACK_PATH, parseAuthCallback } from './parseAuthCallback'
 
 /**
@@ -59,29 +60,45 @@ export function useSignIn() {
   return useMutation({ mutationFn: signInWithGoogle })
 }
 
-/**
- * 세션을 끝내고 그 사람의 것을 기기에서 치운다.
- *
- * 둘 다 세션이 실제로 끝난 뒤에만 — 실패한 로그아웃은 아직 그 사람의 세션이다.
- *
- * - **사진 캐시.** 웹이 서비스워커 캐시를 비우는 것과 같은 이유다. expo-image의 디스크
- *   캐시는 서명 토큰을 뗀 스토리지 경로로 키를 잡아(`ui/StoragePhoto.tsx`) 앱을 지워야만
- *   사라진다.
- * - **쿼리 캐시.** 옷장의 `staleTime`이 30분이라, 같은 기기에서 다음 사람이 로그인하면 앞
- *   사람의 옷장이 그만큼 보인다. 세션 엔트리는 남긴다 — 지우면 게이트가 한 번 `loading`으로
- *   떨어져 스플래시가 깜빡인다. 리스너가 이미 `null`을 써 두었다.
- */
-async function signOut(): Promise<void> {
-  const { error } = await getSupabase().auth.signOut()
-  if (error) throw error
-  await Promise.all([Image.clearDiskCache(), Image.clearMemoryCache()])
+export function useSignOut() {
+  return useMutation({
+    mutationFn: async () => {
+      const { error } = await getSupabase().auth.signOut()
+      if (error) throw error
+    },
+  })
 }
 
-export function useSignOut() {
+/**
+ * 세션이 끝나면 그 사람의 것을 기기에서 치운다 — 로그아웃 버튼으로 끝났든 아니든.
+ *
+ * auth-js는 버튼 밖에서도 `SIGNED_OUT`을 낸다. 다른 기기의 전역 로그아웃이 이 기기의 갱신
+ * 토큰을 무효로 만들거나, 갱신이 거절되면 세션이 이벤트로만 끝난다. 그때도 치우지 않으면
+ * 같은 기기에서 다음 사람이 로그인했을 때 앞 사람의 옷장이 신선한 캐시(`staleTime` 30분)로
+ * 남아 다시 불러오지도 않고 보인다. 그래서 버튼이 아니라 이 이벤트가 치우는 유일한 자리다.
+ *
+ * - **쿼리 캐시.** 세션 엔트리만 남긴다 — 지우면 게이트가 한 번 `loading`으로 떨어져
+ *   스플래시가 깜빡이고, 리스너가 이미 `null`을 써 두었다.
+ * - **사진 캐시.** 웹이 로그아웃 때 서비스워커 캐시를 비우는 것과 같은 이유다. expo-image는
+ *   서명 토큰을 뗀 스토리지 경로로 키를 잡아(`ui/SquarePhoto.tsx`) 재서명해도 남는다 — iOS는
+ *   기본 일주일, Android는 용량이 찰 때까지.
+ *
+ * 둘은 서로를 기다리지 않는다. 사진 캐시를 못 지웠다고 남의 옷장 목록이 남으면 안 된다.
+ * 콜백 안에서 Supabase를 기다리지 않는 것도 의도다 — auth-js가 리스너를 자기 잠금 안에서
+ * 부른다.
+ */
+export function useForgetOnSignOut() {
   const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: signOut,
-    onSuccess: () =>
-      queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== authKeys.all[0] }),
-  })
+
+  useEffect(() => {
+    if (!isSupabaseConfigured()) return
+    const { data } = getSupabase().auth.onAuthStateChange((event) => {
+      if (event !== 'SIGNED_OUT') return
+      queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== authKeys.all[0] })
+      for (const clear of [Image.clearMemoryCache, Image.clearDiskCache]) {
+        clear().catch((error: unknown) => console.warn('사진 캐시를 비우지 못함:', error))
+      }
+    })
+    return () => data.subscription.unsubscribe()
+  }, [queryClient])
 }

@@ -137,7 +137,8 @@ pnpm은 core 안의 import를 core 자신의 devDependency로 푼다. 그 react�
 react-query는 그 react에 묶인 별도 디렉토리다. 그대로면 번들에 react-query가 둘 들어가고,
 core의 `useQuery`가 이 앱의 `QueryClientProvider`를 보지 못한다. `metro.config.js`가 core에서
 온 이 넷(+`react-native`)의 요청만 앱의 루트에서 다시 푼다. react·react-native는 Expo의
-워크스페이스 해석도 묶지만 그것은 실험 플래그 뒤라 목록에 함께 둔다.
+워크스페이스 해석(`autolinkingModuleResolution`, 모노레포에서 기본으로 켜짐)도 묶지만, 그 해석이
+바뀌거나 꺼져도 React가 둘이 되지 않도록 목록에 함께 둔다.
 
 확인하는 법 — 소스맵에서 패키지 디렉토리를 센다. 각각 한 벌이고 react는 19.3.0이어야 한다.
 
@@ -206,9 +207,14 @@ EAS 프로젝트는 `@halion/mapsy`([expo.dev](https://expo.dev/accounts/halion/
 ```bash
 # mapsy-native/에서
 npx eas-cli@latest build --profile production --platform ios     # 네이티브가 바뀌었을 때만
-npx eas-cli@latest update --channel production --message "…"     # 그 외 전부
+npx eas-cli@latest update --channel production --environment production --message "…"  # 그 외 전부
 npx eas-cli@latest fingerprint:compare                           # 이번 변경에 빌드가 필요한지 확인
 ```
+
+**`update`에서 `--environment`를 빼면 안 된다.** eas-cli는 이 플래그가 있을 때만 EAS의 환경변수를
+읽는다(프롬프트에서 고른 환경은 기록용일 뿐이다). 빼면 `EXPO_PUBLIC_SUPABASE_*`가 없는 번들이
+만들어지고, 네이티브는 그대로라 fingerprint가 같아 설치된 앱이 전부 받는다 — 모두 미리보기 모드로
+떨어진다. 값은 `eas env`의 preview·production에 넣어 두었다(`eas env:list`로 확인).
 
 **첫 스토어 빌드는 Apple Developer 계정 연동이 있어야 한다.** OTA는 `expo-updates`가 든 빌드에만
 내려가므로, 그 빌드가 나가기 전까지는 보낼 곳이 없다.

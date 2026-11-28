@@ -8,6 +8,7 @@ import { useUnistyles } from 'react-native-unistyles'
 
 import { useAuthListener, useSession } from '@mapsy/core/auth'
 import { getSupabase, isSupabaseConfigured } from '@mapsy/core/supabase'
+import { useForgetOnSignOut } from '@/auth/signIn'
 import { setupSupabase } from '@/lib/supabase'
 
 export { ErrorBoundary } from 'expo-router'
@@ -53,12 +54,14 @@ export default function RootLayout() {
 }
 
 /**
- * 세션 캐시를 최신으로 두는 것 둘 — 인증 이벤트 리스너, 그리고 토큰 자동 갱신을 앱이 앞에
- * 있을 때만 돌리는 것. 후자는 Supabase의 React Native 가이드 그대로다. 백그라운드에서는
+ * 세션 캐시를 최신으로 두는 것 셋 — 인증 이벤트 리스너, 로그아웃 때 남의 것을 치우는 것,
+ * 그리고 토큰 자동 갱신을 앱이 앞에 있을 때만 돌리는 것. 마지막은 Supabase의 React Native
+ * 가이드 그대로다. 백그라운드에서는
  * 타이머가 믿을 수 없고, 돌아왔을 때 다시 켜야 만료 직전의 토큰이 갱신된다.
  */
 function SessionSync() {
   useAuthListener()
+  useForgetOnSignOut()
 
   useEffect(() => {
     if (!isSupabaseConfigured()) return
