@@ -58,7 +58,7 @@ pnpm dev
 | `pnpm typecheck` | 전체 패키지 타입 검사 |
 | `pnpm lint` | oxlint |
 | `pnpm format` | oxfmt — 레포 전체 코드 포맷 (아래 참고) |
-| `pnpm test` | vitest — 순수 로직 단위 테스트 |
+| `pnpm test` | 단위 테스트 — 웹은 vitest, 네이티브는 아직 대상 없음 |
 | `pnpm test:db` | Docker에 Postgres를 띄워 마이그레이션·RLS 검사 |
 | `pnpm check:workspace` | 패키지가 `pnpm -r`이 부르는 스크립트를 다 선언했는지 (아래 참고) |
 | `pnpm codegen` | Panda CSS 재생성 |

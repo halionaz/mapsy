@@ -16,6 +16,11 @@ pnpm dev:native      # Metro. 시뮬레이터는 i / a
 네이티브 모듈이 든 라이브러리를 더하면 Expo Go로는 안 뜨고 개발 빌드가 필요하다
 (`npx expo run:ios`, `eas build --profile development`).
 
+> **번들 ID를 정하기 전(MAPSY-29)에 개발 빌드를 돌리면 `app.json`·`package.json`이 바뀐다.**
+> `run:*`과 `prebuild`는 비어 있는 ID를 묻지 않고 `com.anonymous.mapsy`(로그인했다면
+> `com.<expo 계정>.mapsy`)로 채워 `app.json`에 쓰고, `ios`·`android` 스크립트도
+> `expo run:*`으로 바꿔 쓴다. 그 변경은 커밋하지 않는다 — 스토어에 한 번 올라간 ID는 못 바꾼다.
+
 **의존성은 `pnpm expo install <pkg>`로 더한다.** `pnpm add`는 SDK와 맞는 버전을 고르지 않는다.
 
 ## 스크립트
@@ -32,8 +37,10 @@ pnpm dev:native      # Metro. 시뮬레이터는 i / a
 **typecheck가 `expo customize tsconfig.json`을 먼저 부르는 이유.** typed routes의 타입
 (`.expo/types/router.d.ts`)은 gitignore된 생성물이고, 원래는 `expo start`만 만든다. 그대로
 `tsc`만 돌리면 깨끗한 CI에서는 없는 경로로 가는 `<Link href>`가 통과하고, 개발 서버를 한 번
-띄운 노트북에서만 실패한다. `customize`는 이미 있는 `tsconfig.json`을 바꾸지 않고 타입만
-만든다. 같은 이유로 `mapsy-native/.gitignore`가 하나 있다 — 루트 `.gitignore` 머리말 참고.
+띄운 노트북에서만 실패한다. `customize`는 `tsconfig.json`이 `extends`와 두 `include` 항목
+(`.expo/types`, `expo-env.d.ts`)을 갖추고 있으면 건드리지 않고 타입만 만든다. 빠져 있으면 다시
+써 넣고 주석도 지운다 — 그때 CI는 고쳐진 사본을 검사하므로, typecheck 뒤 `tsconfig.json`이
+바뀌어 있으면 그 변경을 커밋한다. 같은 이유로 `mapsy-native/.gitignore`가 하나 있다 — 루트 `.gitignore` 머리말 참고.
 
 ## 네이티브 디렉토리
 
@@ -43,6 +50,6 @@ pnpm dev:native      # Metro. 시뮬레이터는 i / a
 ## 아직 없는 것
 
 - **번들 ID** (MAPSY-29). `ios.bundleIdentifier`·`android.package`가 비어 있다. 스토어에 올린 뒤에는 못
-  바꾸므로 정해서 넣는다.
+  바꾸므로 정해서 넣는다. 그 전의 개발 빌드가 채우는 자리표시 값은 위 시작하기 참고.
 - **아이콘·스플래시.** Expo 템플릿 기본값 그대로다.
 - **EAS 설정**(`eas.json`), 로그인, 옷장 화면 — 웹의 로직을 `packages/core`로 옮기는 것과 같이 간다.

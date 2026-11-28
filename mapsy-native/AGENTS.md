@@ -16,7 +16,7 @@ This package lives in a pnpm workspace. Run these from `mapsy-native/`.
 pnpm expo install <package>  # ALWAYS use instead of pnpm add — resolves SDK-compatible versions
 pnpm start                   # start the dev server
 pnpm lint                    # oxlint (the repo's linter, not expo lint)
-pnpm typecheck               # tsc --noEmit
+pnpm typecheck               # generates route types (expo customize), then tsc --noEmit — bare tsc misses bad hrefs
 pnpm build                   # expo export for ios + android — the bundling check CI runs
 npx expo-doctor              # diagnose dependency and config issues
 pnpm expo install --fix      # fix incompatible package versions
@@ -39,4 +39,5 @@ Docs: https://docs.expo.dev/eas/index.md
 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
+- The bundle IDs in `app.json` are intentionally empty until MAPSY-29. `expo run:*` / `expo prebuild` fill them with a placeholder (`com.anonymous.mapsy`) and rewrite the `ios`/`android` scripts in `package.json` — never commit those changes.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
