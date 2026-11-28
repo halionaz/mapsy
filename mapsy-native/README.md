@@ -40,11 +40,16 @@ pnpm dev:native      # Metro. 시뮬레이터는 i / a
 `CI=1`은 터미널에서 "Fix dependencies? (Y/n)"을 묻지 않게 한다 — 묻게 두면 Enter 한 번에
 lint가 `pnpm add`로 버전을 바꿔 쓰고 통과한다.
 
-**이 검사는 Expo API에 묻는다 — 네트워크가 없으면 lint가 실패한다.** 의존성이 멀쩡해도
-exit 1이다. `EXPO_OFFLINE=1`로 설치된 `expo`의 고정표만 보게 할 수도 있지만, 그 표엔
-`typescript`·`@types/react`가 없어 둘을 아무 버전으로 바꿔도 통과한다 — 타입이 런타임보다
-앞서 typecheck는 통과하고 런타임에서 `undefined`가 되는 함정이 열린다. CI는 어차피 install에서
-네트워크를 쓰므로 온라인 쪽을 골랐다. 오프라인에서 코드만 보려면 `pnpm exec oxlint`.
+**기준은 설치된 `expo`의 고정표다(`EXPO_OFFLINE=1`) — Expo API가 아니다.** 온라인 모드는
+Expo 서버의 권장 목록과 비교하는데, 그 목록은 SDK 58 패치가 나올 때마다 올라가서 레포가
+그대로여도 모든 PR의 lint가 빨개지고, DNS가 안 될 때는 조용히 오프라인으로 떨어져 통과한다.
+같은 커밋이 같은 결과를 내는 쪽을 골랐다. "offline-mode에서는 신뢰도가 낮다"는 경고가 한 줄
+찍히는 것은 그 때문이고 무시해도 된다. Expo의 새 권장 버전은 SDK를 올릴 때
+`pnpm expo install --fix`로 따라간다.
+
+고정표에는 `typescript`·`@types/react`가 없어서 이 검사는 둘을 보지 않는다. 그중 실제로 위험한
+"타입이 런타임보다 앞서는 것"은 루트의 `pnpm check:react-types`가 막는다 — 패키지마다 설치된
+`react`와 `@types/react`의 major.minor가 같은지 본다. `typescript` 버전은 검사하지 않는다.
 
 **typecheck가 `expo customize tsconfig.json`을 먼저 부르는 이유.** typed routes의 타입
 (`.expo/types/router.d.ts`)은 gitignore된 생성물이고, 원래는 `expo start`만 만든다. 그대로

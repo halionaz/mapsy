@@ -61,6 +61,7 @@ pnpm dev
 | `pnpm test` | 단위 테스트 — 웹은 vitest, 네이티브는 아직 대상 없음 |
 | `pnpm test:db` | Docker에 Postgres를 띄워 마이그레이션·RLS 검사 |
 | `pnpm check:workspace` | 패키지가 `pnpm -r`이 부르는 스크립트를 다 선언했는지 (아래 참고) |
+| `pnpm check:react-types` | 패키지마다 설치된 `react`·`react-dom`과 그 `@types`의 major.minor가 같은지 |
 | `pnpm codegen` | Panda CSS 재생성 |
 | `pnpm setup:worktree` | 워크트리에 gitignore된 로컬 파일 채우기 — 아래 참고 |
 | `pnpm cf:dev` | Cloudflare Workers 런타임으로 빌드 결과 확인 |
@@ -93,8 +94,13 @@ test·build는 반대다 — 설정이 패키지마다 달라야 해서 패키�
 
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml)이 PR과 main 푸시에서 위 명령을 그대로
 돌린다. 잡은 둘이다 — `db`는 `pnpm test:db`(Docker만 필요해서 install을 건너뛴다), `web`은
-설치 후 check:workspace·format·lint·typecheck·test·build. `paths` 필터를 두지 않은 이유는
-워크플로 주석에 있다.
+설치 후 check:workspace·check:react-types·format·lint·typecheck·test·build. `paths` 필터를
+두지 않은 이유는 워크플로 주석에 있다.
+
+**`check:react-types`가 따로 있는 이유.** 웹(react 19.2)과 네이티브(react 19.3, Expo가 고름)가
+한 락파일을 쓴다. `pnpm dedupe`·`pnpm -r update` 한 번에 한쪽 `@types/react`가 다른 쪽 버전으로
+끌려가면, 런타임에 없는 API가 typecheck를 통과하고 실행 중에 `undefined`가 된다. 다른 검사는
+이걸 모른다.
 
 `pnpm lint`·`typecheck`·`test`·`build`는 `pnpm -r`이라 **스크립트를 선언하지 않은 패키지를
 exit 0으로 건너뛴다.** 워크스페이스 글롭이 `mapsy-*`라 패키지는 생기기만 하면 붙지만 검사는
@@ -176,7 +182,7 @@ git worktree add ../mapsy-feature -b feat/something
 
 ## 알려진 것
 
-- **`scripts/`의 `.mjs` 둘은 포맷은 걸리지만 린트는 안 걸린다.** oxlint 설정과 의존성이
+- **`scripts/`의 `.mjs` 셋은 포맷은 걸리지만 린트는 안 걸린다.** oxlint 설정과 의존성이
   패키지(`mapsy-frontend`·`mapsy-native`)에 있고, oxlint가 `..`가 든 경로를 거부해서
   (`PATH must not contain ".."`) 패키지 안에서 바깥을 가리킬 수도 없다. 포맷과 달리 린트
   규칙은 패키지마다 달라야 해서 설정을 루트로 올리는 것도 답이 아니다. 예전엔 루트에 oxlint를

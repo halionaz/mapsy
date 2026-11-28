@@ -56,6 +56,7 @@ jobs:
       # check:workspace가 먼저다. 아래 넷은 pnpm -r이라 스크립트가 없는 패키지를
       # 조용히 건너뛰므로, 그 넷이 무엇을 돌았는지는 이 검사가 통과한 뒤에만 의미가 있다.
       - run: pnpm check:workspace
+      - run: pnpm check:react-types
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm typecheck
