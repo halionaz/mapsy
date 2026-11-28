@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Image } from 'expo-image'
 import * as Linking from 'expo-linking'
@@ -6,6 +6,15 @@ import * as WebBrowser from 'expo-web-browser'
 
 import { authKeys } from '@mapsy/core/auth'
 import { getSupabase, isSupabaseConfigured } from '@mapsy/core/supabase'
+import { errorMessage } from '@mapsy/core/lib'
+import {
+  getExchangeState,
+  setExchangeState,
+  setSheetWaiting,
+  subscribe,
+  takeDelivered,
+  type ExchangeState,
+} from './callbackInbox'
 import { AUTH_CALLBACK_PATH, parseAuthCallback } from './parseAuthCallback'
 
 /**
@@ -25,7 +34,8 @@ type SignInResult = 'signed-in' | 'cancelled'
  *   지금 방식은 로그인마다 브라우저 시트가 뜨고(iOS는 "mapsy가 로그인하려고 합니다" 확인까지),
  *   Google 계정이 이미 기기에 있어도 다시 고르게 한다(MAPSY-30). 남은 것은 번들 ID
  *   `com.halion.mapsy`로 만드는 Google Cloud의 iOS·Android OAuth 클라이언트 ID다.
- *   그 둘이 생기면 이 함수와 `parseAuthCallback`·`+native-intent.tsx`가 함께 사라진다.
+ *   그 둘이 생기면 이 함수와 `parseAuthCallback`·`callbackInbox`·`+native-intent.tsx`가 함께
+ *   사라진다.
  */
 async function signInWithGoogle(): Promise<SignInResult> {
   const auth = getSupabase().auth
@@ -39,7 +49,11 @@ async function signInWithGoogle(): Promise<SignInResult> {
   })
   if (error) throw error
 
-  const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo)
+  // 시트가 기다리는 동안 딥링크로도 들어오는 같은 콜백은 시트의 것이다(`callbackInbox`).
+  setSheetWaiting(true)
+  const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo).finally(() =>
+    setSheetWaiting(false),
+  )
   // 사용자가 시트를 닫았다. 실패가 아니라 마음을 바꾼 것이라 아무것도 알리지 않는다.
   if (result.type !== 'success') return 'cancelled'
 
@@ -102,33 +116,34 @@ export function useForgetOnSignOut() {
 }
 
 /**
- * 로그인 콜백 URL로 앱이 새로 켜졌을 때의 인가 코드. `app/+native-intent.tsx`가 맡겨 두고
- * `useFinishColdStartSignIn`이 교환한다.
+ * 시트 밖으로 들어온 로그인 콜백을 교환한다 — 왜 그런 콜백이 있는지는 `callbackInbox.ts`.
  *
- * Android는 브라우저 탭이 열린 사이 앱을 죽일 수 있다. 그때 로그인을 마치면 콜백 URL이 앱을
- * 새로 켜고, 코드를 기다리던 `openAuthSessionAsync`는 이미 없다. 그래도 교환은 된다 — 검증자는
- * SQLite 위 `localStorage`에 남아 있고, `flowId` 없이 부르면 auth-js가 마지막으로 저장한 것을
- * 읽는다. 버리면 사용자는 방금 마친 로그인을 다시 해야 한다.
- *
- * 받는 자리(`+native-intent`)는 Supabase 클라이언트가 등록되기 전에 돌 수 있어서 바로 교환하지
- * 않고, 세션을 듣는 쪽이 마운트된 뒤로 미룬다.
+ * 마운트될 때(앱이 콜백으로 새로 켜졌을 때)와 콜백이 새로 들어올 때마다 꺼내 본다. 교환하는
+ * 동안과 실패는 `ExchangeState`로 로그인 화면에 보인다 — 버튼이 눌리는 상태로 남거나, 실패가
+ * 콘솔에만 남아 사용자가 이유 없이 로그인 화면으로 돌아오면 안 된다.
  */
-let coldStartCode: string | null = null
-
-export function holdColdStartCallback(url: string): void {
-  const callback = parseAuthCallback(url)
-  if (callback.type === 'code') coldStartCode = callback.code
+export function useExchangeDeliveredCallback() {
+  useEffect(() => {
+    function exchange() {
+      const callback = takeDelivered()
+      if (callback === null || !isSupabaseConfigured()) return
+      if (callback.type === 'error') {
+        setExchangeState({ exchanging: false, error: callback.message })
+        return
+      }
+      setExchangeState({ exchanging: true, error: null })
+      getSupabase()
+        .auth.exchangeCodeForSession(callback.code)
+        .then(
+          ({ error }) => setExchangeState({ exchanging: false, error: error?.message ?? null }),
+          (error: unknown) => setExchangeState({ exchanging: false, error: errorMessage(error) }),
+        )
+    }
+    exchange()
+    return subscribe(exchange)
+  }, [])
 }
 
-export function useFinishColdStartSignIn() {
-  useEffect(() => {
-    const code = coldStartCode
-    coldStartCode = null
-    if (code === null || !isSupabaseConfigured()) return
-    getSupabase()
-      .auth.exchangeCodeForSession(code)
-      .then(({ error }) => {
-        if (error) console.warn('콜드 스타트 로그인 교환 실패:', error.message)
-      })
-  }, [])
+export function useExchangeState(): ExchangeState {
+  return useSyncExternalStore(subscribe, getExchangeState)
 }

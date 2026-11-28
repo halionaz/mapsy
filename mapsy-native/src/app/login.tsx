@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { StyleSheet } from 'react-native-unistyles'
 
 import { errorMessage } from '@mapsy/core/lib'
-import { useSignIn } from '@/auth/signIn'
+import { useExchangeState, useSignIn } from '@/auth/signIn'
 import { Button } from '@/ui/Button'
 
 /**
@@ -15,6 +15,13 @@ import { Button } from '@/ui/Button'
 export default function LoginScreen() {
   const insets = useSafeAreaInsets()
   const signIn = useSignIn()
+  // 시트 밖으로 들어온 콜백을 교환하는 중이거나 그것이 실패했을 때도 같은 버튼·같은 자리에
+  // 보인다 — 사용자에게는 둘 다 "방금 한 로그인"이다.
+  const delivered = useExchangeState()
+  const pending = signIn.isPending || delivered.exchanging
+  const failure = signIn.error
+    ? errorMessage(signIn.error, '로그인에 실패했어요.')
+    : delivered.error
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
@@ -28,13 +35,13 @@ export default function LoginScreen() {
       <View style={styles.actions}>
         <Button
           variant="inverted"
-          label={signIn.isPending ? '이동 중…' : 'Google로 계속하기'}
-          loading={signIn.isPending}
+          label={pending ? '이동 중…' : 'Google로 계속하기'}
+          loading={pending}
           onPress={() => signIn.mutate()}
         />
-        {signIn.error && (
+        {failure != null && (
           <Text accessibilityRole="alert" style={styles.error}>
-            {errorMessage(signIn.error, '로그인에 실패했어요.')}
+            {failure}
           </Text>
         )}
         <Text style={styles.footnote}>계속하면 옷장 데이터가 이 계정에 저장돼요</Text>
