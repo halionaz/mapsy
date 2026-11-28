@@ -72,7 +72,7 @@ export function ItemCard({ item, wornLabel }: ItemCardProps) {
   )
 }
 
-const styles = StyleSheet.create((theme) => ({
+const styles = StyleSheet.create((theme, rt) => ({
   tile: {
     gap: theme.space(2),
   },
@@ -82,9 +82,10 @@ const styles = StyleSheet.create((theme) => ({
   },
   // 캡션 한 줄의 높이로 고정한다. 색 점이 있든 날짜가 있든 비어 있든 같은 높이다.
   metaRow: {
-    // 높이가 아니라 최소 높이 — 시스템 글자 크기를 키우면 캡션이 자라는데, 고정 높이는 그것을
-    // 위아래로 잘랐다. 배율은 모든 카드에 같이 걸리므로 행의 높이는 여전히 고르다.
-    minHeight: theme.text.caption.lineHeight,
+    // 캡션 한 줄 높이를 시스템 글자 배율만큼 — 캡션이 없는 카드도 같은 높이를 잡아야 행이
+    // 고르다. 고정 높이는 큰 글자에서 캡션을 잘랐고, 배율 없는 최소 높이는 캡션 있는 카드만
+    // 키웠다. `rt.fontScale`은 Unistyles가 설정이 바뀔 때 다시 계산한다.
+    minHeight: theme.text.caption.lineHeight * rt.fontScale,
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.space(1),
