@@ -44,7 +44,9 @@ Supabase 읽기와 react-query 훅, 필터·정렬·날짜 포맷 같은 순수 
   `configureSupabase(() => createClient(…))`로 만드는 법을 등록하고, core는 `getSupabase()`·
   `isSupabaseConfigured()`로 그것을 쓴다. 아무것도 등록하지 않은 것이 미리보기 모드다.
 - **DOM·브라우저 API를 쓰지 않는다.** `File`·`Blob`·`Worker`가 필요한 것(사진 처리, 업로드 대기열,
-  옷 쓰기 뮤테이션)은 아직 웹에 있다. 착용 기록 뮤테이션은 플랫폼과 무관해 core에 있다.
+  옷 등록·편집)은 아직 웹에 있다. 즐겨찾기·처분·삭제와 착용 기록은 플랫폼과 무관해 core에 있다.
+  예외는 착용 기록 초안의 동기 `localStorage` 하나다 — 웹은 브라우저의 것, 네이티브는 expo-sqlite가
+  전역에 까는 것이라 두 앱 모두에 있고, core는 쓰는 세 메서드만 타입으로 적는다(`wear-log/wearDraft.ts`).
 - **별칭을 쓰지 않는다.** 소스를 컴파일하는 앱마다 따로 설정해야 해서, 안에서는 상대 경로만
   쓰고 다른 영역은 그 `index.ts`(`../supabase`)로만 닿는다 — core의 lint가 강제한다. 웹
   테스트가 `@mapsy/core/<영역>`을 목으로 바꾸면 index를 거친 import만 그 목을 보기 때문이다.

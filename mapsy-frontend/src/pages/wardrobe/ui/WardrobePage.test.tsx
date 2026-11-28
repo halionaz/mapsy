@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { WardrobeItem } from '@mapsy/core/item'
 import type { PendingUpload } from '@/entities/item'
-import { closeWearDraft, openWearDraft } from '@/features/wear-log'
+import { closeWearDraft, openWearDraft } from '@mapsy/core/wear-log'
 import { toaster } from '@/shared/ui/toast'
 import { todayLocal } from '@mapsy/core/lib'
 import { WardrobePage } from './WardrobePage'

@@ -13,10 +13,9 @@ import {
 import { Link } from 'react-router'
 import { cx } from 'styled-system/css'
 
-import { useCurrentUserId } from '@mapsy/core/auth'
 import { CATEGORY_GROUPS, groupIdOf, type CategoryGroupId } from '@mapsy/core/config'
 import { groupSections, useWardrobe } from '@mapsy/core/item'
-import { errorMessage, hasErrorCode, useToday } from '@mapsy/core/lib'
+import { errorMessage, useToday } from '@mapsy/core/lib'
 import {
   applyFilters,
   appliedFilters,
@@ -27,17 +26,11 @@ import {
   SORT_OPTIONS,
   type WardrobeFilters,
 } from '@mapsy/core/wardrobe-filter'
-import { attachWears, itemIdsWornOn, useSetWears, useWears } from '@mapsy/core/wear'
+import { attachWears } from '@mapsy/core/wear'
+import { useKnownWears, useWearSelection } from '@mapsy/core/wear-log'
 import { useDiscardUpload, usePendingUploads, useRetryUpload } from '@/entities/item'
 import { WardrobeFilterSheet } from '@/features/wardrobe-filter'
-import {
-  closeWearDraft,
-  openWearDraft,
-  toggleWearDraftItem,
-  useWearDraft,
-  WearFab,
-  WearSelectionBar,
-} from '@/features/wear-log'
+import { WearFab, WearSelectionBar } from '@/features/wear-log'
 import { assertNever } from '@/shared/lib/assertNever'
 import { useScrolledPast } from '@/shared/lib/useScrolledPast'
 import { subscribeWindowResume } from '@/shared/lib/windowResume'
@@ -81,57 +74,19 @@ const SHOWS_STALE_NOTICE: Record<View, boolean> = {
  */
 export function WardrobePage() {
   const { data, isLoading, isFetching, error, refetch } = useWardrobe()
-  const { data: wearData } = useWears()
-  const submitWears = useSetWears()
   const pending = usePendingUploads()
   const retry = useRetryUpload()
   const discard = useDiscardUpload()
 
-  const userId = useCurrentUserId()
   const today = useToday(subscribeWindowResume)
-  // 두 가드가 모두 스토어에 있다 — 누구의 초안인지, 그 날이 아직 앱이 쓰는 날인지.
-  const draft = useWearDraft(userId, today)
+  // 이 기기가 아는 옷의 착용 기록 — 왜 거르는지는 `useKnownWears`.
+  const { wears } = useKnownWears()
 
   const [filters, setFilters] = useState<WardrobeFilters>(EMPTY_FILTERS)
   const [sheetOpen, setSheetOpen] = useState(false)
-  /**
-   * 실패한 제출이 시작한 옷장 갱신을, 화면이 보여줄 수 있는 형태로.
-   *
-   * 뮤테이션의 `isPending`은 쓸 수 없다 — `onError`에 들어올 때 이미 false이고 그 콜백을
-   * 기다리는 것도 없다(`queries.premise.test.tsx`). `isFetching`도 아니다. 창 포커스가
-   * 시작한 갱신에도 참이라 사용자가 하지 않은 일로 컨트롤을 잠근다.
-   *
-   * 자신을 만든 선택보다 오래 살아서, 갱신 도중 다시 연 선택의 제출도 잠긴다. 옷장이 정말
-   * 교체되는 중이므로 잠금은 옳고, 거짓말하는 스피너를 떼는 방법이 전부 더 나쁘다.
-   */
-  const [recovering, setRecovering] = useState(false)
   const stickSentinel = useRef<HTMLDivElement>(null)
   const statusStrip = useRef<HTMLDivElement>(null)
   const stuck = useScrolledPast(stickSentinel, statusStrip)
-
-  /**
-   * 이 탭이 아직 아는 옷. 아래 모든 것이 이것을 거른다.
-   *
-   * 옷장보다 오래 사는 id를 든 스토어가 둘인데(착용 기록, 초안) `dropItemWears`는 첫
-   * 번째에만 닿는다. 걸러지지 않으면 카드 없는 옷이 선택에 남아 제출이
-   * `item_wears_item_fk`에서 죽고, 함수가 통째로 롤백되어 그날을 기록할 수 없다.
-   *
-   * 이 탭이 아는 것까지가 전부다 — 다른 기기의 삭제는 `submitSelection`의 `23503` 가지가 맡는다.
-   * 처분한 옷도 포함한다. 가리킬 것이 없는 것은 *지워진* 옷뿐이다.
-   */
-  const knownIds = useMemo(() => new Set((data ?? []).map((item) => item.id)), [data])
-
-  /**
-   * 착용 기록과, 그것이 답했는지.
-   *
-   * "행이 있다"가 아니라 `data !== undefined`다. 한 번도 기록한 적 없는 사람은 `[]`를
-   * 받고 그것도 답이다. 그 구분이 무엇을 위한 것인지는 아래 `canRecord`에 있다.
-   */
-  const wears = useMemo(
-    () => (wearData ?? []).filter((entry) => knownIds.has(entry.itemId)),
-    [wearData, knownIds],
-  )
-  const wearsAnswered = wearData !== undefined
 
   /**
    * 옷마다 착용 이력이 붙은 옷장.
@@ -234,131 +189,51 @@ export function WardrobePage() {
   const stale = error != null && SHOWS_STALE_NOTICE[view]
 
   /**
-   * 이 화면이 기록을 할 수 있는지.
-   *
-   * "옷장을 불러오지 못했어요"와 빈 옷장에서는 안 된다 — 앞은 고를 컬렉션이 없고 뒤는
-   * 안에 아무것도 없다. `noMatches`는 유지한다. 모드 안에서도 필터에 닿을 수 있으므로,
-   * 지금 아무것도 못 맞추는 검색어는 막다른 길이 아니라 타이핑으로 빠져나올 상태다.
-   *
-   * `wearsAnswered`가 스피너에 대한 예의가 아니라 이 조건의 핵심이다. 제출은 하루를
-   * 통째로 다시 쓰므로, 도착하지 않은 컬렉션에서 심은 선택은 진짜 기록 위에 쓰이려는
-   * 빈 집합이다.
+   * 착용 기록 선택 — 무엇을 골랐고 무엇을 낼 수 있는지는 네이티브와 같은 `useWearSelection`이
+   * 정한다. 이 화면이 답하는 것은 고를 옷을 보여주고 있는지뿐이다.
    */
-  const canRecord = wearsAnswered && userId !== null && (view === 'grid' || view === 'noMatches')
-
-  /**
-   * 선택이 실제로 진행 중인지. 초안이 있는지와는 다른 질문이다.
-   *
-   * 초안은 새로고침을 살아남으므로 콜드 스타트에서는 두 쿼리보다 먼저 여기 있다 —
-   * 착용 기록이 보통 먼저 도착한다. 옷 가져오기는 커버 URL도 전부 서명하기 때문이다.
-   * 게이트가 없으면 제출 바가 로딩 스켈레톤 위에, 그리고 "옷장을 불러오지 못했어요" 위에
-   * 그려진다 — 고를 옷이 없는 화면의 옷 고르기 모드다.
-   *
-   * `wearsAnswered`가 아니라 `canRecord`인 것은, 모드가 틀린 모든 화면이 `View`와 발을
-   * 맞춰야 하는 목록이 아니라 조건 하나로 빠지도록 하기 위해서다.
-   */
-  const selecting = canRecord ? draft : null
-
-  /**
-   * 그날이 담고 있는 것 — 처분한 옷까지 포함해 그날에 기록된 모든 착용.
-   *
-   * 격자는 `owned`만 그리므로 둘은 어긋날 수 있다. 오늘 입은 옷을 처분하면 카드 한 장
-   * 위에 버튼이 "오늘 2벌"이라고 쓴다. 개수가 맞다 — 기록을 서술하니까 — 그리고 화면에
-   * 있는 것으로 좁히면 더 나쁘다. 숨은 옷은 어차피 제출되는 집합에 남으면서 보이지도
-   * 세어지지도 않게 된다.
-   */
-  const recordedIds = useMemo(() => itemIdsWornOn(wears, today), [wears, today])
-
-  /**
-   * 실제로 골라진 것 — 초안에서, 더 이상 옷이 아닌 것을 뺀 것.
-   *
-   * 초안은 한 번 쓰이고 나면 옷장에 무슨 일이 일어나든 살아남는다. 제출 시점이 아니라
-   * 여기서 거르는 것이 그것을 읽는 세 곳(격자의 체크, 버튼의 개수, 보내는 값)이 어긋나지
-   * 않게 한다.
-   */
-  const selectedIds = useMemo(
-    () => (selecting ? new Set(selecting.itemIds.filter((id) => knownIds.has(id))) : null),
-    [selecting, knownIds],
-  )
+  const wearLog = useWearSelection({
+    today,
+    screenReady: view === 'grid' || view === 'noMatches',
+  })
+  const { canRecord, selecting, recordedIds, selectedIds } = wearLog
 
   function setGroup(groupId: CategoryGroupId | null) {
     setFilters((current) => ({ ...current, groupIds: groupId ? [groupId] : [] }))
   }
 
-  /**
-   * 오늘을, 이미 담고 있는 것으로 채워 연다.
-   *
-   * 날짜 인자가 없는 것은 넘길 다른 날이 없기 때문이다 — 지금 날짜는 라벨이고
-   * `wearDraft.isUsable`이 다른 날을 거부한다. 날짜 피커와 함께 돌아온다.
-   */
-  function startSelecting() {
-    // `string | null`을 좁히는 것 이상은 아니다. 닿지 않게 하는 것은 `canRecord`이고,
-    // 혹시 닿는다면 착용 버튼이 아무 일도 하지 않는다.
-    if (!userId) return
-    openWearDraft(userId, today, itemIdsWornOn(wears, today))
-  }
-
-  function submitSelection() {
-    if (!selecting || !selectedIds) return
-    const { wornOn } = selecting
-    // `selecting.itemIds`가 아니라 `selectedIds` — 초안이 그새 지워진 옷을 들고 있을 수
-    // 있고, 그것을 보내면 DB가 그날 전체를 거부한다.
-    const itemIds = [...selectedIds]
-
-    submitWears.mutate(
-      { wornOn, itemIds },
-      {
-        // 성공할 때만 모드가 닫힌다. 실패는 사용자가 고른 것을 손에 든 채로 남겨야 한다 —
-        // 다른 어디에도 그것이 없고, 격자를 두 번 걸으라는 것은 놓친 요청에 대한 최악의 답이다.
-        onSuccess: () => {
-          closeWearDraft()
-          toaster.create({
-            title:
-              itemIds.length > 0
-                ? `오늘 입은 옷 ${itemIds.length}벌을 기록했어요.`
-                : '오늘 기록을 지웠어요.',
-            type: 'success',
-          })
-        },
-        /**
-         * `23503` — 선택에 든 옷이 DB에서 사라졌다. 이 탭이 보지 못한 삭제(다른 기기,
-         * 다른 창)에서만 닿는다.
-         *
-         * 갱신이 없으면 `staleTime` 동안 컬렉션이 틀린 채로 남아 버튼이 매번 똑같이
-         * 실패한다 — 이 뮤테이션은 아무것도 무효화하지 않는다. `knownIds`가 `data`에서
-         * 파생되므로 await해야 선택이 실제로 줄고, 실패한 갱신도 말할 수 있다.
-         */
-        onError: async (e) => {
-          if (!hasErrorCode(e, '23503')) {
-            toaster.create({
-              title: '기록하지 못했어요',
-              description: errorMessage(e, '잠시 후 다시 시도해주세요.'),
-              type: 'error',
-            })
-            return
-          }
-
-          setRecovering(true)
-          try {
-            // `refetch`는 거부하지 않고 실패를 실어 resolve하지만, 그것이 react-query
-            // 옵션 하나로 뒤집힐 수 있고 `onError` 안의 처리되지 않은 rejection은
-            // 보이지 않는다.
-            const result = await refetch().catch(() => null)
-
-            toaster.create({
-              title: '기록하지 못했어요',
-              description:
-                result != null && !result.isError
-                  ? '옷장에 없는 옷이 섞여 있었어요. 그 옷을 빼고 목록을 새로 불러왔어요.'
-                  : '옷장을 새로 불러오지 못했어요. 연결을 확인한 뒤 다시 시도해주세요.',
-              type: 'error',
-            })
-          } finally {
-            setRecovering(false)
-          }
-        },
-      },
-    )
+  async function submitSelection() {
+    const outcome = await wearLog.submit()
+    if (outcome === null) return
+    switch (outcome.kind) {
+      case 'saved':
+        toaster.create({
+          title:
+            outcome.count > 0
+              ? `오늘 입은 옷 ${outcome.count}벌을 기록했어요.`
+              : '오늘 기록을 지웠어요.',
+          type: 'success',
+        })
+        return
+      case 'stale':
+        toaster.create({
+          title: '기록하지 못했어요',
+          description: outcome.reloaded
+            ? '옷장에 없는 옷이 섞여 있었어요. 그 옷을 빼고 목록을 새로 불러왔어요.'
+            : '옷장을 새로 불러오지 못했어요. 연결을 확인한 뒤 다시 시도해주세요.',
+          type: 'error',
+        })
+        return
+      case 'failed':
+        toaster.create({
+          title: '기록하지 못했어요',
+          description: errorMessage(outcome.error, '잠시 후 다시 시도해주세요.'),
+          type: 'error',
+        })
+        return
+      default:
+        assertNever(outcome)
+    }
   }
 
   const sortLabel = SORT_OPTIONS.find((option) => option.id === filters.sort)?.label ?? ''
@@ -624,7 +499,7 @@ export function WardrobePage() {
               sectioned={sectioned}
               today={today}
               selectedIds={selectedIds}
-              onToggleItem={toggleWearDraftItem}
+              onToggleItem={wearLog.toggle}
             />
           </div>
         ) : (
@@ -656,7 +531,7 @@ export function WardrobePage() {
                 // 컨트롤 바가 붙는 것과 같은 신호. 두 번째 스크롤 리스너를 두면 페이지
                 // 위쪽이 어디서 끝났는지에 대해 둘이 어긋날 수 있다.
                 collapsed={stuck}
-                onOpen={startSelecting}
+                onOpen={wearLog.start}
               />
             </div>
           )}
@@ -666,9 +541,9 @@ export function WardrobePage() {
           wornOn={selecting.wornOn}
           selectedCount={selectedIds?.size ?? 0}
           recordedCount={recordedIds.size}
-          submitting={submitWears.isPending || recovering}
-          onSubmit={submitSelection}
-          onCancel={closeWearDraft}
+          submitting={wearLog.submitting}
+          onSubmit={() => void submitSelection()}
+          onCancel={wearLog.cancel}
         />
       )}
 
