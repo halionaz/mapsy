@@ -39,7 +39,8 @@ pnpm dev:native      # Metro. 시뮬레이터는 i / a
 않는 조합이 된다. 그걸 잡는 건 이 명령과 `expo-doctor`뿐이라 CI가 도는 lint에 붙였다.
 `EXPO_OFFLINE=1`은 Expo API 대신 설치된 `expo` 패키지의 고정표와 비교하게 한다 — 게이트가
 네트워크에 기대지 않게. "offline-mode에서는 신뢰도가 낮다"는 경고가 한 줄 찍히지만, 어긋난
-버전은 그대로 exit 1로 잡는 것을 확인했다.
+버전은 그대로 exit 1로 잡는 것을 확인했다. `CI=1`은 터미널에서 "Fix dependencies? (Y/n)"을
+묻지 않게 한다 — 묻게 두면 Enter 한 번에 lint가 `pnpm add`로 버전을 바꿔 쓰고 통과한다.
 
 **typecheck가 `expo customize tsconfig.json`을 먼저 부르는 이유.** typed routes의 타입
 (`.expo/types/router.d.ts`)은 gitignore된 생성물이고, 원래는 `expo start`만 만든다. 그대로
@@ -59,4 +60,8 @@ pnpm dev:native      # Metro. 시뮬레이터는 i / a
 - **번들 ID** (MAPSY-29). `ios.bundleIdentifier`·`android.package`가 비어 있다. 스토어에 올린 뒤에는 못
   바꾸므로 정해서 넣는다. 그 전의 개발 빌드가 채우는 자리표시 값은 위 시작하기 참고.
 - **아이콘·스플래시.** Expo 템플릿 기본값 그대로다.
+- **`react-dom`이 웹의 19.2.8로 깔려 있다.** expo·expo-router의 선택 peer라 pnpm이 워크스페이스에
+  있는 웹의 것을 집었고, 네이티브의 `react`는 19.3.0이다. 두 번들 어디에도 안 들어가서 지금은
+  무해하지만, `'use dom'` 컴포넌트를 쓰게 되면 `react-dom`을 `react`와 같은 버전으로 직접
+  의존해야 한다 — React는 둘의 버전이 다르면 로드 때 거부한다.
 - **EAS 설정**(`eas.json`), 로그인, 옷장 화면 — 웹의 로직을 `packages/core`로 옮기는 것과 같이 간다.
