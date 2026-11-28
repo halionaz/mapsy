@@ -1,0 +1,123 @@
+import { useMemo } from 'react'
+import { Text, View } from 'react-native'
+import { FlashList } from '@shopify/flash-list'
+import { StyleSheet } from 'react-native-unistyles'
+
+import type { WardrobeItem, WardrobeSection } from '@mapsy/core/item'
+import { formatDayAgo } from '@mapsy/core/lib'
+import type { Worn } from '@mapsy/core/wear'
+import { ItemCard } from './ItemCard'
+
+const COLUMNS = 3
+
+/**
+ * 구획을 FlashList가 걷는 한 줄로 편다. 제목은 세 칸을 다 차지하는 행이다.
+ *
+ * `SectionList`가 아니라 이것인 것은 격자와 재활용을 함께 원해서다 — FlashList는 칸 수와
+ * 항목별 `span`을 알고, 셀을 타입별 풀에서 재활용한다.
+ */
+type Row =
+  | { type: 'heading'; key: string; label: string; count: number }
+  | { type: 'item'; key: string; item: Worn<WardrobeItem> }
+
+interface WardrobeGridProps {
+  /** 이미 걸러지고 나뉜 것 — core의 `groupSections`. */
+  sections: WardrobeSection<Worn<WardrobeItem>>[]
+  /** 카테고리 제목을 그릴지. 이름 붙일 구획이 하나뿐이면 false. */
+  sectioned: boolean
+  /** 카드의 "마지막으로 입은 때" 줄을 위한 오늘. */
+  today: string
+  /** 목록 위에 붙는 것 — 미리보기 안내, 낡음 배너. */
+  header?: React.ReactElement | null
+  refreshing: boolean
+  onRefresh: () => void
+}
+
+export function WardrobeGrid({
+  sections,
+  sectioned,
+  today,
+  header,
+  refreshing,
+  onRefresh,
+}: WardrobeGridProps) {
+  const rows = useMemo(
+    () =>
+      sections.flatMap((section): Row[] => [
+        ...(sectioned
+          ? [
+              {
+                type: 'heading' as const,
+                key: `heading-${section.group.id}`,
+                label: section.group.label,
+                count: section.items.length,
+              },
+            ]
+          : []),
+        ...section.items.map((item) => ({ type: 'item' as const, key: item.id, item })),
+      ]),
+    [sections, sectioned],
+  )
+
+  return (
+    <FlashList
+      data={rows}
+      numColumns={COLUMNS}
+      keyExtractor={(row) => row.key}
+      getItemType={(row) => row.type}
+      overrideItemLayout={(layout, row) => {
+        if (row.type === 'heading') layout.span = COLUMNS
+      }}
+      extraData={today}
+      ListHeaderComponent={header}
+      contentContainerStyle={styles.content}
+      contentInsetAdjustmentBehavior="automatic"
+      refreshing={refreshing}
+      onRefresh={onRefresh}
+      renderItem={({ item: row }) =>
+        row.type === 'heading' ? (
+          <Text accessibilityRole="header" style={styles.heading}>
+            {row.label}
+            <Text style={styles.headingCount}> {row.count}</Text>
+          </Text>
+        ) : (
+          <View style={styles.cell}>
+            <ItemCard
+              item={row.item}
+              wornLabel={row.item.lastWornOn ? formatDayAgo(row.item.lastWornOn, today) : null}
+            />
+          </View>
+        )
+      }
+    />
+  )
+}
+
+/**
+ * 칸 사이 12px, 화면 가장자리 20px — 웹의 `gap: '3'`·`px: '5'`.
+ *
+ * FlashList의 칸은 폭을 똑같이 나누고 간격 prop이 없어서, 셀마다 양옆 6px을 두르고 목록이
+ * 그만큼 덜 들여 쓴다. 셀의 패딩이 모두 같으므로 칸의 폭도, 카드의 높이도 모두 같다.
+ */
+const CELL_GUTTER = 6
+
+const styles = StyleSheet.create((theme) => ({
+  content: {
+    paddingHorizontal: theme.space(5) - CELL_GUTTER,
+    paddingBottom: theme.space(8),
+  },
+  cell: {
+    paddingHorizontal: CELL_GUTTER,
+    paddingBottom: theme.space(4),
+  },
+  heading: {
+    ...theme.text.heading,
+    color: theme.colors.fg.DEFAULT,
+    paddingHorizontal: CELL_GUTTER,
+    paddingTop: theme.space(4),
+    paddingBottom: theme.space(3),
+  },
+  headingCount: {
+    color: theme.colors.fg.subtle,
+  },
+}))

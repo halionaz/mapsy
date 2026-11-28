@@ -1,16 +1,185 @@
-import { Stack, useTheme } from 'expo-router'
-import { StyleSheet, Text, View } from 'react-native'
+import { useMemo } from 'react'
+import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native'
+import { Stack } from 'expo-router'
+import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
+import { groupSections, useWardrobe } from '@mapsy/core/item'
+import { errorMessage, useToday } from '@mapsy/core/lib'
+import { isSupabaseConfigured } from '@mapsy/core/supabase'
+import { applyFilters, EMPTY_FILTERS } from '@mapsy/core/wardrobe-filter'
+import { attachWears, useWears } from '@mapsy/core/wear'
+import { useSignOut } from '@/auth/signIn'
+import { subscribeAppResume } from '@/lib/appResume'
+import { Button } from '@/ui/Button'
+import { EmptyState } from '@/ui/EmptyState'
+import { PreviewNotice } from '@/ui/PreviewNotice'
+import { WardrobeGrid } from '@/wardrobe/WardrobeGrid'
+
+/** 이 화면이 될 수 있는 넷. 검색·필터가 오면 웹처럼 `noMatches`가 붙는다. */
+type ScreenState = 'loading' | 'failed' | 'empty' | 'grid'
+
+/**
+ * 내 옷장 — 홈 화면 (PRD §6.1). 웹의 `pages/wardrobe`에서 읽기만 옮겼다.
+ *
+ * 검색·칩·필터 시트·착용 기록·등록은 다음 브랜치다. 그래도 목록은 웹과 같은 길로 짓는다 —
+ * 착용 이력을 붙이고(`attachWears`), 기본 필터로 거르고 정렬한 뒤(`applyFilters` —
+ * 보유한 옷만, 최근 등록순), 카테고리 구획으로 나눈다(`groupSections`). 필터가 오면 이
+ * 자리에 값 하나가 들어갈 뿐이다.
+ */
 export default function WardrobeScreen() {
-  const { colors } = useTheme()
+  const { data, isLoading, isFetching, isRefetching, error, refetch } = useWardrobe()
+  const { data: wearData } = useWears()
+  const today = useToday(subscribeAppResume)
+
+  const entries = useMemo(() => attachWears(data ?? [], wearData ?? []), [data, wearData])
+  const visible = useMemo(() => applyFilters(entries, EMPTY_FILTERS), [entries])
+  const sections = useMemo(() => groupSections(visible), [visible])
+  // 구획이 하나뿐이면 제목은 화면 위 타이틀이 이미 하는 말이다.
+  const sectioned = sections.length > 1
+
+  // "행이 있다"가 아니라 `data !== undefined`. 빈 옷장도 답이고, 나중의 갱신 실패가 그
+  // 답을 도로 가져가지 않는다. `error`는 react-query가 `data` 대신이 아니라 함께 세운다.
+  const answered = data !== undefined
+  const view: ScreenState = isLoading
+    ? 'loading'
+    : error != null && !answered
+      ? 'failed'
+      : visible.length === 0
+        ? 'empty'
+        : 'grid'
+
   return (
-    <View style={styles.container}>
-      <Stack.Screen options={{ title: '내 옷장' }} />
-      <Text style={{ color: colors.text }}>준비 중</Text>
+    <View style={styles.screen}>
+      <Stack.Screen
+        options={{
+          headerTitle: () => <WardrobeTitle ownedCount={visible.length} />,
+          headerRight: isSupabaseConfigured() ? () => <SignOutButton /> : undefined,
+        }}
+      />
+
+      {view === 'grid' ? (
+        <WardrobeGrid
+          sections={sections}
+          sectioned={sectioned}
+          today={today}
+          refreshing={isRefetching}
+          onRefresh={() => void refetch()}
+          // 옷장 대신이 아니라 옷장 위에. 화면의 행은 진짜이고 몇 분 지났을 뿐이다.
+          // 미리보기 안내는 여기 없다 — 미리보기 모드에는 그릴 행이 없어 격자에 닿지 않는다.
+          header={
+            error != null ? <Text style={styles.stale}>최신 목록을 불러오지 못했어요</Text> : null
+          }
+        />
+      ) : (
+        <View style={styles.fill}>
+          {!isSupabaseConfigured() && <PreviewNotice />}
+          {view === 'loading' ? (
+            <LoadingState />
+          ) : view === 'failed' ? (
+            <EmptyState
+              tone="danger"
+              title="옷장을 불러오지 못했어요"
+              description={errorMessage(error)}
+              action={
+                // `isLoading`이 아니라 `isFetching` — 한 번 실패한 쿼리는 재시도 내내
+                // `isLoading`이 false라, 누른 것이 먹혔는지 아무것도 말하지 않는다.
+                <Button label="다시 시도" loading={isFetching} onPress={() => void refetch()} />
+              }
+            />
+          ) : (
+            <EmptyState
+              title="아직 등록한 옷이 없어요"
+              description="옷 등록은 아직 웹에서만 할 수 있어요. 등록하면 여기에 바로 보여요."
+            />
+          )}
+        </View>
+      )}
     </View>
   )
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-})
+/** "내 옷장 41" — 보유한 옷의 수가 제목 옆에 붙는다(PRD §6.1). */
+function WardrobeTitle({ ownedCount }: { ownedCount: number }) {
+  return (
+    <Text accessibilityRole="header" style={styles.title}>
+      내 옷장<Text style={styles.titleCount}> {ownedCount}</Text>
+    </Text>
+  )
+}
+
+/**
+ * 로그아웃 — 웹에서는 설정 화면에 있는데, 설정이 아직 없어 헤더에 둔다.
+ *
+ * 확인을 묻는 것은 웹과 같은 이유다. 되돌리는 길이 브라우저를 다시 거치는 로그인이다.
+ */
+function SignOutButton() {
+  const signOut = useSignOut()
+
+  function confirm() {
+    Alert.alert('로그아웃할까요?', '이 기기에 받아 둔 사진도 함께 지워져요.', [
+      { text: '취소', style: 'cancel' },
+      {
+        text: '로그아웃',
+        style: 'destructive',
+        onPress: () =>
+          signOut.mutate(undefined, {
+            onError: (e) =>
+              Alert.alert('로그아웃하지 못했어요', errorMessage(e, '잠시 후 다시 시도해주세요.')),
+          }),
+      },
+    ])
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      disabled={signOut.isPending}
+      onPress={confirm}
+      hitSlop={8}
+    >
+      <Text style={styles.headerAction}>로그아웃</Text>
+    </Pressable>
+  )
+}
+
+function LoadingState() {
+  // 스피너는 색을 prop으로 받아 Unistyles가 갱신하지 못한다 — 테마를 읽는다.
+  const { theme } = useUnistyles()
+  return (
+    <View style={styles.loading} accessibilityLabel="옷장을 불러오는 중이에요.">
+      <ActivityIndicator color={theme.colors.fg.muted} />
+    </View>
+  )
+}
+
+const styles = StyleSheet.create((theme) => ({
+  screen: {
+    flex: 1,
+    backgroundColor: theme.colors.bg.DEFAULT,
+  },
+  fill: {
+    flex: 1,
+    paddingTop: theme.space(3),
+  },
+  title: {
+    ...theme.text.heading,
+    color: theme.colors.fg.DEFAULT,
+  },
+  titleCount: {
+    color: theme.colors.fg.subtle,
+  },
+  headerAction: {
+    ...theme.text.label,
+    color: theme.colors.fg.muted,
+  },
+  stale: {
+    ...theme.text.caption,
+    color: theme.colors.fg.muted,
+    paddingHorizontal: 6,
+    paddingBottom: theme.space(3),
+  },
+  loading: {
+    paddingVertical: theme.space(16),
+    alignItems: 'center',
+  },
+}))

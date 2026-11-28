@@ -1,0 +1,46 @@
+/**
+ * 시스템 브라우저가 앱으로 돌려준 URL에서 OAuth의 답을 꺼낸다.
+ *
+ * PKCE라 성공의 답은 `?code=…` 하나다. 실패는 Supabase가 `error`·`error_description`로
+ * 싣는데, 쿼리로 올 때와 프래그먼트(`#error=…`)로 올 때가 있어 둘 다 읽는다 — 하나만 보면
+ * 거절된 로그인이 "코드 없음"이라는 엉뚱한 이유로 보고된다.
+ *
+ * `URL`을 쓰지 않는 것은 `mapsy://` 같은 커스텀 스킴의 해석이 런타임마다 달라서다. 필요한
+ * 것은 `?`와 `#` 뒤뿐이다.
+ */
+
+/**
+ * 시스템 브라우저가 돌려줄 경로. `app.json`의 `scheme`과 합쳐 개발 빌드에서는
+ * `mapsy://auth-callback`이다 — Supabase 대시보드의 Redirect URLs에 `mapsy://**`가 있어야
+ * 한다(README). 라우터가 이것을 화면으로 열지 않게 하는 것은 `app/+native-intent.tsx`.
+ */
+export const AUTH_CALLBACK_PATH = 'auth-callback'
+
+export type AuthCallback = { type: 'code'; code: string } | { type: 'error'; message: string }
+
+export function parseAuthCallback(url: string): AuthCallback {
+  const params = callbackParams(url)
+
+  // 에러가 코드보다 먼저다. 둘이 함께 오면 코드는 교환할 수 없는 것이다.
+  const error = params.get('error_description') ?? params.get('error')
+  if (error) return { type: 'error', message: error }
+
+  const code = params.get('code')
+  if (code) return { type: 'code', code }
+
+  return { type: 'error', message: '로그인 응답에 인증 코드가 없어요.' }
+}
+
+/** 쿼리와 프래그먼트를 하나로. 같은 키가 둘에 있으면 쿼리 쪽이 이긴다. */
+function callbackParams(url: string): URLSearchParams {
+  const hashIndex = url.indexOf('#')
+  const beforeHash = hashIndex === -1 ? url : url.slice(0, hashIndex)
+  const queryIndex = beforeHash.indexOf('?')
+
+  const params = new URLSearchParams(queryIndex === -1 ? '' : beforeHash.slice(queryIndex + 1))
+  const fragment = new URLSearchParams(hashIndex === -1 ? '' : url.slice(hashIndex + 1))
+  for (const [key, value] of fragment) {
+    if (!params.has(key)) params.set(key, value)
+  }
+  return params
+}

@@ -27,7 +27,8 @@ mapsy/
 ## `packages/core`
 
 `@mapsy/core`는 웹과 네이티브가 함께 쓰는 것 — 옷의 어휘(프리셋·생성된 제약 목록·DB 타입),
-Supabase 읽기와 react-query 훅, 필터·정렬 같은 순수 로직이다. 영역은 `package.json`의
+Supabase 읽기와 react-query 훅, 필터·정렬·날짜 포맷 같은 순수 로직, 그리고 디자인 토큰
+(`@mapsy/core/tokens` — 웹의 Panda 테마와 네이티브의 Unistyles 테마가 같은 값에서 지어진다)이다. 영역은 `package.json`의
 `exports`에 하나씩 있고(`@mapsy/core/item`, `@mapsy/core/wear` …), 각 영역의 `index.ts`가
 공개 API다. `exports`에 없는 경로는 해석되지 않으므로 깊은 import는 lint가 아니라 컴파일이
 막는다.
@@ -88,7 +89,7 @@ pnpm dev
 | `pnpm typecheck` | 전체 패키지 타입 검사 |
 | `pnpm lint` | oxlint — 네이티브는 의존성이 SDK 고정 버전인지도 본다(`expo install --check`) |
 | `pnpm format` | oxfmt — 레포 전체 코드 포맷 (아래 참고) |
-| `pnpm test` | 단위 테스트 — 웹·core는 vitest, 네이티브는 아직 대상 없음 |
+| `pnpm test` | 단위 테스트 — 세 패키지 모두 vitest |
 | `pnpm test:db` | Docker에 Postgres를 띄워 마이그레이션·RLS 검사 |
 | `pnpm check:workspace` | 패키지가 `pnpm -r`이 부르는 스크립트를 다 선언했는지 (아래 참고) |
 | `pnpm check:react-types` | 패키지마다 설치된 `react`·`react-dom`과 그 `@types`의 major.minor가 같은지 |

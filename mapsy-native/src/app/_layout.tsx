@@ -1,12 +1,124 @@
+import { useEffect } from 'react'
+import { AppState } from 'react-native'
+import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router'
+import * as SplashScreen from 'expo-splash-screen'
 import { StatusBar } from 'expo-status-bar'
-import { useColorScheme } from 'react-native'
+import { useUnistyles } from 'react-native-unistyles'
+
+import { useAuthListener, useSession } from '@mapsy/core/auth'
+import { getSupabase, isSupabaseConfigured } from '@mapsy/core/supabase'
+import { setupSupabase } from '@/lib/supabase'
+
+export { ErrorBoundary } from 'expo-router'
+
+setupSupabase()
+
+// 저장된 세션을 읽는 동안 로그인 화면이 한 프레임 비치지 않도록 스플래시를 붙들어 둔다.
+void SplashScreen.preventAutoHideAsync()
+
+/**
+ * 웹의 `AppProviders`와 같은 기본값 — 옷장은 한 번 통째로 받아 클라이언트에서 거른다(PRD §8.4).
+ */
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 30 * 60 * 1000,
+      gcTime: 60 * 60 * 1000,
+      retry: 2,
+    },
+  },
+})
+
+/**
+ * 웹의 `refetchOnWindowFocus`를 앱에 잇는다. react-query는 React Native에서 포커스를 모른다.
+ *
+ * 썸네일은 네 시간짜리 서명 URL이다(`@mapsy/core/storage`). 이게 없으면 백그라운드에 오래
+ * 있던 앱이 다시 서명하지 않은 채 돌아와, 캐시에 없는 사진이 전부 깨진다.
+ */
+focusManager.setEventListener((setFocused) => {
+  const subscription = AppState.addEventListener('change', (state) =>
+    setFocused(state === 'active'),
+  )
+  return () => subscription.remove()
+})
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme()
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack />
+    <QueryClientProvider client={queryClient}>
+      <SessionSync />
+      <RootStack />
+    </QueryClientProvider>
+  )
+}
+
+/**
+ * 세션 캐시를 최신으로 두는 것 둘 — 인증 이벤트 리스너, 그리고 토큰 자동 갱신을 앱이 앞에
+ * 있을 때만 돌리는 것. 후자는 Supabase의 React Native 가이드 그대로다. 백그라운드에서는
+ * 타이머가 믿을 수 없고, 돌아왔을 때 다시 켜야 만료 직전의 토큰이 갱신된다.
+ */
+function SessionSync() {
+  useAuthListener()
+
+  useEffect(() => {
+    if (!isSupabaseConfigured()) return
+    const { auth } = getSupabase()
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void auth.startAutoRefresh()
+      else void auth.stopAutoRefresh()
+    })
+    return () => subscription.remove()
+  }, [])
+
+  return null
+}
+
+/**
+ * 인증 게이트. 세션이 바뀌면 `Stack.Protected`가 화면을 바꾼다 — 로그인하면 옷장으로,
+ * 로그아웃하면 로그인으로, 뒤로 가기 기록 없이.
+ *
+ * 미리보기 모드(`unconfigured`)는 로그인 없이 들어간다. 웹과 같다 — Supabase 프로젝트가
+ * 없어도 화면을 둘러볼 수 있어야 한다.
+ */
+function RootStack() {
+  const session = useSession()
+  const { theme, rt } = useUnistyles()
+  const loading = session.status === 'loading'
+  const canEnter = session.status === 'authenticated' || session.status === 'unconfigured'
+
+  useEffect(() => {
+    if (!loading) SplashScreen.hide()
+  }, [loading])
+
+  // 스피너가 아니라 스플래시를 그대로 둔다. 저장된 토큰을 읽는 것은 거의 즉시라 한 프레임
+  // 깜빡이는 스피너는 덜컹거림으로 읽힌다.
+  if (loading) return null
+
+  const navigationTheme = rt.colorScheme === 'dark' ? DarkTheme : DefaultTheme
+
+  return (
+    <ThemeProvider
+      value={{
+        ...navigationTheme,
+        colors: {
+          ...navigationTheme.colors,
+          primary: theme.colors.accent.text,
+          background: theme.colors.bg.DEFAULT,
+          card: theme.colors.bg.DEFAULT,
+          text: theme.colors.fg.DEFAULT,
+          border: theme.colors.border.subtle,
+        },
+      }}
+    >
+      <Stack screenOptions={{ headerShadowVisible: false }}>
+        <Stack.Protected guard={canEnter}>
+          <Stack.Screen name="index" options={{ title: '내 옷장' }} />
+          <Stack.Screen name="items/[id]" options={{ title: '', headerBackTitle: '옷장' }} />
+        </Stack.Protected>
+        <Stack.Protected guard={!canEnter}>
+          <Stack.Screen name="login" options={{ headerShown: false }} />
+        </Stack.Protected>
+      </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>
   )
