@@ -1,19 +1,12 @@
 packages:
-  # Glob rather than a literal, so mapsy-server / mapsy-native join the
-  # workspace by existing instead of by remembering to edit this file.
-  - 'mapsy-*'
-  - 'packages/*'
+  - mapsy-*
+  - packages/*
 
-# 두 패키지가 같이 쓰는 도구의 버전은 여기 한 곳에 둔다 — 패키지마다 적으면 언젠가 어긋난다.
 catalog:
   oxlint: ^1.75.0
 
-# pnpm 10 blocks postinstall scripts by default and warns about each one it
-# skipped. Both packages below only use theirs to swap a JS shim for the native
-# binary that their platform optionalDependency already installed — neither is
-# required. The lists just record the decision and silence the warnings.
-onlyBuiltDependencies:
-  - esbuild
-
 ignoredBuiltDependencies:
   - workerd
+
+onlyBuiltDependencies:
+  - esbuild

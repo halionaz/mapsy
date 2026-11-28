@@ -156,6 +156,24 @@ git worktree add ../mapsy-feature -b feat/something
 **npm으로 설치를 시도하면 차단되더라도 `package-lock.json`이 남는다.** 일부러 gitignore하지
 않았으니 `git status`에 보이면 지우면 된다.
 
+## `pnpm-workspace.yaml`
+
+**이 파일엔 주석을 두지 않는다.** catalog가 있으면 `pnpm update`가 파일을 통째로 다시 써서
+주석을 전부 지우고(재현함), YAML은 format 검사 대상이 아니라 CI도 모른다. 그래서 설명은
+여기에 두고, 파일은 pnpm이 쓰는 모양(따옴표 없음, 키 알파벳순) 그대로 둔다 — 그래야 update가
+바꾸는 줄이 버전뿐이다.
+
+- **`packages`** — 이름 목록이 아니라 글롭(`mapsy-*`)이다. 패키지는 이 파일을 고칠 것을
+  기억해서가 아니라 생기는 것만으로 붙는다.
+- **`catalog`** — 두 패키지가 함께 쓰는 도구 중 **Expo SDK가 버전을 정하지 않는 것**의 버전을
+  한 곳에 둔다. 패키지마다 적으면 언젠가 어긋난다. 지금은 oxlint 하나다. `typescript`·
+  `@types/react`처럼 SDK가 고르는 것은 넣지 않는다 — 네이티브 쪽은 `expo install`이 버전을
+  정하므로 catalog와 싸우게 된다.
+- **`onlyBuiltDependencies`·`ignoredBuiltDependencies`** — pnpm 10은 postinstall 스크립트를
+  기본으로 막고, 건너뛴 것마다 경고한다. esbuild·workerd는 둘 다 플랫폼별
+  optionalDependency가 이미 깐 네이티브 바이너리로 JS 심을 바꾸는 데만 스크립트를 써서,
+  어느 쪽도 꼭 필요하지 않다. 두 목록은 그 결정을 적어 두고 경고를 끄는 것뿐이다.
+
 ## 알려진 것
 
 - **`scripts/`의 `.mjs` 둘은 포맷은 걸리지만 린트는 안 걸린다.** oxlint 설정과 의존성이
