@@ -28,6 +28,13 @@ import { AUTH_CALLBACK_PATH, parseAuthCallback } from './parseAuthCallback'
 type SignInResult = 'signed-in' | 'cancelled'
 
 /**
+ * 콜백이 실패를 알리거나 교환이 실패했을 때 화면에 보이는 유일한 문구. 콜백 URL은 다른 앱이나
+ * 웹도 열 수 있어서(`callbackInbox.ts`) 거기 실린 문구도, auth-js의 영어 오류도 그대로 보이지
+ * 않는다. 자세한 이유는 콘솔에만 남긴다.
+ */
+const CALLBACK_FAILED = '로그인을 마치지 못했어요. 다시 시도해주세요.'
+
+/**
  * Google OAuth를 시스템 브라우저로 왕복한다 — PKCE.
  *
  * TODO(긴급): 네이티브 계정 선택기로 바꿔야 한다 — `@react-native-google-signin/google-signin`
@@ -60,8 +67,13 @@ async function signInWithGoogle(): Promise<SignInResult> {
   // 사용자가 시트를 닫았다. 실패가 아니라 마음을 바꾼 것이라 아무것도 알리지 않는다.
   if (result.type !== 'success') return 'cancelled'
 
+  // Android에서는 시트가 기다리는 동안 `mapsy://auth-callback`으로 시작하는 아무 링크나 시트의
+  // 답이 된다(expo-web-browser가 앞부분만 본다). 그래서 이 경로도 URL의 문구를 보이지 않는다.
   const callback = parseAuthCallback(result.url)
-  if (callback.type === 'error') throw new Error(callback.message)
+  if (callback.type === 'error') {
+    console.warn('로그인 콜백이 실패를 알림:', callback.message)
+    throw new Error(CALLBACK_FAILED)
+  }
 
   // `flowId`로 이 로그인이 적어 둔 검증자를 정확히 집는다. 없으면 auth-js는 마지막으로
   // 시작된 흐름의 것을 읽는데, 그 사이 시트를 두 번 연 사람에게는 그것이 다른 흐름이다.
@@ -69,7 +81,10 @@ async function signInWithGoogle(): Promise<SignInResult> {
     callback.code,
     data.flowId ? { flowId: data.flowId } : undefined,
   )
-  if (exchangeError) throw exchangeError
+  if (exchangeError) {
+    console.warn('로그인 코드 교환 실패:', exchangeError.message)
+    throw new Error(CALLBACK_FAILED)
+  }
   return 'signed-in'
 }
 
@@ -128,8 +143,6 @@ export function useForgetOnSignOut() {
  * 동안과 실패는 `ExchangeState`로 로그인 화면에 보인다 — 버튼이 눌리는 상태로 남거나, 실패가
  * 콘솔에만 남아 사용자가 이유 없이 로그인 화면으로 돌아오면 안 된다.
  */
-const CALLBACK_FAILED = '로그인을 마치지 못했어요. 다시 시도해주세요.'
-
 export function useExchangeDeliveredCallback() {
   useEffect(() => {
     async function exchange() {
