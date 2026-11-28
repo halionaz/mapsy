@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { isAuthCallbackUrl, parseAuthCallback } from './parseAuthCallback'
+import { isAuthCallbackUrl, linkPath, parseAuthCallback } from './parseAuthCallback'
 
 describe('parseAuthCallback', () => {
   it('PKCE 콜백의 코드를 꺼낸다', () => {
@@ -58,5 +58,16 @@ describe('isAuthCallbackUrl', () => {
     // 부분 문자열로 보면 걸린다 — 그러면 어떤 링크든 로그인 콜백 행세를 한다.
     expect(isAuthCallbackUrl('mapsy://auth-callback-x?code=abc')).toBe(false)
     expect(isAuthCallbackUrl('mapsy://items/auth-callback')).toBe(false)
+  })
+})
+
+describe('linkPath', () => {
+  it('스킴으로 오든 /로 오든 같은 경로다', () => {
+    // 라우터는 같은 링크를 `mapsy://login`으로도 `/login`으로도 넘긴다. 한쪽만 걸리면 로그인
+    // 링크의 처리가 들어온 길에 따라 달라진다(`+native-intent.tsx`).
+    for (const url of ['mapsy://login', '/login', 'login', 'mapsy://login/?from=mail#x']) {
+      expect(linkPath(url)).toBe('login')
+    }
+    expect(linkPath('mapsy://items/login')).toBe('items/login')
   })
 })

@@ -23,11 +23,15 @@ export const AUTH_CALLBACK_PATH = 'auth-callback'
  * 첫 경로 조각만 본다(딥링크가 `mapsy://…`로도, `/…`로도 들어온다).
  */
 export function isAuthCallbackUrl(url: string): boolean {
+  return linkPath(url) === AUTH_CALLBACK_PATH
+}
+
+/** 딥링크의 경로만 — 스킴·앞뒤 `/`·쿼리·프래그먼트를 뗀다. `mapsy://login?x` → `login`. */
+export function linkPath(url: string): string {
   const afterScheme = url.includes('://')
     ? url.slice(url.indexOf('://') + 3)
     : url.replace(/^\/+/, '')
-  const path = afterScheme.split(/[?#]/, 1)[0].replace(/\/+$/, '')
-  return path === AUTH_CALLBACK_PATH
+  return afterScheme.split(/[?#]/, 1)[0].replace(/\/+$/, '')
 }
 
 export type AuthCallback =
