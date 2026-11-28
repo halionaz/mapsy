@@ -53,7 +53,7 @@ Redirect URLs에 `mapsy://**`를 더한다. 없으면 Google 로그인 뒤 Supab
 | `pnpm lint` | oxlint + 네이티브 의존성이 SDK 58 고정 버전인지 검사(`expo install --check`) — 아래 참고 |
 | `pnpm typecheck` | 라우트 타입을 만든 뒤 `tsc --noEmit` — 아래 참고 |
 | `pnpm build` | `expo export`로 iOS·Android 번들을 만들고 싱글턴이 한 벌인지 센다 — 아래 참고 |
-| `pnpm test` | vitest — 플랫폼과 무관한 순수 로직만(지금은 OAuth 콜백 해석) |
+| `pnpm test` | vitest — 순수 로직만(OAuth 콜백 해석·콜백 수신함·로그인 판단·세션 암호화). 네이티브 모듈은 목으로 |
 
 `test`가 jest-expo가 아니라 vitest인 것은 테스트하는 것이 컴포넌트가 아니라 순수 TS라서다.
 core·웹과 같은 러너다. 컴포넌트 테스트가 필요해지면 그때 jest-expo를 붙인다.
@@ -104,7 +104,7 @@ src/
 ├── auth/             Google 로그인·로그아웃, OAuth 콜백 해석
 ├── wardrobe/         격자와 카드
 ├── item-detail/      사진 페이저, 정보 목록
-├── lib/              Supabase 등록, AppState 신호, Web Crypto 채우기
+├── lib/              Supabase 등록, 세션 암호화 저장소, AppState 신호, Web Crypto 채우기
 ├── theme/            Unistyles 테마 — `@mapsy/core/tokens`에서 짓는다
 └── ui/               공용 — SquarePhoto, Button, EmptyState …
 ```

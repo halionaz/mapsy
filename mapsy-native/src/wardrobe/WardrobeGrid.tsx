@@ -27,7 +27,7 @@ interface WardrobeGridProps {
   sectioned: boolean
   /** 카드의 "마지막으로 입은 때" 줄을 위한 오늘. */
   today: string
-  /** 목록 위에 붙는 것 — 미리보기 안내, 낡음 배너. */
+  /** 목록 위에 붙는 것 — 낡음 배너. */
   header?: React.ReactElement | null
   refreshing: boolean
   onRefresh: () => void
