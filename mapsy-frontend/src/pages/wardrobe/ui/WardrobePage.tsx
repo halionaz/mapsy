@@ -16,7 +16,7 @@ import { cx } from 'styled-system/css'
 import { useCurrentUserId } from '@mapsy/core/auth'
 import { CATEGORY_GROUPS, groupIdOf, type CategoryGroupId } from '@mapsy/core/config'
 import { groupSections, useWardrobe } from '@mapsy/core/item'
-import { errorMessage, hasErrorCode } from '@mapsy/core/lib'
+import { errorMessage, hasErrorCode, useToday } from '@mapsy/core/lib'
 import {
   applyFilters,
   appliedFilters,
@@ -40,7 +40,7 @@ import {
 } from '@/features/wear-log'
 import { assertNever } from '@/shared/lib/assertNever'
 import { useScrolledPast } from '@/shared/lib/useScrolledPast'
-import { useToday } from '@/shared/lib/useToday'
+import { subscribeWindowResume } from '@/shared/lib/windowResume'
 import { Button } from '@/shared/ui/Button'
 import { buttonStyle, iconButtonStyle } from '@/shared/ui/Button.css'
 import { chipStyle } from '@/shared/ui/Chip.css'
@@ -88,7 +88,7 @@ export function WardrobePage() {
   const discard = useDiscardUpload()
 
   const userId = useCurrentUserId()
-  const today = useToday()
+  const today = useToday(subscribeWindowResume)
   // 두 가드가 모두 스토어에 있다 — 누구의 초안인지, 그 날이 아직 앱이 쓰는 날인지.
   const draft = useWearDraft(userId, today)
 

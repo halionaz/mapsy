@@ -1,4 +1,5 @@
 import type { WardrobeItem, WardrobeSection } from '@mapsy/core/item'
+import { formatDayAgo } from '@mapsy/core/lib'
 import type { Worn } from '@mapsy/core/wear'
 import {
   CardSkeleton,
@@ -7,7 +8,6 @@ import {
   SelectableItemCard,
   type PendingUpload,
 } from '@/entities/item'
-import { formatDayAgo } from '@/shared/lib/format'
 import * as styles from './WardrobeGrid.css'
 
 /**

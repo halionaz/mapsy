@@ -10,7 +10,7 @@
  */
 export interface WearEntry {
   itemId: string
-  /** 입은 사람의 로컬 달력 날짜, `YYYY-MM-DD`. 웹의 `shared/lib/calendarDay` 참고. */
+  /** 입은 사람의 로컬 달력 날짜, `YYYY-MM-DD`. `../lib/calendarDay` 참고. */
   wornOn: string
 }
 

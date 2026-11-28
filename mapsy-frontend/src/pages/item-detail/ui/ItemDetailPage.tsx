@@ -14,14 +14,13 @@ import { useCurrentUserId } from '@mapsy/core/auth'
 import { categoryLabel, colorLabel, seasonLabel } from '@mapsy/core/config'
 import { useWardrobe, type ItemImage, type WardrobeItem } from '@mapsy/core/item'
 import { useItemPhotos, type PhotoSlot } from '@mapsy/core/item-photos'
-import { errorMessage } from '@mapsy/core/lib'
+import { errorMessage, formatDate, formatDayAgo, formatPrice, useToday } from '@mapsy/core/lib'
 import { attachWears, useToggleWear, useWears, type Worn } from '@mapsy/core/wear'
 import { useSetFavorite, useSetStatus } from '@/entities/item'
 import { useDeleteItem } from '@/features/item-delete'
 import { PhotoViewer } from '@/features/item-photos'
 import { clamp } from '@/shared/lib/clamp'
-import { formatDate, formatDayAgo, formatPrice } from '@/shared/lib/format'
-import { useToday } from '@/shared/lib/useToday'
+import { subscribeWindowResume } from '@/shared/lib/windowResume'
 import { Button, IconButton } from '@/shared/ui/Button'
 import { buttonStyle } from '@/shared/ui/Button.css'
 import { ColorSwatch } from '@/shared/ui/ColorSwatch'
@@ -49,7 +48,7 @@ export function ItemDetailPage() {
   const userId = useCurrentUserId()
   const { data, isLoading } = useWardrobe()
   const { data: wearData } = useWears()
-  const today = useToday()
+  const today = useToday(subscribeWindowResume)
 
   const setFavorite = useSetFavorite()
   const setStatus = useSetStatus()

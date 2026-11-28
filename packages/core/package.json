@@ -11,6 +11,7 @@
     "./lib": "./src/lib/index.ts",
     "./storage": "./src/storage/index.ts",
     "./supabase": "./src/supabase/index.ts",
+    "./tokens": "./src/tokens/index.ts",
     "./wardrobe-filter": "./src/wardrobe-filter/index.ts",
     "./wear": "./src/wear/index.ts"
   },

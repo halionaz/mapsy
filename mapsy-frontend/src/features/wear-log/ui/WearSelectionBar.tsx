@@ -1,6 +1,6 @@
 import { Check, X } from 'lucide-react'
 
-import { formatMonthDay } from '@/shared/lib/format'
+import { formatMonthDay } from '@mapsy/core/lib'
 import { Button, IconButton } from '@/shared/ui/Button'
 import * as styles from './WearSelectionBar.css'
 

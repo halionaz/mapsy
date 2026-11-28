@@ -2,7 +2,9 @@
 import { act, renderHook } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { useToday } from './useToday'
+import { useToday } from '@mapsy/core/lib'
+
+import { subscribeWindowResume } from './windowResume'
 
 /**
  * 훅은 "앱이 열려 있는 동안" 날짜가 최신으로 유지된다고 약속하고, 아무도 건드리지 않는
@@ -20,7 +22,7 @@ describe('useToday', () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date(2026, 7, 15, 23, 59, 0))
 
-    const { result } = renderHook(() => useToday())
+    const { result } = renderHook(() => useToday(subscribeWindowResume))
     expect(result.current).toBe('2026-08-15')
 
     // visibilitychange도 focus도 없다 — 그냥 창을 보고 있었을 뿐이다.
@@ -37,7 +39,7 @@ describe('useToday', () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date(2026, 7, 15, 23, 59, 0))
 
-    const { result } = renderHook(() => useToday())
+    const { result } = renderHook(() => useToday(subscribeWindowResume))
 
     act(() => {
       vi.advanceTimersByTime(2 * 60 * 1000)
@@ -56,7 +58,7 @@ describe('useToday', () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date(2026, 7, 15, 23, 59, 0))
 
-    const { result } = renderHook(() => useToday())
+    const { result } = renderHook(() => useToday(subscribeWindowResume))
 
     act(() => {
       vi.setSystemTime(new Date(2026, 7, 17, 9, 0, 0))
@@ -77,7 +79,7 @@ describe('useToday', () => {
     let renders = 0
     renderHook(() => {
       renders += 1
-      return useToday()
+      return useToday(subscribeWindowResume)
     })
     const before = renders
 

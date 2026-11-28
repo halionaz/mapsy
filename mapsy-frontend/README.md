@@ -71,7 +71,12 @@ src/
 ```
 
 플랫폼과 무관한 것은 [`@mapsy/core`](../packages/core)에 있다 — 프리셋, DB 타입, 옷장·착용
-기록 읽기와 착용 뮤테이션, 세션, 필터·정렬, 사진 서명(`useItemPhotos`). 규칙은
+기록 읽기와 착용 뮤테이션, 세션, 필터·정렬, 사진 서명(`useItemPhotos`), 날짜·포맷과
+`useToday`, 디자인 토큰. `panda.config.ts`의 색·모서리·타입 스케일은 `@mapsy/core/tokens`에서
+지어진다 — Panda의 설정 로더가 esbuild로 설정 파일을 번들하므로 워크스페이스의 TS 패키지를
+그대로 import할 수 있다. 그 파일은 아무것도 import하지 않는다(`tsconfig.node.json`의 nodenext
+해석이 확장자 없는 상대 import를 거부한다). `useToday`가 받는 "다시 앞으로 왔다" 신호의 웹 판은
+`shared/lib/windowResume.ts`다. 규칙은
 [`../README.md`](../README.md)의 `packages/core` 절.
 
 **core는 `shared` 아래 층으로 본다.** 어느 층이든 `@mapsy/core/<영역>`을 직접 import하고, 웹
@@ -99,7 +104,7 @@ core에 등록하고, 없으면 아무것도 등록하지 않아 미리보기 �
 `@/entities/item/model/queries`는 안 된다 — 그래야 내부 배치를 호출부를 건드리지 않고 바꿀 수
 있고, 공개할 생각이 없던 것(`setItemPhotos`, `toImagePayload`)이 새어나가지 않는다. core도
 같다 — `exports`에 적힌 영역의 `index.ts`만 해석된다. `shared/`는
-슬라이스가 없으므로 파일을 직접 가리킨다 (`@/shared/lib/format`).
+슬라이스가 없으므로 파일을 직접 가리킨다 (`@/shared/lib/clamp`).
 
 **슬라이스는 `슬라이스/세그먼트/파일` 3단계로 평평하게 유지한다.** 파일이 커지면 폴더를 하나 더
 파지 말고 같은 세그먼트 안에서 나눈다 — `ui/PhotoViewer/Zoom.tsx`가 아니라

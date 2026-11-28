@@ -8,7 +8,7 @@ import type { WardrobeItem } from '@mapsy/core/item'
 import type { PendingUpload } from '@/entities/item'
 import { closeWearDraft, openWearDraft } from '@/features/wear-log'
 import { toaster } from '@/shared/ui/toast'
-import { todayLocal } from '@/shared/lib/calendarDay'
+import { todayLocal } from '@mapsy/core/lib'
 import { WardrobePage } from './WardrobePage'
 
 /** 이 테스트가 되어보는 사용자. 옷 픽스처의 `userId`와 맞춘다. */
