@@ -43,6 +43,15 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "4cf4c76f-3125-4af6-95b8-f7fc8f4d71a9"
+      }
+    },
+    "owner": "halion",
+    "updates": {
+      "url": "https://u.expo.dev/4cf4c76f-3125-4af6-95b8-f7fc8f4d71a9"
     }
   }
 }

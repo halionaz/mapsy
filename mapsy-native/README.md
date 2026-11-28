@@ -188,6 +188,9 @@ fingerprint는 네이티브 쪽(네이티브 의존성·config plugin·네이티
 일 — OTA로 앱이 깨지는 가장 흔한 경로 — 이 구조적으로 막힌다. `appVersion`은 사람이 버전을
 올리는 걸 기억해야 해서 버렸다.
 
+EAS 프로젝트는 `@halion/mapsy`([expo.dev](https://expo.dev/accounts/halion/projects/mapsy))이고,
+`app.json`의 `extra.eas.projectId`·`updates.url`이 그것을 가리킨다.
+
 채널은 `eas.json`의 빌드 프로필마다 하나다 — `development`(개발 클라이언트), `preview`(내부 배포),
 `production`(스토어). 빌드는 자기 채널의 업데이트만 받는다.
 
@@ -215,5 +218,3 @@ npx eas-cli@latest fingerprint:compare                           # 이번 변경
   있는 웹의 것을 집었고, 네이티브의 `react`는 19.3.0이다. 두 번들 어디에도 안 들어가서 지금은
   무해하지만, `'use dom'` 컴포넌트를 쓰게 되면 `react-dom`을 `react`와 같은 버전으로 직접
   의존해야 한다 — React는 둘의 버전이 다르면 로드 때 거부한다.
-- **EAS 프로젝트 연결** — `eas init`이 expo.dev 프로젝트를 만들고 `app.json`에 ID를 쓴다. Expo 계정
-  로그인이 필요하다.
