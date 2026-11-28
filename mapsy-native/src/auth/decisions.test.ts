@@ -17,6 +17,15 @@ describe('signOutSucceeded', () => {
 })
 
 describe('planDelivered', () => {
+  it('로그인 전에 들어온 코드는 교환한다', () => {
+    // 콜드 스타트·늦게 끝난 탭의 로그인을 마무리하는 유일한 길이다. 무시하면 방금 마친 로그인을
+    // 다시 해야 한다.
+    expect(planDelivered({ type: 'code', code: 'abc' }, false)).toEqual({
+      kind: 'exchange',
+      code: 'abc',
+    })
+  })
+
   it('이미 로그인돼 있으면 들어온 콜백을 무시한다', () => {
     expect(planDelivered({ type: 'code', code: 'abc' }, true)).toEqual({ kind: 'ignore' })
   })

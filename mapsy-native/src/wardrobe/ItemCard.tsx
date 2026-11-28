@@ -61,18 +61,24 @@ export function ItemCard({ item, wornLabel }: ItemCardProps) {
               <ColorDot key={color} color={color} />
             ))}
           </View>
-          {wornLabel != null && (
-            <Text numberOfLines={1} style={styles.wornAgo}>
-              {wornLabel}
-            </Text>
-          )}
+          {/* 기록이 없어도 글자 한 줄을 둔다(빈칸) — 행의 높이를 레이아웃이 실제 글자로 재게.
+              배율을 곱한 최소 높이는 iOS 접근성 크기에서 React Native의 글자 배율과 어긋나,
+              캡션 없는 카드만 낮아졌다. 내용은 카드 라벨이 이미 말하므로 읽지 않게 숨긴다. */}
+          <Text
+            numberOfLines={1}
+            style={styles.wornAgo}
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+          >
+            {wornLabel ?? ' '}
+          </Text>
         </View>
       </Pressable>
     </Link>
   )
 }
 
-const styles = StyleSheet.create((theme, rt) => ({
+const styles = StyleSheet.create((theme) => ({
   tile: {
     gap: theme.space(2),
   },
@@ -82,10 +88,6 @@ const styles = StyleSheet.create((theme, rt) => ({
   },
   // 캡션 한 줄의 높이로 고정한다. 색 점이 있든 날짜가 있든 비어 있든 같은 높이다.
   metaRow: {
-    // 캡션 한 줄 높이를 시스템 글자 배율만큼 — 캡션이 없는 카드도 같은 높이를 잡아야 행이
-    // 고르다. 고정 높이는 큰 글자에서 캡션을 잘랐고, 배율 없는 최소 높이는 캡션 있는 카드만
-    // 키웠다. `rt.fontScale`은 Unistyles가 설정이 바뀔 때 다시 계산한다.
-    minHeight: theme.text.caption.lineHeight * rt.fontScale,
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.space(1),

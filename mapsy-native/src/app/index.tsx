@@ -99,10 +99,19 @@ export default function WardrobeScreen() {
           ) : (
             // 당겨서 새로고침이 되는 빈 화면 — 안내대로 웹에서 등록하고 돌아온 사람이 옷장의
             // `staleTime`(30분)을 기다리지 않게.
+            // 미리보기 모드에는 당길 것이 없다 — `refetch()`는 꺼진 쿼리도 돌려서, 백엔드 없이
+            // 당기면 "클라이언트가 등록되지 않음"이 화면에 뜬다.
             <ScrollView
               contentContainerStyle={styles.emptyScroll}
-              refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={refresh} />}
+              refreshControl={
+                isSupabaseConfigured() ? (
+                  <RefreshControl refreshing={isRefetching} onRefresh={refresh} />
+                ) : undefined
+              }
             >
+              {/* 격자와 같은 자리, 같은 말 — 당겼는데 실패하면 스피너만 멈춰 "등록이 안 됐나"로
+                  읽힌다. */}
+              {error != null && <Text style={styles.stale}>최신 목록을 불러오지 못했어요</Text>}
               <EmptyState
                 title="아직 등록한 옷이 없어요"
                 description="옷 등록은 아직 웹에서만 할 수 있어요. 등록하고 아래로 당기면 보여요."
