@@ -56,7 +56,7 @@ pnpm dev
 | `pnpm dev:native` | 네이티브 앱 개발 서버 (Metro) |
 | `pnpm build` | 프로덕션 빌드 — 웹은 타입 체크 후 vite, 네이티브는 `expo export` |
 | `pnpm typecheck` | 전체 패키지 타입 검사 |
-| `pnpm lint` | oxlint |
+| `pnpm lint` | oxlint — 네이티브는 의존성이 SDK 고정 버전인지도 본다(`expo install --check`) |
 | `pnpm format` | oxfmt — 레포 전체 코드 포맷 (아래 참고) |
 | `pnpm test` | 단위 테스트 — 웹은 vitest, 네이티브는 아직 대상 없음 |
 | `pnpm test:db` | Docker에 Postgres를 띄워 마이그레이션·RLS 검사 |
