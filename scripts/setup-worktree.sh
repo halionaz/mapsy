@@ -40,9 +40,10 @@ supabase/.temp
 '
 
 # Generated directories. Pruned from the search because they are rebuilt by
-# `pnpm install` (node_modules, styled-system) or by a dev/build run, and
+# `pnpm install` (node_modules, styled-system), by a dev/build run, or by
+# `expo prebuild` (ios, android — Pods and Gradle output live there), and
 # walking node_modules to find some dependency's own .env is slow and wrong.
-PRUNE_NAMES='node_modules .git dist dist-ssr coverage .vite .wrangler styled-system .temp'
+PRUNE_NAMES='node_modules .git dist dist-ssr coverage .vite .wrangler styled-system .temp .expo ios android'
 
 FORCE=0
 FILES_ONLY=0

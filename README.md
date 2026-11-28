@@ -54,7 +54,7 @@ pnpm dev
 |---|---|
 | `pnpm dev` | 개발 서버 |
 | `pnpm dev:native` | 네이티브 앱 개발 서버 (Metro) |
-| `pnpm build` | 타입 체크 후 프로덕션 빌드 |
+| `pnpm build` | 프로덕션 빌드 — 웹은 타입 체크 후 vite, 네이티브는 `expo export` |
 | `pnpm typecheck` | 전체 패키지 타입 검사 |
 | `pnpm lint` | oxlint |
 | `pnpm format` | oxfmt — 레포 전체 코드 포맷 (아래 참고) |

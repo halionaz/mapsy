@@ -24,10 +24,16 @@ pnpm dev:native      # Metro. 시뮬레이터는 i / a
 |---|---|
 | `pnpm start` | Metro 개발 서버 |
 | `pnpm lint` | oxlint — 버전은 `pnpm-workspace.yaml`의 catalog 한 곳에 있다 |
-| `pnpm typecheck` | `tsc --noEmit` |
+| `pnpm typecheck` | 라우트 타입을 만든 뒤 `tsc --noEmit` — 아래 참고 |
 | `pnpm build` | `expo export`로 iOS·Android 번들 생성 — CI가 번들링이 깨지지 않았는지 보는 자리 |
 
 `test`는 아직 대상이 없어 그렇다고 출력만 한다. 첫 로직이 들어올 때 러너를 붙인다.
+
+**typecheck가 `expo customize tsconfig.json`을 먼저 부르는 이유.** typed routes의 타입
+(`.expo/types/router.d.ts`)은 gitignore된 생성물이고, 원래는 `expo start`만 만든다. 그대로
+`tsc`만 돌리면 깨끗한 CI에서는 없는 경로로 가는 `<Link href>`가 통과하고, 개발 서버를 한 번
+띄운 노트북에서만 실패한다. `customize`는 이미 있는 `tsconfig.json`을 바꾸지 않고 타입만
+만든다. 같은 이유로 `mapsy-native/.gitignore`가 하나 있다 — 루트 `.gitignore` 머리말 참고.
 
 ## 네이티브 디렉토리
 

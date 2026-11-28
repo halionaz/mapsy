@@ -1,4 +1,5 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router'
+import { StatusBar } from 'expo-status-bar'
 import { useColorScheme } from 'react-native'
 
 export default function RootLayout() {
@@ -6,6 +7,7 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack />
+      <StatusBar style="auto" />
     </ThemeProvider>
   )
 }
