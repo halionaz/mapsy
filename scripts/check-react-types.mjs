@@ -53,9 +53,15 @@ for (const p of packages) {
   const installed = (name) => require(`${name}/package.json`).version
 
   for (const [runtime, types] of PAIRS) {
-    // 둘 다 직접 선언한 쌍만 본다. 네이티브의 react-dom은 선택 peer로 깔렸을 뿐 쓰지 않는다.
-    if (!declared[runtime] || !declared[types]) continue
+    // 런타임을 직접 선언한 패키지만 본다. 네이티브의 react-dom은 선택 peer로 깔렸을 뿐 쓰지 않는다.
+    if (!declared[runtime]) continue
     checked++
+    // 타입을 빼면 이 쌍이 조용히 빠진다. 네이티브는 typecheck의 expo customize가 그걸 CI에서
+    // 몰래 다시 깔아 초록이 되므로, 여기서 막는다.
+    if (!declared[types]) {
+      gaps.push(`  ${relative(root, p.path)}: ${runtime}를 쓰는데 ${types}를 선언하지 않음`)
+      continue
+    }
     const [r, t] = [installed(runtime), installed(types)]
     if (majorMinor(r) !== majorMinor(t)) {
       gaps.push(`  ${relative(root, p.path)}: ${runtime}@${r} ↔ ${types}@${t}`)

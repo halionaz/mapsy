@@ -20,7 +20,14 @@
        baseUrl은 없다: TS 6이 폐기했고, paths가 이미 이 파일 기준으로 풀린다. */
     "paths": {
       "styled-system/*": ["./styled-system/*"],
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      /* 타입 전용 — vite alias에는 없다. 서드파티 .d.ts(@ark-ui/react, react-router 등)는 옆에
+         @types/react가 없어서 pnpm이 숨겨 끌어올린 것을 집는데, 거기엔 네이티브의 19.3이 올 수
+         있다. 이 패키지의 것 하나로 묶는다. 대상이 .d.ts라 번들러가 따라가도 JS로는 안 풀린다. */
+      "react": ["./node_modules/@types/react/index.d.ts"],
+      "react/*": ["./node_modules/@types/react/*.d.ts"],
+      "react-dom": ["./node_modules/@types/react-dom/index.d.ts"],
+      "react-dom/*": ["./node_modules/@types/react-dom/*.d.ts"]
     },
 
     /* 린팅 */

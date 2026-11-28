@@ -62,3 +62,6 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      # 검사가 추적 파일을 고쳐 쓰고 통과하면, 초록은 커밋이 아니라 고쳐진 사본에 대한 것이다.
+      # 네이티브 typecheck의 expo customize는 tsconfig.json을 다시 쓰거나 빠진 @types를 깔 수 있다.
+      - run: git diff --exit-code

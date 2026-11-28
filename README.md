@@ -94,13 +94,15 @@ test·build는 반대다 — 설정이 패키지마다 달라야 해서 패키�
 
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml)이 PR과 main 푸시에서 위 명령을 그대로
 돌린다. 잡은 둘이다 — `db`는 `pnpm test:db`(Docker만 필요해서 install을 건너뛴다), `web`은
-설치 후 check:workspace·check:react-types·format·lint·typecheck·test·build. `paths` 필터를
-두지 않은 이유는 워크플로 주석에 있다.
+설치 후 check:workspace·check:react-types·format·lint·typecheck·test·build, 마지막으로
+`git diff --exit-code` — 검사가 추적 파일을 고쳐 쓰고 통과하면 그 초록은 커밋이 아니라 고쳐진
+사본에 대한 것이라서다. `paths` 필터를 두지 않은 이유는 워크플로 주석에 있다.
 
 **`check:react-types`가 따로 있는 이유.** 웹(react 19.2)과 네이티브(react 19.3, Expo가 고름)가
 한 락파일을 쓴다. `pnpm dedupe`·`pnpm -r update` 한 번에 한쪽 `@types/react`가 다른 쪽 버전으로
 끌려가면, 런타임에 없는 API가 typecheck를 통과하고 실행 중에 `undefined`가 된다. 다른 검사는
-이걸 모른다.
+이걸 모른다. 런타임을 쓰면서 타입을 선언하지 않은 패키지도 막는다. 서드파티 `.d.ts`가 pnpm이 숨겨
+끌어올린 `@types/react`를 집는 쪽은 두 패키지의 tsconfig `paths`가 각자 것으로 묶는다.
 
 `pnpm lint`·`typecheck`·`test`·`build`는 `pnpm -r`이라 **스크립트를 선언하지 않은 패키지를
 exit 0으로 건너뛴다.** 워크스페이스 글롭이 `mapsy-*`라 패키지는 생기기만 하면 붙지만 검사는
