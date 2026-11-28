@@ -19,14 +19,19 @@ export const AUTH_CALLBACK_PATH = 'auth-callback'
 /**
  * 이 URL이 로그인 콜백인가 — 경로가 정확히 `auth-callback`일 때만.
  *
- * 부분 문자열로 보면 `mapsy://items/auth-callback-x` 같은 것도 걸린다. 스킴 뒤든 앞의 `/` 뒤든
- * 첫 경로 조각만 본다(딥링크가 `mapsy://…`로도, `/…`로도 들어온다).
+ * 부분 문자열로 보면 `mapsy://items/auth-callback-x` 같은 것도 걸린다. 경로 전체를 비교한다.
  */
 export function isAuthCallbackUrl(url: string): boolean {
   return linkPath(url) === AUTH_CALLBACK_PATH
 }
 
-/** 딥링크의 경로만 — 스킴·앞뒤 `/`·쿼리·프래그먼트를 뗀다. `mapsy://login?x` → `login`. */
+/**
+ * 딥링크의 경로만 — 스킴·앞뒤 `/`·쿼리·프래그먼트를 뗀다. `mapsy://login?x` → `login`.
+ *
+ * 라우터의 해석(WHATWG `URL`)과 흔한 모양에서만 같다. `mapsy:login`·`./`·`..`·`user@`처럼
+ * 손으로 만든 링크는 다르게 읽을 수 있다 — 앱이 만드는 링크가 아니고, 어긋나도 스택에 옷장이
+ * 하나 더 쌓일 뿐이라 맞추지 않는다.
+ */
 export function linkPath(url: string): string {
   // `mapsy:///login`도 흔하다(`Linking.createURL('/login')`). 라우터처럼 겹친 `/`도 하나로 본다.
   const path = url
