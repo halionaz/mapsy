@@ -16,6 +16,20 @@
  */
 export const AUTH_CALLBACK_PATH = 'auth-callback'
 
+/**
+ * 이 URL이 로그인 콜백인가 — 경로가 정확히 `auth-callback`일 때만.
+ *
+ * 부분 문자열로 보면 `mapsy://items/auth-callback-x` 같은 것도 걸린다. 스킴 뒤든 앞의 `/` 뒤든
+ * 첫 경로 조각만 본다(딥링크가 `mapsy://…`로도, `/…`로도 들어온다).
+ */
+export function isAuthCallbackUrl(url: string): boolean {
+  const afterScheme = url.includes('://')
+    ? url.slice(url.indexOf('://') + 3)
+    : url.replace(/^\/+/, '')
+  const path = afterScheme.split(/[?#]/, 1)[0].replace(/\/+$/, '')
+  return path === AUTH_CALLBACK_PATH
+}
+
 export type AuthCallback = { type: 'code'; code: string } | { type: 'error'; message: string }
 
 export function parseAuthCallback(url: string): AuthCallback {

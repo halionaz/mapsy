@@ -9,6 +9,7 @@ import { getSupabase, isSupabaseConfigured } from '@mapsy/core/supabase'
 import { errorMessage } from '@mapsy/core/lib'
 import {
   getExchangeState,
+  resetExchangeState,
   setExchangeState,
   setSheetWaiting,
   subscribe,
@@ -38,6 +39,8 @@ type SignInResult = 'signed-in' | 'cancelled'
  *   사라진다.
  */
 async function signInWithGoogle(): Promise<SignInResult> {
+  // 시트 밖 콜백의 지난 실패가 이번 시도 아래에 남아 보이지 않게.
+  resetExchangeState()
   const auth = getSupabase().auth
   const redirectTo = Linking.createURL(AUTH_CALLBACK_PATH)
 
@@ -105,6 +108,9 @@ export function useForgetOnSignOut() {
   useEffect(() => {
     if (!isSupabaseConfigured()) return
     const { data } = getSupabase().auth.onAuthStateChange((event) => {
+      // 시트 밖 콜백의 교환 상태도 사람이 바뀌는 자리에서 비운다 — 앞 사람의 실패가 다음
+      // 로그인 화면에 뜨지 않게.
+      if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') resetExchangeState()
       if (event !== 'SIGNED_OUT') return
       queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== authKeys.all[0] })
       for (const clear of [Image.clearMemoryCache, Image.clearDiskCache]) {
@@ -122,25 +128,33 @@ export function useForgetOnSignOut() {
  * 동안과 실패는 `ExchangeState`로 로그인 화면에 보인다 — 버튼이 눌리는 상태로 남거나, 실패가
  * 콘솔에만 남아 사용자가 이유 없이 로그인 화면으로 돌아오면 안 된다.
  */
+const CALLBACK_FAILED = '로그인을 마치지 못했어요. 다시 시도해주세요.'
+
 export function useExchangeDeliveredCallback() {
   useEffect(() => {
-    function exchange() {
+    async function exchange() {
       const callback = takeDelivered()
       if (callback === null || !isSupabaseConfigured()) return
+      const auth = getSupabase().auth
+      // 이미 로그인돼 있다면 기다리던 로그인이 없다 — 남은 탭이나 다른 앱이 연 링크다.
+      const { data } = await auth.getSession()
+      if (data.session) return
+      // URL의 문구를 그대로 보이지 않는다. 누구나 이 딥링크를 열 수 있어서, 앱 안에 남의
+      // 문장을 띄우는 통로가 된다. 자세한 이유는 콘솔에만.
       if (callback.type === 'error') {
-        setExchangeState({ exchanging: false, error: callback.message })
+        console.warn('로그인 콜백이 실패를 알림:', callback.message)
+        setExchangeState({ exchanging: false, error: CALLBACK_FAILED })
         return
       }
       setExchangeState({ exchanging: true, error: null })
-      getSupabase()
-        .auth.exchangeCodeForSession(callback.code)
-        .then(
-          ({ error }) => setExchangeState({ exchanging: false, error: error?.message ?? null }),
-          (error: unknown) => setExchangeState({ exchanging: false, error: errorMessage(error) }),
-        )
+      const { error } = await auth
+        .exchangeCodeForSession(callback.code)
+        .catch((thrown: unknown) => ({ error: thrown }))
+      if (error) console.warn('로그인 콜백 교환 실패:', errorMessage(error))
+      setExchangeState({ exchanging: false, error: error ? CALLBACK_FAILED : null })
     }
-    exchange()
-    return subscribe(exchange)
+    void exchange()
+    return subscribe(() => void exchange())
   }, [])
 }
 

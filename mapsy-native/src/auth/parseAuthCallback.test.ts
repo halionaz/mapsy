@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { parseAuthCallback } from './parseAuthCallback'
+import { isAuthCallbackUrl, parseAuthCallback } from './parseAuthCallback'
 
 describe('parseAuthCallback', () => {
   it('PKCE 콜백의 코드를 꺼낸다', () => {
@@ -29,5 +29,18 @@ describe('parseAuthCallback', () => {
 
   it('아무것도 없으면 실패다', () => {
     expect(parseAuthCallback('mapsy://auth-callback')).toMatchObject({ type: 'error' })
+  })
+})
+
+describe('isAuthCallbackUrl', () => {
+  it('스킴으로도 경로로도 들어오는 콜백을 알아본다', () => {
+    expect(isAuthCallbackUrl('mapsy://auth-callback?code=abc')).toBe(true)
+    expect(isAuthCallbackUrl('/auth-callback#error=access_denied')).toBe(true)
+  })
+
+  it('이름이 비슷한 다른 경로는 콜백이 아니다', () => {
+    // 부분 문자열로 보면 걸린다 — 그러면 어떤 링크든 로그인 콜백 행세를 한다.
+    expect(isAuthCallbackUrl('mapsy://auth-callback-x?code=abc')).toBe(false)
+    expect(isAuthCallbackUrl('mapsy://items/auth-callback')).toBe(false)
   })
 })

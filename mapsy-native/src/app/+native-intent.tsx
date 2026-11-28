@@ -1,5 +1,5 @@
 import { deliverCallback } from '@/auth/callbackInbox'
-import { AUTH_CALLBACK_PATH } from '@/auth/parseAuthCallback'
+import { isAuthCallbackUrl } from '@/auth/parseAuthCallback'
 
 /**
  * 시스템 브라우저가 로그인 뒤 여는 `mapsy://auth-callback?code=…`를 라우터가 화면으로 열지
@@ -13,7 +13,7 @@ import { AUTH_CALLBACK_PATH } from '@/auth/parseAuthCallback'
  * 기본 내보내기가 없는 파일이라 라우트가 아니다.
  */
 export function redirectSystemPath({ path, initial }: { path: string; initial: boolean }) {
-  if (!path.includes(AUTH_CALLBACK_PATH)) return path
+  if (!isAuthCallbackUrl(path)) return path
   deliverCallback(path)
   return initial ? '/' : null
 }

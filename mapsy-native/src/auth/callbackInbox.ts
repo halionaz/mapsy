@@ -11,8 +11,13 @@ import { parseAuthCallback, type AuthCallback } from './parseAuthCallback'
  * - **시트가 먼저 끝났다.** 로그인 도중 앱으로 돌아오면 시트는 `dismiss`로 끝나지만, 브라우저
  *   탭은 따로 남아(Android의 Custom Tab은 별도 태스크다) 나중에 거기서 로그인을 마칠 수 있다.
  *
- * 둘 다 교환은 된다. 검증자는 SQLite 위 `localStorage`에 남고, `flowId` 없이 부르면 auth-js가
- * 마지막으로 시작된 흐름의 것을 읽는다. 버리면 사용자는 방금 마친 로그인을 다시 해야 한다.
+ * 대개 교환은 된다. 검증자는 SQLite 위 `localStorage`에 남고, `flowId` 없이 부르면 auth-js가
+ * 마지막으로 시작된 흐름의 것을 읽는다. 버리면 사용자는 방금 마친 로그인을 다시 해야 한다. 그 사이
+ * 새 로그인을 시작했다면 검증자가 그 흐름의 것이라 교환이 실패하고, 로그인 화면에 다시 하라는
+ * 안내가 뜬다.
+ *
+ * 이 딥링크는 다른 앱이나 웹도 열 수 있다. 그래서 URL에 실린 문구는 화면에 내보내지 않고(고정
+ * 안내만), 이미 로그인된 상태에서 들어온 콜백은 교환하지 않는다(`signIn.ts`).
  *
  * 받는 자리(`app/+native-intent.tsx`)는 Supabase 클라이언트가 등록되기 전에 돌 수 있어서 여기서
  * 교환하지 않고, 세션을 듣는 쪽(`useExchangeDeliveredCallback`)이 꺼내 간다.
@@ -45,6 +50,12 @@ export function takeDelivered(): AuthCallback | null {
   const callback = delivered
   delivered = null
   return callback
+}
+
+/** 새 로그인을 시작할 때, 그리고 로그인·로그아웃 때 — 지난 시도의 상태가 다음 화면에 남지 않게. */
+export function resetExchangeState(): void {
+  if (!state.exchanging && state.error === null) return
+  setExchangeState({ exchanging: false, error: null })
 }
 
 export function setExchangeState(next: ExchangeState): void {

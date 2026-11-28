@@ -19,9 +19,9 @@ export default function LoginScreen() {
   // 보인다 — 사용자에게는 둘 다 "방금 한 로그인"이다.
   const delivered = useExchangeState()
   const pending = signIn.isPending || delivered.exchanging
-  const failure = signIn.error
-    ? errorMessage(signIn.error, '로그인에 실패했어요.')
-    : delivered.error
+  // 시트 밖 콜백의 상태는 새 시도마다 비워지므로, 있다면 그쪽이 더 나중 일이다.
+  const failure =
+    delivered.error ?? (signIn.error ? errorMessage(signIn.error, '로그인에 실패했어요.') : null)
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
