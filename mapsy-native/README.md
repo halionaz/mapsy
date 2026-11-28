@@ -29,10 +29,19 @@ Redirect URLs에 `mapsy://**`를 더한다. 없으면 Google 로그인 뒤 Supab
 (`mapsy://auth-callback`)을 거부하고 Site URL(웹)로 보낸다. 코드로 할 수 없는 설정이라
 여기 적는다.
 
-> **번들 ID를 정하기 전(MAPSY-29)에 개발 빌드를 돌리면 `app.json`·`package.json`이 바뀐다.**
-> `run:*`과 `prebuild`는 비어 있는 ID를 묻지 않고 `com.anonymous.mapsy`(로그인했다면
-> `com.<expo 계정>.mapsy`)로 채워 `app.json`에 쓰고, `ios`·`android` 스크립트도
-> `expo run:*`으로 바꿔 쓴다. 그 변경은 커밋하지 않는다 — 스토어에 한 번 올라간 ID는 못 바꾼다.
+**개발 빌드.** 번들 ID는 `com.halion.mapsy`(iOS·Android 같음)이다 — 스토어에 한 번 올라가면 못
+바꾸므로 고치지 않는다. Unistyles와 OAuth 때문에 Expo Go로는 안 뜨고 개발 빌드가 필요하다.
+
+- **iOS 시뮬레이터, 로컬** — Xcode를 깔고 `pnpm expo run:ios`. 계정이 필요 없다.
+- **iOS 시뮬레이터, 클라우드** — `npx eas-cli@latest build --profile development-simulator --platform ios`
+  로 받은 앱을 시뮬레이터에 끌어다 놓는다. 이것도 Apple 계정이 필요 없다.
+- **실기기** — iPhone은 Apple Developer 계정과 기기 등록이 필요하고(`--profile development`),
+  Android는 같은 프로필로 받은 APK를 바로 깔면 된다.
+
+한 번 깔고 나면 JS 변경은 `pnpm dev:native`(Metro)에 붙어 바로 반영되고, 네이티브 모듈을 더할 때만
+다시 빌드한다. 개발 빌드의 JS는 로컬 Metro가 주므로 `.env.local`을 그대로 읽는다. preview·production
+빌드는 EAS 서버에서 번들을 만들어 `.env.local`(gitignore됨)이 없으므로, 그때는 `eas env`에
+`EXPO_PUBLIC_*`를 넣어야 한다.
 
 **의존성은 `pnpm expo install <pkg>`로 더한다.** `pnpm add`는 SDK와 맞는 버전을 고르지 않는다.
 
@@ -118,8 +127,8 @@ URL을 키로 잡으면 재서명 한 번에 사진 전부를 다시 받는다. 
 받아 `exchangeCodeForSession`으로 바꾼다. Hermes에 Web Crypto가 없어 auth-js가 PKCE를
 `plain`·`Math.random`으로 낮추므로 `lib/webCrypto.ts`가 expo-crypto로 그 두 함수를 채운다.
 세션은 `expo-sqlite/localStorage`에 남고, 토큰 자동 갱신은 앱이 앞에 있을 때만 돈다(Supabase의
-Expo 가이드 그대로). **네이티브 계정 선택기로 바꾸는 것이 급하다** — 번들 ID(MAPSY-29)와
-Google Cloud의 iOS·Android 클라이언트 ID가 막고 있다. 할 일은 `auth/signIn.ts`의 TODO에.
+Expo 가이드 그대로). **네이티브 계정 선택기로 바꾸는 것이 급하다**(MAPSY-30) — 번들 ID로 만드는
+Google Cloud의 iOS·Android 클라이언트 ID가 남았다. 할 일은 `auth/signIn.ts`의 TODO에.
 
 ## Metro 리졸버 — core에서 온 싱글턴
 
@@ -201,8 +210,8 @@ npx eas-cli@latest update --channel production --message "…"     # 그 외 전
 npx eas-cli@latest fingerprint:compare                           # 이번 변경에 빌드가 필요한지 확인
 ```
 
-**첫 스토어 빌드는 번들 ID(MAPSY-29)가 있어야 한다.** OTA는 `expo-updates`가 든 빌드에만 내려가므로,
-그 빌드가 나가기 전까지는 보낼 곳이 없다.
+**첫 스토어 빌드는 Apple Developer 계정 연동이 있어야 한다.** OTA는 `expo-updates`가 든 빌드에만
+내려가므로, 그 빌드가 나가기 전까지는 보낼 곳이 없다.
 
 ## 아직 없는 것
 
@@ -211,8 +220,6 @@ npx eas-cli@latest fingerprint:compare                           # 이번 변경
 - **기기에서 돌려본 적이 없다.** 이 저장소의 검증은 typecheck·lint·단위 테스트·`expo export`·
   `expo-doctor`까지다. 첫 개발 빌드에서 로그인 왕복·사진 캐시·다크 모드를 눈으로 본다.
 
-- **번들 ID** (MAPSY-29). `ios.bundleIdentifier`·`android.package`가 비어 있다. 스토어에 올린 뒤에는 못
-  바꾸므로 정해서 넣는다. 그 전의 개발 빌드가 채우는 자리표시 값은 위 시작하기 참고.
 - **아이콘·스플래시.** Expo 템플릿 기본값 그대로다.
 - **`react-dom`이 웹의 19.2.8로 깔려 있다.** expo·expo-router의 선택 peer라 pnpm이 워크스페이스에
   있는 웹의 것을 집었고, 네이티브의 `react`는 19.3.0이다. 두 번들 어디에도 안 들어가서 지금은

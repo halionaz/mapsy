@@ -22,8 +22,8 @@ type SignInResult = 'signed-in' | 'cancelled'
  * TODO(긴급): 네이티브 계정 선택기로 바꿔야 한다 — `@react-native-google-signin/google-signin`
  *   으로 ID 토큰을 받아 `supabase.auth.signInWithIdToken({ provider: 'google', token })`.
  *   지금 방식은 로그인마다 브라우저 시트가 뜨고(iOS는 "mapsy가 로그인하려고 합니다" 확인까지),
- *   Google 계정이 이미 기기에 있어도 다시 고르게 한다. 막혀 있는 것은 둘이다 — 번들 ID
- *   (MAPSY-29)와, 그것으로 만드는 Google Cloud의 iOS·Android OAuth 클라이언트 ID.
+ *   Google 계정이 이미 기기에 있어도 다시 고르게 한다(MAPSY-30). 남은 것은 번들 ID
+ *   `com.halion.mapsy`로 만드는 Google Cloud의 iOS·Android OAuth 클라이언트 ID다.
  *   그 둘이 생기면 이 함수와 `parseAuthCallback`·`+native-intent.tsx`가 함께 사라진다.
  */
 async function signInWithGoogle(): Promise<SignInResult> {
