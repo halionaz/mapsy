@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 // 네이티브 모듈은 노드에서 돌지 않는다 — 판단(복호화 실패를 어떻게 다루나)만 본다.
 const decrypt = vi.fn()
+const readKey = vi.fn(async (..._args: unknown[]) => 'stored-key')
 vi.mock('expo-crypto', () => ({
   AESEncryptionKey: { import: vi.fn(async () => 'key'), generate: vi.fn(async () => 'key') },
   AESSealedData: { fromCombined: vi.fn((value: string) => value) },
@@ -10,7 +11,7 @@ vi.mock('expo-crypto', () => ({
 }))
 vi.mock('expo-secure-store', () => ({
   WHEN_UNLOCKED_THIS_DEVICE_ONLY: 0,
-  getItemAsync: vi.fn(async () => 'stored-key'),
+  getItemAsync: (...args: unknown[]) => readKey(...args),
   setItemAsync: vi.fn(),
 }))
 
@@ -27,6 +28,19 @@ describe('encryptedStorage', () => {
   beforeEach(() => {
     memory.clear()
     decrypt.mockReset()
+  })
+
+  it('열쇠를 읽지 못하면 세션을 남기고 던지며, 다음 호출은 다시 읽는다', async () => {
+    // 잠긴 기기의 Keychain처럼 잠깐의 실패다. 복호화 실패처럼 지우면 말없이 로그아웃되고,
+    // 실패를 기억하면 앱을 다시 켤 때까지 읽기·쓰기가 모두 실패해 다시 로그인할 수도 없다.
+    memory.set('sb-session', 'sealed')
+    readKey.mockRejectedValueOnce(new Error('interaction not allowed'))
+
+    await expect(encryptedStorage.getItem('sb-session')).rejects.toThrow('interaction not allowed')
+    expect(memory.get('sb-session')).toBe('sealed')
+
+    decrypt.mockResolvedValueOnce(new TextEncoder().encode('세션'))
+    await expect(encryptedStorage.getItem('sb-session')).resolves.toBe('세션')
   })
 
   it('열 수 없는 값은 지우고 없는 셈 친다', async () => {
