@@ -37,10 +37,14 @@ pnpm dev:native      # Metro. 시뮬레이터는 i / a
 **lint가 `expo install --check`를 같이 도는 이유.** 네이티브 모듈은 SDK가 고른 버전이어야
 하는데, `pnpm add`·`pnpm update`로 올라가면 JS 검사는 전부 통과하고 네이티브 빌드만 지원하지
 않는 조합이 된다. 그걸 잡는 건 이 명령과 `expo-doctor`뿐이라 CI가 도는 lint에 붙였다.
-`EXPO_OFFLINE=1`은 Expo API 대신 설치된 `expo` 패키지의 고정표와 비교하게 한다 — 게이트가
-네트워크에 기대지 않게. "offline-mode에서는 신뢰도가 낮다"는 경고가 한 줄 찍히지만, 어긋난
-버전은 그대로 exit 1로 잡는 것을 확인했다. `CI=1`은 터미널에서 "Fix dependencies? (Y/n)"을
-묻지 않게 한다 — 묻게 두면 Enter 한 번에 lint가 `pnpm add`로 버전을 바꿔 쓰고 통과한다.
+`CI=1`은 터미널에서 "Fix dependencies? (Y/n)"을 묻지 않게 한다 — 묻게 두면 Enter 한 번에
+lint가 `pnpm add`로 버전을 바꿔 쓰고 통과한다.
+
+**이 검사는 Expo API에 묻는다 — 네트워크가 없으면 lint가 실패한다.** 의존성이 멀쩡해도
+exit 1이다. `EXPO_OFFLINE=1`로 설치된 `expo`의 고정표만 보게 할 수도 있지만, 그 표엔
+`typescript`·`@types/react`가 없어 둘을 아무 버전으로 바꿔도 통과한다 — 타입이 런타임보다
+앞서 typecheck는 통과하고 런타임에서 `undefined`가 되는 함정이 열린다. CI는 어차피 install에서
+네트워크를 쓰므로 온라인 쪽을 골랐다. 오프라인에서 코드만 보려면 `pnpm exec oxlint`.
 
 **typecheck가 `expo customize tsconfig.json`을 먼저 부르는 이유.** typed routes의 타입
 (`.expo/types/router.d.ts`)은 gitignore된 생성물이고, 원래는 `expo start`만 만든다. 그대로

@@ -159,7 +159,7 @@ git worktree add ../mapsy-feature -b feat/something
 ## `pnpm-workspace.yaml`
 
 **이 파일엔 주석을 두지 않는다.** catalog가 있으면 `pnpm update`가 파일을 통째로 다시 써서
-주석을 전부 지우고(재현함), YAML은 format 검사 대상이 아니라 CI도 모른다. 그래서 설명은
+주석을 전부 지우고(재현함), 주석이 사라지는 건 포맷 위반이 아니라 CI도 모른다. 그래서 설명은
 여기에 두고, 파일은 pnpm이 쓰는 모양(따옴표 없음, 키 알파벳순) 그대로 둔다 — 그래야 update가
 바꾸는 줄이 버전뿐이다.
 
