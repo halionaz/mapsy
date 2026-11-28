@@ -26,8 +26,9 @@ export function ColorDot({ color, size = 'sm' }: { color: ColorId; size?: 'sm' |
 const styles = StyleSheet.create((theme) => ({
   dot: {
     borderRadius: 999,
-    // 흰 옷의 점이 흰 페이지에 녹지 않도록.
-    borderWidth: StyleSheet.hairlineWidth,
+    // 흰 옷의 점이 흰 페이지에, 검은 옷의 점이 다크 페이지에 녹지 않도록. 웹과 같은 1 —
+    // hairline(3x에서 0.33pt)은 다크 모드의 검은 점 테두리가 시뮬레이터에서 보이지 않았다.
+    borderWidth: 1,
     borderColor: theme.colors.border.DEFAULT,
   },
   sm: { width: 10, height: 10 },
