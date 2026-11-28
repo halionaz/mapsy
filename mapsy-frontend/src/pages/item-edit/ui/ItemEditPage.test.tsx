@@ -3,8 +3,8 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import type { ItemImage, WardrobeItem } from '@/entities/item'
-import type { PhotoSlot } from '@/features/item-photos'
+import type { ItemImage, WardrobeItem } from '@mapsy/core/item'
+import type { PhotoSlot } from '@mapsy/core/item-photos'
 import { ItemEditPage } from './ItemEditPage'
 
 /**
@@ -22,16 +22,20 @@ const { useWardrobeMock, mutateMock, useItemPhotosMock } = vi.hoisted(() => ({
   useItemPhotosMock: vi.fn(),
 }))
 
+vi.mock('@mapsy/core/item', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@mapsy/core/item')>()),
+  useWardrobe: useWardrobeMock,
+}))
+
 vi.mock('@/entities/item', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/entities/item')>()),
-  useWardrobe: useWardrobeMock,
   useUpdateItem: () => ({ mutate: mutateMock, isPending: false, error: null }),
 }))
 
 // 그대로 두면 Supabase를 집는 서명 훅. 피커는 그릴 URL만 있으면 되고, 이 테스트는
 // 픽셀을 보지 않는다.
-vi.mock('@/features/item-photos', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/features/item-photos')>()),
+vi.mock('@mapsy/core/item-photos', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@mapsy/core/item-photos')>()),
   useItemPhotos: useItemPhotosMock,
 }))
 

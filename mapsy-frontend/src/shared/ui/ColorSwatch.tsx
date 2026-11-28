@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
+import { token } from 'styled-system/tokens'
 
-import { colorLabel, swatchVar, type ColorId } from '@/shared/config/colors'
+import { colorLabel, type ColorId } from '@mapsy/core/config'
 import { swatch } from './ColorSwatch.css'
 
 /**
@@ -16,6 +17,20 @@ import { swatch } from './ColorSwatch.css'
 interface ColorSwatchProps {
   color: ColorId
   size?: 'sm' | 'md'
+}
+
+/**
+ * id에 해당하는 `var(--colors-swatch-beige)`. 런타임에 데이터로 점을 칠하는 데 쓴다.
+ *
+ * 변수 이름을 손으로 조립하지 않고 Panda가 생성한 `token.var`에 맡긴다. 손 조립은
+ * Panda의 명명 규칙을 조용히 가정하고, panda.config.ts에 `prefix`를 넣는 순간 모든 점이
+ * 아무 에러 없이 투명해진다.
+ *
+ * 색의 어휘(`ColorId`)는 `@mapsy/core/config`에 있지만 이것은 여기 남는다 — Panda 토큰은
+ * 웹의 것이다.
+ */
+function swatchVar(id: ColorId): string {
+  return token.var(`colors.swatch.${id}`)
 }
 
 export function ColorSwatch({ color, size }: ColorSwatchProps) {

@@ -2,8 +2,8 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import type { PhotoSlot } from '@mapsy/core/item-photos'
 import { PhotoViewer } from './PhotoViewer'
-import type { PhotoSlot } from '../lib/photoSlots'
 
 /**
  * 제스처도 페이징도 아니고 **요청 모드**만 본다. 기하는 `photoTransform.test.ts`가,

@@ -9,7 +9,7 @@ import { useDeleteItem } from './useDeleteItem'
  * 옷을 지우면 캐시를 하나가 아니라 둘 비워야 한다.
  *
  * 옷장 쪽 절반은 `entities/item`의 테스트가, `dropItemWears`가 맞는 행을 지우는지는
- * `entities/wear`의 테스트가 본다. 여기가 붙드는 것은 그 둘이 실제로 엮여 있다는 것이다 —
+ * `@mapsy/core/wear`의 테스트가 본다. 여기가 붙드는 것은 그 둘이 실제로 엮여 있다는 것이다 —
  * 행 삭제가 끝난 뒤 같은 client와 같은 id로 착용 캐시가 정리되는가.
  */
 
@@ -23,8 +23,8 @@ vi.mock('@/entities/item', async (importOriginal) => ({
   useDeleteItemRow: () => ({ mutateAsync: deleteRowMock }),
 }))
 
-vi.mock('@/entities/wear', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/entities/wear')>()),
+vi.mock('@mapsy/core/wear', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@mapsy/core/wear')>()),
   dropItemWears: dropItemWearsMock,
 }))
 

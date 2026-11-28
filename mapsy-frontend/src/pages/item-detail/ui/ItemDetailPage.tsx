@@ -10,22 +10,16 @@ import {
 } from 'lucide-react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 
-import {
-  useSetFavorite,
-  useSetStatus,
-  useWardrobe,
-  type ItemImage,
-  type WardrobeItem,
-} from '@/entities/item'
-import { attachWears, useToggleWear, useWears, type Worn } from '@/entities/wear'
-import { useCurrentUserId } from '@/features/auth'
+import { useCurrentUserId } from '@mapsy/core/auth'
+import { categoryLabel, colorLabel, seasonLabel } from '@mapsy/core/config'
+import { useWardrobe, type ItemImage, type WardrobeItem } from '@mapsy/core/item'
+import { useItemPhotos, type PhotoSlot } from '@mapsy/core/item-photos'
+import { errorMessage } from '@mapsy/core/lib'
+import { attachWears, useToggleWear, useWears, type Worn } from '@mapsy/core/wear'
+import { useSetFavorite, useSetStatus } from '@/entities/item'
 import { useDeleteItem } from '@/features/item-delete'
-import { PhotoViewer, useItemPhotos, type PhotoSlot } from '@/features/item-photos'
-import { categoryLabel } from '@/shared/config/categories'
-import { colorLabel } from '@/shared/config/colors'
-import { seasonLabel } from '@/shared/config/seasons'
+import { PhotoViewer } from '@/features/item-photos'
 import { clamp } from '@/shared/lib/clamp'
-import { errorMessage } from '@/shared/lib/errorMessage'
 import { formatDate, formatDayAgo, formatPrice } from '@/shared/lib/format'
 import { useToday } from '@/shared/lib/useToday'
 import { Button, IconButton } from '@/shared/ui/Button'

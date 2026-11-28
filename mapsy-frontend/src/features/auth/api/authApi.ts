@@ -1,14 +1,5 @@
-import type { Session } from '@supabase/supabase-js'
-
+import { getSupabase } from '@mapsy/core/supabase'
 import { clearPhotoCache } from '@/shared/api/photoCache'
-import { getSupabase } from '@/shared/api/supabase'
-
-/** 저장된 토큰에서 읽은 현재 세션. 없으면 null. */
-export async function fetchSession(): Promise<Session | null> {
-  const { data, error } = await getSupabase().auth.getSession()
-  if (error) throw error
-  return data.session
-}
 
 /**
  * Google OAuth 왕복을 시작한다 — PRD §3.

@@ -1,9 +1,14 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { isSupabaseConfigured } from '@/shared/api/supabase'
-import { errorMessage } from '@/shared/lib/errorMessage'
+import {
+  wardrobeKeys,
+  type ItemDraft,
+  type ItemStatus,
+  type ItemWithImages,
+  type WardrobeItem,
+} from '@mapsy/core/item'
+import { errorMessage } from '@mapsy/core/lib'
 import * as api from '../api/itemApi'
-import { wardrobeKeys } from './queryKeys'
 import {
   addPending,
   getPending,
@@ -12,28 +17,18 @@ import {
   type PendingUpload,
 } from './pendingUploads'
 import type { PhotoEntry } from './photoEntries'
-import type { ItemDraft, ItemStatus, ItemWithImages, WardrobeItem } from './types'
 
 /**
- * 옷장의 쿼리 계층.
+ * 옷장의 뮤테이션 계층. 읽는 쪽(`useWardrobe`)과 키는 `@mapsy/core/item`에 있다.
  *
  * 컬렉션을 한 번 통째로 받아 클라이언트에서 거르므로(PRD §8.4) 모든 화면이 읽는 캐시
  * 엔트리는 하나다. 뮤테이션은 그 엔트리를 직접 기우고 기울 것이 없었을 때만 다시
  * 불러온다 — 갱신은 모든 커버 URL을 재서명해 격자 전체를 다시 로드시킨다.
  *
  * 진행 중인 등록은 일부러 이 캐시 밖이다 — 이유는 `pendingUploads.ts`.
- * 키는 `./queryKeys`에 있다. 호출부마다 적어둔 키는 어긋나는 순간 조용한 무효 연산이 된다.
+ * 키는 `wardrobeKeys` 하나로 본다. 호출부마다 적어둔 키는 어긋나는 순간 조용한 무효 연산이
+ * 된다.
  */
-
-export function useWardrobe() {
-  return useQuery<WardrobeItem[]>({
-    queryKey: wardrobeKeys.list(),
-    queryFn: api.fetchWardrobe,
-    // 미리보기 모드에는 물어볼 백엔드가 없다. 이게 없으면 쿼리가 돌고 `getSupabase()`가
-    // 던져, 백엔드 없이도 UI를 둘러볼 수 있다는 약속이 깨진다.
-    enabled: isSupabaseConfigured,
-  })
-}
 
 /**
  * 캐시된 컬렉션을 제자리에서 기운다.

@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
+import { dropItemWears } from '@mapsy/core/wear'
 import { useDeleteItemRow } from '@/entities/item'
-import { dropItemWears } from '@/entities/wear'
 
 /**
  * 옷을 지우고, 그 옷을 가리키던 캐시를 전부 정리한다.

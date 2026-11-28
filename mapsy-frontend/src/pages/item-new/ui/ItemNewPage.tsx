@@ -1,8 +1,8 @@
 import { Unplug } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
 
+import { useCurrentUserId } from '@mapsy/core/auth'
 import { useCreateItem } from '@/entities/item'
-import { useCurrentUserId } from '@/features/auth'
 import { ItemForm, type ItemFormValues } from '@/features/item-form'
 import { newId } from '@/shared/lib/id'
 import { buttonStyle } from '@/shared/ui/Button.css'

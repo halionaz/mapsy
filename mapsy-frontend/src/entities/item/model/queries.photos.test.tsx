@@ -3,10 +3,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderHook } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
+import { wardrobeKeys, type Item, type ItemImage, type WardrobeItem } from '@mapsy/core/item'
 import { storedPhotoEntries } from './photoEntries'
 import { useUpdateItem } from './queries'
-import { wardrobeKeys } from './queryKeys'
-import type { Item, ItemImage, WardrobeItem } from './types'
 
 /**
  * 저장이 언제 사진을 건드려도 되는가.

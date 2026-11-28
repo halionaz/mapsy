@@ -3,9 +3,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import type { ItemImage } from '@/entities/item'
-import { SIGNED_URL_TTL_SECONDS } from '@/shared/api/storage'
-import { useItemPhotos } from './useItemPhotos'
+import type { ItemImage } from '@mapsy/core/item'
+import { useItemPhotos } from '@mapsy/core/item-photos'
+import { SIGNED_URL_TTL_SECONDS } from '@mapsy/core/storage'
 
 /**
  * 이 기능이 옮긴 것이 아니라 다시 쓴 유일한 로직.
@@ -23,16 +23,15 @@ const { signPathsMock } = vi.hoisted(() => ({ signPathsMock: vi.fn() }))
 
 // 진짜 모듈은 `getSupabase()`를 집는다. 그 호출만 대체하므로 SIGNED_URL_TTL_SECONDS와
 // storageKeys는 훅이 실제로 쓰는 값 그대로다.
-vi.mock('@/shared/api/storage', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/shared/api/storage')>()),
+vi.mock('@mapsy/core/storage', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@mapsy/core/storage')>()),
   signPaths: signPathsMock,
 }))
 
-// `isSupabaseConfigured`는 모듈 로드 때 import.meta.env에서 계산되고 vitest에서는
-// 비어 있다 — 이것이 없으면 쿼리가 꺼지고 아래 모든 단언이 한 번도 돌지 않은 훅을
-// 상대로 통과한다.
-vi.mock('@/shared/api/supabase', () => ({
-  isSupabaseConfigured: true,
+// 테스트에서는 아무도 클라이언트를 등록하지 않는다 — 이것이 없으면 쿼리가 꺼지고 아래
+// 모든 단언이 한 번도 돌지 않은 훅을 상대로 통과한다.
+vi.mock('@mapsy/core/supabase', () => ({
+  isSupabaseConfigured: () => true,
   STORAGE_BUCKET: 'wardrobe',
   getSupabase: () => {
     throw new Error('테스트에서 실제 Supabase 클라이언트를 부르면 안 됨')

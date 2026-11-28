@@ -1,15 +1,14 @@
+import type { WardrobeItem, WardrobeSection } from '@mapsy/core/item'
+import type { Worn } from '@mapsy/core/wear'
 import {
   CardSkeleton,
   ItemCard,
   PendingCard,
   SelectableItemCard,
   type PendingUpload,
-  type WardrobeItem,
 } from '@/entities/item'
-import type { Worn } from '@/entities/wear'
 import { formatDayAgo } from '@/shared/lib/format'
 import * as styles from './WardrobeGrid.css'
-import type { WardrobeSection } from '../lib/sections'
 
 /**
  * 카드, 그리고 카드만.

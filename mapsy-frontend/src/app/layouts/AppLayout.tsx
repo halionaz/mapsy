@@ -1,7 +1,7 @@
 import { TriangleAlert } from 'lucide-react'
 import { Link, Navigate, Outlet, useLocation } from 'react-router'
 
-import { useSession } from '@/features/auth'
+import { useSession } from '@mapsy/core/auth'
 import * as styles from './AppLayout.css'
 
 /**

@@ -8,8 +8,8 @@
 # (tests/00_bootstrap.sql) rather than the real services — good enough for
 # constraints, RLS and the ordering functions, which is what the suite covers.
 #
-# Also rewrites the frontend's constraint inventory
-# (mapsy-frontend/src/shared/config/dbConstraints.generated.ts). The file is
+# Also rewrites the apps' shared constraint inventory
+# (packages/core/src/config/dbConstraints.generated.ts). The file is
 # written on every run but only *changes* when the schema did, and a change is a
 # failure — so a passing run leaves the working tree exactly as it found it.
 
@@ -27,7 +27,7 @@ CONTAINER="${MAPSY_PG_CONTAINER:-mapsy-pg-test}"
 IMAGE="${MAPSY_PG_IMAGE:-postgres:17.6-alpine}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MIGRATIONS="$HERE/../migrations"
-GENERATED="$HERE/../../mapsy-frontend/src/shared/config/dbConstraints.generated.ts"
+GENERATED="$HERE/../../packages/core/src/config/dbConstraints.generated.ts"
 
 if ! docker info >/dev/null 2>&1; then
   echo "Docker 데몬이 꺼져 있음. Docker Desktop을 실행한 뒤 다시 시도." >&2
@@ -76,7 +76,7 @@ echo
 docker exec -i "$CONTAINER" psql -U postgres -v ON_ERROR_STOP=1 \
   < "$HERE/03_wardrobe.sql"
 
-# The frontend maps every constraint name to a Korean message. That map used to
+# `errorMessage` (in @mapsy/core) maps every constraint name to a Korean message. That map used to
 # claim completeness in a comment and drifted three times; now the inventory is
 # generated from the schema and a unit test asserts the map covers it.
 #

@@ -6,6 +6,12 @@ settings:
 
 catalogs:
   default:
+    '@supabase/supabase-js':
+      specifier: ^2.111.0
+      version: 2.111.0
+    '@tanstack/react-query':
+      specifier: ^5.101.4
+      version: 5.101.4
     oxlint:
       specifier: ^1.75.0
       version: 1.76.0
@@ -23,11 +29,14 @@ importers:
       '@ark-ui/react':
         specifier: ^5.38.1
         version: 5.38.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@mapsy/core':
+        specifier: workspace:*
+        version: link:../packages/core
       '@supabase/supabase-js':
-        specifier: ^2.111.0
+        specifier: 'catalog:'
         version: 2.111.0
       '@tanstack/react-query':
-        specifier: ^5.101.4
+        specifier: 'catalog:'
         version: 5.101.4(react@19.2.8)
       lucide-react:
         specifier: ^1.30.0
@@ -145,6 +154,30 @@ importers:
       typescript:
         specifier: ~6.0.3
         version: 6.0.3
+
+  packages/core:
+    devDependencies:
+      '@supabase/supabase-js':
+        specifier: 'catalog:'
+        version: 2.111.0
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.101.4(react@19.2.8)
+      '@types/react':
+        specifier: ~19.2.17
+        version: 19.2.18
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.76.0
+      react:
+        specifier: ~19.2.8
+        version: 19.2.8
+      typescript:
+        specifier: ~6.0.2
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.10
+        version: 4.1.10(@types/node@24.13.3)(jsdom@30.0.1)(vite@8.2.0(@types/node@24.13.3)(esbuild@0.28.1)(terser@5.49.0))
 
 packages:
 
