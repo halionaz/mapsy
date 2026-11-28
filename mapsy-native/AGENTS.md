@@ -15,7 +15,7 @@ This package lives in a pnpm workspace. Run these from `mapsy-native/`.
 ```bash
 pnpm expo install <package>  # ALWAYS use instead of pnpm add — resolves SDK-compatible versions
 pnpm start                   # start the dev server
-pnpm lint                    # oxlint (the repo's linter, not expo lint)
+pnpm lint                    # oxlint (the repo's linter, not expo lint) + expo install --check (SDK version pins)
 pnpm typecheck               # generates route types (expo customize), then tsc --noEmit — bare tsc misses bad hrefs
 pnpm build                   # expo export for ios + android — the bundling check CI runs
 npx expo-doctor              # diagnose dependency and config issues

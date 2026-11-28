@@ -28,11 +28,18 @@ pnpm dev:native      # Metro. 시뮬레이터는 i / a
 | 명령 | 설명 |
 |---|---|
 | `pnpm start` | Metro 개발 서버 |
-| `pnpm lint` | oxlint — 버전은 `pnpm-workspace.yaml`의 catalog 한 곳에 있다 |
+| `pnpm lint` | oxlint + 네이티브 의존성이 SDK 58 고정 버전인지 검사(`expo install --check`) — 아래 참고 |
 | `pnpm typecheck` | 라우트 타입을 만든 뒤 `tsc --noEmit` — 아래 참고 |
 | `pnpm build` | `expo export`로 iOS·Android 번들 생성 — CI가 번들링이 깨지지 않았는지 보는 자리 |
 
 `test`는 아직 대상이 없어 그렇다고 출력만 한다. 첫 로직이 들어올 때 러너를 붙인다.
+
+**lint가 `expo install --check`를 같이 도는 이유.** 네이티브 모듈은 SDK가 고른 버전이어야
+하는데, `pnpm add`·`pnpm update`로 올라가면 JS 검사는 전부 통과하고 네이티브 빌드만 지원하지
+않는 조합이 된다. 그걸 잡는 건 이 명령과 `expo-doctor`뿐이라 CI가 도는 lint에 붙였다.
+`EXPO_OFFLINE=1`은 Expo API 대신 설치된 `expo` 패키지의 고정표와 비교하게 한다 — 게이트가
+네트워크에 기대지 않게. "offline-mode에서는 신뢰도가 낮다"는 경고가 한 줄 찍히지만, 어긋난
+버전은 그대로 exit 1로 잡는 것을 확인했다.
 
 **typecheck가 `expo customize tsconfig.json`을 먼저 부르는 이유.** typed routes의 타입
 (`.expo/types/router.d.ts`)은 gitignore된 생성물이고, 원래는 `expo start`만 만든다. 그대로
