@@ -1,5 +1,10 @@
 # Single ignore file for the whole workspace. Packages do not carry their own —
 # duplicated rules drift, and it stops being obvious which file owns what.
+#
+# 예외 하나: mapsy-native/.gitignore. typedRoutes가 켜져 있으면 expo CLI가 타입을 만들 때마다
+# 패키지 루트의 .gitignore에 expo-env.d.ts를 써 넣는다(루트가 이미 무시하는지 보지 않는다).
+# 커밋해 두면 그 쓰기가 무동작이 되고, 안 하면 매번 untracked 파일로 나타난다. 그래서
+# expo-env.d.ts는 그 파일만 갖고 여기엔 적지 않는다.
 
 node_modules/
 dist/
@@ -10,6 +15,22 @@ coverage/
 
 # wrangler dev의 로컬 상태·캐시. 배포 설정은 wrangler.jsonc이고, 이 디렉토리는 생성물이다.
 .wrangler/
+
+# Expo — ios/·android/는 prebuild가 app.json에서 만드는 생성물이다(CNG). 손으로 고치지 않는다.
+.expo/
+.metro-health-check*
+mapsy-native/ios/
+mapsy-native/android/
+.kotlin/
+*.tsbuildinfo
+
+# 서명 키·프로비저닝 — 저장소에 들어오면 안 된다
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
 
 # Panda CSS codegen output — regenerate with `pnpm codegen`, never commit or hand-edit
 styled-system/

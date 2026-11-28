@@ -56,8 +56,12 @@ jobs:
       # check:workspace가 먼저다. 아래 넷은 pnpm -r이라 스크립트가 없는 패키지를
       # 조용히 건너뛰므로, 그 넷이 무엇을 돌았는지는 이 검사가 통과한 뒤에만 의미가 있다.
       - run: pnpm check:workspace
+      - run: pnpm check:react-types
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      # 검사가 추적 파일을 고쳐 쓰고 통과하면, 초록은 커밋이 아니라 고쳐진 사본에 대한 것이다.
+      # 네이티브 typecheck의 expo customize는 tsconfig.json을 다시 쓰거나 빠진 @types를 깔 수 있다.
+      - run: git diff --exit-code

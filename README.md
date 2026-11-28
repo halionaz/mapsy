@@ -12,13 +12,14 @@ pnpm workspace 모노레포다.
 ```
 mapsy/
 ├── mapsy-frontend/   Vite + React SPA (PWA)
+├── mapsy-native/     Expo (React Native) iOS·Android 앱
 ├── supabase/         스키마 마이그레이션 · RLS · DB 회귀 테스트
 ├── scripts/          저장소 도구
 ├── .githooks/        git 훅 — pnpm install이 core.hooksPath로 연결한다
 └── docs/PRD.md       제품 명세
 ```
 
-`mapsy-native`, `mapsy-server`가 생기면 형제 디렉토리로 붙는다 — 워크스페이스 글롭이
+`mapsy-server`가 생기면 형제 디렉토리로 붙는다 — 워크스페이스 글롭이
 `mapsy-*`라 파일을 고칠 필요 없이 잡힌다.
 
 ## 시작하기
@@ -52,13 +53,15 @@ pnpm dev
 | 명령 | 설명 |
 |---|---|
 | `pnpm dev` | 개발 서버 |
-| `pnpm build` | 타입 체크 후 프로덕션 빌드 |
-| `pnpm typecheck` | 전체 패키지 `tsc -b` |
-| `pnpm lint` | oxlint |
+| `pnpm dev:native` | 네이티브 앱 개발 서버 (Metro) |
+| `pnpm build` | 프로덕션 빌드 — 웹은 타입 체크 후 vite, 네이티브는 `expo export` |
+| `pnpm typecheck` | 전체 패키지 타입 검사 |
+| `pnpm lint` | oxlint — 네이티브는 의존성이 SDK 고정 버전인지도 본다(`expo install --check`) |
 | `pnpm format` | oxfmt — 레포 전체 코드 포맷 (아래 참고) |
-| `pnpm test` | vitest — 순수 로직 단위 테스트 |
+| `pnpm test` | 단위 테스트 — 웹은 vitest, 네이티브는 아직 대상 없음 |
 | `pnpm test:db` | Docker에 Postgres를 띄워 마이그레이션·RLS 검사 |
 | `pnpm check:workspace` | 패키지가 `pnpm -r`이 부르는 스크립트를 다 선언했는지 (아래 참고) |
+| `pnpm check:react-types` | 패키지마다 설치된 `react`·`react-dom`과 그 `@types`의 major.minor가 같은지 |
 | `pnpm codegen` | Panda CSS 재생성 |
 | `pnpm setup:worktree` | 워크트리에 gitignore된 로컬 파일 채우기 — 아래 참고 |
 | `pnpm cf:dev` | Cloudflare Workers 런타임으로 빌드 결과 확인 |
@@ -91,8 +94,15 @@ test·build는 반대다 — 설정이 패키지마다 달라야 해서 패키�
 
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml)이 PR과 main 푸시에서 위 명령을 그대로
 돌린다. 잡은 둘이다 — `db`는 `pnpm test:db`(Docker만 필요해서 install을 건너뛴다), `web`은
-설치 후 check:workspace·format·lint·typecheck·test·build. `paths` 필터를 두지 않은 이유는
-워크플로 주석에 있다.
+설치 후 check:workspace·check:react-types·format·lint·typecheck·test·build, 마지막으로
+`git diff --exit-code` — 검사가 추적 파일을 고쳐 쓰고 통과하면 그 초록은 커밋이 아니라 고쳐진
+사본에 대한 것이라서다. `paths` 필터를 두지 않은 이유는 워크플로 주석에 있다.
+
+**`check:react-types`가 따로 있는 이유.** 웹(react 19.2)과 네이티브(react 19.3, Expo가 고름)가
+한 락파일을 쓴다. `pnpm dedupe`·`pnpm -r update` 한 번에 한쪽 `@types/react`가 다른 쪽 버전으로
+끌려가면, 런타임에 없는 API가 typecheck를 통과하고 실행 중에 `undefined`가 된다. 다른 검사는
+이걸 모른다. 런타임을 쓰면서 타입을 선언하지 않은 패키지도 막는다. 서드파티 `.d.ts`가 pnpm이 숨겨
+끌어올린 `@types/react`를 집는 쪽은 두 패키지의 tsconfig `paths`가 각자 것으로 묶는다.
 
 `pnpm lint`·`typecheck`·`test`·`build`는 `pnpm -r`이라 **스크립트를 선언하지 않은 패키지를
 exit 0으로 건너뛴다.** 워크스페이스 글롭이 `mapsy-*`라 패키지는 생기기만 하면 붙지만 검사는
@@ -154,13 +164,33 @@ git worktree add ../mapsy-feature -b feat/something
 **npm으로 설치를 시도하면 차단되더라도 `package-lock.json`이 남는다.** 일부러 gitignore하지
 않았으니 `git status`에 보이면 지우면 된다.
 
+## `pnpm-workspace.yaml`
+
+**이 파일엔 주석을 두지 않는다.** catalog가 있으면 `pnpm update`가 파일을 통째로 다시 써서
+주석을 전부 지우고(재현함), 주석이 사라지는 건 포맷 위반이 아니라 CI도 모른다. 그래서 설명은
+여기에 두고, 파일은 pnpm이 쓰는 모양(따옴표 없음, 키 알파벳순) 그대로 둔다 — 그래야 update가
+바꾸는 줄이 버전뿐이다.
+
+- **`packages`** — 이름 목록이 아니라 글롭(`mapsy-*`)이다. 패키지는 이 파일을 고칠 것을
+  기억해서가 아니라 생기는 것만으로 붙는다.
+- **`catalog`** — 두 패키지가 함께 쓰는 도구 중 **Expo SDK가 버전을 정하지 않는 것**의 버전을
+  한 곳에 둔다. 패키지마다 적으면 언젠가 어긋난다. 지금은 oxlint 하나다. `typescript`·
+  `@types/react`처럼 SDK가 고르는 것은 넣지 않는다 — 네이티브 쪽은 `expo install`이 버전을
+  정하므로 catalog와 싸우게 된다.
+- **`onlyBuiltDependencies`·`ignoredBuiltDependencies`** — pnpm 10은 postinstall 스크립트를
+  기본으로 막고, 건너뛴 것마다 경고한다. esbuild·workerd는 둘 다 플랫폼별
+  optionalDependency가 이미 깐 네이티브 바이너리로 JS 심을 바꾸는 데만 스크립트를 써서,
+  어느 쪽도 꼭 필요하지 않다. 두 목록은 그 결정을 적어 두고 경고를 끄는 것뿐이다.
+
 ## 알려진 것
 
-- **`scripts/`의 `.mjs` 둘은 포맷은 걸리지만 린트는 안 걸린다.** oxlint 설정과 의존성이
-  `mapsy-frontend`에 있고, oxlint가 `..`가 든 경로를 거부해서(`PATH must not contain ".."`)
-  패키지 안에서 바깥을 가리킬 수도 없다. 루트에 oxlint를 하나 더 두면 버전이 두 곳이 되므로
-  같이 두지 않았다 — 포맷과 달리 린트 규칙은 패키지마다 달라야 해서 설정을 루트로 올리는
-  것도 답이 아니다. 지금은 검사 없이 두고, `mapsy-server`가 생겨 규칙이 둘로 갈릴 때 다시 본다.
+- **`scripts/`의 `.mjs` 셋은 포맷은 걸리지만 린트는 안 걸린다.** oxlint 설정과 의존성이
+  패키지(`mapsy-frontend`·`mapsy-native`)에 있고, oxlint가 `..`가 든 경로를 거부해서
+  (`PATH must not contain ".."`) 패키지 안에서 바깥을 가리킬 수도 없다. 포맷과 달리 린트
+  규칙은 패키지마다 달라야 해서 설정을 루트로 올리는 것도 답이 아니다. 예전엔 루트에 oxlint를
+  하나 더 두면 버전이 두 곳이 된다는 이유도 있었지만, 이제 버전은 `pnpm-workspace.yaml`의
+  catalog 한 곳이라 그 이유는 없다. 남은 일은 루트가 `scripts/`만 도는 lint 명령과 설정을
+  갖는 것이고, 아직 하지 않았다.
 
 - **Node 하한은 22.22.2다.** 가장 높은 걸 요구하는 건 `jsdom@30`
   (`^22.22.2 || ^24.15.0 || >=26.0.0`)이고, `react-router@8.3`이 `>=22.22.0`으로 그다음이다.
