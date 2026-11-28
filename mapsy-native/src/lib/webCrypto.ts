@@ -10,6 +10,10 @@ import { CryptoDigestAlgorithm, digest, getRandomValues } from 'expo-crypto'
  *
  * 그 두 함수가 실제로 부르는 것만 채운다 — `crypto.getRandomValues`와
  * `crypto.subtle.digest('SHA-256', …)`. 런타임이 진짜를 갖게 되면 아무것도 하지 않는다.
+ *
+ * **`crypto.subtle`이 있는 척하므로 `auth.getClaims()`를 이 앱에서 쓰지 않는다.** auth-js는
+ * `subtle`이 있으면 `importKey`로 JWT 서명을 직접 검증하려 하는데 여기엔 `digest`뿐이라
+ * TypeError로 죽는다(없으면 `getUser()`로 물러선다). 쓰게 되면 진짜 Web Crypto가 먼저다.
  */
 export function installWebCrypto(): void {
   if (globalThis.crypto?.subtle) return

@@ -212,9 +212,10 @@ npx eas-cli@latest fingerprint:compare                           # 이번 변경
 ```
 
 **`update`에서 `--environment`를 빼면 안 된다.** eas-cli는 이 플래그가 있을 때만 EAS의 환경변수를
-읽는다(프롬프트에서 고른 환경은 기록용일 뿐이다). 빼면 `EXPO_PUBLIC_SUPABASE_*`가 없는 번들이
-만들어지고, 네이티브는 그대로라 fingerprint가 같아 설치된 앱이 전부 받는다 — 모두 미리보기 모드로
-떨어진다. 값은 `eas env`의 preview·production에 넣어 두었다(`eas env:list`로 확인).
+읽는다(프롬프트에서 고른 환경은 기록용일 뿐이다). 빼면 번들이 그 기계의 `.env.local`을 읽는다 —
+있으면 그것이 가리키는 프로젝트가 실리고, CI처럼 없으면 `EXPO_PUBLIC_SUPABASE_*`가 빠진 번들이 된다.
+어느 쪽이든 네이티브는 그대로라 fingerprint가 같아 설치된 앱이 전부 받고, 후자면 모두 미리보기
+모드로 떨어진다. 값은 `eas env`의 preview·production에 넣어 두었다(`eas env:list`로 확인).
 
 **첫 스토어 빌드는 Apple Developer 계정 연동이 있어야 한다.** OTA는 `expo-updates`가 든 빌드에만
 내려가므로, 그 빌드가 나가기 전까지는 보낼 곳이 없다.

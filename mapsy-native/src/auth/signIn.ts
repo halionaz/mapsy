@@ -84,8 +84,6 @@ export function useSignOut() {
  *   기본 일주일, Android는 용량이 찰 때까지.
  *
  * 둘은 서로를 기다리지 않는다. 사진 캐시를 못 지웠다고 남의 옷장 목록이 남으면 안 된다.
- * 콜백 안에서 Supabase를 기다리지 않는 것도 의도다 — auth-js가 리스너를 자기 잠금 안에서
- * 부른다.
  */
 export function useForgetOnSignOut() {
   const queryClient = useQueryClient()
@@ -101,4 +99,36 @@ export function useForgetOnSignOut() {
     })
     return () => data.subscription.unsubscribe()
   }, [queryClient])
+}
+
+/**
+ * 로그인 콜백 URL로 앱이 새로 켜졌을 때의 인가 코드. `app/+native-intent.tsx`가 맡겨 두고
+ * `useFinishColdStartSignIn`이 교환한다.
+ *
+ * Android는 브라우저 탭이 열린 사이 앱을 죽일 수 있다. 그때 로그인을 마치면 콜백 URL이 앱을
+ * 새로 켜고, 코드를 기다리던 `openAuthSessionAsync`는 이미 없다. 그래도 교환은 된다 — 검증자는
+ * SQLite 위 `localStorage`에 남아 있고, `flowId` 없이 부르면 auth-js가 마지막으로 저장한 것을
+ * 읽는다. 버리면 사용자는 방금 마친 로그인을 다시 해야 한다.
+ *
+ * 받는 자리(`+native-intent`)는 Supabase 클라이언트가 등록되기 전에 돌 수 있어서 바로 교환하지
+ * 않고, 세션을 듣는 쪽이 마운트된 뒤로 미룬다.
+ */
+let coldStartCode: string | null = null
+
+export function holdColdStartCallback(url: string): void {
+  const callback = parseAuthCallback(url)
+  if (callback.type === 'code') coldStartCode = callback.code
+}
+
+export function useFinishColdStartSignIn() {
+  useEffect(() => {
+    const code = coldStartCode
+    coldStartCode = null
+    if (code === null || !isSupabaseConfigured()) return
+    getSupabase()
+      .auth.exchangeCodeForSession(code)
+      .then(({ error }) => {
+        if (error) console.warn('콜드 스타트 로그인 교환 실패:', error.message)
+      })
+  }, [])
 }
