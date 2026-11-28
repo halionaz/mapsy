@@ -35,24 +35,15 @@ export type AuthCallback =
   | { type: 'cancelled' }
   | { type: 'error'; message: string }
 
-const REAL_DENIALS = new Set([
-  'signup_disabled',
-  'user_banned',
-  'provider_email_needs_verification',
-  'email_exists',
-])
-
 export function parseAuthCallback(url: string): AuthCallback {
   const params = callbackParams(url)
 
   // 에러가 코드보다 먼저다. 둘이 함께 오면 코드는 교환할 수 없는 것이다.
-  // `access_denied`는 대개 동의 화면에서 취소를 누른 것이다 — 시트를 닫은 것과 같은 마음을 바꾼
-  // 것이지 실패가 아니다. 다만 Supabase는 진짜 실패에도 같은 `error`를 붙이고 `error_code`로
-  // 가른다(가입 막힘·차단된 계정·이메일 미확인·이미 있는 이메일). 그것들은 실패로 남긴다.
-  if (
-    params.get('error') === 'access_denied' &&
-    !REAL_DENIALS.has(params.get('error_code') ?? '')
-  ) {
+  // `access_denied`는 동의 화면에서 취소를 누른 것일 때만 취소다 — 시트를 닫은 것과 같은 마음을
+  // 바꾼 것이지 실패가 아니다. Supabase는 진짜 거절(가입 막힘·차단된 계정·이메일 미확인·이미 있는
+  // 이메일, 그 밖의 403)에도 같은 `error`를 붙이는데, 그때는 늘 `error_code`가 함께 온다. 공급자
+  // 쪽 취소에는 그것이 없다.
+  if (params.get('error') === 'access_denied' && !params.has('error_code')) {
     return { type: 'cancelled' }
   }
   const error = params.get('error_description') ?? params.get('error')

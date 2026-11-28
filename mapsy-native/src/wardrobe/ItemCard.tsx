@@ -82,7 +82,9 @@ const styles = StyleSheet.create((theme) => ({
   },
   // 캡션 한 줄의 높이로 고정한다. 색 점이 있든 날짜가 있든 비어 있든 같은 높이다.
   metaRow: {
-    height: theme.text.caption.lineHeight,
+    // 높이가 아니라 최소 높이 — 시스템 글자 크기를 키우면 캡션이 자라는데, 고정 높이는 그것을
+    // 위아래로 잘랐다. 배율은 모든 카드에 같이 걸리므로 행의 높이는 여전히 고르다.
+    minHeight: theme.text.caption.lineHeight,
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.space(1),
