@@ -27,7 +27,10 @@
       "react": ["./node_modules/@types/react/index.d.ts"],
       "react/*": ["./node_modules/@types/react/*.d.ts"],
       "react-dom": ["./node_modules/@types/react-dom/index.d.ts"],
-      "react-dom/*": ["./node_modules/@types/react-dom/*.d.ts"]
+      "react-dom/*": [
+        "./node_modules/@types/react-dom/*.d.ts",
+        "./node_modules/@types/react-dom/*/index.d.ts"
+      ]
     },
 
     /* 린팅 */
