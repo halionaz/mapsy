@@ -75,6 +75,32 @@ JS가 없는 타입 패키지로 풀어 번들이 깨진다(재현함). Metro의
 `ios/`·`android/`는 커밋하지 않는다. `npx expo prebuild`가 `app.json`과 config plugin에서
 만드는 생성물이다(CNG). 네이티브 설정은 거기서 바꾼다.
 
+## 배포 — 스토어 재배포 없는 업데이트(EAS Update)
+
+**JS와 에셋만 바뀐 것은 OTA로 내보내고, 네이티브가 바뀐 것만 빌드해 스토어에 올린다.** 화면·
+로직·스타일·문구는 전부 JS라 `eas update` 한 번이면 설치된 앱이 다음 실행 때 받는다. 네이티브
+모듈을 더하거나 SDK를 올리거나 `app.json`의 네이티브 설정(권한·아이콘·스플래시·번들 ID)을 바꾸면
+새 빌드가 필요하다.
+
+**`runtimeVersion`이 `fingerprint`인 이유.** 업데이트는 같은 런타임 버전의 빌드에만 내려간다.
+fingerprint는 네이티브 쪽(네이티브 의존성·config plugin·네이티브 설정)의 해시라서, 네이티브가
+바뀌면 런타임 버전도 저절로 바뀐다. 그래서 네이티브가 없는 빌드에 그걸 요구하는 JS가 내려가는
+일 — OTA로 앱이 깨지는 가장 흔한 경로 — 이 구조적으로 막힌다. `appVersion`은 사람이 버전을
+올리는 걸 기억해야 해서 버렸다.
+
+채널은 `eas.json`의 빌드 프로필마다 하나다 — `development`(개발 클라이언트), `preview`(내부 배포),
+`production`(스토어). 빌드는 자기 채널의 업데이트만 받는다.
+
+```bash
+# mapsy-native/에서
+npx eas-cli@latest build --profile production --platform ios     # 네이티브가 바뀌었을 때만
+npx eas-cli@latest update --channel production --message "…"     # 그 외 전부
+npx eas-cli@latest fingerprint:compare                           # 이번 변경에 빌드가 필요한지 확인
+```
+
+**첫 스토어 빌드는 번들 ID(MAPSY-29)가 있어야 한다.** OTA는 `expo-updates`가 든 빌드에만 내려가므로,
+그 빌드가 나가기 전까지는 보낼 곳이 없다.
+
 ## 아직 없는 것
 
 - **번들 ID** (MAPSY-29). `ios.bundleIdentifier`·`android.package`가 비어 있다. 스토어에 올린 뒤에는 못
@@ -84,4 +110,5 @@ JS가 없는 타입 패키지로 풀어 번들이 깨진다(재현함). Metro의
   있는 웹의 것을 집었고, 네이티브의 `react`는 19.3.0이다. 두 번들 어디에도 안 들어가서 지금은
   무해하지만, `'use dom'` 컴포넌트를 쓰게 되면 `react-dom`을 `react`와 같은 버전으로 직접
   의존해야 한다 — React는 둘의 버전이 다르면 로드 때 거부한다.
-- **EAS 설정**(`eas.json`), 로그인, 옷장 화면 — 웹의 로직을 `packages/core`로 옮기는 것과 같이 간다.
+- **EAS 프로젝트 연결** — `eas init`이 expo.dev 프로젝트를 만들고 `app.json`에 ID를 쓴다. Expo 계정
+  로그인이 필요하다.
