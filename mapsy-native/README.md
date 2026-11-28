@@ -126,7 +126,8 @@ URL을 키로 잡으면 재서명 한 번에 사진 전부를 다시 받는다. 
 **로그인은 시스템 브라우저로 왕복하는 OAuth다**(`auth/signIn.ts`). supabase-js의 PKCE로 코드를
 받아 `exchangeCodeForSession`으로 바꾼다. Hermes에 Web Crypto가 없어 auth-js가 PKCE를
 `plain`·`Math.random`으로 낮추므로 `lib/webCrypto.ts`가 expo-crypto로 그 두 함수를 채운다.
-세션은 `expo-sqlite/localStorage`에 남고, 토큰 자동 갱신은 앱이 앞에 있을 때만 돈다(Supabase의
+세션은 `expo-sqlite/localStorage`에 AES-GCM 암호문으로 남고(열쇠는 Keychain에 이 기기 전용 — 평문이면
+갱신 토큰이 iCloud 백업에 실린다, `lib/encryptedStorage.ts`), 토큰 자동 갱신은 앱이 앞에 있을 때만 돈다(Supabase의
 Expo 가이드 그대로). **네이티브 계정 선택기로 바꾸는 것이 급하다**(MAPSY-30) — 번들 ID로 만드는
 Google Cloud의 iOS·Android 클라이언트 ID가 남았다. 할 일은 `auth/signIn.ts`의 TODO에.
 

@@ -1,0 +1,48 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+// 네이티브 모듈은 노드에서 돌지 않는다 — 판단(복호화 실패를 어떻게 다루나)만 본다.
+const decrypt = vi.fn()
+vi.mock('expo-crypto', () => ({
+  AESEncryptionKey: { import: vi.fn(async () => 'key'), generate: vi.fn(async () => 'key') },
+  AESSealedData: { fromCombined: vi.fn((value: string) => value) },
+  aesDecryptAsync: (...args: unknown[]) => decrypt(...args),
+  aesEncryptAsync: vi.fn(),
+}))
+vi.mock('expo-secure-store', () => ({
+  WHEN_UNLOCKED_THIS_DEVICE_ONLY: 0,
+  getItemAsync: vi.fn(async () => 'stored-key'),
+  setItemAsync: vi.fn(),
+}))
+
+const memory = new Map<string, string>()
+vi.stubGlobal('localStorage', {
+  getItem: (name: string) => memory.get(name) ?? null,
+  setItem: (name: string, value: string) => memory.set(name, value),
+  removeItem: (name: string) => memory.delete(name),
+})
+
+const { encryptedStorage } = await import('./encryptedStorage')
+
+describe('encryptedStorage', () => {
+  beforeEach(() => {
+    memory.clear()
+    decrypt.mockReset()
+  })
+
+  it('열 수 없는 값은 지우고 없는 셈 친다', async () => {
+    // 백업에서 복원한 기기(열쇠가 없다)나 암호화 이전의 평문 세션. 남겨 두면 매 실행마다
+    // 복호화에 실패하고, 던지면 앱이 세션을 읽는 자리에서 죽는다 — 다시 로그인하면 된다.
+    memory.set('sb-session', '{"access_token":"평문"}')
+    decrypt.mockRejectedValueOnce(new Error('authentication failed'))
+
+    await expect(encryptedStorage.getItem('sb-session')).resolves.toBeNull()
+    expect(memory.has('sb-session')).toBe(false)
+  })
+
+  it('열리는 값은 UTF-8 그대로 돌려준다', async () => {
+    memory.set('sb-session', 'sealed')
+    decrypt.mockResolvedValueOnce(new TextEncoder().encode('{"name":"하리온"}'))
+
+    await expect(encryptedStorage.getItem('sb-session')).resolves.toBe('{"name":"하리온"}')
+  })
+})
