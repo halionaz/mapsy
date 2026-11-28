@@ -1,4 +1,5 @@
-import { Text, View } from 'react-native'
+import { useEffect } from 'react'
+import { AccessibilityInfo, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { StyleSheet } from 'react-native-unistyles'
 
@@ -23,6 +24,12 @@ export default function LoginScreen() {
   const failure =
     delivered.error ?? (signIn.error ? errorMessage(signIn.error, '로그인에 실패했어요.') : null)
 
+  // `accessibilityRole="alert"`만으로는 어느 플랫폼도 읽어 주지 않는다(iOS는 특성 없음, Android는
+  // 역할 이름뿐). 시트가 닫히고 초점이 버튼으로 돌아온 사람은 실패를 듣지 못한다.
+  useEffect(() => {
+    if (failure != null) AccessibilityInfo.announceForAccessibility(failure)
+  }, [failure])
+
   return (
     <View style={[styles.screen, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
       <View style={styles.center}>
@@ -40,7 +47,7 @@ export default function LoginScreen() {
           onPress={() => signIn.mutate()}
         />
         {failure != null && (
-          <Text accessibilityRole="alert" style={styles.error}>
+          <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.error}>
             {failure}
           </Text>
         )}

@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import {
   ActivityIndicator,
   Alert,
@@ -35,10 +35,17 @@ type ScreenState = 'loading' | 'failed' | 'empty' | 'grid'
  * 자리에 값 하나가 들어갈 뿐이다.
  */
 export default function WardrobeScreen() {
-  const { data, isLoading, isFetching, isRefetching, error, refetch } = useWardrobe()
+  const { data, isLoading, isFetching, error, refetch } = useWardrobe()
   const { data: wearData, refetch: refetchWears } = useWears()
   // 착용 기록도 함께 — 다른 기기에서 남긴 착용이 카드의 캡션에 바로 보이도록.
-  const refresh = () => void Promise.all([refetch(), refetchWears()])
+  // 스피너는 사용자가 당긴 동안만 — `isRefetching`은 앱이 앞으로 돌아올 때의 백그라운드 갱신에도
+  // 켜지고, iOS의 RefreshControl은 그때 목록을 스피너 높이만큼 끌어내린다. 보고 있던 자리가 이유
+  // 없이 내려간다.
+  const [pulling, setPulling] = useState(false)
+  const refresh = () => {
+    setPulling(true)
+    void Promise.all([refetch(), refetchWears()]).finally(() => setPulling(false))
+  }
   const today = useToday(subscribeAppResume)
 
   const entries = useMemo(() => attachWears(data ?? [], wearData ?? []), [data, wearData])
@@ -72,7 +79,7 @@ export default function WardrobeScreen() {
           sections={sections}
           sectioned={sectioned}
           today={today}
-          refreshing={isRefetching}
+          refreshing={pulling}
           onRefresh={refresh}
           // 옷장 대신이 아니라 옷장 위에. 화면의 행은 진짜이고 몇 분 지났을 뿐이다.
           // 미리보기 안내는 여기 없다 — 미리보기 모드에는 그릴 행이 없어 격자에 닿지 않는다.
@@ -105,7 +112,7 @@ export default function WardrobeScreen() {
               contentContainerStyle={styles.emptyScroll}
               refreshControl={
                 isSupabaseConfigured() ? (
-                  <RefreshControl refreshing={isRefetching} onRefresh={refresh} />
+                  <RefreshControl refreshing={pulling} onRefresh={refresh} />
                 ) : undefined
               }
             >
