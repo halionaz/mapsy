@@ -137,7 +137,8 @@ pnpm은 같은 버전도 묶인 React마다 다른 디렉토리에 두므로, co
 번들에 react-query가 둘 들어가 core의 `useQuery`가 이 앱의 `QueryClientProvider`를 보지 못한다
 ("No QueryClient set"). React가 둘이면 "Invalid hook call"이다. 막는 것은 셋이다.
 
-- **core의 개발용 React를 이 앱과 같은 19.3에 둔다.** 그러면 core의 사본이 곧 이 앱의 사본이다.
+- **core의 개발용 React를 이 앱과 같은 `19.3.0`에 정확히 고정한다.** 그러면 core의 사본이 곧 이 앱의
+  사본이다. 범위(`~`)로 두면 `pnpm -r update` 한 번에 core만 패치 버전이 올라 다시 갈라진다.
   웹(19.2)은 Vite `resolve.dedupe`가 자기 사본으로 다시 푼다(루트 README).
 - **`metro.config.js`의 리졸버**가 core에서 온 이 넷(+`react-native`)의 요청만 앱의 루트에서 다시
   푼다 — 버전이 다시 어긋나도 버티도록. Expo의 워크스페이스 해석(`autolinkingModuleResolution`,
