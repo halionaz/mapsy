@@ -16,6 +16,7 @@ import {
   takeDelivered,
   type ExchangeState,
 } from './callbackInbox'
+import { planDelivered, signOutSucceeded } from './decisions'
 import { AUTH_CALLBACK_PATH, parseAuthCallback } from './parseAuthCallback'
 
 /**
@@ -97,22 +98,18 @@ export function useSignOut() {
   return useMutation({
     mutationFn: async () => {
       const auth = getSupabase().auth
-      // 성공은 auth-js의 반환값이 아니라 이 기기의 세션이 실제로 끝났는지로 본다. 서버에 닿지
-      // 못해도 auth-js가 세션을 먼저 지우고 에러를 돌려줄 때가 있고(이미 로그인 화면이다),
-      // 액세스 토큰이 만료된 채 오프라인이면 세션을 지우지 않고 에러만 돌려줄 때가 있다(옷장에
-      // 그대로다). `getSession()`은 둘 다 null이라 가르지 못한다 — 화면을 바꾸는 신호인
-      // `SIGNED_OUT`이 이 호출 동안 왔는지를 센다.
+      // 성공은 이 호출 동안 `SIGNED_OUT`이 왔는지로 정한다 — 이유는 `decisions.ts`.
       let signedOut = false
       const { data } = auth.onAuthStateChange((event) => {
         if (event === 'SIGNED_OUT') signedOut = true
       })
       try {
         const { error } = await auth.signOut()
-        if (!error || signedOut) {
+        if (signOutSucceeded(error, signedOut)) {
           if (error) console.warn('로그아웃이 서버에 닿지 못함:', error.message)
           return
         }
-        console.warn('로그아웃 실패:', error.message)
+        console.warn('로그아웃 실패:', error?.message)
         throw new Error('잠시 후 다시 시도해주세요.')
       } finally {
         data.subscription.unsubscribe()
@@ -169,23 +166,21 @@ export function useExchangeDeliveredCallback() {
       const callback = takeDelivered()
       if (callback === null || !isSupabaseConfigured()) return
       const auth = getSupabase().auth
-      // 이미 로그인돼 있다면 기다리던 로그인이 없다 — 남은 탭이나 다른 앱이 연 링크다.
       const { data } = await auth.getSession()
-      if (data.session) return
-      // URL의 문구를 그대로 보이지 않는다. 누구나 이 딥링크를 열 수 있어서, 앱 안에 남의
-      // 문장을 띄우는 통로가 된다. 자세한 이유는 콘솔에만.
-      if (callback.type === 'cancelled') {
+      const plan = planDelivered(callback, data.session != null)
+      if (plan.kind === 'ignore') return
+      if (plan.kind === 'reset') {
         resetExchangeState()
         return
       }
-      if (callback.type === 'error') {
-        console.warn('로그인 콜백이 실패를 알림:', callback.message)
+      if (plan.kind === 'fail') {
+        console.warn('로그인 콜백이 실패를 알림:', plan.detail)
         setExchangeState({ exchanging: false, error: CALLBACK_FAILED })
         return
       }
       setExchangeState({ exchanging: true, error: null })
       const { error } = await auth
-        .exchangeCodeForSession(callback.code)
+        .exchangeCodeForSession(plan.code)
         .catch((thrown: unknown) => ({ error: thrown }))
       if (error) console.warn('로그인 콜백 교환 실패:', errorMessage(error))
       setExchangeState({ exchanging: false, error: error ? CALLBACK_FAILED : null })

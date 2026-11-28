@@ -1,5 +1,13 @@
 import { useMemo } from 'react'
-import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native'
+import {
+  ActivityIndicator,
+  Alert,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  Text,
+  View,
+} from 'react-native'
 import { Stack } from 'expo-router'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
@@ -29,6 +37,8 @@ type ScreenState = 'loading' | 'failed' | 'empty' | 'grid'
 export default function WardrobeScreen() {
   const { data, isLoading, isFetching, isRefetching, error, refetch } = useWardrobe()
   const { data: wearData, refetch: refetchWears } = useWears()
+  // 착용 기록도 함께 — 다른 기기에서 남긴 착용이 카드의 캡션에 바로 보이도록.
+  const refresh = () => void Promise.all([refetch(), refetchWears()])
   const today = useToday(subscribeAppResume)
 
   const entries = useMemo(() => attachWears(data ?? [], wearData ?? []), [data, wearData])
@@ -63,8 +73,7 @@ export default function WardrobeScreen() {
           sectioned={sectioned}
           today={today}
           refreshing={isRefetching}
-          // 착용 기록도 함께 — 다른 기기에서 남긴 착용이 카드의 캡션에 바로 보이도록.
-          onRefresh={() => void Promise.all([refetch(), refetchWears()])}
+          onRefresh={refresh}
           // 옷장 대신이 아니라 옷장 위에. 화면의 행은 진짜이고 몇 분 지났을 뿐이다.
           // 미리보기 안내는 여기 없다 — 미리보기 모드에는 그릴 행이 없어 격자에 닿지 않는다.
           header={
@@ -88,10 +97,17 @@ export default function WardrobeScreen() {
               }
             />
           ) : (
-            <EmptyState
-              title="아직 등록한 옷이 없어요"
-              description="옷 등록은 아직 웹에서만 할 수 있어요. 등록하면 여기에 바로 보여요."
-            />
+            // 당겨서 새로고침이 되는 빈 화면 — 안내대로 웹에서 등록하고 돌아온 사람이 옷장의
+            // `staleTime`(30분)을 기다리지 않게.
+            <ScrollView
+              contentContainerStyle={styles.emptyScroll}
+              refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={refresh} />}
+            >
+              <EmptyState
+                title="아직 등록한 옷이 없어요"
+                description="옷 등록은 아직 웹에서만 할 수 있어요. 등록하고 아래로 당기면 보여요."
+              />
+            </ScrollView>
           )}
         </View>
       )}
@@ -178,6 +194,10 @@ const styles = StyleSheet.create((theme) => ({
     color: theme.colors.fg.muted,
     paddingHorizontal: 6,
     paddingBottom: theme.space(3),
+  },
+  emptyScroll: {
+    flexGrow: 1,
+    justifyContent: 'center',
   },
   loading: {
     paddingVertical: theme.space(16),
