@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["../*/**"],
+            "message": "다른 영역은 index.ts로만 — ../supabase/client가 아니라 ../supabase. 웹 테스트가 @mapsy/core/<영역>을 목으로 바꾸면 index를 거친 import만 그 목을 본다."
+          },
+          {
+            "group": ["@/**", "@mapsy/core", "@mapsy/core/**"],
+            "message": "core 안에서는 상대 경로만 쓴다. 별칭은 소스를 컴파일하는 앱마다 따로 설정해야 하고, 자기 패키지 이름은 exports를 거쳐 돌아 나온다."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
+import type { ItemImage } from '@mapsy/core/item'
 import type { ProcessedPhoto } from '@/shared/lib/image'
-import type { ItemImage } from './types'
 
 /**
  * 폼 안의 사진 — 옷이 이미 가진 것이거나, 이번에 고른 것.

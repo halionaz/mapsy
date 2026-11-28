@@ -4,10 +4,11 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { PendingUpload, WardrobeItem } from '@/entities/item'
+import type { WardrobeItem } from '@mapsy/core/item'
+import type { PendingUpload } from '@/entities/item'
 import { closeWearDraft, openWearDraft } from '@/features/wear-log'
 import { toaster } from '@/shared/ui/toast'
-import { todayLocal } from '@/shared/lib/calendarDay'
+import { todayLocal } from '@mapsy/core/lib'
 import { WardrobePage } from './WardrobePage'
 
 /** 이 테스트가 되어보는 사용자. 옷 픽스처의 `userId`와 맞춘다. */
@@ -57,9 +58,13 @@ function query(overrides: Record<string, unknown>) {
  * 진짜는 비어서 시작하는 모듈 수준 스토어라, 모든 테스트가 진행 중인 업로드 0개를 보고
  * 그것을 그리는 분기에 한 번도 들어가지 않았다 — 그 분기를 통째로 지워도 전부 통과했다.
  */
+vi.mock('@mapsy/core/item', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@mapsy/core/item')>()),
+  useWardrobe: useWardrobeMock,
+}))
+
 vi.mock('@/entities/item', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/entities/item')>()),
-  useWardrobe: useWardrobeMock,
   usePendingUploads: usePendingUploadsMock,
 }))
 
@@ -70,8 +75,8 @@ vi.mock('@/entities/item', async (importOriginal) => ({
  * 보여주는 것으로 바꾸는 것이 그것들이고, 목으로 바꾸면 이 테스트는 병합이 아니라
  * 픽스처를 검사하게 된다.
  */
-vi.mock('@/entities/wear', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/entities/wear')>()),
+vi.mock('@mapsy/core/wear', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@mapsy/core/wear')>()),
   useWears: useWearsMock,
   useSetWears: () => ({ mutate: submitWearsMock, isPending: false }),
 }))
@@ -82,8 +87,8 @@ vi.mock('@/entities/wear', async (importOriginal) => ({
  * 단위 실행에는 Supabase가 없어 진짜 훅이 `null`로 답하고, 화면은 그것을 "기록할 수
  * 없음"으로 읽어 아래 모든 화면에서 이 기능을 걷어간다.
  */
-vi.mock('@/features/auth', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/features/auth')>()),
+vi.mock('@mapsy/core/auth', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@mapsy/core/auth')>()),
   useCurrentUserId: useCurrentUserIdMock,
 }))
 

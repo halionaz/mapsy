@@ -1,9 +1,14 @@
 import { describe, expect, it } from 'vitest'
 
-import { DB_CONSTRAINTS, DB_CONSTRAINT_DEFS } from '@/shared/config/dbConstraints.generated'
-import { CATEGORY_GROUP_IDS } from '@/shared/config/categories'
-import { COLOR_IDS, MAX_COLORS_PER_ITEM } from '@/shared/config/colors'
-import { MAX_SEASONS_PER_ITEM, SEASON_IDS } from '@/shared/config/seasons'
+import {
+  CATEGORY_GROUP_IDS,
+  COLOR_IDS,
+  DB_CONSTRAINT_DEFS,
+  DB_CONSTRAINTS,
+  MAX_COLORS_PER_ITEM,
+  MAX_SEASONS_PER_ITEM,
+  SEASON_IDS,
+} from '@mapsy/core/config'
 import { LIMITS, MAX_PHOTOS } from './limits'
 
 /**
@@ -45,7 +50,7 @@ const BOUNDED = Object.entries(DB_CONSTRAINT_DEFS).filter(([, definition]) =>
  * `<@ ARRAY[…]`나 `= ANY (ARRAY[…])` CHECK이 허용하는 값들, 정렬해서.
  *
  * 같은 문제의 나머지 절반이다. 상한은 숫자 하나로 어긋나고 어휘는 원소 하나로 어긋나는데,
- * 두 번째가 실수로 하기 *더 쉽다* — `shared/config/colors.ts`에 색 하나를 더하면 폼에
+ * 두 번째가 실수로 하기 *더 쉽다* — `@mapsy/core/config`의 `colors.ts`에 색 하나를 더하면 폼에
  * 칩이 생기고, 그 파일에는 DB도 동의해야 한다고 말하는 것이 없다. 그러면 사진 다섯 장을
  * 다 올린 뒤 `items_colors_valid`에서 죽는다.
  *

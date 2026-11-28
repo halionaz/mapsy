@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter } from 'react-router'
 
-import { useAuthListener } from '@/features/auth'
+import { useAuthListener } from '@mapsy/core/auth'
 import { Toaster } from '@/shared/ui/Toaster'
 import { ErrorBoundary } from '../ErrorBoundary'
 
@@ -19,7 +19,7 @@ const queryClient = new QueryClient({
       // — 사진 다섯 장을 찍고 자르는 데 그보다 오래 걸린다 — 비워진 엔트리에 도착한
       // 뮤테이션에는 기울 것이 없다.
       gcTime: 60 * 60 * 1000,
-      // 썸네일은 수명이 있는 서명 URL이다(shared/api/storage.ts의
+      // 썸네일은 수명이 있는 서명 URL이다(@mapsy/core/storage의
       // SIGNED_URL_TTL_SECONDS). 포커스 갱신을 끄면 오래 열어둔 PWA가 깨진 이미지의
       // 격자로 돌아오고, 손으로 새로고침하는 것 말고는 복구할 길이 없다.
       refetchOnWindowFocus: true,

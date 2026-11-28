@@ -52,22 +52,44 @@ src/
 │   └── layouts/      AppLayout
 ├── pages/          라우트 하나 = 슬라이스 하나
 │   ├── wardrobe/ item-detail/ item-new/ item-edit/ login/ settings/
-├── entities/       도메인 객체 — 그 객체를 읽고 쓰는 일 전부
+├── entities/       도메인 객체 — 그 객체를 읽고 쓰는 일 중 웹에 남은 것
 │   └── item/
-│       ├── api/      Supabase 호출 · DB 행 ↔ 도메인 변환(mapRow)
-│       ├── model/    도메인 타입 · 쿼리/뮤테이션 훅 · 쿼리 키 · 업로드 대기열
+│       ├── api/      쓰기의 Supabase 호출 · 사진 업로드 · RPC 인자(imagePayload)
+│       ├── model/    뮤테이션 훅 · 업로드 대기열 · 폼의 사진 항목
 │       └── ui/       ItemCard
 ├── features/       엔티티 하나로 안 떨어지는 사용자 동작
-│   ├── auth/           세션 상태 · 구글 로그인
+│   ├── auth/           구글 로그인 · 로그아웃
+│   ├── item-delete/    옷 행과 착용 캐시를 함께 지우기
 │   ├── item-form/      등록·편집 폼 · 사진 선택과 끌어서 순서 변경
-│   ├── item-photos/    원본 사진 서명(useItemPhotos) · 뷰어 · 팬/줌 기하
-│   └── wardrobe-filter/  필터 모델 + applyFilters (순수)
+│   ├── item-photos/    뷰어 · 팬/줌 기하
+│   ├── wardrobe-filter/  필터 바텀시트
+│   └── wear-log/       착용 기록 선택과 제출
 └── shared/
-    ├── api/        supabase 클라이언트 · storage · DB 생성 타입
-    ├── config/     카테고리·색상·사이즈·핏·계절 프리셋 (PRD §5)
-    ├── lib/        이미지 처리 · 초성 검색 · 포맷 · 유틸
+    ├── api/        supabase 클라이언트 등록 · 서비스워커 사진 캐시
+    ├── lib/        이미지 처리 · 날짜 · 포맷 · 유틸
     └── ui/         공용 컴포넌트
 ```
+
+플랫폼과 무관한 것은 [`@mapsy/core`](../packages/core)에 있다 — 프리셋, DB 타입, 옷장·착용
+기록 읽기와 착용 뮤테이션, 세션, 필터·정렬, 사진 서명(`useItemPhotos`), 날짜·포맷과
+`useToday`, 디자인 토큰. `panda.config.ts`의 색·모서리·타입 스케일은 `@mapsy/core/tokens`에서
+지어진다 — Panda의 설정 로더가 esbuild로 설정 파일을 번들하므로 워크스페이스의 TS 패키지를
+그대로 import할 수 있다. 그 파일은 아무것도 import하지 않는다(`tsconfig.node.json`의 nodenext
+해석이 확장자 없는 상대 import를 거부한다). `useToday`가 받는 "다시 앞으로 왔다" 신호의 웹 판은
+`shared/lib/windowResume.ts`다. 규칙은
+[`../README.md`](../README.md)의 `packages/core` 절.
+
+**core는 `shared` 아래 층으로 본다.** 어느 층이든 `@mapsy/core/<영역>`을 직접 import하고, 웹
+슬라이스는 core를 다시 내보내지 않는다. `useWardrobe`는 `@mapsy/core/item`에서,
+`useCreateItem`은 `@/entities/item`에서 온다. 같은 것이 두 이름으로 보이면 테스트의 `vi.mock`이
+한쪽만 바꾸고, 다른 쪽으로 import한 화면은 진짜를 그대로 부른다. 대가는 슬라이스 규칙이 core에는
+닿지 않는다는 것이다 — features가 `@mapsy/core/auth`를 부르는 것을 동일 층 규칙이 막지 않는다.
+core 안에서 lint가 보는 것은 영역끼리 `index.ts`로만 닿는다는 것까지고, 방향은 보지 않는다.
+그래서 `.oxlintrc.json`은 바꾸지 않았다 — 웹 슬라이스 규칙은 그대로 웹 코드에만 걸린다.
+
+**`main.tsx`가 렌더 전에 `setupSupabase()`를 부른다.** 환경변수가 있으면 클라이언트를 만드는 법을
+core에 등록하고, 없으면 아무것도 등록하지 않아 미리보기 모드가 된다. 그래서 `App`만 마운트하는
+테스트는 목 없이도 백엔드를 부르지 않는다.
 
 **엔티티가 자기 CRUD를 갖는다.** `useSetFavorite`도 `useDeleteItem`도
 `entities/item`에 있다 — 사용자 동작이지만 옷 하나를 읽고 쓰는 것 이상이 아니고,
@@ -80,8 +102,9 @@ src/
 
 **슬라이스 밖에서는 `index.ts`만 본다.** `@/entities/item`은 되고
 `@/entities/item/model/queries`는 안 된다 — 그래야 내부 배치를 호출부를 건드리지 않고 바꿀 수
-있고, 공개할 생각이 없던 것(`fetchWardrobe`, `mapRow`)이 새어나가지 않는다. `shared/`는
-슬라이스가 없으므로 파일을 직접 가리킨다 (`@/shared/lib/format`).
+있고, 공개할 생각이 없던 것(`setItemPhotos`, `toImagePayload`)이 새어나가지 않는다. core도
+같다 — `exports`에 적힌 영역의 `index.ts`만 해석된다. `shared/`는
+슬라이스가 없으므로 파일을 직접 가리킨다 (`@/shared/lib/clamp`).
 
 **슬라이스는 `슬라이스/세그먼트/파일` 3단계로 평평하게 유지한다.** 파일이 커지면 폴더를 하나 더
 파지 말고 같은 세그먼트 안에서 나눈다 — `ui/PhotoViewer/Zoom.tsx`가 아니라
@@ -101,27 +124,27 @@ lint는 통과한다.
 **lint가 보는 것은 import 방향뿐이다.** 그래서 lint 메시지에는 lint가 실제로 잡는 것만 적는다 —
 강제되지 않는 약속을 강제 장치 안에 적어두면, 그 약속이 깨졌을 때 아무 신호도 안 난다.
 
-### shared에 도메인이 있는 것
+### 최하층에 도메인이 있는 것
 
-`shared/config/`에 카테고리·색상·사이즈·계절 프리셋이, `shared/lib/errorMessage.ts`에 제약
-이름 → 한국어 문구가 있다. `entities/item/model/types.ts`는 `SubcategoryId`·`ColorId`를
-거기서 가져온다. 즉 **"옷이 무엇인가"의 어휘가 최하층에 있다.** 원래 FSD대로면 엔티티에 있어야
-한다.
+카테고리·색상·사이즈·계절 프리셋은 `@mapsy/core/config`에, 제약 이름 → 한국어 문구는
+`@mapsy/core/lib`의 `errorMessage`에 있다. 웹의 `shared/ui/ColorSwatch`도 거기서 `ColorId`를
+가져온다. 즉 **"옷이 무엇인가"의 어휘가 최하층에 있다.** 원래 FSD대로면 엔티티에 있어야 한다.
 
-의도된 절충이다. 이 프리셋들은 entities·features·pages 세 층이 고르게 쓰는 어휘이고,
-`entities/item`으로 내리면 `ColorSwatch` 같은 공용 컴포넌트가 엔티티에 갇힌다. 그래서 선은
-어휘가 아니라 **동작**에 긋는다 — `shared`는 도메인 값을 알아도 되지만 도메인 일을 하지는
-않는다. 쿼리 키를 `shared`에서 걷어낸 것도 이 선 때문이 아니라, **키가 캐시 주소라 페처와 같은
-자리에 있어야 하기 때문**이다.
+의도된 절충이다. 이 프리셋들은 entities·features·pages 세 층이 고르게 쓰는 어휘이고, 엔티티로
+내리면 `ColorSwatch` 같은 공용 컴포넌트가 엔티티에 갇힌다. 그래서 선은 어휘가 아니라 **동작**에
+긋는다 — 최하층은 도메인 값을 알아도 되지만 도메인 일을 하지는 않는다. 색을 칠하는 Panda 토큰
+(`swatchVar`)만은 웹의 것이라 `ColorSwatch`에 남았다. 쿼리 키가 config가 아니라 각 영역에 있는
+것은 이 선 때문이 아니라, **키가 캐시 주소라 페처와 같은 자리에 있어야 하기 때문**이다.
 
 ## 데이터
 
 **서버에서 오는 것은 전부 react-query를 통한다.** 컴포넌트에 `useEffect` + `useState`로 짠
 페치가 있으면 그건 아직 옮기지 않은 것이다 — 경합 취소, 재시도, 캐시를 손으로 다시 만들게 된다.
 
-**쿼리 키는 페처를 소유한 슬라이스가 갖는다** — 옷장은
-[`entities/item/model/queryKeys.ts`](src/entities/item/model/queryKeys.ts), 서명 URL은
-`signPaths` 바로 옆인 [`shared/api/storage.ts`](src/shared/api/storage.ts). 호출부에 직접 적지
+**쿼리 키는 페처를 소유한 영역이 갖는다** — 옷장은
+[`core/src/item/queryKeys.ts`](../packages/core/src/item/queryKeys.ts), 서명 URL은
+`signPaths` 바로 옆인 [`core/src/storage/storage.ts`](../packages/core/src/storage/storage.ts).
+옷장 뮤테이션은 웹에 있지만 키는 core의 `wardrobeKeys` 하나를 import한다. 호출부에 직접 적지
 않는 이유는, 옷장 항목 하나를 뮤테이션 다섯 개가 패치·취소·무효화하는데 그중 하나만 키가
 어긋나도 `setQueryData`가 아무도 읽지 않는 항목에 조용히 쓰고 **에러를 내지 않기** 때문이다.
 `wardrobeKeys`에서 `all`은 접두사(취소·무효화용), `list()`는 정확한 키
@@ -150,7 +173,8 @@ lint는 통과한다.
 ## 테스트 범위
 
 **결정이 들어있는 로직은 순수 함수로 분리해 테스트한다** — 초성 검색, 필터·정렬, DB 행 매핑,
-이미지 리사이즈/크롭 기하. 이 부분은 Supabase 없이 돌아가고 실제로 검증돼 있다.
+이미지 리사이즈/크롭 기하. 이 부분은 Supabase 없이 돌아가고 실제로 검증돼 있다. 그중 core로 간
+것의 테스트는 core에서 돈다(`pnpm test`가 둘 다 부른다).
 
 **생성물이 두 개 있고 둘 다 스키마에서 나온다.** `dbConstraints.generated.ts`는 제약의 이름과
 정의를 함께 담는다 — 이름은 `errorMessage`가 전부 한국어 문구로 매핑하는지를, 정의는
@@ -163,16 +187,19 @@ lint는 통과한다.
 `useItemPhotos`(`photoSlots`가 자기 주석에서 "이 규칙을 양방향으로 두 번 틀렸다"고 적고 있고,
 틀렸던 그 URL을 만드는 쪽이 이 훅이다), `PhotoPicker`, `WardrobePage` 같은 것들. 파일 맨 위
 `@vitest-environment jsdom` 주석으로 그 파일만 jsdom을 쓰고, 나머지는 node 그대로다.
+core의 훅(`useItemPhotos`, `useSession`)이라도 jsdom이 필요한 테스트는 여기 있다 — core에는 DOM이
+없다. 그 테스트는 `@mapsy/core/supabase` 같은 공개 경로를 목으로 바꾼다.
 
-**Supabase를 실제로 부르는 부분(`entities/item/api`)은 자동 테스트가 없다.** 뮤테이션이 캐시를
+**Supabase를 실제로 부르는 부분(`entities/item/api`, core의 `fetchWardrobe`·`wearApi`)은 자동
+테스트가 없다.** 뮤테이션이 캐시를
 어떻게 고치는지는 API를 mock해서 잡고(`queries.test.tsx`, `queries.photos.test.tsx`), RPC의
 계약은 `pnpm test:db`가 실물 Postgres로 잡지만, 그 둘을 잇는 요청 자체는 손으로 밟아봐야
 한다 — 등록 → 조회 → 편집(사진 포함) → 삭제. 다만 행/삽입 타입은
-`src/shared/api/database.types.ts`(실제 스키마에서 생성)에서 오므로 컬럼 이름과 nullability는
-컴파일 타임에 검증된다.
+`packages/core/src/supabase/database.types.ts`(실제 스키마에서 생성)에서 오므로 컬럼 이름과
+nullability는 컴파일 타임에 검증된다.
 
-스키마를 바꾸면 `pnpm types:gen`으로 타입을 다시 생성한다. `src/shared/api/database.types.ts`는
-생성물이니 직접 고치지 않는다.
+스키마를 바꾸면 `pnpm types:gen`으로 타입을 다시 생성한다. `database.types.ts`는 생성물이니
+직접 고치지 않는다.
 
 ## 스타일링
 
@@ -185,8 +212,8 @@ Panda CSS를 쓴다. **`styled-system/`은 생성물이라 커밋하지 않고 �
 따라 최신 문서를 확인할 것.
 
 코드 포맷은 이 패키지가 아니라 레포 전체에 걸린다 — 설정도 명령도 루트에 있다
-([`../README.md`](../README.md)의 포맷 절). 이 패키지에서 포맷 대상이 아닌 파일은
-`database.types.ts`와 `dbConstraints.generated.ts` 둘, 이유는 같은 절에 적혀 있다.
+([`../README.md`](../README.md)의 포맷 절). 포맷 대상이 아닌 생성물 둘은 이제 `packages/core`에
+있고, 이유는 같은 절에 적혀 있다.
 
 ## 아직 없는 것
 

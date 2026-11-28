@@ -2,6 +2,17 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "oxc"],
   "rules": {
-    "react/rules-of-hooks": "error"
+    "react/rules-of-hooks": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["../../**", "**/packages/core/**"],
+            "message": "core는 @mapsy/core/<영역>으로만 — 상대 경로는 exports 맵을 건너뛰어 core의 내부에 닿는다. src 안은 @/로 쓴다."
+          }
+        ]
+      }
+    ]
   }
 }

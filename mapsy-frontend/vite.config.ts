@@ -111,6 +111,11 @@ export default defineConfig({
   },
 
   resolve: {
+    // @mapsy/core는 소스로 들어와서 그 안의 import가 core 자신의 node_modules에서 풀린다. pnpm은
+    // 같은 버전도 묶인 React마다 다른 디렉토리에 두므로, core의 개발용 React가 이 앱과 어긋나는
+    // 순간 react-query가 둘이 되어 core의 useQuery가 이 앱의 QueryClientProvider를 못 본다.
+    // 네이티브의 metro.config.js와 같은 일을 여기서 한다.
+    dedupe: ['react', 'react-dom', '@tanstack/react-query', '@supabase/supabase-js'],
     alias: {
       // Panda는 패키지 루트의 ./styled-system에 출력한다. 별칭을 두면 기능 폴더에서
       // ../../../로 기어오르지 않는다 — 같은 매핑이 tsconfig.app.json에도 있다.

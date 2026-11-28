@@ -1,11 +1,11 @@
 import { Check, Star } from 'lucide-react'
 import { Link } from 'react-router'
 
+import type { WardrobeItem } from '@mapsy/core/item'
 import { Button, Spinner } from '@/shared/ui/Button'
 import { ColorSwatch } from '@/shared/ui/ColorSwatch'
 import { SquarePhoto } from '@/shared/ui/SquarePhoto'
 import * as styles from './ItemCard.css'
-import type { WardrobeItem } from '../model/types'
 import type { PendingUpload } from '../model/pendingUploads'
 
 /**

@@ -1,5 +1,11 @@
-import { CLOTHING_COLORS, type ColorId } from '@/shared/config/colors'
-import { SEASONS, type SeasonId } from '@/shared/config/seasons'
+import { CLOTHING_COLORS, SEASONS, type ColorId, type SeasonId } from '@mapsy/core/config'
+import {
+  activeFilterCount,
+  clearFilters,
+  SORT_OPTIONS,
+  type FilterOptions,
+  type WardrobeFilters,
+} from '@mapsy/core/wardrobe-filter'
 import { Button } from '@/shared/ui/Button'
 import { chipLegend, chipStyle } from '@/shared/ui/Chip.css'
 import { ChipGroup } from '@/shared/ui/ChipGroup'
@@ -7,9 +13,6 @@ import { ChipSelect } from '@/shared/ui/ChipSelect'
 import { ColorSwatch } from '@/shared/ui/ColorSwatch'
 import { Sheet } from '@/shared/ui/Sheet'
 import * as styles from './WardrobeFilterSheet.css'
-import { activeFilterCount, clearFilters } from '../lib/filterSummary'
-import type { FilterOptions } from '../lib/filterOptions'
-import { SORT_OPTIONS, type WardrobeFilters } from '../model/filters'
 
 /**
  * 필터 바텀시트 — 격자 위 카테고리 레일이 표현하지 못하는 축들 (PRD §6.1).

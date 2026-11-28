@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-import { parseDay } from '@/shared/lib/calendarDay'
+import { parseDay } from '@mapsy/core/lib'
 
 /**
  * 하루치로 고른 옷들, 제출되기 전.

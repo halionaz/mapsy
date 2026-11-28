@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
+import type { ItemImage } from '@mapsy/core/item'
 import type { ProcessedPhoto } from '@/shared/lib/image'
 import { samePhotoList, storedPhotoEntries, type PhotoEntry } from './photoEntries'
-import type { ItemImage } from './types'
 
 /**
  * 저장 경로가 무언가를 다시 쓰기 전에 던지는 질문.

@@ -13,9 +13,10 @@ import {
 import { Link } from 'react-router'
 import { cx } from 'styled-system/css'
 
-import { useDiscardUpload, usePendingUploads, useRetryUpload, useWardrobe } from '@/entities/item'
-import { attachWears, itemIdsWornOn, useSetWears, useWears } from '@/entities/wear'
-import { useCurrentUserId } from '@/features/auth'
+import { useCurrentUserId } from '@mapsy/core/auth'
+import { CATEGORY_GROUPS, groupIdOf, type CategoryGroupId } from '@mapsy/core/config'
+import { groupSections, useWardrobe } from '@mapsy/core/item'
+import { errorMessage, hasErrorCode, useToday } from '@mapsy/core/lib'
 import {
   applyFilters,
   appliedFilters,
@@ -24,9 +25,11 @@ import {
   EMPTY_FILTERS,
   removeApplied,
   SORT_OPTIONS,
-  WardrobeFilterSheet,
   type WardrobeFilters,
-} from '@/features/wardrobe-filter'
+} from '@mapsy/core/wardrobe-filter'
+import { attachWears, itemIdsWornOn, useSetWears, useWears } from '@mapsy/core/wear'
+import { useDiscardUpload, usePendingUploads, useRetryUpload } from '@/entities/item'
+import { WardrobeFilterSheet } from '@/features/wardrobe-filter'
 import {
   closeWearDraft,
   openWearDraft,
@@ -35,11 +38,9 @@ import {
   WearFab,
   WearSelectionBar,
 } from '@/features/wear-log'
-import { CATEGORY_GROUPS, groupIdOf, type CategoryGroupId } from '@/shared/config/categories'
 import { assertNever } from '@/shared/lib/assertNever'
-import { errorMessage, hasErrorCode } from '@/shared/lib/errorMessage'
 import { useScrolledPast } from '@/shared/lib/useScrolledPast'
-import { useToday } from '@/shared/lib/useToday'
+import { subscribeWindowResume } from '@/shared/lib/windowResume'
 import { Button } from '@/shared/ui/Button'
 import { buttonStyle, iconButtonStyle } from '@/shared/ui/Button.css'
 import { chipStyle } from '@/shared/ui/Chip.css'
@@ -47,7 +48,6 @@ import { EmptyState } from '@/shared/ui/EmptyState'
 import { inputStyle } from '@/shared/ui/Field.css'
 import { toaster } from '@/shared/ui/toast'
 import * as styles from './WardrobePage.css'
-import { groupSections } from '../lib/sections'
 import { GridSkeleton, WardrobeGrid } from './WardrobeGrid'
 
 /** 이 화면이 될 수 있는 다섯 가지. */
@@ -88,7 +88,7 @@ export function WardrobePage() {
   const discard = useDiscardUpload()
 
   const userId = useCurrentUserId()
-  const today = useToday()
+  const today = useToday(subscribeWindowResume)
   // 두 가드가 모두 스토어에 있다 — 누구의 초안인지, 그 날이 아직 앱이 쓰는 날인지.
   const draft = useWearDraft(userId, today)
 

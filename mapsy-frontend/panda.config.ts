@@ -1,5 +1,14 @@
 import { defineConfig } from '@pandacss/dev'
 
+import {
+  palette,
+  radii,
+  semanticColors,
+  textStyles,
+  type SchemeColor,
+  type TextStyle,
+} from '@mapsy/core/tokens'
+
 export default defineConfig({
   preflight: true,
   include: ['./src/**/*.{js,jsx,ts,tsx}'],
@@ -95,13 +104,7 @@ export default defineConfig({
           tap: { value: '44px' },
         },
 
-        radii: {
-          // 사진과 카드. 면으로 읽힐 만큼은 굽지만, 1:1 사진이 스티커로 보일 만큼은 아니게.
-          card: { value: '10px' },
-          field: { value: '12px' },
-          // 바텀시트. 위쪽 가장자리만 둥글다.
-          sheet: { value: '20px' },
-        },
+        radii: toRadii(radii),
 
         durations: {
           // 칩 탭에서 즉각으로 느껴질 만큼 짧고, 깜빡임이 아니라 전환으로 읽힐 만큼 길게.
@@ -133,192 +136,14 @@ export default defineConfig({
           overlay: { value: 40 },
         },
 
-        colors: {
-          // 중립 램프 — UI 크롬이 쓸 수 있는 유일한 회색. 푸른 회색이 아니라 따뜻한
-          // 쪽이다. 옷감 사진 아래 깔리는데, 차가운 회색은 베이지와 카멜을 전부 바래 보이게 한다.
-          neutral: {
-            0: { value: '#FFFFFF' },
-            50: { value: '#FAFAF9' },
-            100: { value: '#F4F4F2' },
-            200: { value: '#E7E5E2' },
-            300: { value: '#D4D1CD' },
-            400: { value: '#A8A39D' },
-            500: { value: '#7A756F' },
-            600: { value: '#57534E' },
-            700: { value: '#3C3936' },
-            800: { value: '#292725' },
-            850: { value: '#201F1D' },
-            900: { value: '#191817' },
-            950: { value: '#0C0B0A' },
-          },
-
-          // 브랜드 주황. 500이 포인트 색이고 두 스킴에서 같은 hex다 — OS 설정에 따라
-          // 바뀌는 브랜드는 브랜드가 아니다.
-          //
-          // 도메인 데이터인 `swatch.orange`보다 일부러 붉다. 주황 옷의 점이 이 색으로
-          // 칠한 카드 위에 앉는데, 몇 도 차이 나는 주황 둘은 렌더링 버그로 읽힌다.
-          brand: {
-            50: { value: '#FFF3ED' },
-            100: { value: '#FFE2D2' },
-            200: { value: '#FFC4A6' },
-            300: { value: '#FFA274' },
-            400: { value: '#FF8348' },
-            500: { value: '#FF6B2C' },
-            600: { value: '#EE5417' },
-            700: { value: '#C63D0F' },
-            800: { value: '#9C300C' },
-            900: { value: '#7A2708' },
-            // 어두운 페이지 위 14%의 주황. 알파가 아니라 평평한 hex라, 사진 위를 포함해
-            // 어디서 쓰이든 똑같이 합성된다.
-            tintDark: { value: '#2E190F' },
-          },
-
-          red: {
-            50: { value: '#FEF2F2' },
-            400: { value: '#F87171' },
-            500: { value: '#EF4444' },
-            600: { value: '#DC2626' },
-            900: { value: '#7F1D1D' },
-            tintDark: { value: '#2A1414' },
-          },
-
-          // ── 옷 색상 스와치 ───────────────────────────────────────────────
-          // 테마 크롬이 아니라 도메인 데이터다. 옷에 붙일 수 있는 16색(PRD §5.3)이고,
-          // 라이트와 다크에서 똑같이 그려져야 한다 — 베이지 자켓은 어느 스킴에서도
-          // 베이지다. 그래서 일부러 `semanticTokens` 바깥에 있고, `_dark` variant를
-          // 주면 안 된다.
-          //
-          // `multi`는 여러 색이거나 패턴인 옷이다. 참인 색 하나가 없어 점은 그라데이션으로
-          // 그려지고, 이 값은 평평한 대체값일 뿐이다.
-          swatch: {
-            black: { value: '#1A1A1A' },
-            white: { value: '#FFFFFF' },
-            gray: { value: '#9CA3AF' },
-            beige: { value: '#E3D5BD' },
-            brown: { value: '#8B5E3C' },
-            navy: { value: '#1E3A5F' },
-            blue: { value: '#2563EB' },
-            sky: { value: '#7DD3FC' },
-            green: { value: '#16A34A' },
-            khaki: { value: '#7C7A52' },
-            yellow: { value: '#FACC15' },
-            orange: { value: '#F97316' },
-            red: { value: '#DC2626' },
-            pink: { value: '#F9A8D4' },
-            purple: { value: '#7C3AED' },
-            multi: { value: '#A3A3A3' },
-          },
-
-          // ── 사진 오버레이 ────────────────────────────────────────────────
-          // 사진 위에 놓이는 크롬 — 전체 화면 뷰어, 업로드 중인 썸네일의 스크림, 히어로
-          // 이미지 아래 그라데이션. 위 스와치와 마찬가지로 일부러 `semanticTokens`
-          // 바깥이다. 사진 뷰어는 어느 스킴에서도 어둡다. 사진이 아닌 것을 전부 비키게
-          // 하는 것이 요점이기 때문이다.
-          overlay: {
-            DEFAULT: { value: 'rgba(8, 7, 7, 0.96)' },
-            scrim: { value: 'rgba(8, 7, 7, 0.45)' },
-            // 모달 뒤. 타일 하나를 틴트하는 것이 아니라 화면 전체를 밀어내야 해서
-            // 썸네일 스크림보다 무겁다.
-            backdrop: { value: 'rgba(6, 5, 5, 0.72)' },
-            fg: { value: '#FAFAF9' },
-          },
-        },
+        // 원색 램프·옷 색상 스와치·사진 오버레이. 값과 그 근거는 `@mapsy/core/tokens`.
+        colors: toColorTokens(palette),
       },
 
-      // 컴포넌트가 부르는 모든 색이 여기서 나와야 다크 모드가 호출부마다 다시
-      // 파생되지 않고 한 번만 정의된다.
+      // 컴포넌트가 부르는 모든 색. 값과 그 근거는 `@mapsy/core/tokens`에 있고, 네이티브의
+      // 테마가 같은 데이터에서 지어진다.
       semanticTokens: {
-        colors: {
-          bg: {
-            // 페이지. 순수한 검정이 아니라 검정에 가까운 색이다. 순수한 검정은 OLED에서
-            // 잘리고, 그 위에 뜬 면이 회색으로 보이지 않고 밝아질 여지를 남기지 않는다.
-            DEFAULT: {
-              value: { base: '{colors.neutral.0}', _dark: '{colors.neutral.950}' },
-            },
-            // 파여 들어간 면 — 검색 필드, 텍스트 입력, 컨트롤이 *위*가 아니라 *안*에
-            // 앉는 우물.
-            subtle: {
-              value: { base: '{colors.neutral.100}', _dark: '{colors.neutral.900}' },
-            },
-            // 카드·바텀시트·다이얼로그 — 페이지 평면 위에 뜬 것. 두 스킴에서 `bg`로부터
-            // 대비 한 칸씩, 서로 반대 방향으로 떨어져 있어 "떠 있음"이 늘 "밝음"이 아니라
-            // "페이지에서 멀어짐"을 뜻한다.
-            elevated: {
-              value: { base: '{colors.neutral.50}', _dark: '{colors.neutral.900}' },
-            },
-            // 떠 있는 면이 포인터 아래에서 되는 것.
-            elevatedHover: {
-              value: { base: '{colors.neutral.100}', _dark: '{colors.neutral.800}' },
-            },
-          },
-
-          fg: {
-            // 다크에서 순수한 흰색인 것은 의도다 — 화면에서 흐려 보이지 않고 인쇄된
-            // 것처럼 보여야 하는 유일한 것이다.
-            DEFAULT: {
-              value: { base: '{colors.neutral.900}', _dark: '{colors.neutral.0}' },
-            },
-            muted: {
-              value: { base: '{colors.neutral.600}', _dark: '{colors.neutral.400}' },
-            },
-            subtle: {
-              value: { base: '{colors.neutral.400}', _dark: '{colors.neutral.500}' },
-            },
-            // 반전된 채움 위에 그려지는 글자(보조 버튼).
-            inverted: {
-              value: { base: '{colors.neutral.0}', _dark: '{colors.neutral.950}' },
-            },
-          },
-
-          border: {
-            DEFAULT: {
-              value: { base: '{colors.neutral.200}', _dark: '{colors.neutral.800}' },
-            },
-            subtle: {
-              value: { base: '{colors.neutral.100}', _dark: '{colors.neutral.850}' },
-            },
-            // 보이라고 있는 테두리 — 선택되지 않은 칩의 외곽선.
-            strong: {
-              value: { base: '{colors.neutral.300}', _dark: '{colors.neutral.700}' },
-            },
-          },
-
-          accent: {
-            // 채움. 두 스킴에서 같다.
-            DEFAULT: { value: '{colors.brand.500}' },
-            hover: {
-              value: { base: '{colors.brand.600}', _dark: '{colors.brand.400}' },
-            },
-            // 강조색 채움 위에 앉는 글자·아이콘 색.
-            //
-            // 테마를 따르지 않고 *두 스킴 모두* 검정에 가깝다. 강조색 위의 흰색은 어느
-            // 크기에서도 대비를 통과하지 못한다.
-            fg: { value: '{colors.neutral.950}' },
-            // 페이지 배경 위의 *글자*로서의 강조색. 채움 색은 흰 배경에서 대비가
-            // 모자라므로 라이트에서는 어둡게, 다크에서는 밝게 민다.
-            text: {
-              value: { base: '{colors.brand.700}', _dark: '{colors.brand.400}' },
-            },
-            // 틴트된 면. 지금 쓰는 곳은 미리보기 모드 배너뿐이다.
-            subtle: {
-              value: { base: '{colors.brand.50}', _dark: '{colors.brand.tintDark}' },
-            },
-            // 포커스 링. 링을 그릴 수 있는 유일한 색이다.
-            ring: { value: '{colors.brand.500}' },
-          },
-
-          danger: {
-            DEFAULT: {
-              value: { base: '{colors.red.600}', _dark: '{colors.red.400}' },
-            },
-            fg: {
-              value: { base: '{colors.neutral.0}', _dark: '{colors.neutral.950}' },
-            },
-            subtle: {
-              value: { base: '{colors.red.50}', _dark: '{colors.red.tintDark}' },
-            },
-          },
-        },
+        colors: toSemanticColors(semanticColors),
 
         shadows: {
           raised: {
@@ -343,70 +168,8 @@ export default defineConfig({
         },
       },
 
-      /**
-       * 타입 스케일.
-       *
-       * mapsy는 웹폰트를 싣지 않는다 — 스택은 OS가 시스템 산세리프라 부르는 것이고,
-       * 노리는 기기에서는 이미 좋은 한글 서체다. 그래서 타이포그래피의 정체성이
-       * 글자꼴이 아니라 스케일에서 나와야 한다 — 두꺼운 굵기, 큰 것에는 좁은 자간,
-       * 그리고 다섯 크기에서 끊기.
-       */
-      textStyles: {
-        display: {
-          value: {
-            fontSize: '2rem',
-            lineHeight: '1.15',
-            fontWeight: '800',
-            letterSpacing: '-0.035em',
-          },
-        },
-        title: {
-          value: {
-            fontSize: '1.5rem',
-            lineHeight: '1.2',
-            fontWeight: '800',
-            letterSpacing: '-0.025em',
-          },
-        },
-        heading: {
-          value: {
-            fontSize: '1.125rem',
-            lineHeight: '1.3',
-            fontWeight: '700',
-            letterSpacing: '-0.015em',
-          },
-        },
-        subheading: {
-          value: {
-            fontSize: '0.9375rem',
-            lineHeight: '1.35',
-            fontWeight: '700',
-            letterSpacing: '-0.01em',
-          },
-        },
-        body: {
-          value: { fontSize: '0.9375rem', lineHeight: '1.55', fontWeight: '400' },
-        },
-        bodyStrong: {
-          value: { fontSize: '0.9375rem', lineHeight: '1.5', fontWeight: '600' },
-        },
-        // 컨트롤 — 칩, 버튼, 탭.
-        label: {
-          value: { fontSize: '0.8125rem', lineHeight: '1.3', fontWeight: '600' },
-        },
-        caption: {
-          value: { fontSize: '0.75rem', lineHeight: '1.4', fontWeight: '500' },
-        },
-        // 필드 캡션과 눈썹 텍스트. 자간이 12px 볼드 한글이 덩어리로 뭉치는 것을 막는다.
-        eyebrow: {
-          value: {
-            fontSize: '0.6875rem',
-            lineHeight: '1.35',
-            fontWeight: '700',
-            letterSpacing: '0.04em',
-          },
-        },
-      },
+      // 타입 스케일 — 값과 그 근거는 `@mapsy/core/tokens`.
+      textStyles: toTextStyles(textStyles),
 
       /**
        * 포커스 링, 한 번만 정의한다.
@@ -477,3 +240,46 @@ export default defineConfig({
     },
   },
 })
+
+/*
+ * `@mapsy/core/tokens`의 평범한 데이터를 Panda의 `{ value }` 모양으로 옮긴다. 단위가 붙는 곳이
+ * 여기다 — core의 숫자는 단위가 없고, 네이티브는 같은 숫자를 포인트로 읽는다.
+ *
+ * 출력은 옮기기 전의 손으로 쓴 설정과 같다 — `styled-system/`과 빌드된 CSS를 바이트로 비교했다.
+ * 그래서 키 순서를 그대로 두고, 스킴이 같은 색(`accent` 등)은 손으로 쓴 설정이 그랬듯
+ * `{ base, _dark }`로 펴지 않고 값 하나로 남긴다.
+ */
+
+function mapValues<T, U>(record: Record<string, T>, map: (value: T) => U): Record<string, U> {
+  return Object.fromEntries(Object.entries(record).map(([key, value]) => [key, map(value)]))
+}
+
+function toColorTokens(groups: Record<string, Record<string, string>>) {
+  return mapValues(groups, (group) => mapValues(group, (value) => ({ value })))
+}
+
+function toSemanticColors(groups: Record<string, Record<string, SchemeColor>>) {
+  const ref = (path: string) => `{colors.${path}}`
+  return mapValues(groups, (group) =>
+    mapValues(group, (color) => ({
+      value:
+        typeof color === 'string' ? ref(color) : { base: ref(color.light), _dark: ref(color.dark) },
+    })),
+  )
+}
+
+function toRadii(record: Record<string, number>) {
+  return mapValues(record, (px) => ({ value: `${px}px` }))
+}
+
+/** 글자 크기는 rem — 사용자가 키운 브라우저 기본 글자를 따라가도록. 16px이 1rem이다. */
+function toTextStyles(record: Record<string, TextStyle>) {
+  return mapValues(record, ({ fontSize, lineHeight, fontWeight, letterSpacing }) => ({
+    value: {
+      fontSize: `${fontSize / 16}rem`,
+      lineHeight: String(lineHeight),
+      fontWeight,
+      ...(letterSpacing === undefined ? {} : { letterSpacing: `${letterSpacing}em` }),
+    },
+  }))
+}

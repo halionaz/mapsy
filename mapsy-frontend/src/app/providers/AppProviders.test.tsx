@@ -17,8 +17,8 @@ const { auth, createClientThrows } = vi.hoisted(() => ({
   createClientThrows: { value: false },
 }))
 
-vi.mock('@/shared/api/supabase', () => ({
-  isSupabaseConfigured: true,
+vi.mock('@mapsy/core/supabase', () => ({
+  isSupabaseConfigured: () => true,
   getSupabase: () => {
     // 값은 있는데 형식이 틀린 `VITE_SUPABASE_URL`에 실제로 `createClient`가 던지는 자리.
     if (createClientThrows.value) throw new Error('Invalid supabaseUrl')

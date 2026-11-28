@@ -3,15 +3,15 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderHook } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
+import { wardrobeKeys, type WardrobeItem } from '@mapsy/core/item'
 import { useDeleteItemRow } from './queries'
-import { wardrobeKeys } from './queryKeys'
-import type { WardrobeItem } from './types'
 
 /**
  * 삭제가 옷장 캐시에서 그 옷을 걷어내는지.
  *
- * 착용 기록 쪽 절반은 `features/item-delete`의 테스트가 본다 — 이 엔티티의 캐시 키는
- * 자기 것이고 lint 규칙이 그것을 밖으로 내보내지 않는다. 둘이 합쳐 하나가 덮을 것을 덮는다.
+ * 착용 기록 쪽 절반은 `features/item-delete`의 테스트가 본다 — 착용 기록의 캐시 키는
+ * 그 엔티티의 것이고 공개 API가 그것을 밖으로 내보내지 않는다. 둘이 합쳐 하나가 덮을 것을
+ * 덮는다.
  */
 
 vi.mock('../api/itemApi', () => ({

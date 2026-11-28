@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 
+import type { PhotoSlot } from '@mapsy/core/item-photos'
 import { PHOTO_CORS } from '@/shared/api/photoCache'
 import { clamp } from '@/shared/lib/clamp'
 import * as styles from './PhotoViewer.css'
 import { indexAfterChange } from '../lib/followSlots'
-import type { PhotoSlot } from '../lib/photoSlots'
 import {
   DOUBLE_TAP_SCALE,
   IDENTITY,

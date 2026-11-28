@@ -30,7 +30,7 @@ tests/
 - **하루치를 쓸 때는 `set_item_wears(worn_on, item_ids)`를 쓴다.** 클라이언트에서 DELETE 후
   INSERT를 하면 각각 별개 트랜잭션이라, 삭제만 성공하면 그날 기록이 통째로 날아간다.
 - 새 테이블·제약을 추가했으면 `pnpm test:db`를 돌려 `dbConstraints.generated.ts`를 갱신하고,
-  `shared/lib/errorMessage.ts`의 메시지 맵을 맞춰야 한다. 둘은 단위 테스트가 양방향으로 검사하고,
+  `packages/core/src/lib/errorMessage.ts`의 메시지 맵을 맞춰야 한다. 둘은 단위 테스트가 양방향으로 검사하고,
   CI가 PR마다 같은 검사를 돌린다.
 
 ---
@@ -121,10 +121,10 @@ supabase db push
 pnpm types:gen
 ```
 
-`mapsy-frontend/src/shared/api/database.types.ts`에 실제 스키마의 행·삽입 타입이 생성된다. 이
-파일은 생성물이니 직접 고치지 않는다. `entities/item/model/types.ts`는 그대로 남는다 — 그쪽은
+`packages/core/src/supabase/database.types.ts`에 실제 스키마의 행·삽입 타입이 생성된다. 이
+파일은 생성물이니 직접 고치지 않는다. `packages/core/src/item/types.ts`는 그대로 남는다 — 그쪽은
 앱이 쓰는 도메인 타입(camelCase, 좁혀진 유니온)이고, 둘 사이의 변환은
-`entities/item/api/mapRow.ts`가 맡는다.
+`packages/core/src/item/mapRow.ts`가 맡는다. 웹과 네이티브가 이 둘을 `@mapsy/core`로 함께 쓴다.
 
 스키마를 바꿀 때마다 다시 돌려야 컬럼 이름과 nullability가 컴파일 타임에 검증된다.
 
@@ -148,8 +148,8 @@ Docker에 Postgres를 띄우고 `auth`/`storage` 스텁을 세운 뒤 **실제 �
 `supabase start`가 있으면 그쪽이 더 충실하지만, 이 스크립트는 Docker만 있으면 돌아가서
 마이그레이션을 건드릴 때마다 부담 없이 실행할 수 있다.
 
-실행하면 `mapsy-frontend/src/shared/config/dbConstraints.generated.ts`도 갱신된다.
-프론트엔드의 `errorMessage`가 모든 제약 이름을 한국어 문구로 매핑하는데, 그 완전성을 주석이
+실행하면 `packages/core/src/config/dbConstraints.generated.ts`도 갱신된다.
+`@mapsy/core`의 `errorMessage`가 모든 제약 이름을 한국어 문구로 매핑하는데, 그 완전성을 주석이
 아니라 유닛 테스트가 검사하게 하려는 것이다 — 제약을 추가하고 매핑을 잊으면 `pnpm test`가
 잡는다. 파일이 바뀌면 run.sh가 알려준다.
 
@@ -224,7 +224,7 @@ CHECK가 막는다 — 개수 상한을 두 곳에 적지 않기 위해서다.
 ### 팔레트에 색을 추가하는 것은 스키마 변경이다
 
 `items_colors_valid` CHECK가 16색을 열거한다. 의도된 마찰이다 — 색상 필터가 성립하려면 값이
-정규화돼 있어야 하고(PRD §5.3), 이 제약이 그 사실을 명시적으로 만든다. 프론트엔드의
+정규화돼 있어야 하고(PRD §5.3), 이 제약이 그 사실을 명시적으로 만든다. `@mapsy/core`의
 `COLOR_IDS`와 짝을 맞춰야 한다.
 
 반면 **카테고리는 그룹 접두사만 검증한다.** 소분류 추가는 흔한 제품 변경이라 마이그레이션을

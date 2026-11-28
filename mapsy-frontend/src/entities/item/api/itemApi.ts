@@ -1,30 +1,27 @@
-import { removeObjects, settledError, signPaths } from '@/shared/api/storage'
-import { getSupabase, STORAGE_BUCKET } from '@/shared/api/supabase'
-import { warnIfTruncated } from '@/shared/api/warnIfTruncated'
-import { newId } from '@/shared/lib/id'
-import type { ProcessedPhoto } from '@/shared/lib/image'
-import type { PhotoEntry } from '../model/photoEntries'
-import type {
-  Item,
-  ItemDraft,
-  ItemImage,
-  ItemStatus,
-  ItemWithImages,
-  WardrobeItem,
-} from '../model/types'
 import {
-  toImagePayload,
+  coverOf,
   toItem,
   toItemImage,
   toItemInsert,
   toItemUpdate,
-  type UploadedImage,
-} from './mapRow'
+  type Item,
+  type ItemDraft,
+  type ItemImage,
+  type ItemStatus,
+  type ItemWithImages,
+  type WardrobeItem,
+} from '@mapsy/core/item'
+import { removeObjects, settledError, signPaths } from '@mapsy/core/storage'
+import { getSupabase, STORAGE_BUCKET } from '@mapsy/core/supabase'
+import { newId } from '@/shared/lib/id'
+import type { ProcessedPhoto } from '@/shared/lib/image'
+import type { PhotoEntry } from '../model/photoEntries'
+import { toImagePayload, type UploadedImage } from './imagePayload'
 
 /**
- * 옷장의 Supabase 접근.
+ * 옷장 쓰기의 Supabase 접근. 읽기(`fetchWardrobe`)는 `@mapsy/core/item`에 있다.
  *
- * 읽기와 갱신에는 소유자 조건이 없다. 정책이 이미 모든 행을 auth.uid()로 좁히고,
+ * 갱신에는 소유자 조건이 없다. 정책이 이미 모든 행을 auth.uid()로 좁히고,
  * 클라이언트에서 그것을 되풀이하면 보안이 DB가 아니라 여기 있는 것처럼 보인다.
  *
  * **삭제만 예외다** — `deleteItem`과 `createItem` 안의 롤백은 `.eq('user_id', …)`를
@@ -34,76 +31,6 @@ import {
 
 const ITEM_COLUMNS = '*'
 const IMAGE_COLUMNS = '*'
-
-/**
- * 전량 로드의 상한. 옆의 `count: 'exact'`가 무엇을 위한 것인지는 `warnIfTruncated`에 있다.
- *
- * PRD §8.4이 서버 사이드 필터링으로 넘어갈 지점을 옷 1,000벌쯤으로 잡으므로 그 조금
- * 위에 둔다 — 여기 닿았다는 것은 고장이 아니라 방식을 넘어섰다는 뜻이다.
- */
-const ITEM_FETCH_LIMIT = 2000
-const IMAGE_FETCH_LIMIT = ITEM_FETCH_LIMIT * 5
-
-export async function fetchWardrobe(): Promise<WardrobeItem[]> {
-  const supabase = getSupabase()
-
-  const [itemsResult, imagesResult] = await Promise.all([
-    supabase
-      .from('items')
-      .select(ITEM_COLUMNS, { count: 'exact' })
-      .order('created_at', { ascending: false })
-      .limit(ITEM_FETCH_LIMIT),
-    supabase
-      .from('item_images')
-      .select(IMAGE_COLUMNS, { count: 'exact' })
-      .order('sort_order')
-      .limit(IMAGE_FETCH_LIMIT),
-  ])
-
-  if (itemsResult.error) throw itemsResult.error
-  if (imagesResult.error) throw imagesResult.error
-
-  warnIfTruncated(itemsResult.data?.length ?? 0, itemsResult.count, '아이템')
-  warnIfTruncated(imagesResult.data?.length ?? 0, imagesResult.count, '사진')
-
-  const imagesByItem = new Map<string, ReturnType<typeof toItemImage>[]>()
-  for (const row of imagesResult.data ?? []) {
-    const image = toItemImage(row)
-    const list = imagesByItem.get(image.itemId)
-    if (list) list.push(image)
-    else imagesByItem.set(image.itemId, [image])
-  }
-
-  const items = (itemsResult.data ?? []).map((row) => ({
-    ...toItem(row),
-    images: imagesByItem.get(row.id) ?? [],
-  }))
-
-  // 커버 전부를 한 번에 서명한다 — 비용은 경로 수가 아니라 왕복이다.
-  const coverPaths = items
-    .map((item) => coverOf(item.images)?.thumbPath)
-    .filter((path): path is string => Boolean(path))
-
-  const signed = await signPaths(coverPaths)
-
-  return items.map((item) => {
-    const cover = coverOf(item.images)
-    return { ...item, coverUrl: cover ? (signed.get(cover.thumbPath) ?? null) : null }
-  })
-}
-
-/**
- * 커버는 `sort_order`가 가장 작은 것이지, 글자 그대로 0이 아니다.
- *
- * `set_item_images`가 위치로 번호를 매기니 보통은 같지만, "0번 아니면 없음"으로 읽으면
- * 어떤 틈이든 사진은 있는데 썸네일이 빈 카드가 된다.
- */
-function coverOf<T extends { sortOrder: number }>(images: T[]): T | undefined {
-  return images.reduce<T | undefined>(
-    (lowest, image) => (!lowest || image.sortOrder < lowest.sortOrder ? image : lowest),
-    undefined,
-  )
-}
 
 function contentTypeOf(ext: ProcessedPhoto['ext']): string {
   return ext === 'webp' ? 'image/webp' : 'image/jpeg'

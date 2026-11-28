@@ -1,0 +1,39 @@
+{
+  "name": "@mapsy/core",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    "./auth": "./src/auth/index.ts",
+    "./config": "./src/config/index.ts",
+    "./item": "./src/item/index.ts",
+    "./item-photos": "./src/item-photos/index.ts",
+    "./lib": "./src/lib/index.ts",
+    "./storage": "./src/storage/index.ts",
+    "./supabase": "./src/supabase/index.ts",
+    "./tokens": "./src/tokens/index.ts",
+    "./wardrobe-filter": "./src/wardrobe-filter/index.ts",
+    "./wear": "./src/wear/index.ts"
+  },
+  "scripts": {
+    "preinstall": "node ../../scripts/only-pnpm.mjs",
+    "lint": "oxlint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "echo '빌드 없음 — TS 소스를 그대로 내보내고 쓰는 앱의 번들러가 컴파일한다'"
+  },
+  "peerDependencies": {
+    "@supabase/supabase-js": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "react": "^19.2.0"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "@types/react": "~19.3.3",
+    "oxlint": "catalog:",
+    "react": "19.3.0",
+    "typescript": "~6.0.2",
+    "vitest": "^4.1.10"
+  }
+}

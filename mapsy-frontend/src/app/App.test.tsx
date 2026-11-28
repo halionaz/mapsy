@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 import { cleanup, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 
 import { App } from './App'
 
@@ -18,19 +18,13 @@ import { App } from './App'
  */
 
 /**
- * 미리보기 모드로 고정한다.
+ * 미리보기 모드다 — 목 없이.
  *
- * 장식이 아니다. `isSupabaseConfigured`는 `import.meta.env`에서 읽히고, 모든 워크트리는
- * post-checkout 훅이 복사해준 진짜 `.env.local`을 받는다. 그대로 두면 이 테스트는 누구
- * 기계에서 도느냐에 따라 통과하거나 실패하고, 설정된 기계에서는 `auth.getSession()`에
- * 닿아 단위 테스트에서 실제 네트워크를 부른다.
+ * 클라이언트를 등록하는 것은 `main.tsx`의 `setupSupabase()`이고 `App`은 그것을 부르지 않는다.
+ * 모든 워크트리가 post-checkout 훅으로 진짜 `.env.local`을 받지만, 등록이 진입점에만 있어서
+ * 이 테스트는 어느 기계에서든 백엔드 없이 돈다. `App` 안으로 등록을 옮기면 설정된 기계에서
+ * `auth.getSession()`이 실제 네트워크를 부른다.
  */
-vi.mock('@/shared/api/supabase', () => ({
-  isSupabaseConfigured: false,
-  getSupabase: () => {
-    throw new Error('이 테스트에서는 Supabase를 일부러 막아둠')
-  },
-}))
 
 // Testing Library가 테스트 사이에 스스로 언마운트하는 것은 vitest가 `globals: true`로
 // 돌 때뿐이고 이 프로젝트는 아니다. 없으면 모든 `render`가 트리를 문서에 남겨 두 번째

@@ -4,7 +4,7 @@ import { act, cleanup, renderHook, waitFor } from '@testing-library/react'
 import type { Session } from '@supabase/supabase-js'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { useAuthListener, useSession } from './queries'
+import { useAuthListener, useSession } from '@mapsy/core/auth'
 
 /**
  * 인증 게이트가 무엇을 언제 말하는가.
@@ -23,10 +23,8 @@ const { configured, auth } = vi.hoisted(() => ({
   },
 }))
 
-vi.mock('@/shared/api/supabase', () => ({
-  get isSupabaseConfigured() {
-    return configured.value
-  },
+vi.mock('@mapsy/core/supabase', () => ({
+  isSupabaseConfigured: () => configured.value,
   getSupabase: () => ({ auth }),
 }))
 

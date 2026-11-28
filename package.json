@@ -26,7 +26,7 @@
     "cf:deploy": "pnpm --filter mapsy-frontend cf:deploy",
     "cf:upload": "pnpm --filter mapsy-frontend cf:upload",
     "cf:dev": "pnpm --filter mapsy-frontend cf:dev",
-    "types:gen": "supabase gen types typescript --linked > mapsy-frontend/src/shared/api/database.types.ts.tmp && mv mapsy-frontend/src/shared/api/database.types.ts.tmp mapsy-frontend/src/shared/api/database.types.ts"
+    "types:gen": "supabase gen types typescript --linked > packages/core/src/supabase/database.types.ts.tmp && mv packages/core/src/supabase/database.types.ts.tmp packages/core/src/supabase/database.types.ts"
   },
   "devDependencies": {
     "oxfmt": "0.63.0"

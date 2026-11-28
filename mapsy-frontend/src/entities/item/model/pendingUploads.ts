@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
+import type { ItemDraft } from '@mapsy/core/item'
 import { releasePreview, type ProcessedPhoto } from '@/shared/lib/image'
-import type { ItemDraft } from './types'
 
 /**
  * 아직 서버에 닿지 않은 등록.

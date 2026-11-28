@@ -1,8 +1,9 @@
 import { Navigate, useLocation } from 'react-router'
 
-import { useSession, useSignIn } from '@/features/auth'
-import { isSupabaseConfigured } from '@/shared/api/supabase'
-import { errorMessage } from '@/shared/lib/errorMessage'
+import { useSession } from '@mapsy/core/auth'
+import { errorMessage } from '@mapsy/core/lib'
+import { isSupabaseConfigured } from '@mapsy/core/supabase'
+import { useSignIn } from '@/features/auth'
 import { Button } from '@/shared/ui/Button'
 import * as styles from './LoginPage.css'
 
@@ -42,13 +43,13 @@ export function LoginPage() {
             full
             icon={<GoogleMark />}
             loading={signIn.isPending}
-            disabled={!isSupabaseConfigured}
+            disabled={!isSupabaseConfigured()}
             onClick={() => signIn.mutate()}
           >
             {signIn.isPending ? '이동 중…' : 'Google로 계속하기'}
           </Button>
 
-          {!isSupabaseConfigured && (
+          {!isSupabaseConfigured() && (
             <p className={styles.note}>
               Supabase 환경변수가 아직 없어요.
               <br />

@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react'
 import { LogOut, PackageOpen } from 'lucide-react'
 
-import { ItemCard, useWardrobe } from '@/entities/item'
-import { attachWears, useWears } from '@/entities/wear'
-import { useSession, useSignOut } from '@/features/auth'
-import { formatDayAgo } from '@/shared/lib/format'
-import { useToday } from '@/shared/lib/useToday'
+import { useSession } from '@mapsy/core/auth'
+import { useWardrobe } from '@mapsy/core/item'
+import { formatDayAgo, useToday } from '@mapsy/core/lib'
+import { attachWears, useWears } from '@mapsy/core/wear'
+import { ItemCard } from '@/entities/item'
+import { useSignOut } from '@/features/auth'
+import { subscribeWindowResume } from '@/shared/lib/windowResume'
 import { Button } from '@/shared/ui/Button'
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
 import { ScreenHeader } from '@/shared/ui/ScreenHeader'
@@ -23,7 +25,7 @@ export function SettingsPage() {
   const session = useSession()
   const { data } = useWardrobe()
   const { data: wearData } = useWears()
-  const today = useToday()
+  const today = useToday(subscribeWindowResume)
   const signOut = useSignOut()
   const [confirmingSignOut, setConfirmingSignOut] = useState(false)
 

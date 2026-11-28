@@ -1,18 +1,28 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 
-import { CATEGORY_GROUPS, groupIdOf, type SubcategoryId } from '@/shared/config/categories'
-import { CLOTHING_COLORS, MAX_COLORS_PER_ITEM, type ColorId } from '@/shared/config/colors'
-import { fitPresetsFor, hasFitField } from '@/shared/config/fits'
-import { MAX_SEASONS_PER_ITEM, SEASONS, type SeasonId } from '@/shared/config/seasons'
-import { sizePresetsFor } from '@/shared/config/sizes'
+import {
+  CATEGORY_GROUPS,
+  CLOTHING_COLORS,
+  fitPresetsFor,
+  groupIdOf,
+  hasFitField,
+  MAX_COLORS_PER_ITEM,
+  MAX_SEASONS_PER_ITEM,
+  SEASONS,
+  sizePresetsFor,
+  type ColorId,
+  type SeasonId,
+  type SubcategoryId,
+} from '@mapsy/core/config'
+import type { ItemDraft } from '@mapsy/core/item'
 import { releasePreview } from '@/shared/lib/image'
 import { Button } from '@/shared/ui/Button'
 import { ChipGroup } from '@/shared/ui/ChipGroup'
 import { ChipSelect } from '@/shared/ui/ChipSelect'
 import { Field, FieldError } from '@/shared/ui/Field'
 import { inputStyle, textareaStyle } from '@/shared/ui/Field.css'
-import { samePhotoList, type ItemDraft, type PhotoEntry } from '@/entities/item'
+import { samePhotoList, type PhotoEntry } from '@/entities/item'
 import * as styles from './ItemForm.css'
 import { LIMITS, MAX_PHOTOS } from '../model/limits'
 import { PhotoPicker } from './PhotoPicker'

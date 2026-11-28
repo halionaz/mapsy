@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "target": "es2023",
+    /* DOM이 없다 — 이 소스는 웹과 네이티브가 함께 쓴다. `window`·`document`·`Blob`을 쓰면
+       여기서 타입 에러가 나야 한다. 세 런타임에 다 있는 전역은 src/globals.d.ts에 필요한
+       만큼만 적는다. */
+    "lib": ["ES2023"],
+    /* 비워 둔다. 기본값은 node_modules/@types 전부를 전역으로 싣는데, @types/node가
+       끌려오면 `process.env`가 통과한다 — 앱의 환경변수를 core가 읽게 된다. */
+    "types": [],
+    "skipLibCheck": true,
+
+    /* 번들러 모드 — 웹(Vite)과 네이티브(Metro)가 이 소스를 직접 컴파일한다 */
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* 서드파티 .d.ts(@tanstack/react-query 등)가 pnpm이 숨겨 끌어올린 @types/react를
+       집지 않도록 이 패키지의 것 하나로 묶는다 — 웹·네이티브 tsconfig와 같은 이유. */
+    "paths": {
+      "react": ["./node_modules/@types/react/index.d.ts"],
+      "react/*": ["./node_modules/@types/react/*.d.ts"]
+    },
+
+    /* 린팅 — 웹의 `tsc -b`가 이 소스를 웹의 설정으로 다시 검사하므로, 그쪽보다 느슨하면
+       여기서 통과한 것이 웹에서 깨진다. */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src"]
+}
