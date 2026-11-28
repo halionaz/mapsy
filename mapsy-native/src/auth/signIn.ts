@@ -97,15 +97,26 @@ export function useSignOut() {
   return useMutation({
     mutationFn: async () => {
       const auth = getSupabase().auth
-      const { error } = await auth.signOut()
-      if (!error) return
-      // auth-js는 서버에 닿지 못해도(오프라인, 5xx) 이 기기의 세션을 먼저 지우고 에러를 돌려준다.
-      // 그때 "로그아웃하지 못했어요"는 거짓이다 — 사용자는 이미 로그인 화면에 있다. 서버 쪽 세션은
-      // 갱신 토큰이 만료될 때까지 남지만 이 기기에서는 끝났다.
-      const { data } = await auth.getSession()
-      console.warn('로그아웃이 서버에 닿지 못함:', error.message)
-      if (!data.session) return
-      throw new Error('잠시 후 다시 시도해주세요.')
+      // 성공은 auth-js의 반환값이 아니라 이 기기의 세션이 실제로 끝났는지로 본다. 서버에 닿지
+      // 못해도 auth-js가 세션을 먼저 지우고 에러를 돌려줄 때가 있고(이미 로그인 화면이다),
+      // 액세스 토큰이 만료된 채 오프라인이면 세션을 지우지 않고 에러만 돌려줄 때가 있다(옷장에
+      // 그대로다). `getSession()`은 둘 다 null이라 가르지 못한다 — 화면을 바꾸는 신호인
+      // `SIGNED_OUT`이 이 호출 동안 왔는지를 센다.
+      let signedOut = false
+      const { data } = auth.onAuthStateChange((event) => {
+        if (event === 'SIGNED_OUT') signedOut = true
+      })
+      try {
+        const { error } = await auth.signOut()
+        if (!error || signedOut) {
+          if (error) console.warn('로그아웃이 서버에 닿지 못함:', error.message)
+          return
+        }
+        console.warn('로그아웃 실패:', error.message)
+        throw new Error('잠시 후 다시 시도해주세요.')
+      } finally {
+        data.subscription.unsubscribe()
+      }
     },
   })
 }

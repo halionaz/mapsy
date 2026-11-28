@@ -20,6 +20,15 @@ describe('parseAuthCallback', () => {
     ).toEqual({ type: 'cancelled' })
   })
 
+  it('같은 access_denied라도 Supabase가 실패 코드를 붙이면 실패다', () => {
+    // 차단된 계정을 취소로 삼키면 사용자는 아무 말 없이 로그인 화면에 돌아온다.
+    expect(
+      parseAuthCallback(
+        'mapsy://auth-callback#error=access_denied&error_code=user_banned&error_description=User+is+banned',
+      ),
+    ).toEqual({ type: 'error', message: 'User is banned' })
+  })
+
   it('프래그먼트로 온 실패를 코드 없음이 아니라 그 이유로 보고한다', () => {
     // 쿼리만 읽으면 "인증 코드가 없어요"가 되어 무엇이 일어났는지 숨긴다.
     expect(
