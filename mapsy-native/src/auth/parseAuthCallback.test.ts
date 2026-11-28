@@ -10,14 +10,21 @@ describe('parseAuthCallback', () => {
     })
   })
 
-  it('프래그먼트로 온 거절을 코드 없음이 아니라 그 이유로 보고한다', () => {
-    // 사용자가 Google 동의 화면에서 취소하면 이 모양이 돌아온다. 쿼리만 읽으면 "인증
-    // 코드가 없어요"가 되어 무엇이 일어났는지 숨긴다.
+  it('동의 화면의 취소는 실패가 아니라 취소다', () => {
+    // 사용자가 Google 동의 화면에서 취소하면 이 모양이 프래그먼트로 돌아온다. 실패로 보면
+    // "다시 시도해주세요"가 뜨는데, 시트를 닫은 것과 같은 마음을 바꾼 것이다.
     expect(
       parseAuthCallback(
         'mapsy://auth-callback#error=access_denied&error_description=User+denied+access',
       ),
-    ).toEqual({ type: 'error', message: 'User denied access' })
+    ).toEqual({ type: 'cancelled' })
+  })
+
+  it('프래그먼트로 온 실패를 코드 없음이 아니라 그 이유로 보고한다', () => {
+    // 쿼리만 읽으면 "인증 코드가 없어요"가 되어 무엇이 일어났는지 숨긴다.
+    expect(
+      parseAuthCallback('mapsy://auth-callback#error=server_error&error_description=Boom'),
+    ).toEqual({ type: 'error', message: 'Boom' })
   })
 
   it('에러와 코드가 함께 오면 에러가 이긴다', () => {

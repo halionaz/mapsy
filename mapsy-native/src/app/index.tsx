@@ -28,7 +28,7 @@ type ScreenState = 'loading' | 'failed' | 'empty' | 'grid'
  */
 export default function WardrobeScreen() {
   const { data, isLoading, isFetching, isRefetching, error, refetch } = useWardrobe()
-  const { data: wearData } = useWears()
+  const { data: wearData, refetch: refetchWears } = useWears()
   const today = useToday(subscribeAppResume)
 
   const entries = useMemo(() => attachWears(data ?? [], wearData ?? []), [data, wearData])
@@ -63,7 +63,8 @@ export default function WardrobeScreen() {
           sectioned={sectioned}
           today={today}
           refreshing={isRefetching}
-          onRefresh={() => void refetch()}
+          // 착용 기록도 함께 — 다른 기기에서 남긴 착용이 카드의 캡션에 바로 보이도록.
+          onRefresh={() => void Promise.all([refetch(), refetchWears()])}
           // 옷장 대신이 아니라 옷장 위에. 화면의 행은 진짜이고 몇 분 지났을 뿐이다.
           // 미리보기 안내는 여기 없다 — 미리보기 모드에는 그릴 행이 없어 격자에 닿지 않는다.
           header={
@@ -146,7 +147,7 @@ function LoadingState() {
   // 스피너는 색을 prop으로 받아 Unistyles가 갱신하지 못한다 — 테마를 읽는다.
   const { theme } = useUnistyles()
   return (
-    <View style={styles.loading} accessibilityLabel="옷장을 불러오는 중이에요.">
+    <View style={styles.loading} accessible accessibilityLabel="옷장을 불러오는 중이에요.">
       <ActivityIndicator color={theme.colors.fg.muted} />
     </View>
   )

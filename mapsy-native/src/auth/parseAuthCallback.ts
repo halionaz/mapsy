@@ -30,12 +30,18 @@ export function isAuthCallbackUrl(url: string): boolean {
   return path === AUTH_CALLBACK_PATH
 }
 
-export type AuthCallback = { type: 'code'; code: string } | { type: 'error'; message: string }
+export type AuthCallback =
+  | { type: 'code'; code: string }
+  | { type: 'cancelled' }
+  | { type: 'error'; message: string }
 
 export function parseAuthCallback(url: string): AuthCallback {
   const params = callbackParams(url)
 
   // 에러가 코드보다 먼저다. 둘이 함께 오면 코드는 교환할 수 없는 것이다.
+  // `access_denied`는 동의 화면에서 취소를 누른 것이다 — 시트를 닫은 것과 같은 마음을 바꾼 것이지
+  // 실패가 아니다.
+  if (params.get('error') === 'access_denied') return { type: 'cancelled' }
   const error = params.get('error_description') ?? params.get('error')
   if (error) return { type: 'error', message: error }
 

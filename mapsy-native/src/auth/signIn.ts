@@ -70,6 +70,7 @@ async function signInWithGoogle(): Promise<SignInResult> {
   // Android에서는 시트가 기다리는 동안 `mapsy://auth-callback`으로 시작하는 아무 링크나 시트의
   // 답이 된다(expo-web-browser가 앞부분만 본다). 그래서 이 경로도 URL의 문구를 보이지 않는다.
   const callback = parseAuthCallback(result.url)
+  if (callback.type === 'cancelled') return 'cancelled'
   if (callback.type === 'error') {
     console.warn('로그인 콜백이 실패를 알림:', callback.message)
     throw new Error(CALLBACK_FAILED)
@@ -95,8 +96,16 @@ export function useSignIn() {
 export function useSignOut() {
   return useMutation({
     mutationFn: async () => {
-      const { error } = await getSupabase().auth.signOut()
-      if (error) throw error
+      const auth = getSupabase().auth
+      const { error } = await auth.signOut()
+      if (!error) return
+      // auth-js는 서버에 닿지 못해도(오프라인, 5xx) 이 기기의 세션을 먼저 지우고 에러를 돌려준다.
+      // 그때 "로그아웃하지 못했어요"는 거짓이다 — 사용자는 이미 로그인 화면에 있다. 서버 쪽 세션은
+      // 갱신 토큰이 만료될 때까지 남지만 이 기기에서는 끝났다.
+      const { data } = await auth.getSession()
+      console.warn('로그아웃이 서버에 닿지 못함:', error.message)
+      if (!data.session) return
+      throw new Error('잠시 후 다시 시도해주세요.')
     },
   })
 }
@@ -154,6 +163,10 @@ export function useExchangeDeliveredCallback() {
       if (data.session) return
       // URL의 문구를 그대로 보이지 않는다. 누구나 이 딥링크를 열 수 있어서, 앱 안에 남의
       // 문장을 띄우는 통로가 된다. 자세한 이유는 콘솔에만.
+      if (callback.type === 'cancelled') {
+        resetExchangeState()
+        return
+      }
       if (callback.type === 'error') {
         console.warn('로그인 콜백이 실패를 알림:', callback.message)
         setExchangeState({ exchanging: false, error: CALLBACK_FAILED })

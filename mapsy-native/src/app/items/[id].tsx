@@ -109,7 +109,11 @@ function FavoriteMark() {
 function LoadingState() {
   const { theme } = useUnistyles()
   return (
-    <View style={[styles.screen, styles.loading]} accessibilityLabel="옷 정보를 불러오는 중이에요.">
+    <View
+      style={[styles.screen, styles.loading]}
+      accessible
+      accessibilityLabel="옷 정보를 불러오는 중이에요."
+    >
       <ActivityIndicator color={theme.colors.fg.muted} />
     </View>
   )

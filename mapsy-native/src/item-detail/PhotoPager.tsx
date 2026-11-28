@@ -60,7 +60,7 @@ export function PhotoPager({ photos, slots, coverUrl, onLoadError }: PhotoPagerP
               style={{ width }}
               accessible
               accessibilityRole="image"
-              accessibilityLabel={`사진 ${position + 1}/${photos.length}`}
+              accessibilityLabel={`사진 ${position + 1}/${photos.length}${slot.state === 'failed' ? ', 불러오지 못함' : ''}`}
             >
               <SquarePhoto
                 photo={slot.state === 'ready' ? { url: slot.url, path: photo.path } : null}

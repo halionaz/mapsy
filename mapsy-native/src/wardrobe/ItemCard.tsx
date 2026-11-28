@@ -26,7 +26,17 @@ export function ItemCard({ item, wornLabel }: ItemCardProps) {
 
   return (
     <Link href={{ pathname: '/items/[id]', params: { id: item.id } }} asChild>
-      <Pressable accessibilityLabel={item.title} style={styles.tile}>
+      <Pressable
+        // 명시한 라벨이 안의 것을 모두 덮으므로, 배지와 캡션이 말하던 것을 여기서 함께 말한다.
+        accessibilityLabel={[
+          item.title,
+          item.isFavorite && '즐겨찾기',
+          wornLabel && `${wornLabel} 입음`,
+        ]
+          .filter(Boolean)
+          .join(', ')}
+        style={styles.tile}
+      >
         <SquarePhoto
           photo={item.coverUrl && cover ? { url: item.coverUrl, path: cover.thumbPath } : null}
           // `coverUrl`이 null인 이유는 둘이고(사진이 없거나, 있는데 서명하지 못했거나)
