@@ -40,7 +40,9 @@ export function useSession(): SessionState {
     // 세션은 시간이 지나 낡지 않는다 — 바뀌면 `useAuthListener`가 말해준다.
     staleTime: Infinity,
     gcTime: Infinity,
-    // 저장된 토큰을 읽는 일이라, 실패했다면 다시 물어도 같은 답이다.
+    // 저장된 토큰을 읽는 일이라 다시 물어도 대개 같은 답이다. 예외는 네이티브에서 잠긴 기기의
+    // Keychain이 열쇠를 주지 않을 때(`mapsy-native/src/lib/encryptedStorage.ts`) — 드물어서 그때는
+    // 로그인 화면을 한 번 보이는 것으로 받아들였다.
     retry: false,
   })
 

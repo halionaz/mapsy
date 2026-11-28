@@ -22,12 +22,14 @@ vi.stubGlobal('localStorage', {
   removeItem: (name: string) => memory.delete(name),
 })
 
-const { encryptedStorage } = await import('./encryptedStorage')
-
 describe('encryptedStorage', () => {
-  beforeEach(() => {
+  // 열쇠는 모듈이 기억한다 — 테스트마다 새로 불러와 앞 테스트가 읽어 둔 열쇠를 물려받지 않게.
+  let encryptedStorage: (typeof import('./encryptedStorage'))['encryptedStorage']
+  beforeEach(async () => {
     memory.clear()
     decrypt.mockReset()
+    vi.resetModules()
+    ;({ encryptedStorage } = await import('./encryptedStorage'))
   })
 
   it('열쇠를 읽지 못하면 세션을 남기고 던지며, 다음 호출은 다시 읽는다', async () => {
