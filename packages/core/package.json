@@ -30,9 +30,9 @@
   "devDependencies": {
     "@supabase/supabase-js": "catalog:",
     "@tanstack/react-query": "catalog:",
-    "@types/react": "~19.2.17",
+    "@types/react": "~19.3.3",
     "oxlint": "catalog:",
-    "react": "~19.2.8",
+    "react": "~19.3.0",
     "typescript": "~6.0.2",
     "vitest": "^4.1.10"
   }

@@ -17,7 +17,7 @@ pnpm expo install <package>  # ALWAYS use instead of pnpm add — resolves SDK-c
 pnpm start                   # start the dev server
 pnpm lint                    # oxlint (the repo's linter, not expo lint) + expo install --check (SDK version pins)
 pnpm typecheck               # generates route types (expo customize), then tsc --noEmit — bare tsc misses bad hrefs
-pnpm build                   # expo export for ios + android — the bundling check CI runs
+pnpm build                   # expo export (ios + android, source maps) + one-copy check for react/react-query/supabase-js
 pnpm test                    # vitest — pure TS logic only (no component tests yet)
 npx expo-doctor              # diagnose dependency and config issues
 pnpm expo install --fix      # fix incompatible package versions

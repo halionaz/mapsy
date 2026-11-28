@@ -11,7 +11,7 @@
     "lint": "oxlint && CI=1 EXPO_OFFLINE=1 expo install --check",
     "typecheck": "expo customize tsconfig.json && tsc --noEmit",
     "test": "vitest run",
-    "build": "expo export --platform ios --platform android"
+    "build": "expo export --platform ios --platform android --source-maps && node scripts/check-singletons.mjs"
   },
   "dependencies": {
     "@mapsy/core": "workspace:*",

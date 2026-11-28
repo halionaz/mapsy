@@ -52,7 +52,7 @@ Redirect URLs에 `mapsy://**`를 더한다. 없으면 Google 로그인 뒤 Supab
 | `pnpm start` | Metro 개발 서버 |
 | `pnpm lint` | oxlint + 네이티브 의존성이 SDK 58 고정 버전인지 검사(`expo install --check`) — 아래 참고 |
 | `pnpm typecheck` | 라우트 타입을 만든 뒤 `tsc --noEmit` — 아래 참고 |
-| `pnpm build` | `expo export`로 iOS·Android 번들 생성 — CI가 번들링이 깨지지 않았는지 보는 자리 |
+| `pnpm build` | `expo export`로 iOS·Android 번들을 만들고 싱글턴이 한 벌인지 센다 — 아래 참고 |
 | `pnpm test` | vitest — 플랫폼과 무관한 순수 로직만(지금은 OAuth 콜백 해석) |
 
 `test`가 jest-expo가 아니라 vitest인 것은 테스트하는 것이 컴포넌트가 아니라 순수 TS라서다.
@@ -130,47 +130,25 @@ URL을 키로 잡으면 재서명 한 번에 사진 전부를 다시 받는다. 
 Expo 가이드 그대로). **네이티브 계정 선택기로 바꾸는 것이 급하다**(MAPSY-30) — 번들 ID로 만드는
 Google Cloud의 iOS·Android 클라이언트 ID가 남았다. 할 일은 `auth/signIn.ts`의 TODO에.
 
-## Metro 리졸버 — core에서 온 싱글턴
+## 싱글턴 — core에서 온 react·react-query·supabase-js
 
-`@mapsy/core`는 `react`·`@tanstack/react-query`·`@supabase/supabase-js`를 peer로 받지만,
-pnpm은 core 안의 import를 core 자신의 devDependency로 푼다. 그 react는 웹을 따라 19.2.8이고
-react-query는 그 react에 묶인 별도 디렉토리다. 그대로면 번들에 react-query가 둘 들어가고,
-core의 `useQuery`가 이 앱의 `QueryClientProvider`를 보지 못한다. `metro.config.js`가 core에서
-온 이 넷(+`react-native`)의 요청만 앱의 루트에서 다시 푼다. react·react-native는 Expo의
-워크스페이스 해석(`autolinkingModuleResolution`, 모노레포에서 기본으로 켜짐)도 묶지만, 그 해석이
-바뀌거나 꺼져도 React가 둘이 되지 않도록 목록에 함께 둔다.
+`@mapsy/core`는 이것들을 peer로 받지만 pnpm은 core 안의 import를 core 자신의 devDependency로 푼다.
+pnpm은 같은 버전도 묶인 React마다 다른 디렉토리에 두므로, core의 개발용 React가 이 앱과 다르면
+번들에 react-query가 둘 들어가 core의 `useQuery`가 이 앱의 `QueryClientProvider`를 보지 못한다
+("No QueryClient set"). React가 둘이면 "Invalid hook call"이다. 막는 것은 셋이다.
 
-확인하는 법 — 소스맵에서 패키지 디렉토리를 센다. 각각 한 벌이고 react는 19.3.0이어야 한다.
+- **core의 개발용 React를 이 앱과 같은 19.3에 둔다.** 그러면 core의 사본이 곧 이 앱의 사본이다.
+  웹(19.2)은 Vite `resolve.dedupe`가 자기 사본으로 다시 푼다(루트 README).
+- **`metro.config.js`의 리졸버**가 core에서 온 이 넷(+`react-native`)의 요청만 앱의 루트에서 다시
+  푼다 — 버전이 다시 어긋나도 버티도록. Expo의 워크스페이스 해석(`autolinkingModuleResolution`,
+  모노레포에서 기본으로 켜짐)도 react를 묶지만, 그것이 바뀌어도 둘이 되지 않게 함께 둔다.
+- **`pnpm build`가 결과를 센다**(`scripts/check-singletons.mjs`). export의 소스맵에서 넷이 각각 한
+  디렉토리인지 본다. 위 둘이라는 수단이 아니라 결과를 보므로 수단이 바뀌어도 의미가 있다. core의
+  React를 19.2로 되돌리고 리졸버를 끈 사본에서 react-query 두 벌로 실패하는 것을 봤다.
 
-```bash
-npx expo export --platform ios --platform android --source-maps
-node -e '
-const fs = require("fs"), dir = "dist/_expo/static/js"
-for (const p of fs.readdirSync(dir)) for (const f of fs.readdirSync(`${dir}/${p}`)) {
-  if (!f.endsWith(".map")) continue
-  const { sources } = JSON.parse(fs.readFileSync(`${dir}/${p}/${f}`))
-  for (const name of ["react", "react-native", "@tanstack/react-query", "@supabase/supabase-js"]) {
-    const copies = new Set(sources.flatMap((s) => s.match(new RegExp(`[^/]+/node_modules/${name}/`)) ?? []))
-    console.log(p, name, [...copies])
-  }
-}'
-```
-
-리졸버를 끄고 같은 것을 돌리면 react-query가 `_react@19.2.8`·`_react@19.3.0` 두 벌로 나온다.
-
-**타입은 따로 고정하지 않았다.** tsc에도 react-query 선언이 두 벌(core 쪽·앱 쪽) 실리지만,
-`react`가 `paths`로 이 패키지의 `@types/react` 하나에 묶여 있어 둘은 같은 버전의 같은 글자이고,
-명목적으로 비교되는 클래스(`QueryClient`)는 둘이 함께 쓰는 `@tanstack/query-core` 한 벌에 있다.
-supabase-js는 디렉토리부터 하나다. core의 `QueryClient`·`SupabaseClient`를 받는 함수에 앱의 것을
-넘기는 탐침으로 확인했다. 둘 중 하나에 private 멤버가 든 클래스가 생기면 `react`처럼 `.d.ts`
-대상의 `paths`로 묶는다.
-
-**`expo-doctor`의 중복 검사 하나가 실패한다** — "Found duplicates for react: 19.3.0
-(node_modules/react), 19.2.8 (../packages/core/node_modules/react)". autolinking이 core의
-peer `react`를 core 위치에서 풀어 core의 devDependency를 보기 때문이다. 번들에 들어가는 것은
-위 소스맵대로 한 벌이고 react는 네이티브 모듈도 아니다. 없애려면 core의 react를 선택 peer로
-속이거나 core의 dev react를 네이티브에 맞춰야 하는데, 앞은 거짓이고 뒤는 웹 번들에 React를 둘
-넣는다. 그래서 그대로 두었다. CI는 expo-doctor를 돌리지 않는다.
+**타입은 따로 고정하지 않았다.** core와 이 앱의 React가 같아 react-query 선언도 한 벌이다. 다시
+어긋나 두 벌이 되어도 명목적으로 비교되는 클래스(`QueryClient`)는 둘이 함께 쓰는
+`@tanstack/query-core` 한 벌에 있고, `react`는 `paths`로 이 패키지의 `@types/react`에 묶여 있다.
 
 ## SDK 고정표 밖의 의존성
 
