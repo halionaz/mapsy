@@ -24,7 +24,7 @@ import { Button } from '@/ui/Button'
 import { EmptyState } from '@/ui/EmptyState'
 import { PreviewNotice } from '@/ui/PreviewNotice'
 import { WardrobeGrid } from '@/wardrobe/WardrobeGrid'
-import { useDockInset, WearDock } from '@/wear-log/WearDock'
+import { WearDock } from '@/wear-log/WearDock'
 
 /** 이 화면이 될 수 있는 넷. 검색·필터가 오면 웹처럼 `noMatches`가 붙는다. */
 type ScreenState = 'loading' | 'failed' | 'empty' | 'grid'
@@ -74,7 +74,7 @@ export default function WardrobeScreen() {
   // 고를 옷을 보여주고 있는지뿐이다.
   const wearLog = useWearSelection({ today, screenReady: view === 'grid' })
   const { canRecord, selecting, recordedIds, selectedIds } = wearLog
-  const dockInset = useDockInset()
+  const [dockHeight, setDockHeight] = useState(0)
 
   // 모드에 들어가고 나가는 것이 카드를 누르면 무엇이 되는지를 바꾸는데, 그것을 소리 내어 말하는
   // 것이 달리 없다.
@@ -106,7 +106,7 @@ export default function WardrobeScreen() {
           onRefresh={refresh}
           selectedIds={selectedIds}
           onToggleItem={wearLog.toggle}
-          bottomInset={canRecord ? dockInset : 0}
+          bottomInset={canRecord ? dockHeight : 0}
           // 옷장 대신이 아니라 옷장 위에. 화면의 행은 진짜이고 몇 분 지났을 뿐이다.
           // 미리보기 안내는 여기 없다 — 미리보기 모드에는 그릴 행이 없어 격자에 닿지 않는다.
           header={
@@ -163,6 +163,7 @@ export default function WardrobeScreen() {
           onOpen={wearLog.start}
           onSubmit={() => void submitSelection()}
           onCancel={wearLog.cancel}
+          onHeightChange={setDockHeight}
         />
       )}
     </View>

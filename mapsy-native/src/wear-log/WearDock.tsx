@@ -5,14 +5,6 @@ import { StyleSheet } from 'react-native-unistyles'
 import { formatMonthDay } from '@mapsy/core/lib'
 import { Button } from '@/ui/Button'
 
-/** 떠 있는 줄의 높이 — 버튼 하나(44)와 위아래 여백. 격자가 그만큼 더 내려간다. */
-const DOCK_HEIGHT = 44 + 2 * 12
-
-/** 격자가 아래에 비워 둘 높이. 홈 인디케이터 위로 떠 있으므로 그 높이도 더한다. */
-export function useDockInset(): number {
-  return DOCK_HEIGHT + useSafeAreaInsets().bottom
-}
-
 interface WearDockProps {
   /** 고르는 중인 날. null이면 고르는 중이 아니다. */
   wornOn: string | null
@@ -23,6 +15,11 @@ interface WearDockProps {
   onOpen: () => void
   onSubmit: () => void
   onCancel: () => void
+  /**
+   * 줄이 실제로 차지하는 높이(홈 인디케이터 여백 포함). 격자가 그만큼 아래를 비운다 — 글자 크기를
+   * 키우면 줄도 높아져서, 고정값으로는 마지막 줄의 카드가 그 밑에 깔린다.
+   */
+  onHeightChange: (height: number) => void
 }
 
 /**
@@ -44,6 +41,7 @@ export function WearDock({
   onOpen,
   onSubmit,
   onCancel,
+  onHeightChange,
 }: WearDockProps) {
   const insets = useSafeAreaInsets()
 
@@ -51,6 +49,7 @@ export function WearDock({
     <View
       // 줄 자체는 터치를 받지 않는다 — 버튼 사이의 빈자리 아래 카드가 눌려야 한다.
       pointerEvents="box-none"
+      onLayout={(event) => onHeightChange(event.nativeEvent.layout.height)}
       style={[styles.dock, { paddingBottom: insets.bottom + 12 }]}
     >
       {wornOn === null ? (
@@ -86,7 +85,7 @@ function SelectionBar({
   submitting,
   onSubmit,
   onCancel,
-}: Omit<WearDockProps, 'wornOn' | 'onOpen'> & { wornOn: string }) {
+}: Omit<WearDockProps, 'wornOn' | 'onOpen' | 'onHeightChange'> & { wornOn: string }) {
   /**
    * 아무것도 없이 제출하는 것은 두 가지 다른 일이고, 그중 하나만 실수다.
    *
@@ -100,7 +99,9 @@ function SelectionBar({
 
   return (
     <View style={styles.bar}>
-      <Text style={styles.dateLabel} accessibilityLabel={`${day} 입은 옷 고르기`}>
+      {/* 큰 글자에서 먼저 줄어드는 쪽이다. 줄어들지 않으면 제출이 사라지고 ✕가 화면 밖으로 밀린다 —
+          아무것도 안 골랐을 때 모드에서 나가는 유일한 길이다. */}
+      <Text numberOfLines={1} style={styles.dateLabel} accessibilityLabel={`${day} 입은 옷 고르기`}>
         {day}
       </Text>
 
@@ -154,6 +155,7 @@ const styles = StyleSheet.create((theme) => ({
   },
   dateLabel: {
     ...theme.text.label,
+    flexShrink: 1,
     color: theme.colors.fg.DEFAULT,
     paddingHorizontal: theme.space(3),
     paddingVertical: theme.space(3),
