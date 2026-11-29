@@ -51,7 +51,8 @@ export function Button({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
+      // 글리프는 그림이다 — 이름에 넣으면 "체크 표시, 오늘 입었어요"로 읽힌다.
+      accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ disabled: inactive, busy: loading, selected }}
       disabled={inactive}
       onPress={onPress}
