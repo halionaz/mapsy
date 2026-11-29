@@ -60,11 +60,16 @@ async function save(
   context: ReturnType<typeof ImageManipulator.manipulate>,
   compress: number,
 ): Promise<{ uri: string; width: number; height: number }> {
-  const rendered: ImageRef = await context.renderAsync()
   try {
-    return await rendered.saveAsync({ format: SaveFormat.WEBP, compress })
+    const rendered: ImageRef = await context.renderAsync()
+    try {
+      return await rendered.saveAsync({ format: SaveFormat.WEBP, compress })
+    } finally {
+      rendered.release()
+    }
   } finally {
-    rendered.release()
+    // 컨텍스트는 디코딩한 그림을 JS가 거둘 때까지 붙든다 — 다섯 장이면 열 장이다.
+    context.release()
   }
 }
 

@@ -85,6 +85,7 @@ export function ItemForm({
   const [memo, setMemo] = useState(initial?.memo ?? '')
   const [showOptional, setShowOptional] = useState(() => hasOptionalValues(initial))
   const [touched, setTouched] = useState(false)
+  const [preparing, setPreparing] = useState(false)
 
   // 낸 사진은 받은 쪽의 것이다(등록은 업로드 대기열, 편집은 저장이 끝난 화면). 떠날 때 아직 여기
   // 있는 고른 사진은 버려진 것이라 임시 파일을 지운다. 거절된 저장은 사진을 돌려준다.
@@ -128,7 +129,7 @@ export function ItemForm({
 
   function submit() {
     setTouched(true)
-    if (invalid || pending || !categoryId) {
+    if (invalid || pending || preparing || !categoryId) {
       if (hiddenProblems.length > 0) setShowOptional(true)
       return
     }
@@ -168,7 +169,12 @@ export function ItemForm({
             최대 {MAX_PHOTOS}장 · 첫 번째가 대표 · 길게 눌러 순서 변경
           </Text>
         </View>
-        <PhotoPicker photos={photos} onChange={setPhotos} storedPhotos={storedPhotos} />
+        <PhotoPicker
+          photos={photos}
+          onChange={setPhotos}
+          onBusyChange={setPreparing}
+          storedPhotos={storedPhotos}
+        />
         {touched && missingPhoto && (
           <Text style={styles.error}>사진을 한 장 이상 추가해주세요.</Text>
         )}
@@ -310,7 +316,13 @@ export function ItemForm({
         </Text>
       )}
 
-      <Button variant="solid" label={submitLabel} loading={pending} onPress={submit} />
+      <Button
+        variant="solid"
+        label={preparing ? '사진을 준비하는 중' : submitLabel}
+        loading={pending}
+        disabled={preparing}
+        onPress={submit}
+      />
     </ScrollView>
   )
 }

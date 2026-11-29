@@ -1,9 +1,15 @@
-import type { getSupabase } from '../supabase'
-
-/** Supabase Storage가 받는 본문 — 웹은 `Blob`, 네이티브는 파일에서 읽은 `ArrayBuffer`. */
-export type PhotoBody = Parameters<
-  ReturnType<ReturnType<typeof getSupabase>['storage']['from']>['upload']
->[1]
+/**
+ * 올리는 사진의 본문 — 웹은 `Blob`, 네이티브는 파일에서 읽은 `ArrayBuffer`.
+ *
+ * Supabase의 `upload` 인자 타입을 그대로 가져오지 않고 모양으로 적는다. 그쪽은 `Blob`·`File`·
+ * `Buffer` 같은 DOM·Node 이름의 유니온이라, 그 이름을 모르는 core(DOM 없음)에서는 통째로 `any`가
+ * 되어 아무것도 검사하지 않았다 — `{ uri }`를 넘겨도 컴파일됐다. `Blob`은 아래 세 번째 모양을
+ * 만족한다.
+ */
+export type PhotoBody =
+  | ArrayBuffer
+  | ArrayBufferView
+  | { readonly size: number; readonly type: string; arrayBuffer(): Promise<ArrayBuffer> }
 
 /**
  * 고른 사진 한 장을 올릴 수 있게 만든 것 — 원본(긴 변 1280px)과 정사각 썸네일(400px) 두 벌

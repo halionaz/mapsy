@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native'
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler'
 import Animated, {
@@ -20,6 +20,8 @@ import { displaySlot, moveItem, slotAt, slotOrigin, type Grid } from './photoGeo
 interface PhotoPickerProps {
   photos: PhotoEntry[]
   onChange: (next: PhotoEntry[]) => void
+  /** 고른 사진을 만드는 중인지 — 폼이 그동안 내기를 막는다. 아니면 만드는 중인 사진이 빠진 채 나간다. */
+  onBusyChange: (busy: boolean) => void
   /** 저장된 사진의 썸네일 — 편집 화면. 사진 id → 서명된 URL과 경로, 아직이면 null. */
   storedPhotos?: ReadonlyMap<string, StoredPhoto | null>
 }
@@ -35,7 +37,7 @@ const GAP = 12
  * 자리로 튀었다가 간다. 화면 읽기 사용자는 끌 수 없으므로 사진마다 같은 일을 하는 접근성 동작
  * (앞으로·뒤로·대표로·빼기)을 둔다.
  */
-export function PhotoPicker({ photos, onChange, storedPhotos }: PhotoPickerProps) {
+export function PhotoPicker({ photos, onChange, onBusyChange, storedPhotos }: PhotoPickerProps) {
   const [width, setWidth] = useState(0)
   const [processing, setProcessing] = useState(0)
   const tile = width > 0 ? (width - GAP * (COLUMNS - 1)) / COLUMNS : 0
@@ -53,8 +55,16 @@ export function PhotoPicker({ photos, onChange, storedPhotos }: PhotoPickerProps
     order.value = keyList === '' ? [] : keyList.split('|')
   }, [keyList, order])
 
-  const canAdd = photos.length + processing < MAX_PHOTOS
-  const slots = photos.length + (canAdd ? 1 : 0)
+  // 만드는 사진이 끝나면 그 순간의 목록에 붙인다 — 고른 뒤 기다리는 동안 빼거나 옮긴 것이 처리가
+  // 끝나며 되돌아가지 않게(웹 `PhotoPicker`가 같은 이유로 ref를 쓴다).
+  const photosRef = useRef(photos)
+  photosRef.current = photos
+  useEffect(() => onBusyChange(processing > 0), [processing, onBusyChange])
+
+  // 추가 타일은 만드는 동안에도 남아 스피너를 든다 — 다섯 장째를 고르면 자리가 꽉 차도 처리 중이라는
+  // 표시는 있어야 한다.
+  const showAddTile = processing > 0 || photos.length < MAX_PHOTOS
+  const slots = photos.length + (showAddTile ? 1 : 0)
   const rows = Math.max(1, Math.ceil(slots / COLUMNS))
   const height = tile > 0 ? rows * tile + (rows - 1) * GAP : 0
 
@@ -63,8 +73,13 @@ export function PhotoPicker({ photos, onChange, storedPhotos }: PhotoPickerProps
   }
 
   function act(index: number, action: string) {
-    if (action === 'remove') onChange(photos.filter((_, i) => i !== index))
-    else if (action === 'cover') onChange(moveItem(photos, index, 0))
+    if (action === 'remove') {
+      // 뺀 고른 사진은 다시 쓸 일이 없다 — 지금 임시 파일을 지운다. 폼을 떠날 때의 정리는 남은
+      // 목록만 돈다.
+      const removed = photos[index]
+      if (removed?.kind === 'picked') removed.photo.release()
+      onChange(photos.filter((_, i) => i !== index))
+    } else if (action === 'cover') onChange(moveItem(photos, index, 0))
     else if (action === 'earlier' && index > 0) onChange(moveItem(photos, index, index - 1))
     else if (action === 'later' && index < photos.length - 1) {
       onChange(moveItem(photos, index, index + 1))
@@ -72,7 +87,13 @@ export function PhotoPicker({ photos, onChange, storedPhotos }: PhotoPickerProps
   }
 
   async function add(source: PhotoSource) {
-    const uris = await pickPhotos(source, MAX_PHOTOS - photos.length - processing)
+    let uris: string[]
+    try {
+      uris = await pickPhotos(source, MAX_PHOTOS - photos.length - processing)
+    } catch (error) {
+      Alert.alert('사진을 열지 못했어요', errorMessage(error, '잠시 후 다시 시도해주세요.'))
+      return
+    }
     if (uris.length === 0) return
     setProcessing((n) => n + uris.length)
     // 차례로 — 한꺼번에 하면 고해상도 다섯 장이 메모리에 동시에 풀린다.
@@ -87,7 +108,7 @@ export function PhotoPicker({ photos, onChange, storedPhotos }: PhotoPickerProps
         setProcessing((n) => n - 1)
       }
     }
-    if (added.length > 0) onChange([...photos, ...added])
+    if (added.length > 0) onChange([...photosRef.current, ...added])
     if (failed != null) {
       Alert.alert('사진을 읽지 못했어요', errorMessage(failed, '다른 사진으로 다시 시도해주세요.'))
     }
@@ -120,7 +141,7 @@ export function PhotoPicker({ photos, onChange, storedPhotos }: PhotoPickerProps
             onAction={(action) => act(index, action)}
           />
         ))}
-      {tile > 0 && canAdd && (
+      {tile > 0 && showAddTile && (
         <AddTile
           grid={grid}
           index={photos.length}
