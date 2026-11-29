@@ -43,16 +43,21 @@ trap cleanup EXIT
 cleanup
 docker run -d --name "$CONTAINER" -e POSTGRES_PASSWORD=test "$IMAGE" >/dev/null
 
+# TCP로 묻는다. 이미지의 진입점은 초기화 동안 유닉스 소켓만 여는 임시 서버를 띄웠다가 내리고 진짜
+# 서버를 다시 띄우는데, 소켓으로 물으면 그 임시 서버가 "준비됨"으로 답하고 바로 다음 검사나 첫
+# psql이 그 사이의 재시작에 걸린다(CI에서 실제로 났음). 임시 서버는 TCP를 듣지 않는다.
+ready() { docker exec "$CONTAINER" pg_isready -h 127.0.0.1 -U postgres >/dev/null 2>&1; }
+
 printf 'postgres 기동 대기'
 for _ in $(seq 1 60); do
-  if docker exec "$CONTAINER" pg_isready -U postgres >/dev/null 2>&1; then
+  if ready; then
     printf ' 준비됨\n'
     break
   fi
   printf '.'
   sleep 1
 done
-docker exec "$CONTAINER" pg_isready -U postgres >/dev/null 2>&1 || {
+ready || {
   echo $'\npostgres가 뜨지 않음' >&2
   exit 1
 }
