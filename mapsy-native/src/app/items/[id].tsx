@@ -8,7 +8,7 @@ import {
   Text,
   View,
 } from 'react-native'
-import { router, Stack, useLocalSearchParams } from 'expo-router'
+import { router, Stack, useLocalSearchParams, useNavigation } from 'expo-router'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
 import { useCurrentUserId } from '@mapsy/core/auth'
@@ -42,6 +42,7 @@ export default function ItemDetailScreen() {
   const setStatus = useSetStatus()
   const toggleWear = useToggleWear()
   const remove = useDeleteItem()
+  const navigation = useNavigation()
 
   /**
    * 지우고 있는 옷. 삭제는 화면을 떠나기 *전에* 옷을 캐시에서 걷어내서, 이것이 없으면
@@ -93,6 +94,9 @@ export default function ItemDetailScreen() {
   const disposed = item.status === 'disposed'
   // 착용 기록의 행은 user_id를 싣는다. 미리보기 모드에는 세션이 없다.
   const canWrite = userId !== null
+  // 지우는 동안 다른 쓰기는 막는다 — 곧 없어질 옷에 대한 쓰기는 FK로 실패하고, 그 실패가
+  // 옷장으로 돌아간 뒤에 알림창으로 뜬다. 웹은 확인 다이얼로그가 그동안 화면을 덮는다.
+  const busy = deleting !== null
 
   function toggleFavorite(target: WardrobeItem) {
     setFavorite.mutate(
@@ -143,8 +147,16 @@ export default function ItemDetailScreen() {
             remove
               .mutateAsync({ id: target.id, userId })
               .then(() => {
-                AccessibilityInfo.announceForAccessibility(`'${target.title}'을(를) 삭제했어요.`)
-                if (router.canGoBack()) router.back()
+                // 줄을 세운다 — 바로 이어지는 화면 전환의 읽기가 끊지 않게(iOS. VoiceOver로는
+                // 확인 못 함).
+                AccessibilityInfo.announceForAccessibilityWithOptions(
+                  `'${target.title}'을(를) 삭제했어요.`,
+                  { queue: true },
+                )
+                // 전역 `router`가 아니라 이 화면의 navigation. 지우는 동안 사용자가 이미 돌아가 다른
+                // 옷을 열었다면, 전역 뒤로 가기는 그 옷을 닫는다.
+                if (!navigation.isFocused()) return
+                if (navigation.canGoBack()) navigation.goBack()
                 else router.replace('/')
               })
               .catch((e: unknown) => {
@@ -163,7 +175,11 @@ export default function ItemDetailScreen() {
         // 제목은 헤더가 아니라 사진 아래에 크게 — 헤더에도 쓰면 같은 말이 한 화면에 두 번이다.
         options={{
           headerRight: () => (
-            <FavoriteToggle on={item.isFavorite} onPress={() => toggleFavorite(item)} />
+            <FavoriteToggle
+              on={item.isFavorite}
+              disabled={busy}
+              onPress={() => toggleFavorite(item)}
+            />
           ),
         }}
       />
@@ -195,7 +211,7 @@ export default function ItemDetailScreen() {
           glyph="✓"
           label="오늘 입었어요"
           selected={wornToday}
-          disabled={!canWrite}
+          disabled={!canWrite || busy}
           loading={toggleWear.isPending}
           onPress={() => toggleWorn(item)}
         />
@@ -203,6 +219,7 @@ export default function ItemDetailScreen() {
         <Button
           variant="outline"
           label={disposed ? '다시 보유로' : '처분'}
+          disabled={busy}
           loading={setStatus.isPending}
           onPress={() => toggleDisposed(item)}
         />
@@ -226,12 +243,21 @@ export default function ItemDetailScreen() {
  *
  * 낙관적이라 누르는 즉시 별이 바뀐다. 쓰기가 거절되면 되돌아오고 알림창이 뜬다.
  */
-function FavoriteToggle({ on, onPress }: { on: boolean; onPress: () => void }) {
+function FavoriteToggle({
+  on,
+  disabled,
+  onPress,
+}: {
+  on: boolean
+  disabled: boolean
+  onPress: () => void
+}) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel="즐겨찾기"
-      accessibilityState={{ selected: on }}
+      accessibilityState={{ selected: on, disabled }}
+      disabled={disabled}
       onPress={onPress}
       hitSlop={8}
     >

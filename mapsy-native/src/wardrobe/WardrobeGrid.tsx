@@ -79,7 +79,7 @@ export function WardrobeGrid({
       // 셀이 읽는 것 중 `rows` 밖의 것. 빠지면 FlashList가 셀을 다시 그리지 않아 체크가 안 바뀐다.
       extraData={{ today, selectedIds }}
       ListHeaderComponent={header}
-      contentContainerStyle={[styles.content, { paddingBottom: bottomInset }]}
+      contentContainerStyle={[styles.content, bottomInset > 0 && { paddingBottom: bottomInset }]}
       contentInsetAdjustmentBehavior="automatic"
       refreshing={refreshing}
       onRefresh={onRefresh}
@@ -119,8 +119,10 @@ export function WardrobeGrid({
 const CELL_GUTTER = 6
 
 const styles = StyleSheet.create((theme) => ({
+  // 아래 여백은 떠 있는 줄이 없을 때의 것. 있으면 `bottomInset`이 대신한다.
   content: {
     paddingHorizontal: theme.space(5) - CELL_GUTTER,
+    paddingBottom: theme.space(8),
   },
   cell: {
     paddingHorizontal: CELL_GUTTER,
