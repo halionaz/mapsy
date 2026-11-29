@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { StyleSheet } from 'react-native-unistyles'
@@ -5,7 +6,11 @@ import { StyleSheet } from 'react-native-unistyles'
 import { formatMonthDay } from '@mapsy/core/lib'
 import { Button } from '@/ui/Button'
 
-interface WearDockProps {
+interface WardrobeDockProps {
+  /** 옷을 등록할 수 있는지 — 미리보기 모드에서는 못 한다. */
+  onRegister: (() => void) | null
+  /** 착용을 기록할 수 있는지(`useWearSelection`의 `canRecord`). 아니면 기록 버튼이 없다. */
+  canRecord: boolean
   /** 고르는 중인 날. null이면 고르는 중이 아니다. */
   wornOn: string | null
   selectedCount: number
@@ -23,17 +28,22 @@ interface WearDockProps {
 }
 
 /**
- * 옷장 아래에 떠 있는 착용 기록 줄 — 웹의 `WearFab`과 `WearSelectionBar`(PRD §6.5).
+ * 옷장 아래에 떠 있는 줄 — 웹의 옷 등록 버튼, `WearFab`, `WearSelectionBar`(PRD §6.1, §6.5).
  *
  * ```
- * 평상시                          [ ✓ 기록하기 ]  ← 기록이 있으면 `오늘 3벌`
+ * 평상시               [ ＋ 옷 등록 ]       [ ✓ 기록하기 ]  ← 기록이 있으면 `오늘 3벌`
  * 고르는 중   [ 8.15 (오늘) ] [  3벌 기록  ] [ ✕ ]
  * ```
  *
- * 위가 아니라 아래인 것은, 날짜와 취소 둘 다 스크롤하는 엄지가 찾는 것이기 때문이다. 웹의
- * 가운데 `옷 등록`은 등록이 이 앱에 들어올 때 함께 온다.
+ * 등록은 정중앙, 기록은 오른쪽 끝. 둘은 같은 높이고 서열은 채움이 준다 — 등록은 강조색, 기록은
+ * 떠 있는 면. 고르는 동안에는 등록이 빠진다. 이 모드의 목적이 아니고, 셋에 넷째까지는 폰 폭에
+ * 들어가지 않는다.
+ *
+ * 위가 아니라 아래인 것은, 날짜와 취소 둘 다 스크롤하는 엄지가 찾는 것이기 때문이다.
  */
-export function WearDock({
+export function WardrobeDock({
+  onRegister,
+  canRecord,
   wornOn,
   selectedCount,
   recordedCount,
@@ -42,8 +52,9 @@ export function WearDock({
   onSubmit,
   onCancel,
   onHeightChange,
-}: WearDockProps) {
+}: WardrobeDockProps) {
   const insets = useSafeAreaInsets()
+  const [recordWidth, setRecordWidth] = useState(0)
 
   return (
     <View
@@ -53,16 +64,30 @@ export function WearDock({
       style={[styles.dock, { paddingBottom: insets.bottom + 12 }]}
     >
       {wornOn === null ? (
-        <View style={styles.end}>
-          <Button
-            variant="surface"
-            glyph="✓"
-            label={recordedCount > 0 ? `오늘 ${recordedCount}벌` : '기록하기'}
-            accessibilityLabel={
-              recordedCount > 0 ? `오늘 ${recordedCount}벌 기록 고치기` : '오늘 입은 옷 기록하기'
-            }
-            onPress={onOpen}
-          />
+        <View style={styles.row} pointerEvents="box-none">
+          {/* 왼쪽에 기록 버튼과 같은 폭을 비운다 — 그래야 등록이 화면의 정말 가운데에 서고, 폭이 좁아도
+              둘이 겹치지 않는다. 기록 버튼의 폭은 라벨(`오늘 3벌`)과 글자 크기에 따라 달라 잰다. */}
+          <View style={{ width: canRecord ? recordWidth : 0 }} pointerEvents="none" />
+          <View style={styles.center} pointerEvents="box-none">
+            {onRegister != null && (
+              <Button variant="solid" glyph="＋" label="옷 등록" onPress={onRegister} />
+            )}
+          </View>
+          {canRecord && (
+            <View onLayout={(event) => setRecordWidth(event.nativeEvent.layout.width)}>
+              <Button
+                variant="surface"
+                glyph="✓"
+                label={recordedCount > 0 ? `오늘 ${recordedCount}벌` : '기록하기'}
+                accessibilityLabel={
+                  recordedCount > 0
+                    ? `오늘 ${recordedCount}벌 기록 고치기`
+                    : '오늘 입은 옷 기록하기'
+                }
+                onPress={onOpen}
+              />
+            </View>
+          )}
         </View>
       ) : (
         <SelectionBar
@@ -85,7 +110,9 @@ function SelectionBar({
   submitting,
   onSubmit,
   onCancel,
-}: Omit<WearDockProps, 'wornOn' | 'onOpen' | 'onHeightChange'> & { wornOn: string }) {
+}: Omit<WardrobeDockProps, 'wornOn' | 'onOpen' | 'onHeightChange' | 'onRegister' | 'canRecord'> & {
+  wornOn: string
+}) {
   /**
    * 아무것도 없이 제출하는 것은 두 가지 다른 일이고, 그중 하나만 실수다.
    *
@@ -145,8 +172,14 @@ const styles = StyleSheet.create((theme) => ({
     paddingTop: 12,
     paddingHorizontal: theme.space(5),
   },
-  end: {
-    alignItems: 'flex-end',
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.space(2),
+  },
+  center: {
+    flex: 1,
+    alignItems: 'center',
   },
   bar: {
     flexDirection: 'row',

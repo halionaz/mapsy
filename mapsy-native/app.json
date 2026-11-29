@@ -41,7 +41,15 @@
       "expo-image",
       "expo-web-browser",
       "expo-sqlite",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "옷 사진을 등록하려면 사진 보관함에 접근해야 해요.",
+          "cameraPermission": "옷 사진을 찍어 등록하려면 카메라를 써야 해요.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

@@ -10,13 +10,13 @@ import { ColorDot } from '@/ui/ColorDot'
 type DetailItem = Worn<WardrobeItem>
 
 /**
- * 옷의 정보 목록 — 입력된 필드만 그린다(PRD §6.3).
+ * 옷의 정보 목록 — 웹과 같이 빈 필드도 `—`로 모두 그린다(PRD §6.3).
  *
- * 웹은 빈 필드도 `—`로 모두 그린다. 그쪽에는 편집 버튼이 바로 옆에 있어 빈칸이 채우러 가는
- * 길이지만, 이 앱에는 아직 편집이 없어 빈칸은 갈 데 없는 줄이다.
+ * 채워진 것만 그리면 같은 앱이 짧은 토막과 꽉 찬 시트라는 두 화면이 되고, 필드가 비어 있는
+ * 것인지 이 앱이 기록하지 않는 것인지 말해주는 것이 없다. 빈칸은 바로 위 `편집`이 채우러 가는
+ * 길이다.
  *
- * `null`을 돌려주는 필드가 빠진다. `착용`만은 비는 일이 없다 — 기록이 없는 옷도 하나의
- * 답이다(PRD §6.5).
+ * `착용`만은 비는 일이 없다 — 기록이 없는 옷도 하나의 답이다(PRD §6.5).
  */
 const FIELDS: { label: string; value: (item: DetailItem, today: string) => React.ReactNode }[] = [
   { label: '카테고리', value: (item) => categoryLabel(item.categoryId) },
@@ -61,17 +61,24 @@ const FIELDS: { label: string; value: (item: DetailItem, today: string) => React
 ]
 
 export function ItemFields({ item, today }: { item: DetailItem; today: string }) {
-  const filled = FIELDS.map((field) => ({ label: field.label, value: field.value(item, today) }))
+  const rows = FIELDS.map((field) => {
+    const value = field.value(item, today)
     // 빈 문자열도 빈칸이다. DB는 `''`를 막지 않는다.
-    .filter((field) => field.value != null && field.value !== '')
+    return { label: field.label, value: value == null || value === '' ? null : value }
+  })
 
   return (
     <View style={styles.list}>
-      {filled.map((field) => (
+      {rows.map((field) => (
         <View key={field.label} style={styles.row}>
           <Text style={styles.label}>{field.label}</Text>
           <View style={styles.valueCell}>
-            {typeof field.value === 'string' ? (
+            {field.value === null ? (
+              // `—`는 "미입력"이다. 소리로는 그렇게 읽는다.
+              <Text style={styles.empty} accessibilityLabel="미입력">
+                —
+              </Text>
+            ) : typeof field.value === 'string' ? (
               <Text style={styles.value}>{field.value}</Text>
             ) : (
               field.value
@@ -102,6 +109,10 @@ const styles = StyleSheet.create((theme) => ({
   },
   valueCell: {
     flex: 1,
+  },
+  empty: {
+    ...theme.text.body,
+    color: theme.colors.fg.subtle,
   },
   value: {
     ...theme.text.body,

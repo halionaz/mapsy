@@ -25,8 +25,7 @@ import { Button } from '@/ui/Button'
 import { EmptyState } from '@/ui/EmptyState'
 
 /**
- * 옷 상세 (PRD §6.3) — 웹의 `pages/item-detail`에서 편집만 빼고 옮겼다. 편집은 등록과 함께
- * 다음 브랜치다.
+ * 옷 상세 (PRD §6.3) — 웹의 `pages/item-detail`.
  *
  * id로 가져오지 않고 옷장 캐시에서 읽는다. 컬렉션이 이미 통째로 있으므로 옷 하나를 위한
  * 요청은 스피너만 늘린다.
@@ -216,13 +215,23 @@ export default function ItemDetailScreen() {
           onPress={() => toggleWorn(item)}
         />
 
-        <Button
-          variant="outline"
-          label={disposed ? '다시 보유로' : '처분'}
-          disabled={busy}
-          loading={setStatus.isPending}
-          onPress={() => toggleDisposed(item)}
-        />
+        <View style={styles.actions}>
+          <Button
+            variant="outline"
+            label="편집"
+            full
+            disabled={busy}
+            onPress={() => router.push({ pathname: '/items/[id]/edit', params: { id: item.id } })}
+          />
+          <Button
+            variant="outline"
+            label={disposed ? '다시 보유로' : '처분'}
+            full
+            disabled={busy}
+            loading={setStatus.isPending}
+            onPress={() => toggleDisposed(item)}
+          />
+        </View>
 
         <ItemFields item={item} today={today} />
 
@@ -287,6 +296,10 @@ const styles = StyleSheet.create((theme) => ({
   loading: {
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  actions: {
+    flexDirection: 'row',
+    gap: theme.space(3),
   },
   body: {
     paddingHorizontal: theme.space(5),

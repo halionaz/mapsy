@@ -9,10 +9,16 @@ import {
   Text,
   View,
 } from 'react-native'
-import { Stack } from 'expo-router'
+import { router, Stack } from 'expo-router'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
-import { groupSections, useWardrobe } from '@mapsy/core/item'
+import {
+  groupSections,
+  useDiscardUpload,
+  usePendingUploads,
+  useRetryUpload,
+  useWardrobe,
+} from '@mapsy/core/item'
 import { errorMessage, useToday } from '@mapsy/core/lib'
 import { isSupabaseConfigured } from '@mapsy/core/supabase'
 import { applyFilters, EMPTY_FILTERS } from '@mapsy/core/wardrobe-filter'
@@ -24,21 +30,25 @@ import { Button } from '@/ui/Button'
 import { EmptyState } from '@/ui/EmptyState'
 import { PreviewNotice } from '@/ui/PreviewNotice'
 import { WardrobeGrid } from '@/wardrobe/WardrobeGrid'
-import { WearDock } from '@/wear-log/WearDock'
+import { WardrobeDock } from '@/wardrobe/WardrobeDock'
 
 /** 이 화면이 될 수 있는 넷. 검색·필터가 오면 웹처럼 `noMatches`가 붙는다. */
 type ScreenState = 'loading' | 'failed' | 'empty' | 'grid'
 
 /**
- * 내 옷장 — 홈 화면 (PRD §6.1). 웹의 `pages/wardrobe`에서 읽기와 착용 기록을 옮겼다.
+ * 내 옷장 — 홈 화면 (PRD §6.1). 웹의 `pages/wardrobe`에서 검색·필터만 빼고 옮겼다.
  *
- * 검색·칩·필터 시트·등록은 다음 브랜치다. 그래도 목록은 웹과 같은 길로 짓는다 —
+ * 검색·칩·필터 시트는 다음 브랜치다. 그래도 목록은 웹과 같은 길로 짓는다 —
  * 착용 이력을 붙이고(`attachWears`), 기본 필터로 거르고 정렬한 뒤(`applyFilters` —
  * 보유한 옷만, 최근 등록순), 카테고리 구획으로 나눈다(`groupSections`). 필터가 오면 이
  * 자리에 값 하나가 들어갈 뿐이다.
  */
 export default function WardrobeScreen() {
   const { data, isLoading, isFetching, error, refetch } = useWardrobe()
+  // 올라가는 중이거나 실패한 등록 — 쿼리 캐시 밖이라 갱신이 지우지 않는다(`pendingUploads.ts`).
+  const pending = usePendingUploads()
+  const retry = useRetryUpload()
+  const discard = useDiscardUpload()
   const { refetch: refetchWears } = useWears()
   // 이 기기가 아는 옷의 착용 기록 — 왜 거르는지는 `useKnownWears`.
   const { wears } = useKnownWears()
@@ -66,13 +76,16 @@ export default function WardrobeScreen() {
     ? 'loading'
     : error != null && !answered
       ? 'failed'
-      : visible.length === 0
+      : visible.length === 0 && pending.length === 0
         ? 'empty'
         : 'grid'
 
   // 무엇을 골랐고 낼 수 있는지는 웹과 같은 `useWearSelection`이 정한다. 이 화면이 답하는 것은
   // 고를 옷을 보여주고 있는지뿐이다.
   const wearLog = useWearSelection({ today, screenReady: view === 'grid' })
+  // 미리보기 모드에는 올릴 곳이 없다.
+  const register = isSupabaseConfigured() ? () => router.push('/items/new') : null
+  const showDock = view === 'grid' && (register != null || wearLog.canRecord)
   const { canRecord, selecting, recordedIds, selectedIds } = wearLog
   const [dockHeight, setDockHeight] = useState(0)
 
@@ -100,13 +113,16 @@ export default function WardrobeScreen() {
       {view === 'grid' ? (
         <WardrobeGrid
           sections={sections}
+          pending={pending}
+          onRetry={retry}
+          onDiscard={discard}
           sectioned={sectioned}
           today={today}
           refreshing={pulling}
           onRefresh={refresh}
           selectedIds={selectedIds}
           onToggleItem={wearLog.toggle}
-          bottomInset={canRecord ? dockHeight : 0}
+          bottomInset={showDock ? dockHeight : 0}
           // 옷장 대신이 아니라 옷장 위에. 화면의 행은 진짜이고 몇 분 지났을 뿐이다.
           // 미리보기 안내는 여기 없다 — 미리보기 모드에는 그릴 행이 없어 격자에 닿지 않는다.
           header={
@@ -130,7 +146,7 @@ export default function WardrobeScreen() {
               }
             />
           ) : (
-            // 당겨서 새로고침이 되는 빈 화면 — 안내대로 웹에서 등록하고 돌아온 사람이 옷장의
+            // 당겨서 새로고침이 되는 빈 화면 — 웹에서 등록하고 돌아온 사람이 옷장의
             // `staleTime`(30분)을 기다리지 않게.
             // 미리보기 모드에는 당길 것이 없다 — `refetch()`는 꺼진 쿼리도 돌려서, 백엔드 없이
             // 당기면 "클라이언트가 등록되지 않음"이 화면에 뜬다.
@@ -147,15 +163,22 @@ export default function WardrobeScreen() {
               {error != null && <Text style={styles.stale}>최신 목록을 불러오지 못했어요</Text>}
               <EmptyState
                 title="아직 등록한 옷이 없어요"
-                description="옷 등록은 아직 웹에서만 할 수 있어요. 등록하고 아래로 당기면 보여요."
+                description="사진 찍고 이름만 붙이면 등록 끝. 나머지는 나중에 채워도 괜찮아요."
+                action={
+                  register ? (
+                    <Button variant="solid" glyph="＋" label="첫 옷 등록하기" onPress={register} />
+                  ) : undefined
+                }
               />
             </ScrollView>
           )}
         </View>
       )}
 
-      {canRecord && (
-        <WearDock
+      {showDock && (
+        <WardrobeDock
+          onRegister={register}
+          canRecord={canRecord}
           wornOn={selecting?.wornOn ?? null}
           selectedCount={selectedIds?.size ?? 0}
           recordedCount={recordedIds.size}
