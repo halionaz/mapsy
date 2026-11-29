@@ -166,10 +166,15 @@ export function ItemForm({
               ? (['optional', hiddenProblems[0]] as const)
               : null
       if (first) {
-        scroll.current?.scrollTo({
-          y: Math.max(0, sectionY.current[first[0]] - 16),
-          animated: true,
-        })
+        const target = first[0]
+        const go = () =>
+          scroll.current?.scrollTo({
+            y: Math.max(0, sectionY.current[target] - 16),
+            animated: true,
+          })
+        // 방금 펼친 섹션은 다음 레이아웃이 지나야 위치가 잡힌다.
+        if (target === 'optional' && !showOptional) setTimeout(go, 50)
+        else go()
         // iOS에는 라이브 리전이 없다 — 막힌 이유를 읽어 준다.
         AccessibilityInfo.announceForAccessibility(first[1])
       }
