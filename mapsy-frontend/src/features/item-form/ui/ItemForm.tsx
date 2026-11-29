@@ -18,7 +18,11 @@ import {
 import {
   LIMITS,
   MAX_PHOTOS,
+  parsePrice,
+  parseTags,
+  priceProblem as findPriceProblem,
   samePhotoList,
+  tagProblem as findTagProblem,
   type ItemDraft,
   type PhotoEntry,
 } from '@mapsy/core/item'
@@ -128,28 +132,11 @@ export function ItemForm({
   const missingCategory = categoryId === null
   // "abc"는 ""로 벗겨지고 Number("")는 0이라, 오타가 공짜 옷으로 저장된다.
   // mapRow는 0을 null로 만들지 않고 그대로 둔다.
-  const parsedPrice = useMemo(() => {
-    const digits = price.replace(/[^\d]/g, '')
-    return digits === '' ? null : Number(digits)
-  }, [price])
-
-  const parsedTags = useMemo(
-    () =>
-      tagText
-        .split(',')
-        .map((t) => t.trim().replace(/^#/, ''))
-        .filter(Boolean),
-    [tagText],
-  )
-  const tagProblem =
-    parsedTags.length > LIMITS.tagCount
-      ? `태그는 최대 ${LIMITS.tagCount}개까지예요.`
-      : parsedTags.some((t) => t.length > LIMITS.tagLength)
-        ? `태그 하나는 ${LIMITS.tagLength}자를 넘을 수 없어요.`
-        : null
-
-  const priceProblem =
-    parsedPrice != null && parsedPrice > LIMITS.price ? '가격이 너무 커요.' : null
+  // 읽는 법과 막는 기준은 네이티브 폼과 같은 core의 것이다.
+  const parsedPrice = useMemo(() => parsePrice(price), [price])
+  const parsedTags = useMemo(() => parseTags(tagText), [tagText])
+  const tagProblem = findTagProblem(parsedTags)
+  const priceProblem = findPriceProblem(parsedPrice)
 
   /**
    * 제출을 막는 것 전부를, 사용자가 볼 수 있는지로 나눠 담는다.

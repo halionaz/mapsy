@@ -9,6 +9,7 @@
 export type { Item, ItemDraft, ItemImage, ItemStatus, ItemWithImages, WardrobeItem } from './types'
 
 export { coverOf } from './cover'
+export { parsePrice, parseTags, priceProblem, tagProblem } from './formRules'
 export { LIMITS, MAX_PHOTOS } from './limits'
 export {
   useCreateItem,
