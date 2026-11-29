@@ -15,6 +15,11 @@ import { useDeleteItemRow, wardrobeKeys, type WardrobeItem } from '@mapsy/core/i
  * 부를 수 없고, 이쪽은 삭제가 "지운 행이 없음"을 실패로 보는 것까지 함께 돈다.
  */
 
+/** 삭제가 지운 행 — 기본은 요청한 그 하나. 비우면 "아무것도 안 맞음"이다. */
+const { deletedRows } = vi.hoisted(() => ({
+  deletedRows: { value: null as null | { id: string }[] },
+}))
+
 vi.mock('@mapsy/core/supabase', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@mapsy/core/supabase')>()),
   getSupabase: () => ({
@@ -24,7 +29,9 @@ vi.mock('@mapsy/core/supabase', async (importOriginal) => ({
         : {
             delete: () => ({
               eq: (_column: string, id: string) => ({
-                eq: () => ({ select: async () => ({ data: [{ id }], error: null }) }),
+                eq: () => ({
+                  select: async () => ({ data: deletedRows.value ?? [{ id }], error: null }),
+                }),
               }),
             }),
           },
@@ -79,5 +86,30 @@ describe('useDeleteItemRow', () => {
     expect(client.getQueryData<WardrobeItem[]>(wardrobeKeys.list())?.map((i) => i.id)).toEqual([
       'b',
     ])
+  })
+})
+
+describe('useDeleteItemRow — 아무것도 지우지 못했을 때', () => {
+  it('성공으로 보고하지 않고 캐시에도 옷을 남긴다', async () => {
+    // PostgREST는 "아무것도 안 맞음"을 에러로 부르지 않는다. 성공으로 보면 카드가 빠지고
+    // 화면이 떠나고, 다음 갱신에 옷이 설명 없이 되살아난다.
+    deletedRows.value = []
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+    })
+    client.setQueryData(wardrobeKeys.list(), [garment('a'), garment('b')])
+
+    const { result } = renderHook(() => useDeleteItemRow(), {
+      wrapper: ({ children }) => (
+        <QueryClientProvider client={client}>{children}</QueryClientProvider>
+      ),
+    })
+
+    await expect(result.current.mutateAsync({ id: 'a', userId: 'u1' })).rejects.toThrow()
+    expect(client.getQueryData<WardrobeItem[]>(wardrobeKeys.list())?.map((i) => i.id)).toEqual([
+      'a',
+      'b',
+    ])
+    deletedRows.value = null
   })
 })

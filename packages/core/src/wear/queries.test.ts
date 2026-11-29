@@ -6,7 +6,7 @@ import { wearKeys } from './queryKeys'
 import type { WearEntry } from './types'
 
 /**
- * 웹 `features/item-delete`의 `useDeleteItem`이 집는 것, 그리고 그것이 있어야 하는 이유.
+ * `@mapsy/core/item-delete`의 `useDeleteItem`이 집는 것, 그리고 그것이 있어야 하는 이유.
  *
  * DB가 `item_wears`를 옷과 함께 캐스케이드로 지우므로, 그 행을 붙들고 있는 착용 캐시는
  * 스키마와 어긋난다 — 그리고 `staleTime`이 30분이고 포커스 갱신이 그것을 존중하므로
@@ -30,7 +30,7 @@ describe('dropItemWears', () => {
   })
 
   it('없는 캐시는 지어내지 않고 없는 채로 둔다', async () => {
-    // 옷장의 `patchCache`가 따르는 것과 같은 규칙 — react-query는 undefined를 반환하는
+    // 옷장의 `patchWardrobe`가 따르는 것과 같은 규칙 — react-query는 undefined를 반환하는
     // updater를 버리고, 여기서 배열을 쓰면 이 뮤테이션이 우연히 아는 것만 담은
     // "착용 기록"을 발행하게 된다.
     const client = new QueryClient()

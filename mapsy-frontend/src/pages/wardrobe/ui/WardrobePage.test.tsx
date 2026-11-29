@@ -529,6 +529,39 @@ describe('WardrobePage — 착용 기록', () => {
     expect(screen.getByRole('button', { name: '고르기 취소' })).toBeDefined()
   })
 
+  /**
+   * 모드가 닫히는 것은 성공했을 때뿐이다. 실패에서 닫히면 사용자는 고른 것을 잃는다 — 그것은
+   * 다른 어디에도 없고, 격자를 다시 걸으라는 것은 놓친 요청에 대한 최악의 답이다.
+   */
+  it('성공하면 고르는 모드가 닫힌다', async () => {
+    submitWearsMock.mockImplementation((_vars, options) => options?.onSuccess?.())
+    useWardrobeMock.mockReturnValue(query({ data: [item()] }))
+    renderWardrobe()
+
+    fireEvent.click(wearButton()!)
+    fireEvent.click(screen.getByRole('button', { name: /마산 플리스/ }))
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: '1벌 기록' }))
+    })
+
+    expect(dateLabel()).toBeNull()
+  })
+
+  it('실패하면 고른 것을 든 채 모드에 남는다', async () => {
+    submitWearsMock.mockImplementation((_vars, options) => options?.onError?.(new Error('offline')))
+    useWardrobeMock.mockReturnValue(query({ data: [item()] }))
+    renderWardrobe()
+
+    fireEvent.click(wearButton()!)
+    fireEvent.click(screen.getByRole('button', { name: /마산 플리스/ }))
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: '1벌 기록' }))
+    })
+
+    expect(dateLabel()).not.toBeNull()
+    expect(screen.getByRole('button', { name: '1벌 기록' })).toBeDefined()
+  })
+
   it('고른 옷을 오늘에 대해 제출한다', () => {
     useWardrobeMock.mockReturnValue(query({ data: [item(), item({ id: 'i2', title: '흰 티' })] }))
     renderWardrobe()
