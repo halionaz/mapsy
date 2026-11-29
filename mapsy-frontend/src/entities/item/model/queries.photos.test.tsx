@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderHook } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import {
   storedPhotoEntries,
@@ -98,6 +98,9 @@ function cached(client: QueryClient): WardrobeItem {
 }
 
 describe('useUpdateItem', () => {
+  // 호출 기록이 테스트 사이에 쌓이면 "부르지 않았다"가 앞 테스트의 호출로 실패한다.
+  afterEach(() => vi.clearAllMocks())
+
   it('폼이 건드리지 않았다고 하면 사진을 그대로 둔다', async () => {
     updateItemMock.mockResolvedValue({ ...item, title: draft.title } satisfies Item)
     const { client, result } = renderUpdate()
@@ -138,5 +141,42 @@ describe('useUpdateItem', () => {
     // 두고 오면 더는 커버가 아닌 사진을 보여주는 카드가 된다.
     expect(cached(client).images.map((i) => i.id)).toEqual(['b', 'a'])
     expect(cached(client).coverUrl).toBe('signed://b_thumb')
+  })
+
+  it('필드가 커밋되고 사진에서 실패하면 옷장을 다시 부른다', async () => {
+    // 서버는 새 제목인데 캐시는 옛 제목 — 다시 부르지 않으면 30분 동안 옛 값이 보인다.
+    updateItemMock.mockResolvedValue({ ...item, title: draft.title } satisfies Item)
+    setItemPhotosMock.mockRejectedValue(new Error('offline'))
+    const { client, result } = renderUpdate()
+
+    const entries = storedPhotoEntries(item.images)
+    await expect(
+      result.current.mutateAsync({
+        item,
+        draft,
+        photos: [entries[1], entries[0]],
+        photosChanged: true,
+      }),
+    ).rejects.toThrow('offline')
+
+    expect(client.getQueryState(wardrobeKeys.list())?.isInvalidated).toBe(true)
+  })
+
+  it('필드에서 거절되면 다시 부르지 않는다', async () => {
+    // 아무것도 커밋되지 않았다. 다시 부르면 모든 커버 URL을 재서명할 뿐이다.
+    updateItemMock.mockRejectedValue(new Error('items_memo_length'))
+    const { client, result } = renderUpdate()
+
+    await expect(
+      result.current.mutateAsync({
+        item,
+        draft,
+        photos: storedPhotoEntries(item.images),
+        photosChanged: true,
+      }),
+    ).rejects.toThrow('items_memo_length')
+
+    expect(client.getQueryState(wardrobeKeys.list())?.isInvalidated).toBe(false)
+    expect(setItemPhotosMock).not.toHaveBeenCalled()
   })
 })

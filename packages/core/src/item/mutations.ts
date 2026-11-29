@@ -212,16 +212,21 @@ export function useUpdateItem() {
       photosChanged: boolean
     }) => {
       const updated = await api.updateItem(vars.item.id, vars.draft)
-      const photos = vars.photosChanged ? await api.setItemPhotos(vars.item, vars.photos) : null
-      return { updated, photos }
-    },
-    /**
-     * 필드는 커밋됐는데 사진에서 실패하면(오프라인 업로드, 커밋 뒤의 서명 실패) 서버는 새 값인데
-     * 캐시는 옛 값이다 — `staleTime` 동안 상세와 격자가 옛 제목을 그린다. 어디까지 들어갔는지
-     * 여기서는 모르므로 다시 부른다.
-     */
-    onError: () => {
-      void queryClient.invalidateQueries({ queryKey: wardrobeKeys.all })
+      if (!vars.photosChanged) return { updated, photos: null }
+      try {
+        return { updated, photos: await api.setItemPhotos(vars.item, vars.photos) }
+      } catch (error) {
+        /**
+         * 필드는 커밋됐는데 사진에서 실패했다(오프라인 업로드, 커밋 뒤의 서명 실패). 서버는 새
+         * 값인데 캐시는 옛 값이라 `staleTime` 동안 상세와 격자가 옛 제목을 그린다. 사진이
+         * 어디까지 들어갔는지는 여기서 모르므로 다시 부른다.
+         *
+         * 필드에서 거절된 것(제약 위반)은 여기 오지 않는다 — 아무것도 커밋되지 않았으니 다시 부를
+         * 이유가 없고, 다시 부르면 모든 커버 URL을 재서명한다.
+         */
+        void queryClient.invalidateQueries({ queryKey: wardrobeKeys.all })
+        throw error
+      }
     },
     onSuccess: async ({ updated, photos }) => {
       await before()

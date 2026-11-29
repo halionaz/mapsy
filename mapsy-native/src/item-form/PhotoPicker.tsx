@@ -61,13 +61,15 @@ export function PhotoPicker({ photos, onChange, onBusyChange, storedPhotos }: Ph
   photosRef.current = photos
   // 고른 사진을 만드는 동안 폼을 떠날 수 있다. 그 뒤에 끝난 사진은 받을 폼이 없으니 바로 놓는다 —
   // 폼의 정리는 떠날 때의 목록만 돈다.
+  // setup에서 다시 세운다 — 개발 중 Fast Refresh는 ref를 둔 채 이펙트를 다시 돌린다. cleanup만
+  // 있으면 한 번 정리된 뒤로 고른 사진이 전부 버려진다.
   const mounted = useRef(true)
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    mounted.current = true
+    return () => {
       mounted.current = false
-    },
-    [],
-  )
+    }
+  }, [])
   useEffect(() => onBusyChange(processing > 0), [processing, onBusyChange])
 
   // 추가 타일은 만드는 동안에도 남아 스피너를 든다 — 다섯 장째를 고르면 자리가 꽉 차도 처리 중이라는
