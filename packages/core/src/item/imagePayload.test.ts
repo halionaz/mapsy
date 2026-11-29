@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import type { ItemImage } from '@mapsy/core/item'
-import type { ProcessedPhoto } from '@/shared/lib/image'
-import type { PhotoEntry } from '../model/photoEntries'
+import type { ItemImage } from './types'
+import type { UploadablePhoto } from './photo'
+import type { PhotoEntry } from './photoEntries'
 import { toImagePayload } from './imagePayload'
 
 describe('toImagePayload', () => {
@@ -15,7 +15,7 @@ describe('toImagePayload', () => {
   }
 
   function picked(previewUrl: string): PhotoEntry {
-    return { kind: 'picked', photo: { previewUrl } as ProcessedPhoto }
+    return { kind: 'picked', photo: { previewUrl } as UploadablePhoto }
   }
 
   it('폼 순서를 지키고 고른 항목마다 자기 업로드를 건넨다', () => {

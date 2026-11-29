@@ -15,16 +15,20 @@ import {
   type SeasonId,
   type SubcategoryId,
 } from '@mapsy/core/config'
-import type { ItemDraft } from '@mapsy/core/item'
+import {
+  LIMITS,
+  MAX_PHOTOS,
+  samePhotoList,
+  type ItemDraft,
+  type PhotoEntry,
+} from '@mapsy/core/item'
 import { releasePreview } from '@/shared/lib/image'
 import { Button } from '@/shared/ui/Button'
 import { ChipGroup } from '@/shared/ui/ChipGroup'
 import { ChipSelect } from '@/shared/ui/ChipSelect'
 import { Field, FieldError } from '@/shared/ui/Field'
 import { inputStyle, textareaStyle } from '@/shared/ui/Field.css'
-import { samePhotoList, type PhotoEntry } from '@/entities/item'
 import * as styles from './ItemForm.css'
-import { LIMITS, MAX_PHOTOS } from '../model/limits'
 import { PhotoPicker } from './PhotoPicker'
 
 /**

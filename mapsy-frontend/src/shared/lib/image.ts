@@ -1,3 +1,4 @@
+import type { UploadablePhoto } from '@mapsy/core/item'
 import { encodePhoto, type EncodedPhoto } from './photoEncoder'
 import type { EncodeRequest, EncodeResponse } from './photoEncoder.worker'
 
@@ -11,9 +12,13 @@ import type { EncodeRequest, EncodeResponse } from './photoEncoder.worker'
 
 export type { EncodedPhoto }
 
-export interface ProcessedPhoto extends EncodedPhoto {
-  /** 즉시 미리보기용 object URL. `releasePreview`로 반납한다. */
-  previewUrl: string
+/**
+ * core가 올리는 사진(`UploadablePhoto`)의 웹 판 — 본문은 `Blob`, 미리보기는 object URL이고
+ * `release`가 그것을 반납한다.
+ */
+export interface ProcessedPhoto extends EncodedPhoto, UploadablePhoto {
+  full: Blob
+  thumb: Blob
 }
 
 /**
@@ -94,9 +99,10 @@ function encodeInWorker(file: File): Promise<EncodedPhoto | null> {
  */
 export async function processPhoto(file: File): Promise<ProcessedPhoto> {
   const encoded = (await encodeInWorker(file)) ?? (await encodePhoto(file))
-  return { ...encoded, previewUrl: URL.createObjectURL(encoded.thumb) }
+  const previewUrl = URL.createObjectURL(encoded.thumb)
+  return { ...encoded, previewUrl, release: () => URL.revokeObjectURL(previewUrl) }
 }
 
-export function releasePreview(photo: ProcessedPhoto): void {
-  URL.revokeObjectURL(photo.previewUrl)
+export function releasePreview(photo: UploadablePhoto): void {
+  photo.release()
 }

@@ -8,7 +8,7 @@ import {
   MAX_COLORS_PER_ITEM,
   MAX_SEASONS_PER_ITEM,
   SEASON_IDS,
-} from '@mapsy/core/config'
+} from '../config'
 import { LIMITS, MAX_PHOTOS } from './limits'
 
 /**

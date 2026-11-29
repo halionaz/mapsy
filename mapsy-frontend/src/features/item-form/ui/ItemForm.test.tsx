@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import type { PhotoEntry } from '@/entities/item'
+import type { PhotoEntry } from '@mapsy/core/item'
 import type { ProcessedPhoto } from '@/shared/lib/image'
 import { ItemForm } from './ItemForm'
 
@@ -52,6 +52,7 @@ function picked(previewUrl: string): PhotoEntry {
     height: 1,
     ext: 'webp',
     previewUrl,
+    release: () => {},
   }
   return { kind: 'picked', photo }
 }

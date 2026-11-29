@@ -1,24 +1,28 @@
 /**
- * 옷 엔티티 중 플랫폼과 무관한 쪽 — 도메인 타입, 옷장 읽기, 행 ↔ 도메인 변환, 사진 없는 쓰기
- * (즐겨찾기·처분·삭제).
+ * 옷 엔티티 — 도메인 타입, 옷장 읽기, 그리고 쓰기 전부(등록·편집·즐겨찾기·처분·삭제).
  *
- * 등록·편집은 사진 업로드와 함께 아직 웹에 있다. 변환 함수와 `coverOf`, 캐시 도우미
- * (`patchWardrobe`·`useWardrobeCachePatch`)가 공개인 것은 그 쓰기 경로가 쓰기 때문이고,
- * 쓰기가 이리 오면 다시 안으로 들인다. `fetchWardrobe`는 `useWardrobe`를 거쳐서만 닿는다.
+ * 앱에 남은 것은 사진을 *만드는* 일뿐이다(웹은 캔버스, 네이티브는 expo-image-manipulator).
+ * 만든 사진은 `UploadablePhoto`로 넘어오고, 올리고 행을 쓰는 것은 여기 하나다.
+ * `fetchWardrobe`와 행 ↔ 도메인 변환은 안에서만 쓴다.
  */
 
 export type { Item, ItemDraft, ItemImage, ItemStatus, ItemWithImages, WardrobeItem } from './types'
 
 export { coverOf } from './cover'
-export { toItem, toItemImage, toItemInsert, toItemUpdate } from './mapRow'
+export { LIMITS, MAX_PHOTOS } from './limits'
 export {
-  patchWardrobe,
+  useCreateItem,
   // 화면이 아니라 `@mapsy/core/item-delete`가 쓴다 — 이것만으로는 착용 기록 캐시가 남는다.
   useDeleteItemRow,
+  useDiscardUpload,
+  useRetryUpload,
   useSetFavorite,
   useSetStatus,
-  useWardrobeCachePatch,
+  useUpdateItem,
 } from './mutations'
+export { usePendingUploads, type PendingUpload } from './pendingUploads'
+export { contentTypeOf, type PhotoBody, type UploadablePhoto } from './photo'
+export { photoEntryKey, samePhotoList, storedPhotoEntries, type PhotoEntry } from './photoEntries'
 export { wardrobeKeys } from './queryKeys'
 export { groupSections, type WardrobeSection } from './sections'
 export { useWardrobe } from './useWardrobe'

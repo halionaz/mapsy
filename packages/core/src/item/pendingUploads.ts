@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
-import type { ItemDraft } from '@mapsy/core/item'
-import { releasePreview, type ProcessedPhoto } from '@/shared/lib/image'
+import type { UploadablePhoto } from './photo'
+import type { ItemDraft } from './types'
 
 /**
  * 아직 서버에 닿지 않은 등록.
@@ -13,14 +13,14 @@ import { releasePreview, type ProcessedPhoto } from '@/shared/lib/image'
  *
  * 여기 두면 갱신이 아예 무관해진다.
  *
- * 수명은 탭까지다. 완전한 오프라인 큐잉은 범위 밖이고(PRD §8.5), Blob을 IndexedDB에
- * 남기는 것이 그 기능이다.
+ * 수명은 실행 하나까지다(웹은 탭, 네이티브는 앱이 떠 있는 동안). 완전한 오프라인 큐잉은 범위
+ * 밖이고(PRD §8.5), 사진을 디스크에 남기는 것이 그 기능이다.
  */
 
 export interface PendingUpload {
   tempId: string
   draft: ItemDraft
-  photos: ProcessedPhoto[]
+  photos: UploadablePhoto[]
   userId: string
   state: 'uploading' | 'failed'
   /** 왜 실패했는지. 카드가 "실패" 이상을 말할 수 있도록. */
@@ -66,13 +66,13 @@ export function markPendingState(
 }
 
 /**
- * 항목을 지우고 미리보기 object URL을 반납한다.
+ * 항목을 지우고 사진의 미리보기를 놓는다(`UploadablePhoto.release`).
  *
- * 배열을 직접 거르지 않고 늘 여기를 거친다 — 반납 없이 blob이 버려질 수 없도록.
+ * 배열을 직접 거르지 않고 늘 여기를 거친다 — 놓지 않고 버려지는 사진이 없도록.
  */
 export function removePending(tempId: string): void {
   const entry = getPending(tempId)
   if (!entry) return
-  entry.photos.forEach(releasePreview)
+  for (const photo of entry.photos) photo.release()
   commit(snapshot.filter((e) => e.tempId !== tempId))
 }

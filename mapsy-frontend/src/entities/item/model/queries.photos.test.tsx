@@ -3,9 +3,14 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderHook } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
-import { wardrobeKeys, type Item, type ItemImage, type WardrobeItem } from '@mapsy/core/item'
-import { storedPhotoEntries } from './photoEntries'
-import { useUpdateItem } from './queries'
+import {
+  storedPhotoEntries,
+  useUpdateItem,
+  wardrobeKeys,
+  type Item,
+  type ItemImage,
+  type WardrobeItem,
+} from '@mapsy/core/item'
 
 /**
  * 저장이 언제 사진을 건드려도 되는가.
@@ -16,6 +21,10 @@ import { useUpdateItem } from './queries'
  *
  * 그 플래그는 여기의 비교가 아니라 폼에서 오고, 이 테스트는 그것을 주어진 것으로 받는다 —
  * 비교 자체는 `photoEntries.test.ts`가, 폼이 정직하게 알리는지는 `ItemForm.test.tsx`가 붙든다.
+ *
+ * 훅은 core의 것이고 jsdom이 필요해 웹에서 돈다(루트 README의 core 절). 목은 core 안의
+ * `writeApi`를 파일 경로로 부른다 — 이 테스트가 묻는 것은 "어느 쓰기를 부르는가"라서 그 경계가
+ * 맞는 자리이고, 공개 API에는 그 이름이 없다.
  */
 
 const { setItemPhotosMock, updateItemMock } = vi.hoisted(() => ({
@@ -23,7 +32,7 @@ const { setItemPhotosMock, updateItemMock } = vi.hoisted(() => ({
   updateItemMock: vi.fn(),
 }))
 
-vi.mock('../api/itemApi', () => ({
+vi.mock('../../../../../packages/core/src/item/writeApi', () => ({
   createItem: vi.fn(),
   updateItem: updateItemMock,
   setItemPhotos: setItemPhotosMock,

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import type { ItemImage } from '@mapsy/core/item'
-import type { ProcessedPhoto } from '@/shared/lib/image'
+import type { ItemImage } from './types'
+import type { UploadablePhoto } from './photo'
 import { samePhotoList, storedPhotoEntries, type PhotoEntry } from './photoEntries'
 
 /**
@@ -28,11 +28,19 @@ function image(id: string, sortOrder: number): ItemImage {
 }
 
 function picked(previewUrl: string): PhotoEntry {
-  const blob = new Blob()
+  const body = new ArrayBuffer(0)
   return {
     kind: 'picked',
-    photo: { full: blob, thumb: blob, width: 1, height: 1, ext: 'webp', previewUrl },
-  } satisfies { kind: 'picked'; photo: ProcessedPhoto }
+    photo: {
+      full: body,
+      thumb: body,
+      width: 1,
+      height: 1,
+      ext: 'webp',
+      previewUrl,
+      release: () => {},
+    },
+  } satisfies { kind: 'picked'; photo: UploadablePhoto }
 }
 
 const images = [image('a', 0), image('b', 1), image('c', 2)]

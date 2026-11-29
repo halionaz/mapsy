@@ -52,10 +52,9 @@ src/
 │   └── layouts/      AppLayout
 ├── pages/          라우트 하나 = 슬라이스 하나
 │   ├── wardrobe/ item-detail/ item-new/ item-edit/ login/ settings/
-├── entities/       도메인 객체 — 그 객체를 읽고 쓰는 일 중 웹에 남은 것
+├── entities/       도메인 객체 — 그 객체를 그리는 일 중 웹에 남은 것
 │   └── item/
-│       ├── api/      쓰기의 Supabase 호출 · 사진 업로드 · RPC 인자(imagePayload)
-│       ├── model/    등록·편집 뮤테이션 훅 · 업로드 대기열 · 폼의 사진 항목
+│       ├── model/    core 옷 뮤테이션을 jsdom으로 도는 테스트뿐 (훅은 `@mapsy/core/item`)
 │       └── ui/       ItemCard
 ├── features/       엔티티 하나로 안 떨어지는 사용자 동작
 │   ├── auth/           구글 로그인 · 로그아웃
@@ -71,7 +70,8 @@ src/
 ```
 
 플랫폼과 무관한 것은 [`@mapsy/core`](../packages/core)에 있다 — 프리셋, DB 타입, 옷장·착용
-기록 읽기, 착용 뮤테이션과 고르기(`wear-log`), 즐겨찾기·처분·삭제, 세션, 필터·정렬, 사진 서명(`useItemPhotos`), 날짜·포맷과
+기록 읽기, 착용 뮤테이션과 고르기(`wear-log`), 옷 쓰기 전부(등록·편집의 업로드와 대기열,
+즐겨찾기·처분·삭제, 폼의 사진 목록·상한), 세션, 필터·정렬, 사진 서명(`useItemPhotos`), 날짜·포맷과
 `useToday`, 디자인 토큰. `panda.config.ts`의 색·모서리·타입 스케일은 `@mapsy/core/tokens`에서
 지어진다 — Panda의 설정 로더가 esbuild로 설정 파일을 번들하므로 워크스페이스의 TS 패키지를
 그대로 import할 수 있다. 그 파일은 아무것도 import하지 않는다(`tsconfig.node.json`의 nodenext
@@ -80,8 +80,8 @@ src/
 [`../README.md`](../README.md)의 `packages/core` 절.
 
 **core는 `shared` 아래 층으로 본다.** 어느 층이든 `@mapsy/core/<영역>`을 직접 import하고, 웹
-슬라이스는 core를 다시 내보내지 않는다. `useWardrobe`는 `@mapsy/core/item`에서,
-`useCreateItem`은 `@/entities/item`에서 온다. 같은 것이 두 이름으로 보이면 테스트의 `vi.mock`이
+슬라이스는 core를 다시 내보내지 않는다. `useWardrobe`도 `useCreateItem`도 `@mapsy/core/item`에서
+온다. 같은 것이 두 이름으로 보이면 테스트의 `vi.mock`이
 한쪽만 바꾸고, 다른 쪽으로 import한 화면은 진짜를 그대로 부른다. 대가는 슬라이스 규칙이 core에는
 닿지 않는다는 것이다 — features가 `@mapsy/core/auth`를 부르는 것을 동일 층 규칙이 막지 않는다.
 core 안에서 lint가 보는 것은 영역끼리 `index.ts`로만 닿는다는 것까지고, 방향은 보지 않는다.
@@ -91,9 +91,9 @@ core 안에서 lint가 보는 것은 영역끼리 `index.ts`로만 닿는다는 
 core에 등록하고, 없으면 아무것도 등록하지 않아 미리보기 모드가 된다. 그래서 `App`만 마운트하는
 테스트는 목 없이도 백엔드를 부르지 않는다.
 
-**엔티티가 자기 CRUD를 갖는다.** `useSetFavorite`도 `useDeleteItem`도
-`entities/item`에 있다 — 사용자 동작이지만 옷 하나를 읽고 쓰는 것 이상이 아니고,
-훅 하나짜리 슬라이스를 네 개 만드는 편이 더 나쁘다. `features/`로 올라가는 건
+**엔티티가 자기 CRUD를 갖는다.** 옷의 쓰기는 지금 전부 core(`@mapsy/core/item`)에 있다 —
+사용자 동작이지만 옷 하나를 읽고 쓰는 것 이상이 아니고, 훅 하나짜리 슬라이스를 네 개 만드는
+편이 더 나쁘다. `features/`로 올라가는 건
 **여러 엔티티를 엮거나 엔티티에 속하지 않는** 동작이다: 로그인, 폼, 필터, 사진 뷰어.
 
 **세그먼트가 곧 관심사다.** 슬라이스 안에서 `api/`는 바깥과 말하는 코드, `model/`은 상태와
@@ -101,9 +101,9 @@ core에 등록하고, 없으면 아무것도 등록하지 않아 미리보기 �
 무엇이 안 되나"로 정한다.
 
 **슬라이스 밖에서는 `index.ts`만 본다.** `@/entities/item`은 되고
-`@/entities/item/model/queries`는 안 된다 — 그래야 내부 배치를 호출부를 건드리지 않고 바꿀 수
-있고, 공개할 생각이 없던 것(`setItemPhotos`, `toImagePayload`)이 새어나가지 않는다. core도
-같다 — `exports`에 적힌 영역의 `index.ts`만 해석된다. `shared/`는
+`@/entities/item/ui/ItemCard`는 안 된다 — 그래야 내부 배치를 호출부를 건드리지 않고 바꿀 수
+있다. core도 같다 — 공개할 생각이 없던 것(`setItemPhotos`, `toImagePayload`)은 영역의
+`index.ts`에 없어 새어나가지 않는다. 그 규칙은 — `exports`에 적힌 영역의 `index.ts`만 해석된다. `shared/`는
 슬라이스가 없으므로 파일을 직접 가리킨다 (`@/shared/lib/clamp`).
 
 **슬라이스는 `슬라이스/세그먼트/파일` 3단계로 평평하게 유지한다.** 파일이 커지면 폴더를 하나 더
@@ -179,7 +179,7 @@ lint는 통과한다.
 
 **생성물이 두 개 있고 둘 다 스키마에서 나온다.** `dbConstraints.generated.ts`는 제약의 이름과
 정의를 함께 담는다 — 이름은 `errorMessage`가 전부 한국어 문구로 매핑하는지를, 정의는
-`features/item-form/model/limits.test.ts`가 폼의 미러 값과 맞는지를 지킨다. 이름만으로는
+core의 `item/limits.test.ts`가 폼의 미러 값과 맞는지를 지킨다. 이름만으로는
 부족했다: `items_price_max`는 이름을 그대로 둔 채 숫자만 열 배 틀렸고, 찾아낸 건 사진 다섯
 장을 이미 올린 사용자였다. 마이그레이션에 새 상한이 생기면 그 테스트가 **미러를 만들든지
 이유를 적든지** 하라고 막는다.
@@ -191,9 +191,9 @@ lint는 통과한다.
 core의 훅(`useItemPhotos`, `useSession`)이라도 jsdom이 필요한 테스트는 여기 있다 — core에는 DOM이
 없다. 그 테스트는 `@mapsy/core/supabase` 같은 공개 경로를 목으로 바꾼다.
 
-**Supabase를 실제로 부르는 부분(`entities/item/api`, core의 `fetchWardrobe`·`wearApi`)은 자동
+**Supabase를 실제로 부르는 부분(core의 `writeApi`·`fetchWardrobe`·`wearApi`)은 자동
 테스트가 없다.** 뮤테이션이 캐시를
-어떻게 고치는지는 API를 mock해서 잡고(`queries.test.tsx`, `queries.photos.test.tsx`), RPC의
+어떻게 고치는지는 API를 mock해서 잡고(`queries.photos.test.tsx`, `rollback.test.tsx`), RPC의
 계약은 `pnpm test:db`가 실물 Postgres로 잡지만, 그 둘을 잇는 요청 자체는 손으로 밟아봐야
 한다 — 등록 → 조회 → 편집(사진 포함) → 삭제. 다만 행/삽입 타입은
 `packages/core/src/supabase/database.types.ts`(실제 스키마에서 생성)에서 오므로 컬럼 이름과

@@ -1,11 +1,11 @@
-import type { ItemImage } from '@mapsy/core/item'
-import type { ProcessedPhoto } from '@/shared/lib/image'
+import type { UploadablePhoto } from './photo'
+import type { ItemImage } from './types'
 
 /**
  * 폼 안의 사진 — 옷이 이미 가진 것이거나, 이번에 고른 것.
  *
  * 편집 화면은 둘을 하나의 순서 있는 목록에 섞는다. 추가·삭제·재정렬이 같은 타일 행에서
- * 일어나고, 어느 쪽이 스토리지 객체이고 어느 쪽이 아직 메모리의 blob인지는 저장할 때만
+ * 일어나고, 어느 쪽이 스토리지 객체이고 어느 쪽이 아직 기기에만 있는 사진인지는 저장할 때만
  * 의미가 있다.
  *
  * 선택적 blob을 가진 객체가 아니라 유니온인 것은, 그래야 "이미 저장됨"과 "id가 있음"이
@@ -13,7 +13,7 @@ import type { ProcessedPhoto } from '@/shared/lib/image'
  */
 export type PhotoEntry =
   | { kind: 'stored'; image: ItemImage }
-  | { kind: 'picked'; photo: ProcessedPhoto }
+  | { kind: 'picked'; photo: UploadablePhoto }
 
 /** 옷의 사진을 폼 항목으로. 커버가 먼저. */
 export function storedPhotoEntries(images: readonly ItemImage[]): PhotoEntry[] {

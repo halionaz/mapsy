@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { WardrobeItem } from '@mapsy/core/item'
-import type { PendingUpload } from '@/entities/item'
+import type { PendingUpload } from '@mapsy/core/item'
 import { closeWearDraft, openWearDraft } from '@mapsy/core/wear-log'
 import { toaster } from '@/shared/ui/toast'
 import { todayLocal } from '@mapsy/core/lib'
@@ -61,10 +61,6 @@ function query(overrides: Record<string, unknown>) {
 vi.mock('@mapsy/core/item', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@mapsy/core/item')>()),
   useWardrobe: useWardrobeMock,
-}))
-
-vi.mock('@/entities/item', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/entities/item')>()),
   usePendingUploads: usePendingUploadsMock,
 }))
 
