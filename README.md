@@ -46,7 +46,8 @@ Supabase 읽기와 react-query 훅, 필터·정렬·날짜 포맷 같은 순수 
 - **DOM·브라우저 API를 쓰지 않는다.** 사진을 *만드는* 것(웹은 캔버스·워커, 네이티브는
   expo-image-manipulator)은 앱에 있고, 결과는 `UploadablePhoto`(본문·크기·확장자·미리보기 주소·반납
   함수)로 core에 넘어온다. 올리기, 업로드 대기열, 옷 쓰기 전부, 착용 기록은 core에 있다. 본문 타입은
-  Supabase Storage가 받는 것 그대로라(웹 `Blob`, 네이티브 `ArrayBuffer`) core가 DOM을 몰라도 된다.
+  Supabase의 인자 타입을 가져오지 않고 모양으로 적는다 — 그쪽은 DOM·Node 이름의 유니온이라 core에서
+  `any`가 됐다. 웹 `Blob`과 네이티브 `ArrayBuffer`가 그 모양을 만족한다(`item/photo.ts`).
   예외는 두 앱 모두에 있는 전역 둘이다. 착용 기록 초안의 동기 `localStorage`(웹은 브라우저의 것,
   네이티브는 expo-sqlite가 까는 것 — `wear-log/wearDraft.ts`)와 id를 짓는 `crypto.getRandomValues`
   (네이티브는 expo-crypto로 채운 것 — `lib/newId.ts`). core는 쓰는 메서드만 타입으로 적는다.

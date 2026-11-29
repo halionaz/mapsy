@@ -215,6 +215,14 @@ export function useUpdateItem() {
       const photos = vars.photosChanged ? await api.setItemPhotos(vars.item, vars.photos) : null
       return { updated, photos }
     },
+    /**
+     * 필드는 커밋됐는데 사진에서 실패하면(오프라인 업로드, 커밋 뒤의 서명 실패) 서버는 새 값인데
+     * 캐시는 옛 값이다 — `staleTime` 동안 상세와 격자가 옛 제목을 그린다. 어디까지 들어갔는지
+     * 여기서는 모르므로 다시 부른다.
+     */
+    onError: () => {
+      void queryClient.invalidateQueries({ queryKey: wardrobeKeys.all })
+    },
     onSuccess: async ({ updated, photos }) => {
       await before()
       patchWardrobe(queryClient, (entries) =>

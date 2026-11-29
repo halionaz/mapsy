@@ -144,7 +144,7 @@ lint는 통과한다.
 **쿼리 키는 페처를 소유한 영역이 갖는다** — 옷장은
 [`core/src/item/queryKeys.ts`](../packages/core/src/item/queryKeys.ts), 서명 URL은
 `signPaths` 바로 옆인 [`core/src/storage/storage.ts`](../packages/core/src/storage/storage.ts).
-옷장 뮤테이션은 웹에 있지만 키는 core의 `wardrobeKeys` 하나를 import한다. 호출부에 직접 적지
+옷장 뮤테이션도 core(`item/mutations.ts`)에 있고 키는 `wardrobeKeys` 하나를 쓴다. 호출부에 직접 적지
 않는 이유는, 옷장 항목 하나를 뮤테이션 다섯 개가 패치·취소·무효화하는데 그중 하나만 키가
 어긋나도 `setQueryData`가 아무도 읽지 않는 항목에 조용히 쓰고 **에러를 내지 않기** 때문이다.
 `wardrobeKeys`에서 `all`은 접두사(취소·무효화용), `list()`는 정확한 키

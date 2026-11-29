@@ -21,7 +21,12 @@ export {
   useSetStatus,
   useUpdateItem,
 } from './mutations'
-export { usePendingUploads, type PendingUpload } from './pendingUploads'
+export {
+  // 화면이 아니라 `@mapsy/core/auth`의 `useAuthListener`가 세션이 끝날 때 부른다.
+  forgetPendingUploads,
+  usePendingUploads,
+  type PendingUpload,
+} from './pendingUploads'
 export { contentTypeOf, type PhotoBody, type UploadablePhoto } from './photo'
 export { photoEntryKey, samePhotoList, storedPhotoEntries, type PhotoEntry } from './photoEntries'
 export { wardrobeKeys } from './queryKeys'

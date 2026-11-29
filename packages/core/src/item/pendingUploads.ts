@@ -76,3 +76,15 @@ export function removePending(tempId: string): void {
   for (const photo of entry.photos) photo.release()
   commit(snapshot.filter((e) => e.tempId !== tempId))
 }
+
+/**
+ * 전부 지운다 — 세션이 끝날 때. 대기열은 실행 하나를 사는 모듈 전역이라, 비우지 않으면 같은
+ * 기기에서 다음에 로그인한 사람의 옷장 맨 앞에 앞 사람의 카드와 사진이 뜬다. 그 사람이 재시도를
+ * 누르면 앞 사람의 경로로 올리려다 RLS에 막힌다.
+ */
+export function forgetPendingUploads(): void {
+  for (const entry of snapshot) {
+    for (const photo of entry.photos) photo.release()
+  }
+  commit([])
+}

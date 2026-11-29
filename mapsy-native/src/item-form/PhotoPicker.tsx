@@ -59,6 +59,15 @@ export function PhotoPicker({ photos, onChange, onBusyChange, storedPhotos }: Ph
   // 끝나며 되돌아가지 않게(웹 `PhotoPicker`가 같은 이유로 ref를 쓴다).
   const photosRef = useRef(photos)
   photosRef.current = photos
+  // 고른 사진을 만드는 동안 폼을 떠날 수 있다. 그 뒤에 끝난 사진은 받을 폼이 없으니 바로 놓는다 —
+  // 폼의 정리는 떠날 때의 목록만 돈다.
+  const mounted = useRef(true)
+  useEffect(
+    () => () => {
+      mounted.current = false
+    },
+    [],
+  )
   useEffect(() => onBusyChange(processing > 0), [processing, onBusyChange])
 
   // 추가 타일은 만드는 동안에도 남아 스피너를 든다 — 다섯 장째를 고르면 자리가 꽉 차도 처리 중이라는
@@ -101,13 +110,16 @@ export function PhotoPicker({ photos, onChange, onBusyChange, storedPhotos }: Ph
     let failed: unknown = null
     for (const uri of uris) {
       try {
-        added.push({ kind: 'picked', photo: await processPhoto(uri) })
+        const photo = await processPhoto(uri)
+        if (mounted.current) added.push({ kind: 'picked', photo })
+        else photo.release()
       } catch (error) {
         failed = error
       } finally {
         setProcessing((n) => n - 1)
       }
     }
+    if (!mounted.current) return
     if (added.length > 0) onChange([...photosRef.current, ...added])
     if (failed != null) {
       Alert.alert('사진을 읽지 못했어요', errorMessage(failed, '다른 사진으로 다시 시도해주세요.'))
