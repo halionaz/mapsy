@@ -41,6 +41,12 @@ export async function dropItemWears(queryClient: QueryClient, itemId: string): P
   )
 }
 
+/** (옷, 날) 한 쌍이 기록에 있게, 혹은 없게. */
+function setWorn(entries: WearEntry[], itemId: string, wornOn: string, worn: boolean): WearEntry[] {
+  const without = entries.filter((entry) => !(entry.itemId === itemId && entry.wornOn === wornOn))
+  return worn ? [...without, { itemId, wornOn }] : without
+}
+
 function useWearCache() {
   const queryClient = useQueryClient()
 
@@ -94,7 +100,7 @@ export function useSetWears() {
  * 쓰기가 거절되면 되돌려 놓을 컨트롤이 눈앞에 있다.
  */
 export function useToggleWear() {
-  const { queryClient, patch, before, after } = useWearCache()
+  const { patch, before, after } = useWearCache()
 
   return useMutation({
     mutationFn: ({
@@ -111,20 +117,15 @@ export function useToggleWear() {
 
     onMutate: async ({ itemId, wornOn, worn }) => {
       await before()
-      const previous = queryClient.getQueryData<WearEntry[]>(wearKeys.list())
-      patch((entries) => {
-        const without = entries.filter(
-          (entry) => !(entry.itemId === itemId && entry.wornOn === wornOn),
-        )
-        return worn ? [...without, { itemId, wornOn }] : without
-      })
-      return { previous }
+      patch((entries) => setWorn(entries, itemId, wornOn, worn))
     },
 
-    onError: (_error, _vars, context) => {
-      if (context?.previous) {
-        queryClient.setQueryData(wearKeys.list(), context.previous)
-      }
+    /**
+     * 이 쓰기가 바꾼 (옷, 날) 한 쌍만 되돌린다 — 목록 전체를 그 전으로 돌리면 그사이에 낸 하루의
+     * 제출까지 지운다. 캐시는 서버와 어긋난 채 `staleTime` 동안 남는다.
+     */
+    onError: (_error, { itemId, wornOn, worn }) => {
+      patch((entries) => setWorn(entries, itemId, wornOn, !worn))
     },
 
     onSettled: after,

@@ -98,34 +98,32 @@ export default function ItemDetailScreen() {
   // 옷장으로 돌아간 뒤에 알림창으로 뜬다. 웹은 확인 다이얼로그가 그동안 화면을 덮는다.
   const busy = deleting !== null
 
+  // 결과는 `mutate`의 콜백이 아니라 `mutateAsync`의 Promise로 듣는다. 앞의 것은 화면이 떠 있을
+  // 때만 불려서, 누르고 바로 돌아간 사람에게 실패가 말없이 되돌려진다. 되돌림 자체는 훅이 한다.
   function toggleFavorite(target: WardrobeItem) {
-    setFavorite.mutate(
-      { id: target.id, isFavorite: !target.isFavorite },
-      { onError: () => Alert.alert('즐겨찾기를 바꾸지 못했어요.') },
-    )
+    setFavorite
+      .mutateAsync({ id: target.id, isFavorite: !target.isFavorite })
+      .catch(() => Alert.alert('즐겨찾기를 바꾸지 못했어요.'))
   }
 
   function toggleWorn(target: WardrobeItem) {
     if (!userId) return
-    toggleWear.mutate(
-      { itemId: target.id, userId, wornOn: today, worn: !wornToday },
-      { onError: () => Alert.alert('착용 기록을 바꾸지 못했어요.') },
-    )
+    toggleWear
+      .mutateAsync({ itemId: target.id, userId, wornOn: today, worn: !wornToday })
+      .catch(() => Alert.alert('착용 기록을 바꾸지 못했어요.'))
   }
 
   function toggleDisposed(target: WardrobeItem) {
     const next = target.status === 'disposed' ? 'owned' : 'disposed'
-    setStatus.mutate(
-      { id: target.id, status: next },
-      {
-        // 버튼의 라벨과 위의 안내가 바뀌는 것으로 보인다. 읽어 주기만 한다.
-        onSuccess: () =>
-          AccessibilityInfo.announceForAccessibility(
-            next === 'owned' ? '다시 보유로 옮겼어요.' : '처분 처리했어요.',
-          ),
-        onError: () => Alert.alert('상태를 바꾸지 못했어요.'),
-      },
-    )
+    setStatus
+      .mutateAsync({ id: target.id, status: next })
+      // 버튼의 라벨과 위의 안내가 바뀌는 것으로 보인다. 읽어 주기만 한다.
+      .then(() =>
+        AccessibilityInfo.announceForAccessibility(
+          next === 'owned' ? '다시 보유로 옮겼어요.' : '처분 처리했어요.',
+        ),
+      )
+      .catch(() => Alert.alert('상태를 바꾸지 못했어요.'))
   }
 
   /**
@@ -177,7 +175,9 @@ export default function ItemDetailScreen() {
           headerRight: () => (
             <FavoriteToggle
               on={item.isFavorite}
-              disabled={busy}
+              // 앞의 쓰기가 끝나기 전에는 다시 누를 수 없다 — 둘 다 실패하면 되돌리는 순서가
+              // 엇갈려 별이 서버와 다른 채로 남을 수 있다.
+              disabled={busy || setFavorite.isPending}
               onPress={() => toggleFavorite(item)}
             />
           ),

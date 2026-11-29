@@ -70,16 +70,18 @@ export function useSetFavorite() {
       api.setFavorite(vars.id, vars.isFavorite),
     onMutate: async ({ id, isFavorite }) => {
       await before()
-      const previous = queryClient.getQueryData<WardrobeItem[]>(wardrobeKeys.list())
       patchWardrobe(queryClient, (entries) =>
         entries.map((entry) => (entry.id === id ? { ...entry, isFavorite } : entry)),
       )
-      return { previous }
     },
-    onError: (_error, _vars, context) => {
-      if (context?.previous) {
-        queryClient.setQueryData(wardrobeKeys.list(), context.previous)
-      }
+    /**
+     * 이 쓰기가 바꾼 한 칸만 되돌린다 — 목록 전체를 그 전으로 돌리면 그사이에 끝난 다른 쓰기까지
+     * 지운다. 별을 누르고 돌아가 다른 옷을 지웠는데 별이 실패하면, 지운 옷이 격자에 돌아왔다.
+     */
+    onError: (_error, { id, isFavorite }) => {
+      patchWardrobe(queryClient, (entries) =>
+        entries.map((entry) => (entry.id === id ? { ...entry, isFavorite: !isFavorite } : entry)),
+      )
     },
     // 캐시가 비어 있을 때만 무언가 한다. 별을 누르려면 상세 화면이 그 캐시에서 옷을
     // 찾았어야 하므로 평소에는 닿지 않는다. 거절된 쓰기는 위 onError가 이미 되돌리므로
