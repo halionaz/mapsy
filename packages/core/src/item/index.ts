@@ -16,6 +16,7 @@ export {
   // 화면이 아니라 `@mapsy/core/item-delete`가 쓴다 — 이것만으로는 착용 기록 캐시가 남는다.
   useDeleteItemRow,
   useDiscardUpload,
+  useIsSavingItem,
   useRetryUpload,
   useSetFavorite,
   useSetStatus,

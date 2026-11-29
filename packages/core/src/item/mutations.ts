@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query'
+import { useIsMutating, useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query'
 
 import { errorMessage } from '../lib'
 import {
@@ -199,10 +199,27 @@ export function useDiscardUpload() {
  * 사진이 바뀌었는지는 여기서 답할 수 없다. 이 캐시는 창 포커스에 다시 불러오므로, 화면이
  * 열린 사이 다른 기기가 더한 사진이 사용자가 낸 차이처럼 보인다 — `samePhotoList` 참고.
  */
+const UPDATE_KEY = [...wardrobeKeys.all, 'update'] as const
+
+/**
+ * 이 옷의 편집 저장이 아직 진행 중인지. 저장 중에 편집 화면을 떠날 수 있어서, 상세가 그동안 `편집`을
+ * 잠그는 데 쓴다 — 다시 열면 폼은 저장 전 값으로 열리고, 그 폼의 저장이 앞의 저장을 덮는다.
+ */
+export function useIsSavingItem(id: string | undefined): boolean {
+  return (
+    useIsMutating({
+      mutationKey: UPDATE_KEY,
+      predicate: (mutation) =>
+        (mutation.state.variables as { item?: { id?: string } } | undefined)?.item?.id === id,
+    }) > 0
+  )
+}
+
 export function useUpdateItem() {
   const { queryClient, before, after } = useWardrobeCachePatch()
 
   return useMutation({
+    mutationKey: UPDATE_KEY,
     mutationFn: async (vars: {
       item: ItemWithImages
       draft: ItemDraft

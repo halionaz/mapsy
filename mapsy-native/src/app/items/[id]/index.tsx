@@ -13,7 +13,13 @@ import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
 import { useCurrentUserId } from '@mapsy/core/auth'
 import { categoryLabel } from '@mapsy/core/config'
-import { useSetFavorite, useSetStatus, useWardrobe, type WardrobeItem } from '@mapsy/core/item'
+import {
+  useIsSavingItem,
+  useSetFavorite,
+  useSetStatus,
+  useWardrobe,
+  type WardrobeItem,
+} from '@mapsy/core/item'
 import { useDeleteItem } from '@mapsy/core/item-delete'
 import { useItemPhotos } from '@mapsy/core/item-photos'
 import { errorMessage, useToday } from '@mapsy/core/lib'
@@ -41,6 +47,8 @@ export default function ItemDetailScreen() {
   const setStatus = useSetStatus()
   const toggleWear = useToggleWear()
   const remove = useDeleteItem()
+  // 이 옷의 편집이 아직 저장 중이면 다시 열지 않는다 — 폼이 저장 전 값으로 열려 앞의 저장을 덮는다.
+  const saving = useIsSavingItem(id)
   const navigation = useNavigation()
 
   /**
@@ -218,9 +226,10 @@ export default function ItemDetailScreen() {
         <View style={styles.actions}>
           <Button
             variant="outline"
-            label="편집"
+            label={saving ? '저장 중' : '편집'}
             full
             disabled={busy}
+            loading={saving}
             onPress={() => router.push({ pathname: '/items/[id]/edit', params: { id: item.id } })}
           />
           <Button

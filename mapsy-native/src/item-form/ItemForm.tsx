@@ -1,5 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Pressable, ScrollView, Text, View } from 'react-native'
+import {
+  AccessibilityInfo,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
+  type ScrollViewInstance,
+} from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { StyleSheet } from 'react-native-unistyles'
 
@@ -86,6 +93,19 @@ export function ItemForm({
   const [showOptional, setShowOptional] = useState(() => hasOptionalValues(initial))
   const [touched, setTouched] = useState(false)
   const [preparing, setPreparing] = useState(false)
+  // 막힌 제출에서 첫 문제로 스크롤하려고 구획의 위치를 잰다 — 카테고리 칩만 화면 두 장이라
+  // 버튼 근처에서는 위쪽 문구가 보이지 않는다.
+  const scroll = useRef<ScrollViewInstance>(null)
+  const sectionY = useRef<Record<'photos' | 'title' | 'category' | 'optional', number>>({
+    photos: 0,
+    title: 0,
+    category: 0,
+    optional: 0,
+  })
+  const measure =
+    (key: keyof typeof sectionY.current) => (event: { nativeEvent: { layout: { y: number } } }) => {
+      sectionY.current[key] = event.nativeEvent.layout.y
+    }
 
   // 낸 사진은 받은 쪽의 것이다(등록은 업로드 대기열, 편집은 저장이 끝난 화면). 떠날 때 아직 여기
   // 있는 고른 사진은 버려진 것이라 임시 파일을 지운다. 거절된 저장은 사진을 돌려준다.
@@ -102,6 +122,11 @@ export function ItemForm({
     },
     [],
   )
+
+  // 저장이 거절됐다. iOS VoiceOver는 `accessibilityLiveRegion`을 모른다 — 직접 읽어 준다.
+  useEffect(() => {
+    if (error) AccessibilityInfo.announceForAccessibility(error)
+  }, [error])
 
   const groupId = categoryId ? groupIdOf(categoryId) : undefined
   const sizeOptions = useMemo(
@@ -131,6 +156,23 @@ export function ItemForm({
     setTouched(true)
     if (invalid || pending || preparing || !categoryId) {
       if (hiddenProblems.length > 0) setShowOptional(true)
+      const first = missingPhoto
+        ? (['photos', '사진을 한 장 이상 추가해주세요.'] as const)
+        : missingTitle
+          ? (['title', '이름을 입력해주세요.'] as const)
+          : missingCategory
+            ? (['category', '카테고리를 골라주세요.'] as const)
+            : hiddenProblems[0]
+              ? (['optional', hiddenProblems[0]] as const)
+              : null
+      if (first) {
+        scroll.current?.scrollTo({
+          y: Math.max(0, sectionY.current[first[0]] - 16),
+          animated: true,
+        })
+        // iOS에는 라이브 리전이 없다 — 막힌 이유를 읽어 준다.
+        AccessibilityInfo.announceForAccessibility(first[1])
+      }
       return
     }
     submitted.current = true
@@ -154,15 +196,16 @@ export function ItemForm({
 
   return (
     <ScrollView
+      ref={scroll}
       style={styles.screen}
       contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 24 }]}
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled"
       automaticallyAdjustKeyboardInsets
     >
-      <View style={styles.section}>
+      <View style={styles.section} onLayout={measure('photos')}>
         <View style={styles.labelRow}>
-          <Text style={styles.label}>
+          <Text style={styles.label} accessibilityLabel="사진, 필수">
             사진<Text style={styles.required}> *</Text>
           </Text>
           <Text style={styles.hint}>
@@ -180,19 +223,21 @@ export function ItemForm({
         )}
       </View>
 
-      <TextField
-        label="이름"
-        required
-        hint="나중에 알아볼 수 있는 별명이면 충분해요"
-        value={title}
-        onChangeText={setTitle}
-        maxLength={LIMITS.title}
-        placeholder="예) 마산 플리스"
-        error={touched && missingTitle ? '이름을 입력해주세요.' : null}
-      />
+      <View onLayout={measure('title')}>
+        <TextField
+          label="이름"
+          required
+          hint="나중에 알아볼 수 있는 별명이면 충분해요"
+          value={title}
+          onChangeText={setTitle}
+          maxLength={LIMITS.title}
+          placeholder="예) 마산 플리스"
+          error={touched && missingTitle ? '이름을 입력해주세요.' : null}
+        />
+      </View>
 
-      <View style={styles.section}>
-        <Text style={styles.label}>
+      <View style={styles.section} onLayout={measure('category')}>
+        <Text style={styles.label} accessibilityLabel="카테고리, 필수">
           카테고리<Text style={styles.required}> *</Text>
         </Text>
         {CATEGORY_GROUPS.map((group) => (
@@ -224,7 +269,7 @@ export function ItemForm({
       </Pressable>
 
       {showOptional && (
-        <View style={styles.optional}>
+        <View style={styles.optional} onLayout={measure('optional')}>
           <ChipGroup
             label="색상"
             options={CLOTHING_COLORS.map((color) => ({ value: color.id, label: color.label }))}
