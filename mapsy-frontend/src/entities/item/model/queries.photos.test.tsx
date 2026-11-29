@@ -1,11 +1,16 @@
 /** @vitest-environment jsdom */
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderHook } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { wardrobeKeys, type Item, type ItemImage, type WardrobeItem } from '@mapsy/core/item'
-import { storedPhotoEntries } from './photoEntries'
-import { useUpdateItem } from './queries'
+import {
+  storedPhotoEntries,
+  useUpdateItem,
+  wardrobeKeys,
+  type Item,
+  type ItemImage,
+  type WardrobeItem,
+} from '@mapsy/core/item'
 
 /**
  * 저장이 언제 사진을 건드려도 되는가.
@@ -16,6 +21,10 @@ import { useUpdateItem } from './queries'
  *
  * 그 플래그는 여기의 비교가 아니라 폼에서 오고, 이 테스트는 그것을 주어진 것으로 받는다 —
  * 비교 자체는 `photoEntries.test.ts`가, 폼이 정직하게 알리는지는 `ItemForm.test.tsx`가 붙든다.
+ *
+ * 훅은 core의 것이고 jsdom이 필요해 웹에서 돈다(루트 README의 core 절). 목은 core 안의
+ * `writeApi`를 파일 경로로 부른다 — 이 테스트가 묻는 것은 "어느 쓰기를 부르는가"라서 그 경계가
+ * 맞는 자리이고, 공개 API에는 그 이름이 없다.
  */
 
 const { setItemPhotosMock, updateItemMock } = vi.hoisted(() => ({
@@ -23,7 +32,7 @@ const { setItemPhotosMock, updateItemMock } = vi.hoisted(() => ({
   updateItemMock: vi.fn(),
 }))
 
-vi.mock('../api/itemApi', () => ({
+vi.mock('../../../../../packages/core/src/item/writeApi', () => ({
   createItem: vi.fn(),
   updateItem: updateItemMock,
   setItemPhotos: setItemPhotosMock,
@@ -89,6 +98,9 @@ function cached(client: QueryClient): WardrobeItem {
 }
 
 describe('useUpdateItem', () => {
+  // 호출 기록이 테스트 사이에 쌓이면 "부르지 않았다"가 앞 테스트의 호출로 실패한다.
+  afterEach(() => vi.clearAllMocks())
+
   it('폼이 건드리지 않았다고 하면 사진을 그대로 둔다', async () => {
     updateItemMock.mockResolvedValue({ ...item, title: draft.title } satisfies Item)
     const { client, result } = renderUpdate()
@@ -129,5 +141,67 @@ describe('useUpdateItem', () => {
     // 두고 오면 더는 커버가 아닌 사진을 보여주는 카드가 된다.
     expect(cached(client).images.map((i) => i.id)).toEqual(['b', 'a'])
     expect(cached(client).coverUrl).toBe('signed://b_thumb')
+  })
+
+  it('필드가 커밋되고 사진에서 실패하면 옷장을 다시 부른다', async () => {
+    // 서버는 새 제목인데 캐시는 옛 제목 — 다시 부르지 않으면 30분 동안 옛 값이 보인다.
+    updateItemMock.mockResolvedValue({ ...item, title: draft.title } satisfies Item)
+    setItemPhotosMock.mockRejectedValue(new Error('offline'))
+    const { client, result } = renderUpdate()
+
+    const entries = storedPhotoEntries(item.images)
+    await expect(
+      result.current.mutateAsync({
+        item,
+        draft,
+        photos: [entries[1], entries[0]],
+        photosChanged: true,
+      }),
+    ).rejects.toThrow('offline')
+
+    expect(client.getQueryState(wardrobeKeys.list())?.isInvalidated).toBe(true)
+  })
+
+  it('DB가 필드를 거절하면 다시 부르지 않는다', async () => {
+    // 아무것도 커밋되지 않았다. 다시 부르면 모든 커버 URL을 재서명할 뿐이다.
+    updateItemMock.mockRejectedValue(
+      Object.assign(new Error('items_memo_length'), { code: '23514' }),
+    )
+    const { client, result } = renderUpdate()
+
+    await expect(
+      result.current.mutateAsync({
+        item,
+        draft,
+        photos: storedPhotoEntries(item.images),
+        photosChanged: true,
+      }),
+    ).rejects.toThrow('items_memo_length')
+
+    expect(client.getQueryState(wardrobeKeys.list())?.isInvalidated).toBe(false)
+    expect(setItemPhotosMock).not.toHaveBeenCalled()
+  })
+
+  it('필드 요청의 답이 끊기면 다시 부른다', async () => {
+    // 서버에는 커밋됐을 수 있다. postgrest-js는 끊긴 연결을 이 모양으로 감싼다 — 빈 `code`는 DB의
+    // 거절이 아니다.
+    updateItemMock.mockRejectedValue({
+      message: 'TypeError: Network request failed',
+      details: '',
+      hint: '',
+      code: '',
+    })
+    const { client, result } = renderUpdate()
+
+    await expect(
+      result.current.mutateAsync({
+        item,
+        draft,
+        photos: storedPhotoEntries(item.images),
+        photosChanged: false,
+      }),
+    ).rejects.toMatchObject({ code: '' })
+
+    expect(client.getQueryState(wardrobeKeys.list())?.isInvalidated).toBe(true)
   })
 })

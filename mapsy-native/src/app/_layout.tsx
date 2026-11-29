@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ActivityIndicator, AppState, View } from 'react-native'
 import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router'
+import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import * as SplashScreen from 'expo-splash-screen'
 import { StatusBar } from 'expo-status-bar'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
@@ -56,10 +57,13 @@ focusManager.setEventListener((setFocused) => {
 
 export default function RootLayout() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <SessionSync />
-      <RootStack />
-    </QueryClientProvider>
+    // 사진 순서를 끄는 제스처(`item-form/PhotoPicker`)가 이 뿌리 아래에서만 잡힌다.
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <QueryClientProvider client={queryClient}>
+        <SessionSync />
+        <RootStack />
+      </QueryClientProvider>
+    </GestureHandlerRootView>
   )
 }
 
@@ -139,7 +143,12 @@ function RootStack() {
       <Stack screenOptions={{ headerShadowVisible: false }}>
         <Stack.Protected guard={canEnter}>
           <Stack.Screen name="index" options={{ title: '내 옷장' }} />
-          <Stack.Screen name="items/[id]" options={{ title: '', headerBackTitle: '옷장' }} />
+          <Stack.Screen name="items/new" options={{ title: '옷 등록', headerBackTitle: '옷장' }} />
+          <Stack.Screen name="items/[id]/index" options={{ title: '', headerBackTitle: '옷장' }} />
+          <Stack.Screen
+            name="items/[id]/edit"
+            options={{ title: '옷 편집', headerBackTitle: '취소' }}
+          />
         </Stack.Protected>
         <Stack.Protected guard={!canEnter}>
           <Stack.Screen name="login" options={{ headerShown: false }} />

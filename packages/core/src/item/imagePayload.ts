@@ -1,4 +1,4 @@
-import type { PhotoEntry } from '../model/photoEntries'
+import type { PhotoEntry } from './photoEntries'
 
 /**
  * 올라간 사진이 무엇인지 — 어디에 놓이는지는 빼고. 위치는 호출부의 몫이다.

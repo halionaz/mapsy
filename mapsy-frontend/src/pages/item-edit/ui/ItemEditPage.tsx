@@ -1,9 +1,8 @@
 import { SearchX } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router'
 
-import { useWardrobe } from '@mapsy/core/item'
+import { storedPhotoEntries, useUpdateItem, useWardrobe } from '@mapsy/core/item'
 import { useItemPhotos } from '@mapsy/core/item-photos'
-import { storedPhotoEntries, useUpdateItem } from '@/entities/item'
 import { ItemForm, type ItemFormValues } from '@/features/item-form'
 import { releasePreview } from '@/shared/lib/image'
 import { Spinner } from '@/shared/ui/Button'

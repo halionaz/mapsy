@@ -25,10 +25,6 @@ const { useWardrobeMock, mutateMock, useItemPhotosMock } = vi.hoisted(() => ({
 vi.mock('@mapsy/core/item', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@mapsy/core/item')>()),
   useWardrobe: useWardrobeMock,
-}))
-
-vi.mock('@/entities/item', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/entities/item')>()),
   useUpdateItem: () => ({ mutate: mutateMock, isPending: false, error: null }),
 }))
 

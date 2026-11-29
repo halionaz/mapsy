@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderHook } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
-import { patchWardrobe, useSetFavorite, wardrobeKeys, type WardrobeItem } from '@mapsy/core/item'
+import { useSetFavorite, wardrobeKeys, type WardrobeItem } from '@mapsy/core/item'
 import { useToggleWear, type WearEntry } from '@mapsy/core/wear'
 
 /**
@@ -82,7 +82,9 @@ describe('낙관적 쓰기의 실패', () => {
       expect(client.getQueryData<WardrobeItem[]>(wardrobeKeys.list())?.[0]?.isFavorite).toBe(true),
     )
     // 그사이 다른 옷이 지워졌다.
-    patchWardrobe(client, (entries) => entries.filter((entry) => entry.id !== 'c'))
+    client.setQueryData<WardrobeItem[]>(wardrobeKeys.list(), (entries) =>
+      entries?.filter((entry) => entry.id !== 'c'),
+    )
 
     fail.now('offline')
     await expect(write).rejects.toThrow('offline')

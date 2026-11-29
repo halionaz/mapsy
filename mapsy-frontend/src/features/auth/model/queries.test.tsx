@@ -14,13 +14,19 @@ import { useAuthListener, useSession } from '@mapsy/core/auth'
  * 그 어느 쪽도 아니다.
  */
 
-const { configured, auth } = vi.hoisted(() => ({
+const { configured, auth, forgetPendingUploads } = vi.hoisted(() => ({
+  forgetPendingUploads: vi.fn(),
   configured: { value: true },
   auth: {
     getSession: vi.fn(),
     onAuthStateChange: vi.fn(),
     unsubscribe: vi.fn(),
   },
+}))
+
+vi.mock('@mapsy/core/item', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@mapsy/core/item')>()),
+  forgetPendingUploads,
 }))
 
 vi.mock('@mapsy/core/supabase', () => ({
@@ -109,6 +115,20 @@ describe('useAuthListener', () => {
     })
     return () => notify
   }
+
+  it('세션이 끝나면 그 사람의 진행 중인 등록을 비운다', async () => {
+    // 비우지 않으면 같은 기기에서 다음에 로그인한 사람의 옷장 맨 앞에 앞 사람의 카드가 뜬다.
+    // 버튼이 아니라 이벤트에 붙어야 한다 — 다른 기기의 전역 로그아웃도 세션을 끝낸다.
+    auth.getSession.mockResolvedValue({ data: { session }, error: null })
+    const listener = captureListener()
+    renderSession(() => useAuthListener())
+
+    act(() => listener()('TOKEN_REFRESHED', session))
+    expect(forgetPendingUploads).not.toHaveBeenCalled()
+
+    act(() => listener()('SIGNED_OUT', null))
+    expect(forgetPendingUploads).toHaveBeenCalledTimes(1)
+  })
 
   it('OAuth 왕복에서 돌아온 세션이 캐시에 들어간다', async () => {
     auth.getSession.mockResolvedValue({ data: { session: null }, error: null })

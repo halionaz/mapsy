@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import type { PhotoEntry } from '@/entities/item'
+import type { PhotoEntry } from '@mapsy/core/item'
 import type { ProcessedPhoto } from '@/shared/lib/image'
 import { PhotoPicker } from './PhotoPicker'
 
@@ -69,6 +69,7 @@ function picked(previewUrl: string): PhotoEntry {
     height: 1,
     ext: 'webp',
     previewUrl,
+    release: () => {},
   }
   return { kind: 'picked', photo }
 }
@@ -489,6 +490,7 @@ describe('PhotoPicker', () => {
       height: 1,
       ext: 'webp',
       previewUrl: 'blob:decoded',
+      release: () => {},
     }
     await act(async () => {
       finish?.(decoded)

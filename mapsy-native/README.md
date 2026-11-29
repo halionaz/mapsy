@@ -100,11 +100,12 @@ JS가 없는 타입 패키지로 풀어 번들이 깨진다(재현함). Metro의
 index.ts              진입점 — Unistyles 설정을 expo-router/entry보다 먼저 싣는다
 metro.config.js       Unistyles + core에서 온 싱글턴 해석 (아래)
 src/
-├── app/              라우트 — _layout(프로바이더·인증 게이트), login, index(옷장), items/[id]
+├── app/              라우트 — _layout(프로바이더·인증 게이트), login, index(옷장), items/new,
+│                     items/[id]/index(상세), items/[id]/edit
 ├── auth/             Google 로그인·로그아웃, OAuth 콜백 해석
-├── wardrobe/         격자와 카드
+├── wardrobe/         격자, 카드, 업로드 중 카드, 아래에 떠 있는 줄(옷 등록 · 기록하기 · 고르는 중)
 ├── item-detail/      사진 페이저, 정보 목록
-├── wear-log/         옷장 아래 착용 기록 줄(기록하기 · 고르는 중)
+├── item-form/        등록·편집 폼, 사진 고르기·만들기, 끌어서 순서 바꾸기
 ├── lib/              Supabase 등록, 세션 암호화 저장소, AppState 신호, Web Crypto 채우기
 ├── theme/            Unistyles 테마 — `@mapsy/core/tokens`에서 짓는다
 └── ui/               공용 — SquarePhoto, Button, EmptyState …
@@ -112,10 +113,18 @@ src/
 
 화면은 웹과 같은 core 훅(`useWardrobe`·`useWears`·`useItemPhotos`·`useSession`)을 읽고, 쓰기도
 웹과 같은 core 훅이다 — 착용 기록 고르기(`useWearSelection`), 오늘 입었어요(`useToggleWear`),
-즐겨찾기·처분(`useSetFavorite`·`useSetStatus`), 삭제(`useDeleteItem`). 무엇을 낼 수 있는지와
-실패하면 어떻게 되는지는 core가 정하고, 화면은 알리는 방법만 고른다(웹은 토스트, 여기는 알림창).
+즐겨찾기·처분(`useSetFavorite`·`useSetStatus`), 삭제(`useDeleteItem`), 등록·편집
+(`useCreateItem`·`useUpdateItem`, 업로드 대기열). 무엇을 낼 수 있는지와 실패하면 어떻게 되는지는
+core가 정하고, 화면은 알리는 방법만 고른다(웹은 토스트, 여기는 알림창).
 
-등록·편집·검색·필터는 다음 브랜치다.
+**사진은 여기서 만든다**(`item-form/photo.ts`). expo-image-picker로 고르거나 찍고,
+expo-image-manipulator로 웹과 같은 두 벌을 만든다 — 긴 변 1280px WebP와 가운데 정사각 400px WebP.
+iOS의 WebP 인코딩은 그 모듈이 SDWebImageWebPCoder로 한다. 결과는 파일 바이트(`ArrayBuffer`)로 core의
+`UploadablePhoto`가 되고, 올리는 것은 웹과 같은 core 코드다. 사진 순서는 길게 눌러 끈다
+(gesture-handler 3의 `usePanGesture` + reanimated). 화면 읽기 사용자에게는 같은 일을 하는 접근성
+동작(대표로·앞으로·뒤로·빼기)이 있다.
+
+검색·필터는 다음 브랜치다.
 
 **스타일은 Unistyles 3.** 테마의 값은 웹의 Panda와 같은 `@mapsy/core/tokens`에서 오고, 다크
 모드는 OS를 따른다(`adaptiveThemes`). `StyleSheet.create`가 든 파일이 import되기 전에
@@ -206,7 +215,9 @@ npx eas-cli@latest fingerprint:compare                           # 이번 변경
 
 ## 아직 없는 것
 
-- **등록·편집·검색·필터** — 다음 브랜치. 옷장의 가운데 `옷 등록` 버튼과 상세의 `편집`도 그때 온다.
+- **검색·필터** — 다음 브랜치.
+- **구매일 날짜 선택기** — 날짜 선택 네이티브 모듈이 없어 `2026-11-29` 꼴의 글자로 받는다(core의
+  `parseDay`로 검사).
 - **처분한 옷 보기** — 웹은 설정 화면에 있다. 여기서는 처분하는 그 화면에서만 되돌릴 수 있다.
 - **네이티브 Google 계정 선택기** — 위 로그인 절. 지금은 시스템 브라우저다.
 - **실기기·Android에서 돌려본 적이 없다.** iOS 시뮬레이터(Xcode 27.2, iPhone 18 Pro)의 개발

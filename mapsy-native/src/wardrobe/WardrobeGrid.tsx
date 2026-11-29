@@ -3,10 +3,11 @@ import { Text, View } from 'react-native'
 import { FlashList } from '@shopify/flash-list'
 import { StyleSheet } from 'react-native-unistyles'
 
-import type { WardrobeItem, WardrobeSection } from '@mapsy/core/item'
+import type { PendingUpload, WardrobeItem, WardrobeSection } from '@mapsy/core/item'
 import { formatDayAgo } from '@mapsy/core/lib'
 import type { Worn } from '@mapsy/core/wear'
 import { ItemCard } from './ItemCard'
+import { PendingCard } from './PendingCard'
 
 const COLUMNS = 3
 
@@ -18,11 +19,16 @@ const COLUMNS = 3
  */
 type Row =
   | { type: 'heading'; key: string; label: string; count: number }
+  | { type: 'pending'; key: string; pending: PendingUpload }
   | { type: 'item'; key: string; item: Worn<WardrobeItem> }
 
 interface WardrobeGridProps {
   /** 이미 걸러지고 나뉜 것 — core의 `groupSections`. */
   sections: WardrobeSection<Worn<WardrobeItem>>[]
+  /** 올라가는 중이거나 실패한 등록 — 맨 앞에, 구획 밖에. 어느 갈래에 들지는 행이 생겨야 정해진다. */
+  pending: readonly PendingUpload[]
+  onRetry: (tempId: string) => void
+  onDiscard: (tempId: string) => void
   /** 카테고리 제목을 그릴지. 이름 붙일 구획이 하나뿐이면 false. */
   sectioned: boolean
   /** 카드의 "마지막으로 입은 때" 줄을 위한 오늘. */
@@ -40,6 +46,9 @@ interface WardrobeGridProps {
 
 export function WardrobeGrid({
   sections,
+  pending,
+  onRetry,
+  onDiscard,
   sectioned,
   today,
   header,
@@ -50,8 +59,9 @@ export function WardrobeGrid({
   bottomInset,
 }: WardrobeGridProps) {
   const rows = useMemo(
-    () =>
-      sections.flatMap((section): Row[] => [
+    () => [
+      ...pending.map((entry): Row => ({ type: 'pending', key: entry.tempId, pending: entry })),
+      ...sections.flatMap((section): Row[] => [
         ...(sectioned
           ? [
               {
@@ -64,7 +74,8 @@ export function WardrobeGrid({
           : []),
         ...section.items.map((item) => ({ type: 'item' as const, key: item.id, item })),
       ]),
-    [sections, sectioned],
+    ],
+    [pending, sections, sectioned],
   )
 
   return (
@@ -89,6 +100,10 @@ export function WardrobeGrid({
             {row.label}
             <Text style={styles.headingCount}> {row.count}</Text>
           </Text>
+        ) : row.type === 'pending' ? (
+          <View style={styles.cell}>
+            <PendingCard pending={row.pending} onRetry={onRetry} onDiscard={onDiscard} />
+          </View>
         ) : (
           <View style={styles.cell}>
             <ItemCard

@@ -15,16 +15,25 @@ import {
   type SeasonId,
   type SubcategoryId,
 } from '@mapsy/core/config'
-import type { ItemDraft } from '@mapsy/core/item'
+import {
+  LIMITS,
+  MAX_PHOTOS,
+  optionalText,
+  parsePrice,
+  parseTags,
+  priceProblem as findPriceProblem,
+  samePhotoList,
+  tagProblem as findTagProblem,
+  type ItemDraft,
+  type PhotoEntry,
+} from '@mapsy/core/item'
 import { releasePreview } from '@/shared/lib/image'
 import { Button } from '@/shared/ui/Button'
 import { ChipGroup } from '@/shared/ui/ChipGroup'
 import { ChipSelect } from '@/shared/ui/ChipSelect'
 import { Field, FieldError } from '@/shared/ui/Field'
 import { inputStyle, textareaStyle } from '@/shared/ui/Field.css'
-import { samePhotoList, type PhotoEntry } from '@/entities/item'
 import * as styles from './ItemForm.css'
-import { LIMITS, MAX_PHOTOS } from '../model/limits'
 import { PhotoPicker } from './PhotoPicker'
 
 /**
@@ -124,28 +133,11 @@ export function ItemForm({
   const missingCategory = categoryId === null
   // "abc"는 ""로 벗겨지고 Number("")는 0이라, 오타가 공짜 옷으로 저장된다.
   // mapRow는 0을 null로 만들지 않고 그대로 둔다.
-  const parsedPrice = useMemo(() => {
-    const digits = price.replace(/[^\d]/g, '')
-    return digits === '' ? null : Number(digits)
-  }, [price])
-
-  const parsedTags = useMemo(
-    () =>
-      tagText
-        .split(',')
-        .map((t) => t.trim().replace(/^#/, ''))
-        .filter(Boolean),
-    [tagText],
-  )
-  const tagProblem =
-    parsedTags.length > LIMITS.tagCount
-      ? `태그는 최대 ${LIMITS.tagCount}개까지예요.`
-      : parsedTags.some((t) => t.length > LIMITS.tagLength)
-        ? `태그 하나는 ${LIMITS.tagLength}자를 넘을 수 없어요.`
-        : null
-
-  const priceProblem =
-    parsedPrice != null && parsedPrice > LIMITS.price ? '가격이 너무 커요.' : null
+  // 읽는 법과 막는 기준은 네이티브 폼과 같은 core의 것이다.
+  const parsedPrice = useMemo(() => parsePrice(price), [price])
+  const parsedTags = useMemo(() => parseTags(tagText), [tagText])
+  const tagProblem = findTagProblem(parsedTags)
+  const priceProblem = findPriceProblem(parsedPrice)
 
   /**
    * 제출을 막는 것 전부를, 사용자가 볼 수 있는지로 나눠 담는다.
@@ -180,18 +172,19 @@ export function ItemForm({
     onSubmit({
       photos,
       photosChanged: !samePhotoList(openedWith.current, photos),
-      title,
+      // 글자 칸을 저장할 값으로 바꾸는 법은 네이티브 폼과 같은 core의 것이다.
+      title: title.trim(),
       categoryId,
       colors,
       seasons,
-      size: size || null,
+      size: optionalText(size),
       fit: fit || null,
-      brand: brand || null,
+      brand: optionalText(brand),
       price: parsedPrice != null && Number.isFinite(parsedPrice) ? parsedPrice : null,
       purchasedAt: purchasedAt || null,
-      purchasePlace: purchasePlace || null,
+      purchasePlace: optionalText(purchasePlace),
       tags: parsedTags,
-      memo: memo || null,
+      memo: optionalText(memo),
     })
 
     // onSubmit 앞이 아니라 뒤에서 건다. 걸쇠의 뜻이 "blob을 넘겼다"이고, 일찍 빠져나간

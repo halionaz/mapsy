@@ -1,13 +1,12 @@
 import { useId, useRef, useState } from 'react'
 import { ImagePlus, X } from 'lucide-react'
 
-import { photoEntryKey, type PhotoEntry } from '@/entities/item'
+import { MAX_PHOTOS, photoEntryKey, type PhotoEntry } from '@mapsy/core/item'
 import { processPhoto, releasePreview } from '@/shared/lib/image'
 import { IconButton, Spinner } from '@/shared/ui/Button'
 import { SquarePhoto, type PhotoFallback } from '@/shared/ui/SquarePhoto'
 import * as styles from './PhotoPicker.css'
 import { moveItem } from '../lib/photoGrid'
-import { MAX_PHOTOS } from '../model/limits'
 import { useDragReorder } from '../model/useDragReorder'
 
 interface PhotoPickerProps {

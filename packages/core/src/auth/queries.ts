@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import type { Session } from '@supabase/supabase-js'
 
+import { forgetPendingUploads } from '../item'
 import { getSupabase, isSupabaseConfigured } from '../supabase'
 import { fetchSession } from './fetchSession'
 import { authKeys } from './queryKeys'
@@ -65,7 +66,10 @@ export function useAuthListener() {
   useEffect(() => {
     if (!isSupabaseConfigured()) return
 
-    const { data: listener } = getSupabase().auth.onAuthStateChange((_event, session) => {
+    const { data: listener } = getSupabase().auth.onAuthStateChange((event, session) => {
+      // 세션이 끝나면 그 사람의 진행 중인 등록도 끝난다 — 이벤트로 끝난 세션(다른 기기의 전역
+      // 로그아웃, 거절된 갱신)도 같다. 웹과 네이티브가 이 리스너를 함께 쓰므로 여기 한 곳이다.
+      if (event === 'SIGNED_OUT') forgetPendingUploads()
       // 취소하지 않으면 아직 날아가고 있는 `getSession`이 로그인 직후에 도착해, 방금 쓴
       // 세션을 로그인 전 스냅숏으로 덮는다. 웹의 `features/auth/model/queries.test.tsx`가
       // 붙들고 있다.
