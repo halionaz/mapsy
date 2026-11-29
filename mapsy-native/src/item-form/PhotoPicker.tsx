@@ -12,7 +12,6 @@ import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 import { scheduleOnRN } from 'react-native-worklets'
 
 import { MAX_PHOTOS, photoEntryKey, type PhotoEntry } from '@mapsy/core/item'
-import { errorMessage } from '@mapsy/core/lib'
 import { SquarePhoto, type StoredPhoto } from '@/ui/SquarePhoto'
 import { pickPhotos, processPhoto, type PhotoSource } from './photo'
 import { displaySlot, moveItem, slotAt, slotOrigin, type Grid } from './photoGeometry'
@@ -102,7 +101,12 @@ export function PhotoPicker({ photos, onChange, onBusyChange, storedPhotos }: Ph
     try {
       uris = await pickPhotos(source, MAX_PHOTOS - photos.length - processing)
     } catch (error) {
-      Alert.alert('사진을 열지 못했어요', errorMessage(error, '잠시 후 다시 시도해주세요.'))
+      // 피커의 예외는 영어 디버그 문장이다(예: 카메라가 없는 기기). 화면에는 싣지 않는다.
+      console.warn('사진 고르기를 열지 못함:', error)
+      Alert.alert(
+        '사진을 열지 못했어요',
+        source === 'camera' ? '이 기기에서는 카메라를 쓸 수 없어요.' : '잠시 후 다시 시도해주세요.',
+      )
       return
     }
     if (uris.length === 0) return
