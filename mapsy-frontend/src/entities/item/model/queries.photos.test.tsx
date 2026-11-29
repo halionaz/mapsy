@@ -183,8 +183,14 @@ describe('useUpdateItem', () => {
   })
 
   it('필드 요청의 답이 끊기면 다시 부른다', async () => {
-    // 서버에는 커밋됐을 수 있다 — `code`가 없는 실패는 DB의 거절이 아니다.
-    updateItemMock.mockRejectedValue(new TypeError('Network request failed'))
+    // 서버에는 커밋됐을 수 있다. postgrest-js는 끊긴 연결을 이 모양으로 감싼다 — 빈 `code`는 DB의
+    // 거절이 아니다.
+    updateItemMock.mockRejectedValue({
+      message: 'TypeError: Network request failed',
+      details: '',
+      hint: '',
+      code: '',
+    })
     const { client, result } = renderUpdate()
 
     await expect(
@@ -194,7 +200,7 @@ describe('useUpdateItem', () => {
         photos: storedPhotoEntries(item.images),
         photosChanged: false,
       }),
-    ).rejects.toThrow('Network request failed')
+    ).rejects.toMatchObject({ code: '' })
 
     expect(client.getQueryState(wardrobeKeys.list())?.isInvalidated).toBe(true)
   })

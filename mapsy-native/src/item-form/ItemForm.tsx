@@ -122,7 +122,8 @@ export function ItemForm({
   }
   const measure = (key: Section) => (event: { nativeEvent: { layout: { y: number } } }) => {
     layoutY.current[key] = event.nativeEvent.layout.y
-    // 자식(칸)이 부모(섹션)보다 먼저 배치되므로 섹션이 잡히는 순간 칸도 이미 잡혀 있다.
+    // Fabric은 부모(섹션)의 onLayout을 칸보다 먼저 보낸다. 같은 묶음으로 처리되므로 한 프레임
+    // 뒤(rAF)에는 칸 값도 들어와 있다 — rAF를 빼면 섹션 맨 위로 간다.
     if (key === 'optional' && pendingScroll.current) {
       const target = pendingScroll.current
       pendingScroll.current = null
@@ -387,11 +388,11 @@ export function ItemForm({
         </View>
       )}
 
-      {error != null && (
-        <Text style={styles.error} accessibilityLiveRegion="polite">
-          {error}
-        </Text>
-      )}
+      {/* 라이브 리전은 늘 붙어 있어야 한다 — Android는 새로 붙는 View 안의 글자가 아니라 이미 붙은
+          리전의 내용이 바뀔 때 읽는다. 문구만 조건부다. */}
+      <View accessibilityLiveRegion="polite">
+        {error != null && <Text style={styles.error}>{error}</Text>}
+      </View>
 
       <Button
         variant="solid"

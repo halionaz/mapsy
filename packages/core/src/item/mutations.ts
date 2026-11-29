@@ -201,13 +201,14 @@ export function useDiscardUpload() {
  */
 const UPDATE_KEY = [...wardrobeKeys.all, 'update'] as const
 
-/** DB가 답하고 거절했는지 — Postgrest 오류는 `code`를 싣고, 끊긴 연결은 싣지 않는다. */
+/**
+ * DB가 답하고 거절했는지. postgrest-js는 끊긴 연결도 던지지 않고 `{ code: '' }`로 감싸 돌려준다
+ * (`message`가 `TypeError: …`). 그래서 빈 코드는 거절이 아니다 — 답을 받지 못한 것이다.
+ */
 function isDatabaseRejection(error: unknown): boolean {
-  return (
-    typeof error === 'object' &&
-    error !== null &&
-    typeof (error as { code?: unknown }).code === 'string'
-  )
+  const code =
+    typeof error === 'object' && error !== null ? (error as { code?: unknown }).code : null
+  return typeof code === 'string' && code !== ''
 }
 
 /**
