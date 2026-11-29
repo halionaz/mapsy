@@ -9,7 +9,7 @@
 export type { Item, ItemDraft, ItemImage, ItemStatus, ItemWithImages, WardrobeItem } from './types'
 
 export { coverOf } from './cover'
-export { parsePrice, parseTags, priceProblem, tagProblem } from './formRules'
+export { optionalText, parsePrice, parseTags, priceProblem, tagProblem } from './formRules'
 export { LIMITS, MAX_PHOTOS } from './limits'
 export {
   useCreateItem,
@@ -28,7 +28,7 @@ export {
   usePendingUploads,
   type PendingUpload,
 } from './pendingUploads'
-export { contentTypeOf, type PhotoBody, type UploadablePhoto } from './photo'
+export type { UploadablePhoto } from './photo'
 export { photoEntryKey, samePhotoList, storedPhotoEntries, type PhotoEntry } from './photoEntries'
 export { wardrobeKeys } from './queryKeys'
 export { groupSections, type WardrobeSection } from './sections'

@@ -18,6 +18,7 @@ import {
 import {
   LIMITS,
   MAX_PHOTOS,
+  optionalText,
   parsePrice,
   parseTags,
   priceProblem as findPriceProblem,
@@ -171,18 +172,19 @@ export function ItemForm({
     onSubmit({
       photos,
       photosChanged: !samePhotoList(openedWith.current, photos),
-      title,
+      // 글자 칸을 저장할 값으로 바꾸는 법은 네이티브 폼과 같은 core의 것이다.
+      title: title.trim(),
       categoryId,
       colors,
       seasons,
-      size: size || null,
+      size: optionalText(size),
       fit: fit || null,
-      brand: brand || null,
+      brand: optionalText(brand),
       price: parsedPrice != null && Number.isFinite(parsedPrice) ? parsedPrice : null,
       purchasedAt: purchasedAt || null,
-      purchasePlace: purchasePlace || null,
+      purchasePlace: optionalText(purchasePlace),
       tags: parsedTags,
-      memo: memo || null,
+      memo: optionalText(memo),
     })
 
     // onSubmit 앞이 아니라 뒤에서 건다. 걸쇠의 뜻이 "blob을 넘겼다"이고, 일찍 빠져나간

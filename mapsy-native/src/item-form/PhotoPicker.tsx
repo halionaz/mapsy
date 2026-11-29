@@ -109,14 +109,16 @@ export function PhotoPicker({ photos, onChange, onBusyChange, storedPhotos }: Ph
     setProcessing((n) => n + uris.length)
     // 차례로 — 한꺼번에 하면 고해상도 다섯 장이 메모리에 동시에 풀린다.
     const added: PhotoEntry[] = []
-    let failed: unknown = null
+    let failed = 0
     for (const uri of uris) {
       try {
         const photo = await processPhoto(uri)
         if (mounted.current) added.push({ kind: 'picked', photo })
         else photo.release()
       } catch (error) {
-        failed = error
+        // 모듈의 예외는 영어 디버그 문장이라 화면에 싣지 않는다 — 장수만 말한다(웹과 같다).
+        console.warn('사진을 만들지 못함:', error)
+        failed += 1
       } finally {
         setProcessing((n) => n - 1)
       }
@@ -127,8 +129,11 @@ export function PhotoPicker({ photos, onChange, onBusyChange, storedPhotos }: Ph
       return
     }
     if (added.length > 0) onChange([...photosRef.current, ...added])
-    if (failed != null) {
-      Alert.alert('사진을 읽지 못했어요', errorMessage(failed, '다른 사진으로 다시 시도해주세요.'))
+    if (failed > 0) {
+      Alert.alert(
+        '사진을 읽지 못했어요',
+        `${failed}장은 불러오지 못했어요. 다른 사진으로 다시 시도해주세요.`,
+      )
     }
   }
 

@@ -28,6 +28,7 @@ import {
 import {
   LIMITS,
   MAX_PHOTOS,
+  optionalText,
   parsePrice,
   parseTags,
   priceProblem as findPriceProblem,
@@ -210,14 +211,14 @@ export function ItemForm({
       categoryId,
       colors,
       seasons,
-      size: size.trim() || null,
+      size: optionalText(size),
       fit: fit || null,
-      brand: brand.trim() || null,
+      brand: optionalText(brand),
       price: parsedPrice,
-      purchasedAt: purchasedAt.trim() || null,
-      purchasePlace: purchasePlace.trim() || null,
+      purchasedAt: optionalText(purchasedAt),
+      purchasePlace: optionalText(purchasePlace),
       tags: parsedTags,
-      memo: memo.trim() || null,
+      memo: optionalText(memo),
     })
   }
 

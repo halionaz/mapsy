@@ -7,6 +7,14 @@ import { LIMITS } from './limits'
  * 필수(사진·이름·카테고리)는 여기 없다. 빠졌는지는 폼이 한 줄로 안다.
  */
 
+/**
+ * 선택 칸의 글자를 저장할 값으로 — 앞뒤 공백을 떼고, 남는 것이 없으면 null. 공백만 친 메모가
+ * "입력됨"으로 저장되면 상세에 빈 줄이 그려지고 검색에도 걸린다.
+ */
+export function optionalText(value: string): string | null {
+  return value.trim() || null
+}
+
 /** `"출근용, #러닝"` → `['출근용', '러닝']`. 빈 조각은 버린다. */
 export function parseTags(text: string): string[] {
   return text

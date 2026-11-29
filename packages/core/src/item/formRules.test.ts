@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { parsePrice, parseTags, priceProblem, tagProblem } from './formRules'
+import { optionalText, parsePrice, parseTags, priceProblem, tagProblem } from './formRules'
 import { LIMITS } from './limits'
 
 describe('parseTags', () => {
@@ -31,5 +31,12 @@ describe('priceProblem', () => {
     expect(priceProblem(LIMITS.price)).toBeNull()
     expect(priceProblem(LIMITS.price + 1)).not.toBeNull()
     expect(priceProblem(null)).toBeNull()
+  })
+})
+
+describe('optionalText', () => {
+  it('앞뒤 공백을 떼고, 공백뿐이면 null', () => {
+    expect(optionalText('  마산  ')).toBe('마산')
+    expect(optionalText('   ')).toBeNull()
   })
 })
