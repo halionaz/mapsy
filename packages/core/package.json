@@ -7,13 +7,15 @@
     "./auth": "./src/auth/index.ts",
     "./config": "./src/config/index.ts",
     "./item": "./src/item/index.ts",
+    "./item-delete": "./src/item-delete/index.ts",
     "./item-photos": "./src/item-photos/index.ts",
     "./lib": "./src/lib/index.ts",
     "./storage": "./src/storage/index.ts",
     "./supabase": "./src/supabase/index.ts",
     "./tokens": "./src/tokens/index.ts",
     "./wardrobe-filter": "./src/wardrobe-filter/index.ts",
-    "./wear": "./src/wear/index.ts"
+    "./wear": "./src/wear/index.ts",
+    "./wear-log": "./src/wear-log/index.ts"
   },
   "scripts": {
     "preinstall": "node ../../scripts/only-pnpm.mjs",

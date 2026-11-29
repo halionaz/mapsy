@@ -12,12 +12,17 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router'
 
 import { useCurrentUserId } from '@mapsy/core/auth'
 import { categoryLabel, colorLabel, seasonLabel } from '@mapsy/core/config'
-import { useWardrobe, type ItemImage, type WardrobeItem } from '@mapsy/core/item'
+import {
+  useSetFavorite,
+  useSetStatus,
+  useWardrobe,
+  type ItemImage,
+  type WardrobeItem,
+} from '@mapsy/core/item'
+import { useDeleteItem } from '@mapsy/core/item-delete'
 import { useItemPhotos, type PhotoSlot } from '@mapsy/core/item-photos'
 import { errorMessage, formatDate, formatDayAgo, formatPrice, useToday } from '@mapsy/core/lib'
 import { attachWears, useToggleWear, useWears, type Worn } from '@mapsy/core/wear'
-import { useSetFavorite, useSetStatus } from '@/entities/item'
-import { useDeleteItem } from '@/features/item-delete'
 import { PhotoViewer } from '@/features/item-photos'
 import { clamp } from '@/shared/lib/clamp'
 import { subscribeWindowResume } from '@/shared/lib/windowResume'
@@ -191,14 +196,15 @@ export function ItemDetailPage() {
           label={item.isFavorite ? '즐겨찾기 해제' : '즐겨찾기'}
           aria-pressed={item.isFavorite}
           active={item.isFavorite}
+          // 앞의 쓰기가 끝나기 전에는 다시 누를 수 없다 — 둘 다 실패하면 되돌리는 순서가 엇갈려
+          // 별이 서버와 다른 채로 남는다.
+          disabled={setFavorite.isPending}
+          // 결과는 `mutate`의 콜백이 아니라 `mutateAsync`의 Promise로 듣는다(아래 둘도). 앞의 것은
+          // 화면이 떠 있을 때만 불려서, 누르고 바로 떠난 사람에게 실패가 말없이 되돌려진다.
           onClick={() =>
-            setFavorite.mutate(
-              { id: item.id, isFavorite: !item.isFavorite },
-              {
-                onError: () =>
-                  toaster.create({ title: '즐겨찾기를 바꾸지 못했어요.', type: 'error' }),
-              },
-            )
+            setFavorite
+              .mutateAsync({ id: item.id, isFavorite: !item.isFavorite })
+              .catch(() => toaster.create({ title: '즐겨찾기를 바꾸지 못했어요.', type: 'error' }))
           }
         >
           <Star size={20} fill={item.isFavorite ? 'currentColor' : 'none'} />
@@ -243,13 +249,9 @@ export function ItemDetailPage() {
           loading={toggleWear.isPending}
           onClick={() => {
             if (!userId) return
-            toggleWear.mutate(
-              { itemId: item.id, userId, wornOn: today, worn: !wornToday },
-              {
-                onError: () =>
-                  toaster.create({ title: '착용 기록을 바꾸지 못했어요.', type: 'error' }),
-              },
-            )
+            toggleWear
+              .mutateAsync({ itemId: item.id, userId, wornOn: today, worn: !wornToday })
+              .catch(() => toaster.create({ title: '착용 기록을 바꾸지 못했어요.', type: 'error' }))
           }}
         >
           오늘 입었어요
@@ -266,18 +268,15 @@ export function ItemDetailPage() {
           <Button
             variant="outline"
             onClick={() =>
-              setStatus.mutate(
-                { id: item.id, status: disposed ? 'owned' : 'disposed' },
-                {
-                  onSuccess: () =>
-                    toaster.create({
-                      title: disposed ? '다시 보유로 옮겼어요.' : '처분 처리했어요.',
-                      type: 'success',
-                    }),
-                  onError: () =>
-                    toaster.create({ title: '상태를 바꾸지 못했어요.', type: 'error' }),
-                },
-              )
+              setStatus
+                .mutateAsync({ id: item.id, status: disposed ? 'owned' : 'disposed' })
+                .then(() =>
+                  toaster.create({
+                    title: disposed ? '다시 보유로 옮겼어요.' : '처분 처리했어요.',
+                    type: 'success',
+                  }),
+                )
+                .catch(() => toaster.create({ title: '상태를 바꾸지 못했어요.', type: 'error' }))
             }
             icon={disposed ? <ArchiveRestore /> : <PackageOpen />}
             loading={setStatus.isPending}

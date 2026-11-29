@@ -1,18 +1,8 @@
 /**
- * 착용 기록 기능의 공개 API — 옷장 격자에서 입은 옷을 기록한다.
+ * 착용 기록하기의 웹 화면 — 선택을 여는 버튼과 고르는 동안의 아래 행.
  *
- * `@mapsy/core/wear`가 아니라 feature인 것은, 여기 있는 어느 것도 착용이 *무엇인지*에 대한
- * 것이 아니기 때문이다 — 진행 중인 선택, 그것을 나르는 버튼, 어느 날을 쓰는지 말하는 행.
- * 아래 엔티티는 그중 아무것도 모른다.
+ * 무엇을 골랐고 내면 어떻게 되는지는 네이티브와 같아야 해서 `@mapsy/core/wear-log`에 있다.
  */
-
-export {
-  closeWearDraft,
-  openWearDraft,
-  toggleWearDraftItem,
-  useWearDraft,
-  type WearDraft,
-} from './model/wearDraft'
 
 export { WearFab } from './ui/WearFab'
 export { WearSelectionBar } from './ui/WearSelectionBar'

@@ -27,9 +27,6 @@ vi.mock('../api/itemApi', () => ({
   createItem: vi.fn(),
   updateItem: updateItemMock,
   setItemPhotos: setItemPhotosMock,
-  setFavorite: vi.fn(),
-  setStatus: vi.fn(),
-  deleteItem: vi.fn(),
 }))
 
 function image(id: string, sortOrder: number): ItemImage {

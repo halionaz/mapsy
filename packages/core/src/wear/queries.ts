@@ -9,8 +9,8 @@ import type { WearEntry } from './types'
  * 착용 기록의 쿼리 계층.
  *
  * 모든 착용을 담은 캐시 엔트리 하나를 두 뮤테이션이 제자리에서 기운다 — 각 패치 앞의
- * `cancelQueries`와 뒤의 조건부 invalidate에 대한 근거는 옷장 뮤테이션이 있는 웹의
- * `entities/item/model/queries.ts`에 있다. 여기서 다른 것은 패치가 하는 일뿐이다.
+ * `cancelQueries`와 뒤의 조건부 invalidate에 대한 근거는 옷장 뮤테이션의
+ * `../item/mutations.ts`(`useWardrobeCachePatch`)에 있다. 여기서 다른 것은 패치가 하는 일뿐이다.
  */
 
 export function useWears() {
@@ -30,7 +30,7 @@ export function useWears() {
  * 버튼이 없는 옷을 세고, 그날을 열면 카드 없는 id가 선택에 실려 해제할 수 없으며,
  * 제출은 `item_wears_item_fk`에서 죽어 함수 전체가 롤백된다 — 그날을 아예 기록할 수 없다.
  *
- * 두 엔티티를 엮는 곳은 웹의 `features/item-delete`다. 여기는 착용 캐시를 어떻게 고치는지만
+ * 두 엔티티를 엮는 곳은 `@mapsy/core/item-delete`다. 여기는 착용 캐시를 어떻게 고치는지만
  * 안다. 취소가 필요한 이유는 다른 뮤테이션과 같다 — 날아가던 fetch가 삭제 이전의 행을
  * 들고 있어 유령을 곧장 되돌려 놓는다.
  */
@@ -39,6 +39,12 @@ export async function dropItemWears(queryClient: QueryClient, itemId: string): P
   queryClient.setQueryData<WearEntry[]>(wearKeys.list(), (entries) =>
     entries ? entries.filter((entry) => entry.itemId !== itemId) : entries,
   )
+}
+
+/** (옷, 날) 한 쌍이 기록에 있게, 혹은 없게. */
+function setWorn(entries: WearEntry[], itemId: string, wornOn: string, worn: boolean): WearEntry[] {
+  const without = entries.filter((entry) => !(entry.itemId === itemId && entry.wornOn === wornOn))
+  return worn ? [...without, { itemId, wornOn }] : without
 }
 
 function useWearCache() {
@@ -94,7 +100,7 @@ export function useSetWears() {
  * 쓰기가 거절되면 되돌려 놓을 컨트롤이 눈앞에 있다.
  */
 export function useToggleWear() {
-  const { queryClient, patch, before, after } = useWearCache()
+  const { patch, before, after } = useWearCache()
 
   return useMutation({
     mutationFn: ({
@@ -111,20 +117,15 @@ export function useToggleWear() {
 
     onMutate: async ({ itemId, wornOn, worn }) => {
       await before()
-      const previous = queryClient.getQueryData<WearEntry[]>(wearKeys.list())
-      patch((entries) => {
-        const without = entries.filter(
-          (entry) => !(entry.itemId === itemId && entry.wornOn === wornOn),
-        )
-        return worn ? [...without, { itemId, wornOn }] : without
-      })
-      return { previous }
+      patch((entries) => setWorn(entries, itemId, wornOn, worn))
     },
 
-    onError: (_error, _vars, context) => {
-      if (context?.previous) {
-        queryClient.setQueryData(wearKeys.list(), context.previous)
-      }
+    /**
+     * 이 쓰기가 바꾼 (옷, 날) 한 쌍만 되돌린다 — 목록 전체를 그 전으로 돌리면 그사이에 낸 하루의
+     * 제출까지 지운다. 캐시는 서버와 어긋난 채 `staleTime` 동안 남는다.
+     */
+    onError: (_error, { itemId, wornOn, worn }) => {
+      patch((entries) => setWorn(entries, itemId, wornOn, !worn))
     },
 
     onSettled: after,
