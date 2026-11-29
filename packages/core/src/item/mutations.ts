@@ -201,6 +201,15 @@ export function useDiscardUpload() {
  */
 const UPDATE_KEY = [...wardrobeKeys.all, 'update'] as const
 
+/** DB가 답하고 거절했는지 — Postgrest 오류는 `code`를 싣고, 끊긴 연결은 싣지 않는다. */
+function isDatabaseRejection(error: unknown): boolean {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    typeof (error as { code?: unknown }).code === 'string'
+  )
+}
+
 /**
  * 이 옷의 편집 저장이 아직 진행 중인지. 저장 중에 편집 화면을 떠날 수 있어서, 상세가 그동안 `편집`을
  * 잠그는 데 쓴다 — 다시 열면 폼은 저장 전 값으로 열리고, 그 폼의 저장이 앞의 저장을 덮는다.
@@ -228,19 +237,26 @@ export function useUpdateItem() {
       /** 그 목록이 폼이 열릴 때와 다른지. */
       photosChanged: boolean
     }) => {
-      const updated = await api.updateItem(vars.item.id, vars.draft)
+      /**
+       * 실패하면 서버에 무엇이 들어갔는지 캐시가 모른다 — 필드는 커밋되고 사진에서 실패했거나
+       * (오프라인 업로드, 커밋 뒤의 서명 실패), 필드 요청의 답이 오는 길에 끊겼을 수 있다. 그러면
+       * `staleTime` 동안 상세와 격자가 옛 값을 그리므로 다시 부른다.
+       *
+       * 하나만 뺀다 — DB가 필드를 거절했다고 답한 것(Postgrest 오류는 `code`를 싣는다). 그때는
+       * 아무것도 커밋되지 않았고, 다시 부르면 모든 커버 URL을 재서명할 뿐이다.
+       */
+      let updated
+      try {
+        updated = await api.updateItem(vars.item.id, vars.draft)
+      } catch (error) {
+        if (!isDatabaseRejection(error))
+          void queryClient.invalidateQueries({ queryKey: wardrobeKeys.all })
+        throw error
+      }
       if (!vars.photosChanged) return { updated, photos: null }
       try {
         return { updated, photos: await api.setItemPhotos(vars.item, vars.photos) }
       } catch (error) {
-        /**
-         * 필드는 커밋됐는데 사진에서 실패했다(오프라인 업로드, 커밋 뒤의 서명 실패). 서버는 새
-         * 값인데 캐시는 옛 값이라 `staleTime` 동안 상세와 격자가 옛 제목을 그린다. 사진이
-         * 어디까지 들어갔는지는 여기서 모르므로 다시 부른다.
-         *
-         * 필드에서 거절된 것(제약 위반)은 여기 오지 않는다 — 아무것도 커밋되지 않았으니 다시 부를
-         * 이유가 없고, 다시 부르면 모든 커버 URL을 재서명한다.
-         */
         void queryClient.invalidateQueries({ queryKey: wardrobeKeys.all })
         throw error
       }

@@ -162,9 +162,11 @@ describe('useUpdateItem', () => {
     expect(client.getQueryState(wardrobeKeys.list())?.isInvalidated).toBe(true)
   })
 
-  it('필드에서 거절되면 다시 부르지 않는다', async () => {
+  it('DB가 필드를 거절하면 다시 부르지 않는다', async () => {
     // 아무것도 커밋되지 않았다. 다시 부르면 모든 커버 URL을 재서명할 뿐이다.
-    updateItemMock.mockRejectedValue(new Error('items_memo_length'))
+    updateItemMock.mockRejectedValue(
+      Object.assign(new Error('items_memo_length'), { code: '23514' }),
+    )
     const { client, result } = renderUpdate()
 
     await expect(
@@ -178,5 +180,22 @@ describe('useUpdateItem', () => {
 
     expect(client.getQueryState(wardrobeKeys.list())?.isInvalidated).toBe(false)
     expect(setItemPhotosMock).not.toHaveBeenCalled()
+  })
+
+  it('필드 요청의 답이 끊기면 다시 부른다', async () => {
+    // 서버에는 커밋됐을 수 있다 — `code`가 없는 실패는 DB의 거절이 아니다.
+    updateItemMock.mockRejectedValue(new TypeError('Network request failed'))
+    const { client, result } = renderUpdate()
+
+    await expect(
+      result.current.mutateAsync({
+        item,
+        draft,
+        photos: storedPhotoEntries(item.images),
+        photosChanged: false,
+      }),
+    ).rejects.toThrow('Network request failed')
+
+    expect(client.getQueryState(wardrobeKeys.list())?.isInvalidated).toBe(true)
   })
 })

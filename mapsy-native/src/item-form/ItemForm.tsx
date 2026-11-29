@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   AccessibilityInfo,
+  Platform,
   Pressable,
   ScrollView,
   Text,
@@ -41,6 +42,10 @@ import { ChipGroup } from '@/ui/ChipGroup'
 import type { StoredPhoto } from '@/ui/SquarePhoto'
 import { TextField } from '@/ui/TextField'
 import { PhotoPicker } from './PhotoPicker'
+
+type Section = 'photos' | 'title' | 'category' | 'optional' | 'price' | 'date' | 'tags'
+/** 선택 섹션 안의 칸 — y가 섹션 기준이다. */
+const NESTED = new Set<Section>(['price', 'date', 'tags'])
 
 export interface ItemFormValues extends ItemDraft {
   photos: PhotoEntry[]
@@ -96,16 +101,34 @@ export function ItemForm({
   // 막힌 제출에서 첫 문제로 스크롤하려고 구획의 위치를 잰다 — 카테고리 칩만 화면 두 장이라
   // 버튼 근처에서는 위쪽 문구가 보이지 않는다.
   const scroll = useRef<ScrollViewInstance>(null)
-  const sectionY = useRef<Record<'photos' | 'title' | 'category' | 'optional', number>>({
+  // 위쪽 넷은 스크롤 내용의 바로 아래 자식이라 y가 곧 스크롤 위치다. 선택 섹션 안의 셋은 그 섹션
+  // 기준이라 섹션의 y를 더한다 — 섹션 맨 위로 가면 아래쪽 칸의 문구가 오히려 화면 밖으로 밀린다.
+  const layoutY = useRef<Record<Section, number>>({
     photos: 0,
     title: 0,
     category: 0,
     optional: 0,
+    price: 0,
+    date: 0,
+    tags: 0,
   })
-  const measure =
-    (key: keyof typeof sectionY.current) => (event: { nativeEvent: { layout: { y: number } } }) => {
-      sectionY.current[key] = event.nativeEvent.layout.y
+  // 방금 펼친 선택 섹션의 칸으로 가야 하면, 섹션이 실제로 배치될 때까지 미룬다.
+  const pendingScroll = useRef<Section | null>(null)
+  const scrollTo = (section: Section) => {
+    const y = NESTED.has(section)
+      ? layoutY.current.optional + layoutY.current[section]
+      : layoutY.current[section]
+    scroll.current?.scrollTo({ y: Math.max(0, y - 16), animated: true })
+  }
+  const measure = (key: Section) => (event: { nativeEvent: { layout: { y: number } } }) => {
+    layoutY.current[key] = event.nativeEvent.layout.y
+    // 자식(칸)이 부모(섹션)보다 먼저 배치되므로 섹션이 잡히는 순간 칸도 이미 잡혀 있다.
+    if (key === 'optional' && pendingScroll.current) {
+      const target = pendingScroll.current
+      pendingScroll.current = null
+      requestAnimationFrame(() => scrollTo(target))
     }
+  }
 
   // 낸 사진은 받은 쪽의 것이다(등록은 업로드 대기열, 편집은 저장이 끝난 화면). 떠날 때 아직 여기
   // 있는 고른 사진은 버려진 것이라 임시 파일을 지운다. 거절된 저장은 사진을 돌려준다.
@@ -124,8 +147,9 @@ export function ItemForm({
   )
 
   // 저장이 거절됐다. iOS VoiceOver는 `accessibilityLiveRegion`을 모른다 — 직접 읽어 준다.
+  // Android는 아래 문구의 라이브 리전이 읽는다 — 둘 다 읽으면 두 번 듣는다.
   useEffect(() => {
-    if (error) AccessibilityInfo.announceForAccessibility(error)
+    if (error && Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(error)
   }, [error])
 
   const groupId = categoryId ? groupIdOf(categoryId) : undefined
@@ -156,25 +180,22 @@ export function ItemForm({
     setTouched(true)
     if (invalid || pending || preparing || !categoryId) {
       if (hiddenProblems.length > 0) setShowOptional(true)
-      const first = missingPhoto
-        ? (['photos', '사진을 한 장 이상 추가해주세요.'] as const)
+      const first: readonly [Section, string] | null = missingPhoto
+        ? ['photos', '사진을 한 장 이상 추가해주세요.']
         : missingTitle
-          ? (['title', '이름을 입력해주세요.'] as const)
+          ? ['title', '이름을 입력해주세요.']
           : missingCategory
-            ? (['category', '카테고리를 골라주세요.'] as const)
-            : hiddenProblems[0]
-              ? (['optional', hiddenProblems[0]] as const)
-              : null
+            ? ['category', '카테고리를 골라주세요.']
+            : priceProblem
+              ? ['price', priceProblem]
+              : dateProblem
+                ? ['date', dateProblem]
+                : tagProblem
+                  ? ['tags', tagProblem]
+                  : null
       if (first) {
-        const target = first[0]
-        const go = () =>
-          scroll.current?.scrollTo({
-            y: Math.max(0, sectionY.current[target] - 16),
-            animated: true,
-          })
-        // 방금 펼친 섹션은 다음 레이아웃이 지나야 위치가 잡힌다.
-        if (target === 'optional' && !showOptional) setTimeout(go, 50)
-        else go()
+        if (NESTED.has(first[0]) && !showOptional) pendingScroll.current = first[0]
+        else scrollTo(first[0])
         // iOS에는 라이브 리전이 없다 — 막힌 이유를 읽어 준다.
         AccessibilityInfo.announceForAccessibility(first[1])
       }
@@ -319,37 +340,43 @@ export function ItemForm({
             onChangeText={setBrand}
             maxLength={LIMITS.brand}
           />
-          <TextField
-            label="가격"
-            hint="원 단위"
-            value={price}
-            onChangeText={setPrice}
-            keyboardType="number-pad"
-            placeholder="220000"
-            error={priceProblem}
-          />
-          <TextField
-            label="구매일"
-            value={purchasedAt}
-            onChangeText={setPurchasedAt}
-            keyboardType="numbers-and-punctuation"
-            placeholder="2026-11-29"
-            error={dateProblem}
-          />
+          <View onLayout={measure('price')}>
+            <TextField
+              label="가격"
+              hint="원 단위"
+              value={price}
+              onChangeText={setPrice}
+              keyboardType="number-pad"
+              placeholder="220000"
+              error={priceProblem}
+            />
+          </View>
+          <View onLayout={measure('date')}>
+            <TextField
+              label="구매일"
+              value={purchasedAt}
+              onChangeText={setPurchasedAt}
+              keyboardType="numbers-and-punctuation"
+              placeholder="2026-11-29"
+              error={dateProblem}
+            />
+          </View>
           <TextField
             label="구매처"
             value={purchasePlace}
             onChangeText={setPurchasePlace}
             maxLength={LIMITS.purchasePlace}
           />
-          <TextField
-            label="태그"
-            hint="쉼표로 구분"
-            value={tagText}
-            onChangeText={setTagText}
-            placeholder="출근용, 러닝"
-            error={tagProblem}
-          />
+          <View onLayout={measure('tags')}>
+            <TextField
+              label="태그"
+              hint="쉼표로 구분"
+              value={tagText}
+              onChangeText={setTagText}
+              placeholder="출근용, 러닝"
+              error={tagProblem}
+            />
+          </View>
           <TextField
             label="메모"
             value={memo}

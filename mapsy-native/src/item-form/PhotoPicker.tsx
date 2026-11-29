@@ -121,7 +121,11 @@ export function PhotoPicker({ photos, onChange, onBusyChange, storedPhotos }: Ph
         setProcessing((n) => n - 1)
       }
     }
-    if (!mounted.current) return
+    if (!mounted.current) {
+      // 떠나기 전에 끝나 `added`에 들어간 사진도 받을 폼이 없다.
+      for (const entry of added) if (entry.kind === 'picked') entry.photo.release()
+      return
+    }
     if (added.length > 0) onChange([...photosRef.current, ...added])
     if (failed != null) {
       Alert.alert('사진을 읽지 못했어요', errorMessage(failed, '다른 사진으로 다시 시도해주세요.'))
