@@ -55,15 +55,15 @@ src/
 ├── entities/       도메인 객체 — 그 객체를 읽고 쓰는 일 중 웹에 남은 것
 │   └── item/
 │       ├── api/      쓰기의 Supabase 호출 · 사진 업로드 · RPC 인자(imagePayload)
-│       ├── model/    뮤테이션 훅 · 업로드 대기열 · 폼의 사진 항목
+│       ├── model/    등록·편집 뮤테이션 훅 · 업로드 대기열 · 폼의 사진 항목
 │       └── ui/       ItemCard
 ├── features/       엔티티 하나로 안 떨어지는 사용자 동작
 │   ├── auth/           구글 로그인 · 로그아웃
-│   ├── item-delete/    옷 행과 착용 캐시를 함께 지우기
+│   ├── item-delete/    core의 삭제 훅을 jsdom으로 도는 테스트뿐 (훅은 `@mapsy/core/item-delete`)
 │   ├── item-form/      등록·편집 폼 · 사진 선택과 끌어서 순서 변경
 │   ├── item-photos/    뷰어 · 팬/줌 기하
 │   ├── wardrobe-filter/  필터 바텀시트
-│   └── wear-log/       착용 기록 선택과 제출
+│   └── wear-log/       착용 기록 버튼과 고르는 동안의 아래 행 (판단은 `@mapsy/core/wear-log`)
 └── shared/
     ├── api/        supabase 클라이언트 등록 · 서비스워커 사진 캐시
     ├── lib/        이미지 처리 · 날짜 · 포맷 · 유틸
@@ -71,7 +71,7 @@ src/
 ```
 
 플랫폼과 무관한 것은 [`@mapsy/core`](../packages/core)에 있다 — 프리셋, DB 타입, 옷장·착용
-기록 읽기와 착용 뮤테이션, 세션, 필터·정렬, 사진 서명(`useItemPhotos`), 날짜·포맷과
+기록 읽기, 착용 뮤테이션과 고르기(`wear-log`), 즐겨찾기·처분·삭제, 세션, 필터·정렬, 사진 서명(`useItemPhotos`), 날짜·포맷과
 `useToday`, 디자인 토큰. `panda.config.ts`의 색·모서리·타입 스케일은 `@mapsy/core/tokens`에서
 지어진다 — Panda의 설정 로더가 esbuild로 설정 파일을 번들하므로 워크스페이스의 TS 패키지를
 그대로 import할 수 있다. 그 파일은 아무것도 import하지 않는다(`tsconfig.node.json`의 nodenext
@@ -168,7 +168,8 @@ lint는 통과한다.
 옷장은 한 번 받아 클라이언트에서 거른다(PRD §8.4). 캐시 항목이 하나뿐이라 뮤테이션은
 **무효화 대신 그 항목을 직접 패치한다** — 즐겨찾기 별 하나 누를 때마다 전량 refetch가 돌면
 커버 URL이 전부 다시 서명되고 그리드의 모든 썸네일이 다시 로드된다. 이유는
-[`entities/item/model/queries.ts`](src/entities/item/model/queries.ts) 주석에 있다.
+[`packages/core/src/item/mutations.ts`](../packages/core/src/item/mutations.ts)의
+`useWardrobeCachePatch` 주석에 있다.
 
 ## 테스트 범위
 

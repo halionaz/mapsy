@@ -151,8 +151,8 @@ export default function ItemDetailScreen() {
                   `'${target.title}'을(를) 삭제했어요.`,
                   { queue: true },
                 )
-                // 전역 `router`가 아니라 이 화면의 navigation. 지우는 동안 사용자가 이미 돌아가 다른
-                // 옷을 열었다면, 전역 뒤로 가기는 그 옷을 닫는다.
+                // 이 화면이 아직 맨 위일 때만 떠난다. 지우는 동안 사용자가 이미 돌아가 다른 옷을
+                // 열었다면, 그 순간의 뒤로 가기는 그 옷을 닫는다.
                 if (!navigation.isFocused()) return
                 if (navigation.canGoBack()) navigation.goBack()
                 else router.replace('/')
