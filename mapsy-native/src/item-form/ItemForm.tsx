@@ -388,19 +388,22 @@ export function ItemForm({
         </View>
       )}
 
-      {/* 라이브 리전은 늘 붙어 있어야 한다 — Android는 새로 붙는 View 안의 글자가 아니라 이미 붙은
-          리전의 내용이 바뀔 때 읽는다. 문구만 조건부다. */}
-      <View accessibilityLiveRegion="polite">
-        {error != null && <Text style={styles.error}>{error}</Text>}
+      {/* 버튼과 한 묶음 — 비어 있는 리전이 폼의 `gap` 한 칸을 차지하지 않게. */}
+      <View>
+        {/* 라이브 리전은 늘 붙어 있어야 한다 — Android는 새로 붙는 View 안의 글자가 아니라 이미 붙은
+            리전의 내용이 바뀔 때 읽는다. 문구만 조건부다. `collapsable={false}`가 없으면 Fabric이
+            이 View를 레이아웃용으로 보고 평탄화해 리전 자체가 사라진다. */}
+        <View accessibilityLiveRegion="polite" collapsable={false}>
+          {error != null && <Text style={[styles.error, styles.formError]}>{error}</Text>}
+        </View>
+        <Button
+          variant="solid"
+          label={preparing ? '사진을 준비하는 중' : submitLabel}
+          loading={pending}
+          disabled={preparing}
+          onPress={submit}
+        />
       </View>
-
-      <Button
-        variant="solid"
-        label={preparing ? '사진을 준비하는 중' : submitLabel}
-        loading={pending}
-        disabled={preparing}
-        onPress={submit}
-      />
     </ScrollView>
   )
 }
@@ -451,6 +454,9 @@ const styles = StyleSheet.create((theme) => ({
   error: {
     ...theme.text.caption,
     color: theme.colors.danger.DEFAULT,
+  },
+  formError: {
+    marginBottom: theme.space(3),
   },
   disclosure: {
     minHeight: 44,
