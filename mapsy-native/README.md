@@ -124,7 +124,8 @@ iOS의 WebP 인코딩은 그 모듈이 SDWebImageWebPCoder로 한다. 결과는 
 (gesture-handler 3의 `usePanGesture` + reanimated). 화면 읽기 사용자에게는 같은 일을 하는 접근성
 동작(대표로·앞으로·뒤로·빼기)이 있다.
 
-검색·필터는 다음 브랜치다.
+검색·필터는 웹과 같은 core `wardrobe-filter`를 쓰고, 필터 시트는 옷장 화면의 상태라 라우트가 아니라
+`Modal`이다(`wardrobe/FilterSheet.tsx`). 설정 화면에 계정·처분한 옷·로그아웃이 있다.
 
 **스타일은 Unistyles 3.** 테마의 값은 웹의 Panda와 같은 `@mapsy/core/tokens`에서 오고, 다크
 모드는 OS를 따른다(`adaptiveThemes`). `StyleSheet.create`가 든 파일이 import되기 전에
@@ -213,12 +214,37 @@ npx eas-cli@latest fingerprint:compare                           # 이번 변경
 **첫 스토어 빌드는 Apple Developer 계정 연동이 있어야 한다.** OTA는 `expo-updates`가 든 빌드에만
 내려가므로, 그 빌드가 나가기 전까지는 보낼 곳이 없다.
 
+### iOS — 처음 TestFlight에 올리기
+
+Apple Developer Program(유료) 계정이 있어야 한다. 무료 Apple ID로는 TestFlight·스토어에 못 올린다.
+
+```bash
+# mapsy-native/에서, 사람이 직접 — Apple 로그인·2단계 인증을 묻는 대화형이다
+npx eas-cli@latest build --platform ios --profile production --auto-submit
+```
+
+- 처음 한 번은 Apple ID로 로그인해 배포 인증서·프로비저닝 프로파일을 EAS가 만들어 보관한다
+  (그다음부터는 묻지 않는다). App Store Connect에 앱 레코드가 없으면 `--auto-submit`이 만든다.
+- 빌드 번호는 EAS가 올린다(`eas.json`의 `appVersionSource: remote` + `autoIncrement`).
+- 업로드가 끝나면 App Store Connect에서 처리에 10~30분쯤 걸리고, TestFlight 탭의 **내부 테스트**
+  그룹에 자기 Apple ID를 넣으면 폰의 TestFlight 앱에 뜬다. 내부 테스트는 심사가 없다.
+- 수출 규정 질문은 묻지 않는다 — `ios.config.usesNonExemptEncryption: false`. 앱의 암호화는 HTTPS와
+  세션 저장소의 AES-GCM(expo-crypto → CryptoKit, OS의 것)뿐이다.
+- TestFlight 빌드는 올린 날부터 90일 뒤 만료된다. JS만 바뀐 것은 그사이 `eas update`로 내려간다.
+
+**스토어 심사 전에 남은 것** — TestFlight 내부 테스트에는 필요 없다.
+
+- **계정 삭제.** 계정을 만들 수 있는 앱은 앱 안에서 지울 수도 있어야 한다(App Review 5.1.1(v)) —
+  MAPSY-17.
+- **Sign in with Apple.** 제3자 로그인(Google)만 있는 앱은 그에 준하는 로그인 — 이메일을 숨길 수 있는
+  것 — 을 함께 내야 한다(4.8).
+- **개인정보 처리방침 URL**, 스토어 스크린샷·설명, App Privacy 설문.
+- **아이콘·스플래시** — 아래 "아직 없는 것".
+
 ## 아직 없는 것
 
-- **검색·필터** — 다음 브랜치.
 - **구매일 날짜 선택기** — 날짜 선택 네이티브 모듈이 없어 `2026-11-29` 꼴의 글자로 받는다(core의
   `parseDay`로 검사).
-- **처분한 옷 보기** — 웹은 설정 화면에 있다. 여기서는 처분하는 그 화면에서만 되돌릴 수 있다.
 - **네이티브 Google 계정 선택기** — 위 로그인 절. 지금은 시스템 브라우저다.
 - **실기기·Android에서 돌려본 적이 없다.** iOS 시뮬레이터(Xcode 27.2, iPhone 18 Pro)의 개발
   빌드에서는 로그인 왕복, 옷장 그리드, 상세, 사진 캐시, 다크 모드, 로그아웃을 확인했다.
