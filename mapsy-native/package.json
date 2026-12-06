@@ -14,6 +14,7 @@
     "build": "expo export --platform ios --platform android --source-maps && node scripts/check-singletons.mjs"
   },
   "dependencies": {
+    "@expo/metro-runtime": "~58.0.18",
     "@mapsy/core": "workspace:*",
     "@shopify/flash-list": "~2.3.3",
     "@supabase/supabase-js": "catalog:",
