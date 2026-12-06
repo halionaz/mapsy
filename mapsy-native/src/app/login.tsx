@@ -79,6 +79,9 @@ export default function LoginScreen() {
               cornerRadius={theme.radii.field}
               style={[{ height: appleHeight }, busy && styles.dimmed]}
               onPress={() => {
+                // 감싼 뷰의 `pointerEvents`가 막지만, 화면 읽기의 두 번 탭이 그 길을 거치는지는 확인하지
+                // 못했다 — 한 번 더 막는다.
+                if (busy) return
                 signIn.reset()
                 appleSignIn.mutate(() => setAppleExchanging(true), {
                   onSettled: () => setAppleExchanging(false),
