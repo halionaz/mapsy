@@ -102,7 +102,7 @@ metro.config.js       Unistyles + core에서 온 싱글턴 해석 (아래)
 src/
 ├── app/              라우트 — _layout(프로바이더·인증 게이트), login, index(옷장), settings,
 │                     items/new, items/[id]/index(상세), items/[id]/edit, +native-intent(딥링크 거르기)
-├── auth/             Google 로그인·로그아웃, OAuth 콜백 해석
+├── auth/             Google·Apple 로그인, 로그아웃, OAuth 콜백 해석
 ├── wardrobe/         격자, 카드, 업로드 중 카드, 검색·칩·필터 시트, 아래에 떠 있는 줄(옷 등록 · 기록하기 · 고르는 중)
 ├── item-detail/      사진 페이저, 정보 목록
 ├── item-form/        등록·편집 폼, 사진 고르기·만들기, 끌어서 순서 바꾸기
@@ -144,6 +144,11 @@ URL을 키로 잡으면 재서명 한 번에 사진 전부를 다시 받는다. 
 갱신 토큰이 iCloud 백업에 실린다, `lib/encryptedStorage.ts`), 토큰 자동 갱신은 앱이 앞에 있을 때만 돈다(Supabase의
 Expo 가이드 그대로). **네이티브 계정 선택기로 바꾸는 것이 급하다**(MAPSY-30) — 번들 ID로 만드는
 Google Cloud의 iOS·Android 클라이언트 ID가 남았다. 할 일은 `auth/signIn.ts`의 TODO에.
+
+**iOS에는 Apple로 로그인이 함께 있다**(App Review 4.8). expo-apple-authentication의 시스템 시트에서
+ID 토큰을 받아 `signInWithIdToken`으로 바꾼다 — 브라우저를 거치지 않는다. nonce는 Apple에 해시를,
+Supabase에 원문을 준다. Apple은 이름을 첫 로그인에만 주므로 그때 사용자 메타데이터에 적는다. Supabase 쪽
+설정은 `supabase/README.md`의 Apple 로그인 절이고, 유료 Apple Developer 계정이 있어야 끝까지 돈다.
 
 ## 싱글턴 — core에서 온 react·react-query·supabase-js
 

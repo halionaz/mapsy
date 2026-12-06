@@ -16,6 +16,7 @@ import {
   takeDelivered,
   type ExchangeState,
 } from './callbackInbox'
+import { signInWithApple } from './appleSignIn'
 import { planDelivered, signOutSucceeded } from './decisions'
 import { AUTH_CALLBACK_PATH, parseAuthCallback } from './parseAuthCallback'
 
@@ -92,6 +93,10 @@ async function signInWithGoogle(): Promise<SignInResult> {
 
 export function useSignIn() {
   return useMutation({ mutationFn: signInWithGoogle })
+}
+
+export function useAppleSignIn() {
+  return useMutation({ mutationFn: signInWithApple })
 }
 
 export function useSignOut() {
