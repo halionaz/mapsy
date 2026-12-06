@@ -226,7 +226,8 @@ npx eas-cli@latest build --platform ios --profile production --auto-submit
 - 처음 한 번은 Apple ID로 로그인해 배포 인증서·프로비저닝 프로파일을 EAS가 만들어 보관한다 —
   다음부터 다시 만들지는 않는다(Apple 로그인 여부는 매번 묻는데, 건너뛰어도 된다). App Store
   Connect에 앱 레코드가 없으면 `--auto-submit`이 만든다. 앱 이름은 전 세계에 하나라 "mapsy"가
-  이미 쓰이면 그 자리에서 다른 이름을 묻는다.
+  이미 쓰이면 묻지 않고 `mapsy (임의 접미사)`로 만든다 — 스토어에 보일 이름이니 App Store Connect의
+  앱 정보에서 바꾸거나, 원하는 이름을 `eas.json`의 `submit.production.appName`에 미리 넣어 둔다.
 - 첫 업로드가 끝나면 App Store Connect의 앱 ID(앱 정보의 Apple ID, 숫자)를 `eas.json`의
   `submit.production.ascAppId`에 넣는다. 없으면 제출 때마다 앱을 다시 찾느라 Apple 로그인을
   요구하고, 비대화형 제출은 실패한다.
