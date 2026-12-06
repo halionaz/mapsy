@@ -39,7 +39,9 @@ Redirect URLs에 `mapsy://**`를 더한다. 없으면 Google 로그인 뒤 Supab
   Android는 같은 프로필로 받은 APK를 바로 깔면 된다.
 
 한 번 깔고 나면 JS 변경은 `pnpm dev:native`(Metro)에 붙어 바로 반영되고, 네이티브 모듈을 더할 때만
-다시 빌드한다. 개발 빌드의 JS는 로컬 Metro가 주므로 `.env.local`을 그대로 읽는다. preview·production
+다시 빌드한다. config plugin·엔타이틀먼트·`app.json`의 네이티브 설정이 바뀌었으면 먼저
+`npx expo prebuild --clean -p ios`로 `ios/`를 다시 만든다 — `expo run:ios`는 `ios/`가 이미 있으면
+prebuild를 건너뛰어, 예를 들어 Apple 로그인 엔타이틀먼트 없이 빌드된다. 개발 빌드의 JS는 로컬 Metro가 주므로 `.env.local`을 그대로 읽는다. preview·production
 빌드는 EAS 서버에서 번들을 만들어 `.env.local`(gitignore됨)이 없으므로, 그때는 `eas env`에
 `EXPO_PUBLIC_*`를 넣어야 한다.
 
@@ -102,7 +104,7 @@ metro.config.js       Unistyles + core에서 온 싱글턴 해석 (아래)
 src/
 ├── app/              라우트 — _layout(프로바이더·인증 게이트), login, index(옷장), settings,
 │                     items/new, items/[id]/index(상세), items/[id]/edit, +native-intent(딥링크 거르기)
-├── auth/             Google 로그인·로그아웃, OAuth 콜백 해석
+├── auth/             Google·Apple 로그인, 로그아웃, OAuth 콜백 해석
 ├── wardrobe/         격자, 카드, 업로드 중 카드, 검색·칩·필터 시트, 아래에 떠 있는 줄(옷 등록 · 기록하기 · 고르는 중)
 ├── item-detail/      사진 페이저, 정보 목록
 ├── item-form/        등록·편집 폼, 사진 고르기·만들기, 끌어서 순서 바꾸기
@@ -144,6 +146,11 @@ URL을 키로 잡으면 재서명 한 번에 사진 전부를 다시 받는다. 
 갱신 토큰이 iCloud 백업에 실린다, `lib/encryptedStorage.ts`), 토큰 자동 갱신은 앱이 앞에 있을 때만 돈다(Supabase의
 Expo 가이드 그대로). **네이티브 계정 선택기로 바꾸는 것이 급하다**(MAPSY-30) — 번들 ID로 만드는
 Google Cloud의 iOS·Android 클라이언트 ID가 남았다. 할 일은 `auth/signIn.ts`의 TODO에.
+
+**iOS에는 Apple로 로그인이 함께 있다**(App Review 4.8). expo-apple-authentication의 시스템 시트에서
+ID 토큰을 받아 `signInWithIdToken`으로 바꾼다 — 브라우저를 거치지 않는다. nonce는 Apple에 해시를,
+Supabase에 원문을 준다. Apple은 이름을 첫 로그인에만 주므로 그때 사용자 메타데이터에 적는다. Supabase 쪽
+설정은 `supabase/README.md`의 Apple 로그인 절이고, 유료 Apple Developer 계정이 있어야 끝까지 돈다.
 
 ## 싱글턴 — core에서 온 react·react-query·supabase-js
 
@@ -243,10 +250,9 @@ npx eas-cli@latest build --platform ios --profile production --auto-submit
 
 **스토어 심사 전에 남은 것** — TestFlight 내부 테스트에는 필요 없다.
 
-- **계정 삭제.** 계정을 만들 수 있는 앱은 앱 안에서 지울 수도 있어야 한다(App Review 5.1.1(v)) —
-  MAPSY-17.
-- **Sign in with Apple.** 제3자 로그인(Google)만 있는 앱은 그에 준하는 로그인 — 이메일을 숨길 수 있는
-  것 — 을 함께 내야 한다(4.8).
+- **Apple 토큰 철회.** Apple로 로그인한 사람이 계정을 지우면 Apple REST API로 토큰을 철회해야 한다
+  (5.1.1(v)). 계정 삭제(설정 → 계정 삭제)와 Apple 로그인은 있다 — 철회만 Apple 키가 있어야 해 MAPSY-36.
+- **Apple 로그인 켜기.** Supabase의 Apple 공급자에 번들 ID — `supabase/README.md` 4-1.
 - **개인정보 처리방침 URL**, 스토어 스크린샷·설명, App Privacy 설문.
 - **아이콘·스플래시** — 아래 "아직 없는 것".
 

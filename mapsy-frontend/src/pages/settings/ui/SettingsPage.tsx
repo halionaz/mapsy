@@ -2,7 +2,12 @@ import { useMemo, useState } from 'react'
 import { useIsMutating } from '@tanstack/react-query'
 import { LogOut, PackageOpen } from 'lucide-react'
 
-import { DELETE_ACCOUNT_KEY, useDeleteAccountBlocked, useSession } from '@mapsy/core/auth'
+import {
+  DELETE_ACCOUNT_KEY,
+  providerLabel,
+  useDeleteAccountBlocked,
+  useSession,
+} from '@mapsy/core/auth'
 import { useWardrobe } from '@mapsy/core/item'
 import { errorMessage, formatDayAgo, useToday } from '@mapsy/core/lib'
 import { attachWears, useWears } from '@mapsy/core/wear'
@@ -85,7 +90,7 @@ export function SettingsPage() {
               <div className={styles.accountText}>
                 <p className={styles.email}>{email ?? '미리보기 모드'}</p>
                 <p className={styles.emailNote}>
-                  {email ? 'Google 계정으로 로그인됨' : 'Supabase 환경변수가 없어요'}
+                  {user ? providerLabel(user) : 'Supabase 환경변수가 없어요'}
                 </p>
               </div>
             </div>

@@ -6,6 +6,7 @@ import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 import {
   DELETE_ACCOUNT_KEY,
   deleteAccount,
+  providerLabel,
   SIGN_OUT_KEY,
   useDeleteAccountBlocked,
   useSession,
@@ -31,8 +32,9 @@ export default function SettingsScreen() {
   const { data: wearData } = useWears()
   const today = useToday(subscribeAppResume)
 
-  const email = session.status === 'authenticated' ? (session.session.user.email ?? null) : null
-  const signedIn = session.status === 'authenticated'
+  const user = session.status === 'authenticated' ? session.session.user : null
+  const email = user?.email ?? null
+  const signedIn = user !== null
 
   // 착용 이력을 붙인다. 이 화면에서는 카드의 줄이 그 옷을 놓아주기 전 마지막으로 입은 때로 읽힌다.
   // `undefined`는 옷장이 아직 답하지 않았다는 뜻이다. 미리보기 모드에서는 쿼리가 꺼져 영영 답하지
@@ -63,7 +65,7 @@ export default function SettingsScreen() {
               {signedIn ? (email ?? '이메일 없음') : '미리보기 모드'}
             </Text>
             <Text style={styles.note}>
-              {signedIn ? 'Google 계정으로 로그인됨' : 'Supabase 환경변수가 없어요'}
+              {user ? providerLabel(user) : 'Supabase 환경변수가 없어요'}
             </Text>
           </View>
         </View>

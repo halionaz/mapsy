@@ -115,6 +115,23 @@ supabase db push
 
 이게 빠지면 로그인 버튼을 눌러도 구글에서 `redirect_uri_mismatch`로 되돌아온다.
 
+### 4-1. Apple 로그인 (iOS 앱)
+
+iOS 앱만 쓴다 — Google 같은 제3자 로그인만 있는 앱은 이메일을 숨길 수 있는 로그인을 함께 내야 한다
+(App Review 4.8). 앱이 시스템 시트에서 받은 ID 토큰을 `signInWithIdToken`으로 넘기는 네이티브
+방식이라, 웹 OAuth용 Services ID·비밀 키는 필요 없다.
+
+1. **Apple Developer** — 유료 계정이 있어야 한다. 번들 ID `com.halion.mapsy`의 App ID에 Sign in with
+   Apple 기능이 켜져 있어야 하는데, EAS 빌드가 `app.json`의 엔타이틀먼트를 보고 맞춰 준다.
+2. **Supabase 대시보드** → Authentication → Sign In / Providers → Apple → 활성화, **Client IDs**에
+   `com.halion.mapsy`. 토큰의 `aud`가 번들 ID라 이것이 없으면 교환이 거절된다.
+
+같은 이메일의 Google 계정이 이미 있으면 Supabase가 한 계정으로 잇는다. "이메일 가리기"를 고르면
+Apple의 중계 주소라 새 계정이 된다.
+
+로그인에는 비밀 키가 필요 없지만, 계정 삭제 때 Apple 토큰을 철회하려면 Apple의 Sign in with Apple 키
+(.p8)가 함수 시크릿으로 있어야 한다 — 스토어 심사 전에 해야 하는 일이다(MAPSY-36).
+
 ### 5. Edge Function 배포
 
 계정 삭제(`functions/delete-account`)가 Edge Function이다. 사진을 지우는 Storage API와 계정을 지우는
