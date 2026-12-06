@@ -30,7 +30,9 @@ Redirect URLs에 `mapsy://**`를 더한다. 없으면 Google 로그인 뒤 Supab
 여기 적는다.
 
 **개발 빌드.** 번들 ID는 `com.halion.mapsy`(iOS·Android 같음)이다 — 스토어에 한 번 올라가면 못
-바꾸므로 고치지 않는다. Unistyles와 OAuth 때문에 Expo Go로는 안 뜨고 개발 빌드가 필요하다.
+바꾸므로 고치지 않는다. iOS 공유 확장의 번들 ID `com.halion.mapsy.expo-sharing-extension`과 App
+Group `group.com.halion.mapsy`도 같다(`app.json`의 expo-sharing). 실기기·스토어 빌드에는 Apple
+Developer에 그 App Group이 등록돼 있어야 한다 — EAS Build는 알아서 만든다. Unistyles와 OAuth 때문에 Expo Go로는 안 뜨고 개발 빌드가 필요하다.
 
 - **iOS 시뮬레이터, 로컬** — Xcode를 깔고 `pnpm expo run:ios`. 계정이 필요 없다.
 - **iOS 시뮬레이터, 클라우드** — `npx eas-cli@latest build --profile development-simulator --platform ios`
@@ -55,7 +57,7 @@ prebuild를 건너뛰어, 예를 들어 Apple 로그인 엔타이틀먼트 없�
 | `pnpm lint` | oxlint + 네이티브 의존성이 SDK 58 고정 버전인지 검사(`expo install --check`) — 아래 참고 |
 | `pnpm typecheck` | 라우트 타입을 만든 뒤 `tsc --noEmit` — 아래 참고 |
 | `pnpm build` | `expo export`로 iOS·Android 번들을 만들고 싱글턴이 한 벌인지 센다 — 아래 참고 |
-| `pnpm test` | vitest — 순수 로직만(OAuth 콜백 해석·콜백 수신함·로그인 판단·세션 암호화). 네이티브 모듈은 목으로 |
+| `pnpm test` | vitest — 순수 로직만(OAuth 콜백 해석·콜백 수신함·로그인 판단·세션 암호화·공유 링크·링크 등록 수신함). 네이티브 모듈은 목으로 |
 
 `test`가 jest-expo가 아니라 vitest인 것은 테스트하는 것이 컴포넌트가 아니라 순수 TS라서다.
 core·웹과 같은 러너다. 컴포넌트 테스트가 필요해지면 그때 jest-expo를 붙인다.
@@ -103,11 +105,13 @@ index.ts              진입점 — Unistyles 설정을 expo-router/entry보다 
 metro.config.js       Unistyles + core에서 온 싱글턴 해석 (아래)
 src/
 ├── app/              라우트 — _layout(프로바이더·인증 게이트), login, index(옷장), settings,
-│                     items/new, items/[id]/index(상세), items/[id]/edit, +native-intent(딥링크 거르기)
+│                     items/new, items/import(링크로 등록), items/[id]/index(상세), items/[id]/edit,
+│                     +native-intent(딥링크·공유 거르기)
 ├── auth/             Google·Apple 로그인, 로그아웃, OAuth 콜백 해석
 ├── wardrobe/         격자, 카드, 업로드 중 카드, 검색·칩·필터 시트, 아래에 떠 있는 줄(옷 등록 · 기록하기 · 고르는 중)
 ├── item-detail/      사진 페이저, 정보 목록
 ├── item-form/        등록·편집 폼, 사진 고르기·만들기, 끌어서 순서 바꾸기
+├── product-import/   쇼핑몰 링크로 등록 — 폼의 링크 칸, 공유 시트로 받은 링크, 사진 받기, 폼에 넘기는 수신함
 ├── lib/              Supabase 등록, 쿼리 클라이언트, 세션 암호화 저장소, AppState 신호, Web Crypto 채우기
 ├── theme/            Unistyles 테마 — `@mapsy/core/tokens`에서 짓는다
 └── ui/               공용 — SquarePhoto, Button, EmptyState …
@@ -125,6 +129,13 @@ iOS의 WebP 인코딩은 그 모듈이 SDWebImageWebPCoder로 한다. 결과는 
 `UploadablePhoto`가 되고, 올리는 것은 웹과 같은 core 코드다. 사진 순서는 길게 눌러 끈다
 (gesture-handler 3의 `usePanGesture` + reanimated). 화면 읽기 사용자에게는 같은 일을 하는 접근성
 동작(대표로·앞으로·뒤로·빼기)이 있다.
+
+**쇼핑몰 링크로 등록한다**(`app/items/import.tsx`). 등록 폼 맨 위의 링크 칸이나 다른 앱의 공유
+시트(expo-sharing)로 들어온 상품 페이지를 앱 안의 웹뷰(react-native-webview, 시크릿 모드)로
+보여주고, 사용자가 누르면 그 페이지에서 읽는다 — 서버가 아니라 기기에서 여는 이유는
+`@mapsy/core/product-import`. 규칙으로 읽고 서버의 판단(`import-product`)을 얹은 뒤, 고른 사진을
+받아 위와 같은 두 벌로 만들어 폼을 채운다. 판단을 받지 못하면 규칙의 것으로 채우고 사진은 첫 장만.
+공유를 받는 쪽은 expo-sharing의 실험 기능이다.
 
 검색·필터는 웹과 같은 core `wardrobe-filter`를 쓰고, 필터 시트는 옷장 화면의 상태라 라우트가 아니라
 `Modal`이다(`wardrobe/FilterSheet.tsx`). 설정 화면에 계정·처분한 옷·로그아웃이 있다.

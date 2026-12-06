@@ -17,13 +17,16 @@ import { parseArgs } from 'jsr:@std/cli@1.0.23/parse-args'
 import { decodeBase64 } from 'jsr:@std/encoding@1.0.10/base64'
 import { encodeHex } from 'jsr:@std/encoding@1.0.10/hex'
 
+// 진입점(index.ts)이 아니라 파일을 집는다 — 진입점은 앱이 함수를 부르는 코드(supabase-js)까지 싣는다.
+import type { RawPageMeta } from '../../../../packages/core/src/product-import/collect.ts'
 import {
   applyJudgment,
-  type ImportedProduct,
   parseImportJudgment,
-  type RawPageMeta,
+} from '../../../../packages/core/src/product-import/judgment.ts'
+import {
+  type ImportedProduct,
   readProductPage,
-} from '../../../../packages/core/src/product-import/index.ts'
+} from '../../../../packages/core/src/product-import/readProductPage.ts'
 import { fetchImages, sniffImage } from '../../_shared/llm/images.ts'
 import { parseRoute } from '../../_shared/llm/router.ts'
 import type { LlmImage, LlmUsage } from '../../_shared/llm/types.ts'

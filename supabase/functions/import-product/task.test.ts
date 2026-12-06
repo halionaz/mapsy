@@ -1,10 +1,11 @@
 import { assertEquals } from 'jsr:@std/assert@1.0.19'
 
+// 진입점(index.ts)이 아니라 파일을 집는다 — 진입점은 앱이 함수를 부르는 코드(supabase-js)까지 싣는다.
+import type { RawPageMeta } from '../../../packages/core/src/product-import/collect.ts'
 import {
   type ImportRequest as CoreImportRequest,
-  type RawPageMeta,
   readProductPage,
-} from '../../../packages/core/src/product-import/index.ts'
+} from '../../../packages/core/src/product-import/readProductPage.ts'
 import { boundJudgment, buildLlmRequest, type ImportRequest, parseImportRequest } from './task.ts'
 import { VOCAB } from './vocab.generated.ts'
 

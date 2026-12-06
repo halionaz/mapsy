@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   AccessibilityInfo,
   Platform,
@@ -57,6 +57,8 @@ export interface ItemFormValues extends ItemDraft {
 interface ItemFormProps {
   initial?: Partial<ItemFormValues>
   storedPhotos?: ReadonlyMap<string, StoredPhoto | null>
+  /** 폼 맨 위, 사진 위에 — 등록의 "쇼핑몰 링크로 채우기". */
+  header?: ReactNode
   submitLabel: string
   pending?: boolean
   /** 저장이 거절됐다. 폼은 서 있고, 고른 사진은 다시 폼의 것이다. */
@@ -76,6 +78,7 @@ interface ItemFormProps {
 export function ItemForm({
   initial,
   storedPhotos,
+  header,
   submitLabel,
   pending = false,
   error,
@@ -231,6 +234,7 @@ export function ItemForm({
       keyboardShouldPersistTaps="handled"
       automaticallyAdjustKeyboardInsets
     >
+      {header}
       <View style={styles.section} onLayout={measure('photos')}>
         <View style={styles.labelRow}>
           <Text style={styles.label} accessibilityLabel="사진, 필수">

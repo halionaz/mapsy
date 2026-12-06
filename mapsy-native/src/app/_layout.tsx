@@ -155,6 +155,15 @@ function RootStack() {
           <Stack.Screen name="index" options={{ title: '내 옷장' }} />
           <Stack.Screen name="settings" options={{ title: '설정', headerBackTitle: '옷장' }} />
           <Stack.Screen name="items/new" options={{ title: '옷 등록', headerBackTitle: '옷장' }} />
+          {/* 링크마다 따로 — id가 없거나 같으면 떠 있는 링크 화면의 링크만 바뀌어, 진행 중이던 앞
+              링크의 상품이 새 페이지 위에서 폼으로 간다. 링크 없는 공유("찾지 못했어요")도 제 id. */}
+          <Stack.Screen
+            name="items/import"
+            options={{ title: '링크로 등록', headerBackTitle: '취소' }}
+            dangerouslySingular={(_name, params) =>
+              typeof params.link === 'string' ? params.link : 'no-link'
+            }
+          />
           {/* 뒤로 가기 라벨을 정하지 않는다 — 옷장에서도, 설정의 처분한 옷에서도 열린다. */}
           <Stack.Screen name="items/[id]/index" options={{ title: '' }} />
           <Stack.Screen

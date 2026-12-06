@@ -1,0 +1,222 @@
+import { useEffect, useRef, useState } from 'react'
+import { Alert, Platform, Text, View } from 'react-native'
+import { randomUUID } from 'expo-crypto'
+import { router, Stack, useLocalSearchParams } from 'expo-router'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { StyleSheet } from 'react-native-unistyles'
+import { WebView, type WebViewMessageEvent } from 'react-native-webview'
+
+import {
+  COLLECT_PAGE_META,
+  importProduct,
+  parseRawPageMeta,
+  readProductPage,
+} from '@mapsy/core/product-import'
+import { deliverImport } from '@/product-import/importInbox'
+import { downloadPhotos } from '@/product-import/downloadPhotos'
+import { heldImportLink, pageHost } from '@/product-import/shareLink'
+import { Button } from '@/ui/Button'
+import { EmptyState } from '@/ui/EmptyState'
+
+type Phase = 'browsing' | 'reading' | 'judging' | 'photos'
+
+/**
+ * react-native-webview 14.0.1의 선언은 `WebView<P = undefined>`라 props가 `WebViewProps & undefined`,
+ * 곧 never가 된다. 덧붙일 props가 없다는 뜻으로 빈 객체를 넣는다.
+ */
+const PageView = WebView<Record<never, never>>
+
+const PHASE_LABEL: Record<Phase, string> = {
+  browsing: '이 상품으로 채우기',
+  reading: '페이지를 읽는 중',
+  judging: '상품을 알아보는 중',
+  photos: '사진을 받는 중',
+}
+
+/** 주입한 스크립트가 답하지 않으면 — 페이지가 막았거나 웹뷰가 멈췄다. */
+const COLLECT_TIMEOUT_MS = 5000
+
+/**
+ * 쇼핑몰 링크로 등록 — 상품 페이지를 앱 안에서 열어 보여주고, 사용자가 누르면 그 페이지에서
+ * 모은다(`COLLECT_PAGE_META`). 서버가 아니라 기기에서 여는 이유는 `@mapsy/core/product-import`.
+ *
+ * 보여주는 것은 로그인 벽·팝업·옵션 선택을 사용자가 넘길 수 있어서다. 모은 뒤에는 규칙으로 읽고,
+ * 서버의 판단을 얹고, 고른 사진을 받아 등록 폼에 넘긴다(`importInbox`). 아래에 등록 폼이 있으면
+ * 그리로 돌아가고(그 폼이 채워져 있다), 없으면 폼을 새로 연다.
+ *
+ * 제목은 지금 페이지의 호스트다 — 앱 화면 안에 남의 페이지를 띄우므로, 앱처럼 꾸민 로그인 폼이
+ * 어디의 것인지 보이게. 이동이 확정된 주소만 쓴다 — iOS의 시작 알림은 이동을 허락하기 전에
+ * 오는 요청 주소라, 그것을 믿으면 페이지가 남의 주소로 이동을 걸었다 멈춰 그 호스트를 제목에
+ * 띄울 수 있다. 그래서 iOS는 시작에 제목을 비우고("주소 확인 중") 걸린 이동이 없을 때의
+ * 완료 알림(history API로 바뀐 것 포함)에서 정한다. Android의 시작 알림은 확정된 뒤에 온다(SPA의 주소 바뀜도 이것).
+ *
+ * 웹뷰는 시크릿 모드다. 모은 글은 서버와 모델로 가는데, 사용자가 그 쇼핑몰에 로그인해 있으면
+ * 이름·등급·쿠폰 같은 것이 함께 실린다.
+ */
+export default function ItemImportScreen() {
+  // 링크가 아니라 표가 온다(`holdImportLink`). 같은 키가 둘이면 배열로 온다.
+  const params = useLocalSearchParams<{ link?: string | string[] }>()
+  const start = heldImportLink(params.link)
+  const [host, setHost] = useState<string | null>(null)
+  const insets = useSafeAreaInsets()
+  const web = useRef<InstanceType<typeof PageView>>(null)
+  const [phase, setPhaseState] = useState<Phase>('browsing')
+  const phaseRef = useRef<Phase>('browsing')
+  const [loaded, setLoaded] = useState(false)
+  const work = useRef<AbortController | null>(null)
+  const collectTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  // 누를 때마다 새로 — 페이지의 다른 스크립트나 iframe이 같은 통로로 보낸 것과 가린다.
+  const collectNonce = useRef('')
+
+  const setPhase = (next: Phase) => {
+    phaseRef.current = next
+    setPhaseState(next)
+  }
+
+  // 떠나면 진행 중인 판단·사진 받기를 멈춘다. 끝난 것은 폼에 넘기지 않는다.
+  useEffect(
+    () => () => {
+      work.current?.abort()
+      if (collectTimer.current) clearTimeout(collectTimer.current)
+    },
+    [],
+  )
+
+  if (!start) {
+    return (
+      <View style={styles.screen}>
+        <EmptyState
+          title="상품 링크를 찾지 못했어요"
+          description="쇼핑몰 상품 페이지의 링크를 공유하거나, 옷 등록의 링크 칸에 붙여넣어 주세요."
+        />
+      </View>
+    )
+  }
+
+  function fail(title: string, message: string) {
+    if (collectTimer.current) clearTimeout(collectTimer.current)
+    setPhase('browsing')
+    Alert.alert(title, message)
+  }
+
+  function collect() {
+    if (phaseRef.current !== 'browsing') return
+    setPhase('reading')
+    collectTimer.current = setTimeout(
+      () => fail('페이지를 읽지 못했어요', '페이지가 다 뜬 뒤에 다시 눌러주세요.'),
+      COLLECT_TIMEOUT_MS,
+    )
+    collectNonce.current = randomUUID()
+    web.current?.injectJavaScript(
+      `window.ReactNativeWebView.postMessage(${JSON.stringify(collectNonce.current)} + ${COLLECT_PAGE_META});true;`,
+    )
+  }
+
+  async function receive(event: WebViewMessageEvent) {
+    const { data } = event.nativeEvent
+    const nonce = collectNonce.current
+    if (phaseRef.current !== 'reading' || !data.startsWith(nonce)) return
+    if (collectTimer.current) clearTimeout(collectTimer.current)
+    try {
+      await fill(data.slice(nonce.length))
+    } catch (error) {
+      // 사진 폴더를 못 만들었거나 하는 기기 쪽 실패 — 버튼이 "받는 중"에 멈춰 있지 않게.
+      console.warn('링크로 채우기 실패:', error)
+      if (!work.current?.signal.aborted) fail('가져오지 못했어요', '잠시 후 다시 눌러주세요.')
+    }
+  }
+
+  async function fill(message: string) {
+    const page = parseRawPageMeta(message)
+    const reading = page && readProductPage(page)
+    if (!reading) {
+      fail('상품 정보를 찾지 못했어요', '상품 하나가 보이는 페이지에서 다시 눌러주세요.')
+      return
+    }
+
+    const controller = new AbortController()
+    work.current = controller
+    setPhase('judging')
+    const product = await importProduct(reading, controller.signal)
+    if (controller.signal.aborted) return
+    if (!product) {
+      fail('상품 페이지가 아닌 것 같아요', '상품 하나가 보이는 페이지에서 다시 눌러주세요.')
+      return
+    }
+
+    setPhase('photos')
+    const photos = await downloadPhotos(product.imageUrls, product.sourceUrl, controller.signal)
+    if (controller.signal.aborted) return
+    deliverImport({ product, photos })
+    // 아래에 등록 폼이 있으면 그 사이를 닫고, 없으면 이 화면을 폼으로 바꾼다.
+    router.dismissTo('/items/new')
+  }
+
+  const busy = phase !== 'browsing'
+
+  return (
+    <View style={styles.screen}>
+      <Stack.Screen options={{ title: host ?? '주소 확인 중' }} />
+      <PageView
+        ref={web}
+        source={{ uri: start }}
+        incognito
+        startInLoadingState
+        allowsBackForwardNavigationGestures
+        // `target="_blank"`도 같은 웹뷰에서 — 새 창은 받을 곳이 없다.
+        setSupportMultipleWindows={false}
+        // 모든 이동을 아래 함수가 정한다. 기본 허용 목록(http·https·about:blank) 밖의 주소는
+        // 라이브러리가 묻지 않고 `Linking.openURL`로 앱 밖에서 연다 — 이 앱의 `mapsy://`까지.
+        originWhitelist={['*']}
+        // "앱으로 열기"(intent:, 쇼핑몰 스킴, 앱스토어)는 막는다. 여기서 나가면 돌아올 길이 없다.
+        // 화면 전체는 웹 주소만 — blob:·data: 문서는 호스트가 없어 제목으로 출처를 알 수 없다.
+        // iframe은 about:blank 따위로 열린다(Android는 iframe을 여기로 묻지 않는다).
+        onShouldStartLoadWithRequest={(request) =>
+          /^https?:/i.test(request.url) ||
+          (!request.isTopFrame && /^(about|data|blob):/i.test(request.url))
+        }
+        onLoadStart={(event) =>
+          setHost(Platform.OS === 'android' ? pageHost(event.nativeEvent.url) : null)
+        }
+        onLoad={(event) => {
+          // iOS의 이 알림은 페이지가 history 통로로 아무 때나 부를 수 있고, 주소는 확정 전이면
+          // 걸어 둔 이동의 목적지다. 이동이 걸려 있는 동안(`loading`)은 믿지 않는다.
+          if (Platform.OS === 'ios' && event.nativeEvent.loading) return
+          setHost(pageHost(event.nativeEvent.url))
+        }}
+        onLoadEnd={() => setLoaded(true)}
+        onMessage={(event) => void receive(event)}
+      />
+      <View style={[styles.bar, { paddingBottom: insets.bottom + 12 }]}>
+        <Text style={styles.hint}>상품 하나가 보이는 페이지에서 눌러주세요</Text>
+        <Button
+          variant="solid"
+          label={PHASE_LABEL[phase]}
+          loading={busy}
+          disabled={!loaded}
+          onPress={collect}
+        />
+      </View>
+    </View>
+  )
+}
+
+const styles = StyleSheet.create((theme) => ({
+  screen: {
+    flex: 1,
+    backgroundColor: theme.colors.bg.DEFAULT,
+  },
+  bar: {
+    gap: theme.space(2),
+    paddingHorizontal: theme.space(5),
+    paddingTop: theme.space(3),
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: theme.colors.border.DEFAULT,
+    backgroundColor: theme.colors.bg.DEFAULT,
+  },
+  hint: {
+    ...theme.text.caption,
+    color: theme.colors.fg.subtle,
+    textAlign: 'center',
+  },
+}))
