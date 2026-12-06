@@ -10,7 +10,7 @@ import {
   Text,
   View,
 } from 'react-native'
-import { Link, router, Stack } from 'expo-router'
+import { Link, router, Stack, useNavigation } from 'expo-router'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
 import { CATEGORY_GROUPS, groupIdOf, type CategoryGroupId } from '@mapsy/core/config'
@@ -137,27 +137,23 @@ export default function WardrobeScreen() {
     if (isSelecting) AccessibilityInfo.announceForAccessibility('오늘 입은 옷을 고르는 중이에요.')
   }, [isSelecting])
 
-  // 조건이 바뀌어 결과의 수가 달라지면 읽어 준다 — 웹의 늘 마운트된 `role="status"`. 격자가 바뀌는
-  // 것은 보는 사람에게만 보인다. 처음 보일 때는 읽지 않는다(그건 화면이 열린 것이다). 치는 동안
-  // 글자마다 끼어들지 않도록 멈춘 뒤에 한 번.
+  // 조건을 바꾸면 결과의 수를 읽어 준다 — 웹의 늘 마운트된 `role="status"`. 격자가 바뀌는 것은
+  // 보는 사람에게만 보인다. 치는 동안 글자마다 끼어들지 않도록 멈춘 뒤에 한 번.
+  //
+  // 수가 아니라 조건의 변화에 건다. 수는 다른 화면의 처분·삭제나 업로드 완료로도 바뀌는데, 그때
+  // 스택 아래에 깔린 이 화면이 말하면 그 화면의 알림을 끊는다.
+  const navigation = useNavigation()
   const resultCount = browsing ? visible.length : null
-  const announcedCount = useRef<number | null>(null)
+  const announcedFilters = useRef(filters)
   useEffect(() => {
-    if (resultCount === null) {
-      announcedCount.current = null
-      return
-    }
-    if (announcedCount.current === null) {
-      announcedCount.current = resultCount
-      return
-    }
-    if (announcedCount.current === resultCount) return
+    if (resultCount === null || filters === announcedFilters.current) return
     const timer = setTimeout(() => {
-      announcedCount.current = resultCount
-      AccessibilityInfo.announceForAccessibility(`옷 ${resultCount}벌`)
+      announcedFilters.current = filters
+      // 멈추기 전에 카드를 눌러 떠났으면 말하지 않는다.
+      if (navigation.isFocused()) AccessibilityInfo.announceForAccessibility(`옷 ${resultCount}벌`)
     }, 700)
     return () => clearTimeout(timer)
-  }, [resultCount])
+  }, [filters, resultCount, navigation])
 
   // 검색창의 키보드가 시트 위로 따라 올라오지 않게.
   function openSheet() {

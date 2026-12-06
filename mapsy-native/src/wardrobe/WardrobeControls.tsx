@@ -1,4 +1,5 @@
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native'
+import { useRef } from 'react'
+import { Pressable, ScrollView, Text, TextInput, View, type TextInputInstance } from 'react-native'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
 import type { CategoryGroup, CategoryGroupId } from '@mapsy/core/config'
@@ -37,12 +38,14 @@ export function WardrobeControls({
   // 자리표시자 색은 스타일이 아니라 prop이라 Unistyles가 갱신하지 못한다 — 테마를 읽는다.
   const { theme } = useUnistyles()
   const filterCount = applied.length
+  const input = useRef<TextInputInstance>(null)
 
   return (
     <View style={styles.root}>
       <View style={styles.searchRow}>
         <View style={styles.searchBox}>
           <TextInput
+            ref={input}
             value={query}
             onChangeText={onQueryChange}
             accessibilityLabel="옷 검색"
@@ -58,7 +61,12 @@ export function WardrobeControls({
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="검색어 지우기"
-              onPress={() => onQueryChange('')}
+              // 지우면 이 버튼이 사라진다 — 스크린 리더의 초점이 갈 곳을 잃지 않게, 그리고 바로 다시
+              // 치도록 검색창으로 돌려보낸다(iOS 검색창의 지우기와 같다).
+              onPress={() => {
+                onQueryChange('')
+                input.current?.focus()
+              }}
               hitSlop={8}
               style={({ pressed }) => [styles.clear, pressed && styles.pressed]}
             >

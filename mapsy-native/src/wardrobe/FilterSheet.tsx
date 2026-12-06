@@ -54,10 +54,11 @@ export function FilterSheet({
       onRequestClose={onClose}
     >
       {/* 위 여백은 Android의 상태 표시줄 몫이다. iOS의 카드는 그 밑에서 시작해 0이 된다. */}
-      {/* 배경은 `SafeAreaView`가 아니라 안쪽 `View`에 — Unistyles가 테마 전환 때 갈아 끼우는 것은
-          `react-native`의 컴포넌트뿐이라, 거기 둔 색은 시트를 연 채 다크 모드로 바꾸면 남는다. */}
-      <SafeAreaView edges={['top', 'bottom']} style={styles.safeArea}>
-        <View style={styles.root}>
+      {/* 배경은 `SafeAreaView`가 아니라 바깥 `View`에 — Unistyles가 테마 전환 때 갈아 끼우는 것은
+          `react-native`의 컴포넌트뿐이다. 안쪽이 아니라 바깥인 것은 인셋 띠까지 칠해야 해서다.
+          비면 그 아래 `Modal`의 기본 흰 바탕이 다크 모드에서 드러난다. */}
+      <View style={styles.root}>
+        <SafeAreaView edges={['top', 'bottom']} style={styles.safeArea}>
           <Text accessibilityRole="header" style={styles.title}>
             필터
           </Text>
@@ -164,8 +165,8 @@ export function FilterSheet({
             />
             <Button variant="solid" full label={`${resultCount}벌 보기`} onPress={onClose} />
           </View>
-        </View>
-      </SafeAreaView>
+        </SafeAreaView>
+      </View>
     </Modal>
   )
 }
