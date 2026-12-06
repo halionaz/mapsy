@@ -58,3 +58,5 @@ export const grid = css({
   p: '0',
   m: '0',
 })
+
+export const accountActions = vstack({ gap: '2', alignItems: 'stretch' })

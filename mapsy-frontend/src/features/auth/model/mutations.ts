@@ -17,3 +17,7 @@ export function useSignIn() {
 export function useSignOut() {
   return useMutation({ mutationFn: api.signOut })
 }
+
+export function useDeleteAccount() {
+  return useMutation({ mutationFn: api.deleteAccount })
+}

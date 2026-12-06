@@ -1,8 +1,9 @@
 import { useMemo } from 'react'
+import { useMutation } from '@tanstack/react-query'
 import { ActivityIndicator, Alert, ScrollView, Text, View } from 'react-native'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
-import { useSession } from '@mapsy/core/auth'
+import { deleteAccount, useSession } from '@mapsy/core/auth'
 import { isSupabaseConfigured } from '@mapsy/core/supabase'
 import { useWardrobe } from '@mapsy/core/item'
 import { errorMessage, formatDayAgo, useToday } from '@mapsy/core/lib'
@@ -90,7 +91,12 @@ export default function SettingsScreen() {
         )}
       </View>
 
-      {signedIn && <SignOutButton />}
+      {signedIn && (
+        <View style={styles.accountActions}>
+          <SignOutButton />
+          <DeleteAccountButton />
+        </View>
+      )}
     </ScrollView>
   )
 }
@@ -119,6 +125,36 @@ function SignOutButton() {
   }
 
   return <Button label="로그아웃" loading={signOut.isPending} onPress={confirm} />
+}
+
+/**
+ * 계정 삭제(App Review 5.1.1(v)). 무엇이 지워지는지는 core의 `deleteAccount`.
+ *
+ * 성공해도 이동하지 않는다 — 로그아웃과 같이 세션이 끝나고 게이트가 로그인 화면으로 돌린다.
+ * 남은 캐시와 사진은 `useForgetOnSignOut`이 `SIGNED_OUT`에서 치운다.
+ */
+function DeleteAccountButton() {
+  const remove = useMutation({ mutationFn: deleteAccount })
+
+  function confirm() {
+    Alert.alert(
+      '계정을 삭제할까요?',
+      '등록한 옷과 사진, 착용 기록이 모두 지워지고 되돌릴 수 없어요.',
+      [
+        { text: '취소', style: 'cancel' },
+        {
+          text: '삭제',
+          style: 'destructive',
+          onPress: () =>
+            remove.mutate(undefined, {
+              onError: (e) => Alert.alert('계정을 삭제하지 못했어요', errorMessage(e)),
+            }),
+        },
+      ],
+    )
+  }
+
+  return <Button variant="danger" label="계정 삭제" loading={remove.isPending} onPress={confirm} />
 }
 
 function DisposedLoading() {
@@ -193,6 +229,9 @@ const styles = StyleSheet.create((theme) => ({
     width: '33.333%',
     paddingHorizontal: CELL_GUTTER,
     paddingBottom: theme.space(4),
+  },
+  accountActions: {
+    gap: theme.space(2),
   },
   loading: {
     paddingVertical: theme.space(6),

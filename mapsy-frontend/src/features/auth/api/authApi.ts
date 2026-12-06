@@ -1,3 +1,4 @@
+import { deleteAccount as deleteAccountOnServer } from '@mapsy/core/auth'
 import { getSupabase } from '@mapsy/core/supabase'
 import { clearPhotoCache } from '@/shared/api/photoCache'
 
@@ -30,5 +31,14 @@ export async function signInWithGoogle(): Promise<void> {
 export async function signOut(): Promise<void> {
   const { error } = await getSupabase().auth.signOut()
   if (error) throw error
+  await clearPhotoCache()
+}
+
+/**
+ * 계정을 지운다 — 무엇이 지워지는지는 core의 `deleteAccount`. 로그아웃과 같이, 세션이 끝난 뒤에만
+ * 이 기기의 사진 캐시를 비운다.
+ */
+export async function deleteAccount(): Promise<void> {
+  await deleteAccountOnServer()
   await clearPhotoCache()
 }

@@ -3,10 +3,10 @@ import { LogOut, PackageOpen } from 'lucide-react'
 
 import { useSession } from '@mapsy/core/auth'
 import { useWardrobe } from '@mapsy/core/item'
-import { formatDayAgo, useToday } from '@mapsy/core/lib'
+import { errorMessage, formatDayAgo, useToday } from '@mapsy/core/lib'
 import { attachWears, useWears } from '@mapsy/core/wear'
 import { ItemCard } from '@/entities/item'
-import { useSignOut } from '@/features/auth'
+import { useDeleteAccount, useSignOut } from '@/features/auth'
 import { subscribeWindowResume } from '@/shared/lib/windowResume'
 import { Button } from '@/shared/ui/Button'
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
@@ -28,6 +28,8 @@ export function SettingsPage() {
   const today = useToday(subscribeWindowResume)
   const signOut = useSignOut()
   const [confirmingSignOut, setConfirmingSignOut] = useState(false)
+  const deleteAccount = useDeleteAccount()
+  const [confirmingDelete, setConfirmingDelete] = useState(false)
 
   const user = session.status === 'authenticated' ? session.session.user : null
   const email = user?.email ?? null
@@ -52,6 +54,16 @@ export function SettingsPage() {
       onError: () => {
         toaster.create({ title: '로그아웃하지 못했어요.', type: 'error' })
         setConfirmingSignOut(false)
+      },
+    })
+  }
+
+  function handleDelete() {
+    deleteAccount.mutate(undefined, {
+      // 성공도 로그아웃과 같다 — 세션이 끝나고 게이트가 /login으로 보낸다.
+      onError: (error) => {
+        toaster.create({ title: errorMessage(error), type: 'error' })
+        setConfirmingDelete(false)
       },
     })
   }
@@ -101,16 +113,28 @@ export function SettingsPage() {
         </section>
 
         {email && (
-          <Button
-            variant="outline"
-            shape="block"
-            full
-            icon={<LogOut />}
-            onClick={() => setConfirmingSignOut(true)}
-            disabled={signOut.isPending}
-          >
-            로그아웃
-          </Button>
+          <div className={styles.accountActions}>
+            <Button
+              variant="outline"
+              shape="block"
+              full
+              icon={<LogOut />}
+              onClick={() => setConfirmingSignOut(true)}
+              disabled={signOut.isPending || deleteAccount.isPending}
+            >
+              로그아웃
+            </Button>
+            {/* 로그아웃 아래, 덜 눈에 띄게. 되돌릴 수 없는 일이라 확인 창에서 한 번 더 묻는다. */}
+            <Button
+              variant="danger"
+              shape="block"
+              full
+              onClick={() => setConfirmingDelete(true)}
+              disabled={signOut.isPending || deleteAccount.isPending}
+            >
+              계정 삭제
+            </Button>
+          </div>
         )}
       </div>
 
@@ -122,6 +146,17 @@ export function SettingsPage() {
         confirmLabel="로그아웃"
         pending={signOut.isPending}
         onConfirm={handleSignOut}
+      />
+
+      <ConfirmDialog
+        open={confirmingDelete}
+        onOpenChange={setConfirmingDelete}
+        title="계정을 삭제할까요?"
+        description="등록한 옷과 사진, 착용 기록이 모두 지워지고 되돌릴 수 없어요."
+        confirmLabel="삭제"
+        destructive
+        pending={deleteAccount.isPending}
+        onConfirm={handleDelete}
       />
     </ScreenHeader>
   )

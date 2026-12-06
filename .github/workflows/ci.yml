@@ -33,6 +33,21 @@ jobs:
           run_install: false
       - run: pnpm test:db
 
+  functions:
+    # Edge Function의 타입 검사와 테스트 — Deno라 web 잡의 node 도구로는 돌지 않는다.
+    name: functions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: pnpm test:functions
+
   web:
     name: web
     runs-on: ubuntu-latest

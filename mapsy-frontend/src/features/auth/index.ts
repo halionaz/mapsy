@@ -1,1 +1,1 @@
-export { useSignIn, useSignOut } from './model/mutations'
+export { useDeleteAccount, useSignIn, useSignOut } from './model/mutations'
