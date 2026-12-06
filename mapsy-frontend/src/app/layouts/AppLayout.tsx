@@ -1,8 +1,7 @@
-import { RotateCcw, TriangleAlert, WifiOff } from 'lucide-react'
+import { TriangleAlert, WifiOff } from 'lucide-react'
 import { Link, Navigate, Outlet, useLocation } from 'react-router'
 
 import { useSession } from '@mapsy/core/auth'
-import { Button } from '@/shared/ui/Button'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import * as styles from './AppLayout.css'
 
@@ -30,18 +29,13 @@ export function AppLayout() {
 
   if (session.status === 'offline') {
     // 로그인 화면이 아니다 — 로그아웃되지 않았다. 연결이 돌아와 토큰이 갱신되면 저절로
-    // 들어간다(`useSession`).
+    // 들어간다. 다시 시도 버튼이 없는 이유는 `useSession`의 `offline`.
     return (
       <div className={styles.shell}>
         <EmptyState
           icon={<WifiOff size={24} />}
-          title="연결을 확인해주세요"
-          description="로그인은 그대로예요. 연결되면 옷장을 다시 불러와요."
-          action={
-            <Button variant="outline" icon={<RotateCcw />} onClick={session.retry}>
-              다시 시도
-            </Button>
-          }
+          title="서버에 연결하지 못했어요"
+          description="로그인은 그대로예요. 연결되면 저절로 옷장으로 돌아가요."
         />
       </div>
     )

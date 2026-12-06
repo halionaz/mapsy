@@ -108,23 +108,7 @@ describe('useSession', () => {
 
     const { result } = renderSession()
 
-    await waitFor(() => expect(result.current).toMatchObject({ status: 'offline' }))
-  })
-
-  it('offline에서 다시 물어 세션이 돌아오면 들어간다', async () => {
-    auth.getSession.mockResolvedValueOnce({
-      data: { session: null },
-      error: new AuthRetryableFetchError('Failed to fetch', 0),
-    })
-    const { result } = renderSession()
-    await waitFor(() => expect(result.current).toMatchObject({ status: 'offline' }))
-
-    auth.getSession.mockResolvedValueOnce({ data: { session }, error: null })
-    act(() => {
-      if (result.current.status === 'offline') result.current.retry()
-    })
-
-    await waitFor(() => expect(result.current).toEqual({ status: 'authenticated', session }))
+    await waitFor(() => expect(result.current).toEqual({ status: 'offline' }))
   })
 
   it('연결이 아닌 이유로 갱신이 거절되면 anonymous다 — auth-js가 세션을 지웠다', async () => {
@@ -185,6 +169,48 @@ describe('useAuthListener', () => {
     act(() => listener()('SIGNED_IN', session))
 
     // 관찰자 통지는 예약된다 — 캐시에 쓰인 순간과 훅이 다시 그려지는 순간이 다르다.
+    await waitFor(() => expect(result.current).toEqual({ status: 'authenticated', session }))
+  })
+
+  /**
+   * auth-js는 첫 세션을 읽지 못하면 이유를 버리고 `INITIAL_SESSION`에 null을 싣는다. 받아 쓰면
+   * 오프라인 콜드 스타트가 다시 로그인 화면이 된다(MAPSY-31) — 리스너 없이 훅만 보는 위의
+   * 테스트는 이것을 보지 못한다.
+   */
+  it('offline 뒤에 INITIAL_SESSION(null)이 와도 offline이 남는다', async () => {
+    auth.getSession.mockResolvedValue({
+      data: { session: null },
+      error: new AuthRetryableFetchError('Failed to fetch', 0),
+    })
+    const listener = captureListener()
+    const { result } = renderSession(() => {
+      useAuthListener()
+      return useSession()
+    })
+    await waitFor(() => expect(result.current).toEqual({ status: 'offline' }))
+
+    act(() => listener()('INITIAL_SESSION', null))
+
+    // 다시 그려질 틈을 준 뒤에 본다 — 덮였다면 이 사이에 anonymous가 된다.
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(result.current).toEqual({ status: 'offline' })
+  })
+
+  it('offline에서 연결이 돌아와 토큰이 갱신되면 들어간다', async () => {
+    // auth-js의 자동 갱신 타이머가 다시 시도하고, 성공하면 이 이벤트를 낸다.
+    auth.getSession.mockResolvedValue({
+      data: { session: null },
+      error: new AuthRetryableFetchError('Failed to fetch', 0),
+    })
+    const listener = captureListener()
+    const { result } = renderSession(() => {
+      useAuthListener()
+      return useSession()
+    })
+    await waitFor(() => expect(result.current).toEqual({ status: 'offline' }))
+
+    act(() => listener()('TOKEN_REFRESHED', session))
+
     await waitFor(() => expect(result.current).toEqual({ status: 'authenticated', session }))
   })
 

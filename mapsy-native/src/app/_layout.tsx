@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ActivityIndicator, AppState, View } from 'react-native'
+import { AccessibilityInfo, ActivityIndicator, AppState, View } from 'react-native'
 import { focusManager, QueryClientProvider } from '@tanstack/react-query'
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
@@ -12,7 +12,6 @@ import { getSupabase, isSupabaseConfigured } from '@mapsy/core/supabase'
 import { useExchangeDeliveredCallback, useForgetOnSignOut } from '@/auth/signIn'
 import { queryClient } from '@/lib/queryClient'
 import { setupSupabase } from '@/lib/supabase'
-import { Button } from '@/ui/Button'
 import { EmptyState } from '@/ui/EmptyState'
 
 export { ErrorBoundary } from 'expo-router'
@@ -104,6 +103,13 @@ function RootStack() {
     if (!loading || waitedLong) SplashScreen.hide()
   }, [loading, waitedLong])
 
+  // 스피너가 이 화면으로 바뀌는 것은 보는 사람에게만 보인다.
+  const offline = session.status === 'offline'
+  useEffect(() => {
+    if (offline)
+      AccessibilityInfo.announceForAccessibility('서버에 연결하지 못했어요. 로그인은 그대로예요.')
+  }, [offline])
+
   // 처음에는 스피너가 아니라 스플래시를 그대로 둔다 — 대개 거의 즉시 끝나서, 한 프레임
   // 깜빡이는 스피너는 덜컹거림으로 읽힌다. 길어질 때만 스피너다(`SPLASH_LIMIT_MS`).
   if (loading) {
@@ -114,15 +120,15 @@ function RootStack() {
     ) : null
   }
 
-  // 로그인 화면이 아니다 — 로그아웃되지 않았다. 연결이 돌아와 토큰이 갱신되면 저절로 들어간다
-  // (`useSession`). 스택 밖에 그리는 것은 로딩과 같다 — 들어갈 화면도, 로그인 화면도 아니다.
+  // 로그인 화면이 아니다 — 로그아웃되지 않았다. 연결이 돌아와 토큰이 갱신되면 저절로 들어간다.
+  // 다시 시도 버튼이 없는 이유는 `useSession`의 `offline`. 스택 밖에 그리는 것은 로딩과 같다 —
+  // 들어갈 화면도, 로그인 화면도 아니다.
   if (session.status === 'offline') {
     return (
       <View style={styles.offline}>
         <EmptyState
-          title="연결을 확인해주세요"
-          description="로그인은 그대로예요. 연결되면 옷장을 다시 불러와요."
-          action={<Button label="다시 시도" onPress={session.retry} />}
+          title="서버에 연결하지 못했어요"
+          description="로그인은 그대로예요. 연결되면 저절로 옷장으로 돌아가요."
         />
       </View>
     )

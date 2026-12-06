@@ -31,34 +31,23 @@ import { authKeys } from './queryKeys'
  * 시간 넘게 안 쓴 뒤) 오프라인으로 켜면 auth-js는 갱신에 실패한다. 저장된 세션은 지우지 않지만
  * `getSession()`은 세션 없이 에러만 준다. 이것을 `anonymous`로 읽으면 로그아웃하지 않은 사람에게
  * 로그인 화면을 보인다. 연결이 돌아와 갱신되면 `authenticated`가 된다 — 리스너가 받는
- * `TOKEN_REFRESHED`로든, 아래의 다시 묻기로든.
+ * `TOKEN_REFRESHED`로. auth-js의 자동 갱신 타이머가 웹·네이티브 모두 처음부터 30초마다 다시
+ * 시도한다(`_handleVisibilityChange` → `startAutoRefresh`).
+ *
+ * 그래서 화면에 다시 시도 버튼을 두지 않는다. auth-js는 같은 갱신 토큰의 실패를 60초 동안 캐시해
+ * (`REFRESH_FAILURE_COOLDOWN_MS`) 그동안은 다시 물어도 네트워크에 나가지 않는다 — 눌러도 아무 일이
+ * 없는 버튼이 된다. 다른 계정으로 로그인하는 길도 두지 않는다 — 갱신이 닿지 못하는 auth 서버에는
+ * 로그인도 닿지 못한다.
  */
 export type SessionState =
   | { status: 'loading' }
   | { status: 'authenticated'; session: Session }
   | { status: 'anonymous' }
   | { status: 'unconfigured' }
-  | {
-      status: 'offline'
-      /**
-       * 지금 다시 묻는다. 묻는 중인지는 일부러 싣지 않는다 — 아래 간격의 다시 묻기도 그것을 켜서,
-       * 버튼이 15초마다 한 프레임씩 스피너로 깜빡인다.
-       */
-      retry: () => void
-    }
-
-/**
- * 오프라인으로 남아 있는 동안 다시 묻는 간격.
- *
- * 네이티브에서는 auth-js의 자동 갱신 타이머가 앱이 한 번 백그라운드를 다녀와야 돈다
- * (`mapsy-native/src/app/_layout.tsx`의 `startAutoRefresh`). 그래서 기다리기만 하면 연결이
- * 돌아와도 들어가지 못한다. auth-js는 같은 갱신 토큰의 실패를 60초 동안 캐시하므로
- * (`REFRESH_FAILURE_COOLDOWN_MS`) 그보다 촘촘해도 서버에는 닿지 않는다.
- */
-const OFFLINE_RETRY_MS = 15_000
+  | { status: 'offline' }
 
 export function useSession(): SessionState {
-  const { data, isPending, error, refetch } = useQuery({
+  const { data, isPending, error } = useQuery({
     queryKey: authKeys.session(),
     queryFn: fetchSession,
     enabled: isSupabaseConfigured(),
@@ -69,19 +58,18 @@ export function useSession(): SessionState {
     // Keychain이 열쇠를 주지 않을 때(`mapsy-native/src/lib/encryptedStorage.ts`) — 드물어서 그때는
     // 로그인 화면을 한 번 보이는 것으로 받아들였다.
     retry: false,
-    refetchInterval: (query) => (isOffline(query.state.error) ? OFFLINE_RETRY_MS : false),
   })
 
   if (!isSupabaseConfigured()) return { status: 'unconfigured' }
   if (isPending) return { status: 'loading' }
   if (data) return { status: 'authenticated', session: data }
-  if (isOffline(error)) {
-    return { status: 'offline', retry: () => void refetch() }
-  }
-  return { status: 'anonymous' }
+  return isOffline(error) ? { status: 'offline' } : { status: 'anonymous' }
 }
 
-/** 세션을 읽지 못한 이유가 연결인지 — 저장된 세션이 남아 있다는 뜻이다(auth-js의 `_callRefreshToken`). */
+/**
+ * 세션을 읽지 못한 이유가 닿지 못한 것인지 — 저장된 세션이 남아 있다는 뜻이다(auth-js의
+ * `_callRefreshToken`). 오프라인만이 아니라 서버의 5xx도 여기 든다(auth-js `lib/fetch.js`).
+ */
 function isOffline(error: unknown): boolean {
   return isAuthRetryableFetchError(error)
 }
@@ -104,6 +92,10 @@ export function useAuthListener() {
       // 세션이 끝나면 그 사람의 진행 중인 등록도 끝난다 — 이벤트로 끝난 세션(다른 기기의 전역
       // 로그아웃, 거절된 갱신)도 같다. 웹과 네이티브가 이 리스너를 함께 쓰므로 여기 한 곳이다.
       if (event === 'SIGNED_OUT') forgetPendingUploads()
+      // 첫 읽기는 위 `getSession` 쿼리의 몫이다. auth-js는 그것을 읽지 못하면 이유를 버리고
+      // `INITIAL_SESSION`에 null을 싣는다(`_emitInitialSession`) — 받아 쓰면 `offline`이
+      // `anonymous`로 덮여 로그인 화면이 뜬다. OAuth로 돌아온 세션은 `SIGNED_IN`으로 따로 온다.
+      if (event === 'INITIAL_SESSION') return
       // 취소하지 않으면 아직 날아가고 있는 `getSession`이 로그인 직후에 도착해, 방금 쓴
       // 세션을 로그인 전 스냅숏으로 덮는다. 웹의 `features/auth/model/queries.test.tsx`가
       // 붙들고 있다.

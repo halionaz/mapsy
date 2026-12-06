@@ -45,6 +45,8 @@ export function planDelivered(callback: AuthCallback, signedIn: boolean): Delive
  * - 들어가지 못하는 사람이 실행 중에 연 링크는 무시한다. 라우터가 그 화면을 push하고 가드가 그
  *   자리를 로그인으로 REPLACE하는데, expo-router의 REPLACE는 포커스된 자리만 바꾸고 중복을 지우지
  *   않아 로그인 화면이 하나씩 쌓인다(MAPSY-32). 새로 켜질 때는 쌓일 것이 없어 그대로 둔다.
+ *   버린 링크는 로그인 뒤에도 열리지 않는다(웹의 `from`과 다르다). 세션을 아직 읽는 중이거나
+ *   `offline`일 때 들어온 링크도 같이 버려진다 — 그때도 들어갈 화면이 없다.
  */
 export function planIncomingLink(path: string, initial: boolean, canEnter: boolean): string | null {
   if (linkPath(path) === 'login') return initial ? '/' : null
