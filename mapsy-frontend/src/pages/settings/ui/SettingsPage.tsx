@@ -139,7 +139,7 @@ export function SettingsPage() {
             >
               계정 삭제
             </Button>
-            {deleteBlocked && (
+            {deleteBlocked && !deleting && !signOut.isPending && (
               <p id="delete-blocked" className={styles.blockedNote}>
                 사진을 올리거나 옷을 저장하는 중이에요. 끝나면 삭제할 수 있어요.
               </p>

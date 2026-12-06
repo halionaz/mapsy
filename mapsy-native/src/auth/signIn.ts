@@ -4,7 +4,7 @@ import { Image } from 'expo-image'
 import * as Linking from 'expo-linking'
 import * as WebBrowser from 'expo-web-browser'
 
-import { authKeys } from '@mapsy/core/auth'
+import { authKeys, SIGN_OUT_KEY } from '@mapsy/core/auth'
 import { getSupabase, isSupabaseConfigured } from '@mapsy/core/supabase'
 import { errorMessage } from '@mapsy/core/lib'
 import {
@@ -93,9 +93,6 @@ async function signInWithGoogle(): Promise<SignInResult> {
 export function useSignIn() {
   return useMutation({ mutationFn: signInWithGoogle })
 }
-
-/** 로그아웃 뮤테이션의 키 — 설정 화면이 계정 삭제와 서로를 막는 데 쓴다. */
-export const SIGN_OUT_KEY = ['auth', 'signOut'] as const
 
 export function useSignOut() {
   return useMutation({

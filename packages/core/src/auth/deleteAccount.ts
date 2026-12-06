@@ -43,12 +43,15 @@ function isGone(error: unknown): boolean {
 /** 계정 삭제 뮤테이션의 키 — 화면을 떠났다 돌아와도 진행 중인 삭제가 보이도록 앱이 함께 쓴다. */
 export const DELETE_ACCOUNT_KEY = ['account', 'delete'] as const
 
+/** 로그아웃 뮤테이션의 키 — 두 앱의 로그아웃이 붙인다. 계정 삭제와 서로를 막는 데 쓴다. */
+export const SIGN_OUT_KEY = ['account', 'signOut'] as const
+
 /**
  * 지금은 계정을 지우면 안 되는지 — 사진을 올리거나 옷을 쓰는 중이다.
  *
  * 함수가 목록을 훑은 뒤에 착지한 업로드는 주인 없는 사진으로 남는다(Storage는 계정이 있는지 묻지 않고
  * JWT만 본다). 함수가 지운 뒤 한 번 더 훑지만, 그 뒤에 도착하는 것까지는 막지 못한다. 그래서
- * 보내기 전에 막는다. 계정 삭제 자신은 세지 않는다.
+ * 보내기 전에 막는다. 계정 뮤테이션(삭제 자신과 로그아웃)은 세지 않는다 — 옷장에 쓰는 것이 아니다.
  */
 export function useDeleteAccountBlocked(): boolean {
   const uploading = usePendingUploads().some((pending) => pending.state === 'uploading')

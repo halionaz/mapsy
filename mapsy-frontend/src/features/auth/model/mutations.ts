@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
 
-import { DELETE_ACCOUNT_KEY } from '@mapsy/core/auth'
+import { DELETE_ACCOUNT_KEY, SIGN_OUT_KEY } from '@mapsy/core/auth'
 
 import * as api from '../api/authApi'
 
@@ -17,7 +17,7 @@ export function useSignIn() {
 }
 
 export function useSignOut() {
-  return useMutation({ mutationFn: api.signOut })
+  return useMutation({ mutationKey: SIGN_OUT_KEY, mutationFn: api.signOut })
 }
 
 /**
