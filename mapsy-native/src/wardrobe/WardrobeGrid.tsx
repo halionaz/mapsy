@@ -92,6 +92,9 @@ export function WardrobeGrid({
       ListHeaderComponent={header}
       contentContainerStyle={[styles.content, bottomInset > 0 && { paddingBottom: bottomInset }]}
       contentInsetAdjustmentBehavior="automatic"
+      // 검색창의 키보드는 목록을 끌면 내려가고, 떠 있는 동안에도 카드는 한 번에 눌린다.
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
       refreshing={refreshing}
       onRefresh={onRefresh}
       renderItem={({ item: row }) =>

@@ -220,6 +220,15 @@ describe('WardrobePage — 등록으로 가는 길', () => {
     expect(screen.queryByText('옷장을 불러오지 못했어요')).toBeNull()
   })
 
+  // 마지막 옷을 처분한 사람에게 "조건에 맞는 옷이 없어요"는 풀 것이 없는 필터를 풀라는 말이다.
+  it('처분한 옷만 남은 옷장은 빈 옷장이다', () => {
+    useWardrobeMock.mockReturnValue(query({ data: [item({ status: 'disposed' })] }))
+    renderWardrobe()
+
+    expect(screen.getByText('아직 등록한 옷이 없어요')).toBeDefined()
+    expect(screen.queryByText('조건에 맞는 옷이 없어요')).toBeNull()
+  })
+
   it('목록이 최신이 아닐 수 있다는 말을 한 번만 한다', () => {
     useWardrobeMock.mockReturnValue(query({ data: [item()], error: new Error('offline') }))
     const { container } = renderWardrobe()
