@@ -100,13 +100,13 @@ JS가 없는 타입 패키지로 풀어 번들이 깨진다(재현함). Metro의
 index.ts              진입점 — Unistyles 설정을 expo-router/entry보다 먼저 싣는다
 metro.config.js       Unistyles + core에서 온 싱글턴 해석 (아래)
 src/
-├── app/              라우트 — _layout(프로바이더·인증 게이트), login, index(옷장), items/new,
-│                     items/[id]/index(상세), items/[id]/edit
+├── app/              라우트 — _layout(프로바이더·인증 게이트), login, index(옷장), settings,
+│                     items/new, items/[id]/index(상세), items/[id]/edit, +native-intent(딥링크 거르기)
 ├── auth/             Google 로그인·로그아웃, OAuth 콜백 해석
-├── wardrobe/         격자, 카드, 업로드 중 카드, 아래에 떠 있는 줄(옷 등록 · 기록하기 · 고르는 중)
+├── wardrobe/         격자, 카드, 업로드 중 카드, 검색·칩·필터 시트, 아래에 떠 있는 줄(옷 등록 · 기록하기 · 고르는 중)
 ├── item-detail/      사진 페이저, 정보 목록
 ├── item-form/        등록·편집 폼, 사진 고르기·만들기, 끌어서 순서 바꾸기
-├── lib/              Supabase 등록, 세션 암호화 저장소, AppState 신호, Web Crypto 채우기
+├── lib/              Supabase 등록, 쿼리 클라이언트, 세션 암호화 저장소, AppState 신호, Web Crypto 채우기
 ├── theme/            Unistyles 테마 — `@mapsy/core/tokens`에서 짓는다
 └── ui/               공용 — SquarePhoto, Button, EmptyState …
 ```
@@ -223,11 +223,17 @@ Apple Developer Program(유료) 계정이 있어야 한다. 무료 Apple ID로�
 npx eas-cli@latest build --platform ios --profile production --auto-submit
 ```
 
-- 처음 한 번은 Apple ID로 로그인해 배포 인증서·프로비저닝 프로파일을 EAS가 만들어 보관한다
-  (그다음부터는 묻지 않는다). App Store Connect에 앱 레코드가 없으면 `--auto-submit`이 만든다.
+- 처음 한 번은 Apple ID로 로그인해 배포 인증서·프로비저닝 프로파일을 EAS가 만들어 보관한다 —
+  다음부터 다시 만들지는 않는다(Apple 로그인 여부는 매번 묻는데, 건너뛰어도 된다). App Store
+  Connect에 앱 레코드가 없으면 `--auto-submit`이 만든다. 앱 이름은 전 세계에 하나라 "mapsy"가
+  이미 쓰이면 그 자리에서 다른 이름을 묻는다.
+- 첫 업로드가 끝나면 App Store Connect의 앱 ID(앱 정보의 Apple ID, 숫자)를 `eas.json`의
+  `submit.production.ascAppId`에 넣는다. 없으면 제출 때마다 앱을 다시 찾느라 Apple 로그인을
+  요구하고, 비대화형 제출은 실패한다.
 - 빌드 번호는 EAS가 올린다(`eas.json`의 `appVersionSource: remote` + `autoIncrement`).
-- 업로드가 끝나면 App Store Connect에서 처리에 10~30분쯤 걸리고, TestFlight 탭의 **내부 테스트**
-  그룹에 자기 Apple ID를 넣으면 폰의 TestFlight 앱에 뜬다. 내부 테스트는 심사가 없다.
+- 업로드가 끝나면 App Store Connect에서 처리에 10~30분쯤 걸린다. EAS가 앱을 만들 때 내부 테스트
+  그룹 "Team (Expo)"도 만들고 관리자(계정 소유자 포함)를 넣어 두므로, 처리가 끝나면 폰의 TestFlight
+  앱에 뜬다. 내부 테스트는 심사가 없다.
 - 수출 규정 질문은 묻지 않는다 — `ios.config.usesNonExemptEncryption: false`. 앱의 암호화는 HTTPS와
   세션 저장소의 AES-GCM(expo-crypto → CryptoKit, OS의 것)뿐이다.
 - TestFlight 빌드는 올린 날부터 90일 뒤 만료된다. JS만 바뀐 것은 그사이 `eas update`로 내려간다.
