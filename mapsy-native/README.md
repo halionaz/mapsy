@@ -227,10 +227,12 @@ npx eas-cli@latest build --platform ios --profile production --auto-submit
   다음부터 다시 만들지는 않는다(Apple 로그인 여부는 매번 묻는데, 건너뛰어도 된다). App Store
   Connect에 앱 레코드가 없으면 `--auto-submit`이 만든다. 앱 이름은 전 세계에 하나라 "mapsy"가
   이미 쓰이면 묻지 않고 `mapsy (임의 접미사)`로 만든다 — 스토어에 보일 이름이니 App Store Connect의
-  앱 정보에서 바꾸거나, 원하는 이름을 `eas.json`의 `submit.production.appName`에 미리 넣어 둔다.
+  앱 정보에서 바꾸거나, 원하는 이름을 `eas.json`의 `submit.production.ios.appName`에 미리 넣어 둔다.
 - 첫 업로드가 끝나면 App Store Connect의 앱 ID(앱 정보의 Apple ID, 숫자)를 `eas.json`의
-  `submit.production.ascAppId`에 넣는다. 없으면 제출 때마다 앱을 다시 찾느라 Apple 로그인을
-  요구하고, 비대화형 제출은 실패한다.
+  `submit.production.ios.ascAppId`에 넣는다. 없으면 제출 때마다 앱을 다시 찾느라 Apple 로그인을
+  요구하고, 비대화형 제출은 실패한다. 경로에 `ios`가 들고 값은 문자열이다 — eas.json은 모르는 키를
+  거부해서, 잘못 넣으면 build·update까지 모든 eas 명령이 멈춘다:
+  `"submit": { "production": { "ios": { "ascAppId": "1234567890" } } }`
 - 빌드 번호는 EAS가 올린다(`eas.json`의 `appVersionSource: remote` + `autoIncrement`).
 - 업로드가 끝나면 App Store Connect에서 처리에 10~30분쯤 걸린다. EAS가 앱을 만들 때 내부 테스트
   그룹 "Team (Expo)"도 만들고 관리자(계정 소유자 포함)를 넣어 두므로, 처리가 끝나면 폰의 TestFlight
