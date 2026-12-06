@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
+import { useIsMutating } from '@tanstack/react-query'
 import { LogOut, PackageOpen } from 'lucide-react'
 
-import { useSession } from '@mapsy/core/auth'
+import { DELETE_ACCOUNT_KEY, useDeleteAccountBlocked, useSession } from '@mapsy/core/auth'
 import { useWardrobe } from '@mapsy/core/item'
 import { errorMessage, formatDayAgo, useToday } from '@mapsy/core/lib'
 import { attachWears, useWears } from '@mapsy/core/wear'
@@ -28,8 +29,16 @@ export function SettingsPage() {
   const today = useToday(subscribeWindowResume)
   const signOut = useSignOut()
   const [confirmingSignOut, setConfirmingSignOut] = useState(false)
-  const deleteAccount = useDeleteAccount()
   const [confirmingDelete, setConfirmingDelete] = useState(false)
+  const deleteAccount = useDeleteAccount({
+    onError: (error) => {
+      toaster.create({ title: errorMessage(error), type: 'error' })
+      setConfirmingDelete(false)
+    },
+  })
+  // 화면을 떠났다 돌아와도 진행 중인 삭제가 보이도록 — 이 화면의 뮤테이션 객체는 새것이다.
+  const deleting = useIsMutating({ mutationKey: DELETE_ACCOUNT_KEY }) > 0
+  const deleteBlocked = useDeleteAccountBlocked()
 
   const user = session.status === 'authenticated' ? session.session.user : null
   const email = user?.email ?? null
@@ -58,14 +67,9 @@ export function SettingsPage() {
     })
   }
 
+  // 성공도 로그아웃과 같다 — 세션이 끝나고 게이트가 /login으로 보낸다.
   function handleDelete() {
-    deleteAccount.mutate(undefined, {
-      // 성공도 로그아웃과 같다 — 세션이 끝나고 게이트가 /login으로 보낸다.
-      onError: (error) => {
-        toaster.create({ title: errorMessage(error), type: 'error' })
-        setConfirmingDelete(false)
-      },
-    })
+    deleteAccount.mutate()
   }
 
   return (
@@ -120,7 +124,7 @@ export function SettingsPage() {
               full
               icon={<LogOut />}
               onClick={() => setConfirmingSignOut(true)}
-              disabled={signOut.isPending || deleteAccount.isPending}
+              disabled={signOut.isPending || deleting}
             >
               로그아웃
             </Button>
@@ -130,10 +134,16 @@ export function SettingsPage() {
               shape="block"
               full
               onClick={() => setConfirmingDelete(true)}
-              disabled={signOut.isPending || deleteAccount.isPending}
+              disabled={signOut.isPending || deleting || deleteBlocked}
+              aria-describedby={deleteBlocked ? 'delete-blocked' : undefined}
             >
               계정 삭제
             </Button>
+            {deleteBlocked && (
+              <p id="delete-blocked" className={styles.blockedNote}>
+                사진을 올리거나 옷을 저장하는 중이에요. 끝나면 삭제할 수 있어요.
+              </p>
+            )}
           </div>
         )}
       </div>
@@ -155,7 +165,7 @@ export function SettingsPage() {
         description="등록한 옷과 사진, 착용 기록이 모두 지워지고 되돌릴 수 없어요."
         confirmLabel="삭제"
         destructive
-        pending={deleteAccount.isPending}
+        pending={deleting}
         onConfirm={handleDelete}
       />
     </ScreenHeader>

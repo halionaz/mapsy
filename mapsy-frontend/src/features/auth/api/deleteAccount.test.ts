@@ -1,3 +1,4 @@
+import { FunctionsHttpError } from '@supabase/supabase-js'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { deleteAccount } from '@mapsy/core/auth'
@@ -24,6 +25,18 @@ describe('deleteAccount', () => {
     await deleteAccount()
 
     expect(invoke).toHaveBeenCalledWith('delete-account', { method: 'POST' })
+    expect(signOut).toHaveBeenCalledWith({ scope: 'local' })
+  })
+
+  it('계정이 이미 없다(410)고 하면 성공으로 본다 — 앞선 요청의 응답을 잃은 경우다', async () => {
+    invoke.mockResolvedValue({
+      data: null,
+      error: new FunctionsHttpError(new Response(null, { status: 410 })),
+    })
+    signOut.mockResolvedValue({ error: null })
+
+    await deleteAccount()
+
     expect(signOut).toHaveBeenCalledWith({ scope: 'local' })
   })
 

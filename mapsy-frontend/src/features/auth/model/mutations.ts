@@ -1,5 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 
+import { DELETE_ACCOUNT_KEY } from '@mapsy/core/auth'
+
 import * as api from '../api/authApi'
 
 /**
@@ -18,6 +20,10 @@ export function useSignOut() {
   return useMutation({ mutationFn: api.signOut })
 }
 
-export function useDeleteAccount() {
-  return useMutation({ mutationFn: api.deleteAccount })
+/**
+ * 실패 알림은 호출부의 `mutate` 콜백이 아니라 여기 옵션으로 받는다 — 화면을 떠난 뒤 실패해도 알린다
+ * (TanStack은 언마운트된 관찰자의 `mutate` 콜백을 부르지 않는다).
+ */
+export function useDeleteAccount({ onError }: { onError: (error: unknown) => void }) {
+  return useMutation({ mutationKey: DELETE_ACCOUNT_KEY, mutationFn: api.deleteAccount, onError })
 }

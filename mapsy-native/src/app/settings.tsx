@@ -1,14 +1,19 @@
 import { useMemo } from 'react'
-import { useMutation } from '@tanstack/react-query'
+import { useIsMutating, useMutation } from '@tanstack/react-query'
 import { ActivityIndicator, Alert, ScrollView, Text, View } from 'react-native'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
-import { deleteAccount, useSession } from '@mapsy/core/auth'
+import {
+  DELETE_ACCOUNT_KEY,
+  deleteAccount,
+  useDeleteAccountBlocked,
+  useSession,
+} from '@mapsy/core/auth'
 import { isSupabaseConfigured } from '@mapsy/core/supabase'
 import { useWardrobe } from '@mapsy/core/item'
 import { errorMessage, formatDayAgo, useToday } from '@mapsy/core/lib'
 import { attachWears, useWears } from '@mapsy/core/wear'
-import { useSignOut } from '@/auth/signIn'
+import { SIGN_OUT_KEY, useSignOut } from '@/auth/signIn'
 import { subscribeAppResume } from '@/lib/appResume'
 import { Button } from '@/ui/Button'
 import { ItemCard } from '@/wardrobe/ItemCard'
@@ -91,12 +96,7 @@ export default function SettingsScreen() {
         )}
       </View>
 
-      {signedIn && (
-        <View style={styles.accountActions}>
-          <SignOutButton />
-          <DeleteAccountButton />
-        </View>
-      )}
+      {signedIn && <AccountActions />}
     </ScrollView>
   )
 }
@@ -155,6 +155,71 @@ function DeleteAccountButton() {
   }
 
   return <Button variant="danger" label="계정 삭제" loading={remove.isPending} onPress={confirm} />
+}
+
+/**
+ * 로그아웃과 계정 삭제. 둘은 서로를 막는다 — 삭제하는 동안 로그아웃하면 로그인 화면으로 간 뒤 삭제가
+ * 실패해도 알릴 곳이 없다. 진행 여부는 뮤테이션 키로 읽어, 화면을 떠났다 돌아와도 이어진다.
+ */
+function AccountActions() {
+  const signOut = useSignOut()
+  // 실패 알림은 `mutate` 콜백이 아니라 옵션에 — 삭제를 기다리다 화면을 떠나도 알린다(TanStack은
+  // 언마운트된 관찰자의 `mutate` 콜백을 부르지 않는다). 성공은 로그아웃과 같이 게이트가 로그인 화면으로
+  // 돌리고, 남은 캐시와 사진은 `useForgetOnSignOut`이 `SIGNED_OUT`에서 치운다.
+  const remove = useMutation({
+    mutationKey: DELETE_ACCOUNT_KEY,
+    mutationFn: deleteAccount,
+    onError: () => Alert.alert('계정을 삭제하지 못했어요', '잠시 후 다시 시도해주세요.'),
+  })
+  const signingOut = useIsMutating({ mutationKey: SIGN_OUT_KEY }) > 0
+  const deleting = useIsMutating({ mutationKey: DELETE_ACCOUNT_KEY }) > 0
+  const deleteBlocked = useDeleteAccountBlocked()
+
+  // 확인을 묻는 것은 웹과 같은 이유다. 되돌리는 길이 브라우저를 다시 거치는 로그인이다.
+  function confirmSignOut() {
+    Alert.alert('로그아웃할까요?', '이 기기에 받아 둔 사진도 함께 지워져요.', [
+      { text: '취소', style: 'cancel' },
+      {
+        text: '로그아웃',
+        style: 'destructive',
+        onPress: () =>
+          signOut.mutate(undefined, {
+            onError: (e) =>
+              Alert.alert('로그아웃하지 못했어요', errorMessage(e, '잠시 후 다시 시도해주세요.')),
+          }),
+      },
+    ])
+  }
+
+  // 계정 삭제(App Review 5.1.1(v)). 무엇이 지워지는지는 core의 `deleteAccount`.
+  function confirmDelete() {
+    Alert.alert(
+      '계정을 삭제할까요?',
+      '등록한 옷과 사진, 착용 기록이 모두 지워지고 되돌릴 수 없어요.',
+      [
+        { text: '취소', style: 'cancel' },
+        { text: '삭제', style: 'destructive', onPress: () => remove.mutate() },
+      ],
+    )
+  }
+
+  return (
+    <View style={styles.accountActions}>
+      <Button label="로그아웃" loading={signingOut} disabled={deleting} onPress={confirmSignOut} />
+      <Button
+        variant="danger"
+        label="계정 삭제"
+        loading={deleting}
+        disabled={signingOut || deleteBlocked}
+        onPress={confirmDelete}
+      />
+      {deleteBlocked && !deleting && (
+        <Text style={styles.blockedNote}>
+          사진을 올리거나 옷을 저장하는 중이에요. 끝나면 삭제할 수 있어요.
+        </Text>
+      )}
+    </View>
+  )
 }
 
 function DisposedLoading() {
@@ -232,6 +297,11 @@ const styles = StyleSheet.create((theme) => ({
   },
   accountActions: {
     gap: theme.space(2),
+  },
+  blockedNote: {
+    ...theme.text.caption,
+    color: theme.colors.fg.muted,
+    textAlign: 'center',
   },
   loading: {
     paddingVertical: theme.space(6),

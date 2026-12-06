@@ -45,6 +45,9 @@ export function ConfirmDialog({
       onOpenChange={(details) => onOpenChange(details.open)}
       role="alertdialog"
       initialFocusEl={() => cancelRef.current}
+      // 진행 중에는 닫히지 않는다. 닫히면 남은 화면에 무엇을 기다리는지 말하는 것이 없다.
+      closeOnEscape={!pending}
+      closeOnInteractOutside={!pending}
       lazyMount
       unmountOnExit
     >

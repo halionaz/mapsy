@@ -1,4 +1,4 @@
-import { assertEquals, assertRejects } from 'jsr:@std/assert@1'
+import { assertEquals, assertRejects } from 'jsr:@std/assert@1.0.19'
 
 import { type AccountAdmin, BUCKET, deleteAccount } from './deleteAccount.ts'
 
@@ -83,6 +83,44 @@ Deno.test('사진이 없어도 계정은 지운다', async () => {
   const { admin, calls } = fakeAdmin([])
 
   await deleteAccount(admin, 'u1')
+
+  assertEquals(calls, ['deleteUser:u1'])
+})
+
+Deno.test('계정을 지운 뒤 그 사이 착지한 업로드도 지운다', async () => {
+  const { admin, stored, calls } = fakeAdmin(['u1/item/a.webp'])
+  // 계정 삭제 순간에 늦은 업로드 하나가 들어온다.
+  const deleteUser = admin.auth.admin.deleteUser
+  admin.auth.admin.deleteUser = async (id) => {
+    stored.add('u1/late/b.webp')
+    return deleteUser(id)
+  }
+
+  await deleteAccount(admin, 'u1')
+
+  assertEquals(stored.size, 0)
+  assertEquals(calls, ['remove:1', 'deleteUser:u1', 'remove:1'])
+})
+
+Deno.test('계정을 지운 뒤의 재정리가 실패해도 삭제는 성공이다', async () => {
+  const { admin, calls } = fakeAdmin([])
+  const bucket = admin.storage.from(BUCKET)
+  let lists = 0
+  admin.storage.from = () => ({
+    ...bucket,
+    // 첫 목록(삭제 전)은 되고, 둘째(삭제 뒤)는 실패한다.
+    list: (folder, options) =>
+      ++lists === 1
+        ? bucket.list(folder, options)
+        : Promise.resolve({ data: null, error: { message: 'boom' } }),
+  })
+  const warn = console.warn
+  console.warn = () => {}
+  try {
+    await deleteAccount(admin, 'u1')
+  } finally {
+    console.warn = warn
+  }
 
   assertEquals(calls, ['deleteUser:u1'])
 })

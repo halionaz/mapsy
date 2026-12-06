@@ -35,26 +35,37 @@ export interface AccountAdmin {
 
 export async function deleteAccount(admin: AccountAdmin, userId: string): Promise<void> {
   const bucket = admin.storage.from(BUCKET)
-  const paths = await listTree(bucket, userId)
-
-  for (let start = 0; start < paths.length; start += PAGE) {
-    const { error } = await bucket.remove(paths.slice(start, start + PAGE))
-    if (error) throw new Error(`사진 삭제 실패: ${error.message}`)
-  }
+  await removeTree(bucket, userId)
 
   // `shouldSoftDelete`를 주지 않는다 — 완전 삭제. 유예는 MAPSY-35.
   const { error } = await admin.auth.admin.deleteUser(userId)
   if (error) throw new Error(`계정 삭제 실패: ${error.message}`)
+
+  // 한 번 더. 그 사이 착지한 업로드가 있을 수 있다 — Storage는 계정의 존재를 묻지 않고 JWT만 보며,
+  // 지운 계정의 액세스 토큰도 만료까지는 살아 있다. 앱이 올리는 중에는 삭제를 막지만(`useDeleteAccountBlocked`)
+  // 이미 출발한 요청은 막지 못한다. 계정은 이미 없으므로 여기서의 실패는 삭제를 되돌리지 않는다.
+  try {
+    await removeTree(bucket, userId)
+  } catch (failure) {
+    console.warn('계정 삭제 뒤 사진 재정리 실패', userId, failure)
+  }
+}
+
+async function removeTree(bucket: Bucket, root: string): Promise<void> {
+  const paths = await listTree(bucket, root)
+  for (let start = 0; start < paths.length; start += PAGE) {
+    const { error } = await bucket.remove(paths.slice(start, start + PAGE))
+    if (error) throw new Error(`사진 삭제 실패: ${error.message}`)
+  }
 }
 
 /**
  * 폴더 아래의 파일 전부. 옷 폴더에 든 사진만이 아니라 행이 생기기 전에 실패한 업로드가 남긴 것까지
  * — 경로가 사용자 폴더로 시작하면 다 그 사람의 것이다.
  */
-async function listTree(
-  bucket: ReturnType<AccountAdmin['storage']['from']>,
-  root: string,
-): Promise<string[]> {
+type Bucket = ReturnType<AccountAdmin['storage']['from']>
+
+async function listTree(bucket: Bucket, root: string): Promise<string[]> {
   const files: string[] = []
   const folders = [root]
 

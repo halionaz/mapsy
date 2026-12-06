@@ -60,3 +60,5 @@ export const grid = css({
 })
 
 export const accountActions = vstack({ gap: '2', alignItems: 'stretch' })
+
+export const blockedNote = css({ textStyle: 'caption', color: 'fg.muted', textAlign: 'center' })

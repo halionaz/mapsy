@@ -94,8 +94,12 @@ export function useSignIn() {
   return useMutation({ mutationFn: signInWithGoogle })
 }
 
+/** 로그아웃 뮤테이션의 키 — 설정 화면이 계정 삭제와 서로를 막는 데 쓴다. */
+export const SIGN_OUT_KEY = ['auth', 'signOut'] as const
+
 export function useSignOut() {
   return useMutation({
+    mutationKey: SIGN_OUT_KEY,
     mutationFn: async () => {
       const auth = getSupabase().auth
       // 성공은 이 호출 동안 `SIGNED_OUT`이 왔는지로 정한다 — 이유는 `decisions.ts`.
