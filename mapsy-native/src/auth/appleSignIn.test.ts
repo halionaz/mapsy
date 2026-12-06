@@ -53,6 +53,24 @@ describe('signInWithApple', () => {
     expect(auth.signInWithIdToken).not.toHaveBeenCalled()
   })
 
+  it('시트가 토큰을 준 뒤에만 교환 시작을 알린다 — 닫으면 알리지 않는다', async () => {
+    const onAuthorized = vi.fn()
+    apple.signInAsync.mockRejectedValueOnce(
+      Object.assign(new Error('x'), { code: 'ERR_REQUEST_CANCELED' }),
+    )
+    await signInWithApple(onAuthorized)
+    expect(onAuthorized).not.toHaveBeenCalled()
+
+    apple.signInAsync.mockResolvedValue({ identityToken: 'id-token', fullName: null })
+    auth.signInWithIdToken.mockImplementation(async () => {
+      // 교환이 시작될 때는 이미 알렸다.
+      expect(onAuthorized).toHaveBeenCalledOnce()
+      return { error: null }
+    })
+    await signInWithApple(onAuthorized)
+    expect(onAuthorized).toHaveBeenCalledOnce()
+  })
+
   it('이름은 Apple이 줄 때(첫 로그인)만 적는다', async () => {
     apple.signInAsync.mockResolvedValue({
       identityToken: 'id-token',

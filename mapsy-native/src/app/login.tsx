@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { AccessibilityInfo, Platform, Text, View } from 'react-native'
+import { useEffect, useState } from 'react'
+import { AccessibilityInfo, Platform, Text, useWindowDimensions, View } from 'react-native'
 import * as AppleAuthentication from 'expo-apple-authentication'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
@@ -20,7 +20,10 @@ export default function LoginScreen() {
   const { rt, theme } = useUnistyles()
   // Google 버튼(`Button`)은 최소 44에서 글자 크기를 따라 자란다. Apple 버튼은 높이를 직접 받아야
   // 하므로 같은 식으로 맞춘다 — HIG: 다른 로그인 버튼보다 작으면 안 된다. 2는 Button의 위아래 테두리.
-  const appleHeight = Math.max(44, Math.round(theme.text.bodyStrong.lineHeight * rt.fontScale) + 2)
+  // 배율은 RN이 글자에 곱하는 것과 같은 `fontScale`이다. Unistyles의 `rt.fontScale`은 다른 표를 써
+  // 큰 글자에서 작게 나온다.
+  const { fontScale } = useWindowDimensions()
+  const appleHeight = Math.max(44, Math.round(theme.text.bodyStrong.lineHeight * fontScale) + 2)
   const signIn = useSignIn()
   const appleSignIn = useAppleSignIn()
   // 시트 밖으로 들어온 콜백을 교환하는 중이거나 그것이 실패했을 때도 같은 버튼·같은 자리에
@@ -42,12 +45,13 @@ export default function LoginScreen() {
     if (failure != null) AccessibilityInfo.announceForAccessibility(failure)
   }, [failure])
 
-  // 시트가 닫히고 세션을 만드는 동안 Apple 버튼은 화면 읽기에서 숨는다 — 무엇을 기다리는지 말해 준다.
+  // Apple 시트가 닫히고 세션을 만드는 동안. 시트가 떠 있는 동안은 시트가 말하므로 그때부터만 —
+  // 누르는 순간부터 말하면 시트의 첫 안내에 묻히고, 시트를 그냥 닫는 사람에게는 틀린 말이다.
   // 아래 문구의 `accessibilityLiveRegion`은 Android만 읽는다.
-  const applePending = appleSignIn.isPending
+  const [appleExchanging, setAppleExchanging] = useState(false)
   useEffect(() => {
-    if (applePending) AccessibilityInfo.announceForAccessibility('Apple로 로그인하는 중이에요.')
-  }, [applePending])
+    if (appleExchanging) AccessibilityInfo.announceForAccessibility('Apple로 로그인하는 중이에요.')
+  }, [appleExchanging])
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
@@ -62,12 +66,9 @@ export default function LoginScreen() {
         {Platform.OS === 'ios' && (
           // Apple이 그리는 버튼이다 — 색·글자·모양을 앱이 바꾸면 심사에서 거절된다(HIG). 고를 수 있는
           // 것은 스타일(검정·흰색)과 모서리뿐이라, 페이지와 반대 색으로 Google 버튼과 맞춘다. 끌 수
-          // 있는 prop이 없어 진행 중에는 감싼 뷰가 터치를 받지 않고 화면 읽기에서 숨는다.
-          <View
-            pointerEvents={busy ? 'none' : 'auto'}
-            accessibilityElementsHidden={busy}
-            importantForAccessibility={busy ? 'no-hide-descendants' : 'auto'}
-          >
+          // 있는 prop이 없어 진행 중에는 감싼 뷰가 터치를 받지 않는다. 화면 읽기에서는 숨기지 않는다 —
+          // 시트가 닫히면 VoiceOver가 이 버튼으로 초점을 돌려보낸다.
+          <View pointerEvents={busy ? 'none' : 'auto'}>
             <AppleAuthentication.AppleAuthenticationButton
               buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
               buttonStyle={
@@ -79,7 +80,9 @@ export default function LoginScreen() {
               style={[{ height: appleHeight }, busy && styles.dimmed]}
               onPress={() => {
                 signIn.reset()
-                appleSignIn.mutate()
+                appleSignIn.mutate(() => setAppleExchanging(true), {
+                  onSettled: () => setAppleExchanging(false),
+                })
               }}
             />
           </View>
@@ -95,7 +98,7 @@ export default function LoginScreen() {
           }}
         />
         {/* Apple 시트가 닫힌 뒤 세션을 만드는 동안. Google 버튼은 스스로 "이동 중…"을 말한다. */}
-        {appleSignIn.isPending && (
+        {appleExchanging && (
           <Text accessibilityLiveRegion="polite" style={styles.progress}>
             Apple로 로그인하는 중…
           </Text>

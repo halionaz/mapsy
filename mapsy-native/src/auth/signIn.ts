@@ -95,8 +95,9 @@ export function useSignIn() {
   return useMutation({ mutationFn: signInWithGoogle })
 }
 
+/** 변수는 시트가 닫히고 교환이 시작될 때 부를 콜백이다(`signInWithApple`). */
 export function useAppleSignIn() {
-  return useMutation({ mutationFn: signInWithApple })
+  return useMutation({ mutationFn: (onAuthorized: () => void) => signInWithApple(onAuthorized) })
 }
 
 export function useSignOut() {

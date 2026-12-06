@@ -58,7 +58,9 @@
     ],
     "locales": {
       "ko": {
-        "CFBundleDisplayName": "mapsy"
+        "ios": {
+          "CFBundleDisplayName": "mapsy"
+        }
       }
     },
     "experiments": {

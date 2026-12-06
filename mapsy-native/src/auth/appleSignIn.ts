@@ -16,7 +16,13 @@ import { resetExchangeState } from './callbackInbox'
  * Apple은 이름을 처음 로그인할 때 한 번만 준다. 그때 사용자 메타데이터에 적어 둔다 — 놓치면 다시 받을
  * 길이 없다(Apple ID 설정에서 이 앱의 연결을 끊었다 다시 맺기 전까지). 실패해도 로그인은 된 것이다.
  */
-export async function signInWithApple(): Promise<'signed-in' | 'cancelled'> {
+/**
+ * `onAuthorized`는 시스템 시트가 닫히고 Apple이 토큰을 준 순간 불린다 — 그 뒤의 교환이 화면이
+ * "로그인하는 중"이라 말할 구간이다. 시트가 떠 있는 동안은 시트가 말한다.
+ */
+export async function signInWithApple(
+  onAuthorized: () => void = () => {},
+): Promise<'signed-in' | 'cancelled'> {
   // Google 시도와 같이, 시트 밖 콜백의 지난 실패가 이번 시도 위에 남아 보이지 않게.
   resetExchangeState()
   const rawNonce = randomUUID()
@@ -38,6 +44,7 @@ export async function signInWithApple(): Promise<'signed-in' | 'cancelled'> {
     throw new Error('Apple로 로그인하지 못했어요. 다시 시도해주세요.')
   }
   if (!credential.identityToken) throw new Error('Apple로 로그인하지 못했어요. 다시 시도해주세요.')
+  onAuthorized()
 
   const auth = getSupabase().auth
   const { error } = await auth.signInWithIdToken({
