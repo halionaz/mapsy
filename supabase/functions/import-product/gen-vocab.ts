@@ -12,7 +12,7 @@ import {
   MAX_COLORS_PER_ITEM,
   MAX_PHOTOS,
 } from '../../../packages/core/src/config/index.ts'
-import { IMPORT_REQUEST_LIMITS } from '../../../packages/core/src/product-import/index.ts'
+import { IMPORT_REQUEST_LIMITS } from '../../../packages/core/src/product-import/readProductPage.ts'
 
 export function buildVocab() {
   return {

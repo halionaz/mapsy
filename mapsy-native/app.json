@@ -54,6 +54,26 @@
           "cameraPermission": "옷 사진을 찍어 등록하려면 카메라를 써야 해요.",
           "microphonePermission": false
         }
+      ],
+      [
+        "expo-sharing",
+        {
+          "ios": {
+            "enabled": true,
+            "appGroupId": "group.com.halion.mapsy",
+            "extensionBundleIdentifier": "com.halion.mapsy.expo-sharing-extension",
+            "activationRule": {
+              "supportsWebUrlWithMaxCount": 1,
+              "supportsText": true
+            }
+          },
+          "android": {
+            "enabled": true,
+            "singleShareMimeTypes": [
+              "text/plain"
+            ]
+          }
+        }
       ]
     ],
     "locales": {

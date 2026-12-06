@@ -40,7 +40,7 @@ Docs: https://docs.expo.dev/eas/index.md
 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
-- The bundle ID is `com.halion.mapsy` on both iOS and Android. It is permanent once the app is in the stores — never change it.
+- The bundle ID is `com.halion.mapsy` on both iOS and Android. It is permanent once the app is in the stores — never change it. The same goes for the iOS share extension's bundle ID `com.halion.mapsy.expo-sharing-extension` and App Group `group.com.halion.mapsy` (expo-sharing in `app.json`).
 - Packages outside the Expo SDK version table (react-native-unistyles, react-native-nitro-modules, react-native-url-polyfill) are pinned exactly with `pnpm add -E` — `expo install` does not pick or check their versions. See README "SDK 고정표 밖의 의존성".
 - Styling is react-native-unistyles v3 via `withUnistylesConfig` in metro.config.js; theme values come from `@mapsy/core/tokens`. `index.ts` must import `src/theme/unistyles` before `expo-router/entry`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md

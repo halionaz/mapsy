@@ -3,7 +3,14 @@ import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
 interface TextFieldProps extends Pick<
   TextInputProps,
-  'value' | 'onChangeText' | 'maxLength' | 'placeholder' | 'keyboardType' | 'multiline'
+  | 'value'
+  | 'onChangeText'
+  | 'maxLength'
+  | 'placeholder'
+  | 'keyboardType'
+  | 'multiline'
+  | 'autoCapitalize'
+  | 'autoCorrect'
 > {
   label: string
   /** 라벨 옆의 작은 말 — "원 단위", "쉼표로 구분". */

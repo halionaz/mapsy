@@ -18,3 +18,8 @@ declare var console: Console
  */
 declare function setTimeout(callback: () => void, ms: number): unknown
 declare function clearTimeout(id: ReturnType<typeof setTimeout> | undefined): void
+
+/** 상품 판단 요청을 멈추는 신호(`importProduct`). 부르는 쪽이 만들어 넘기기만 한다. */
+interface AbortSignal {
+  readonly aborted: boolean
+}

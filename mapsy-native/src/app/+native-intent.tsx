@@ -4,6 +4,8 @@ import { deliverCallback } from '@/auth/callbackInbox'
 import { planIncomingLink } from '@/auth/decisions'
 import { isAuthCallbackUrl } from '@/auth/parseAuthCallback'
 import { queryClient } from '@/lib/queryClient'
+import { takeSharedProductUrl, tellShareBlocked } from '@/product-import/incomingShare'
+import { importPath, isShareUrl } from '@/product-import/shareLink'
 
 /**
  * 라우터가 딥링크를 화면으로 열기 전에 거른다. 무엇을 열지는 `planIncomingLink`.
@@ -20,6 +22,14 @@ export function redirectSystemPath({ path, initial }: { path: string; initial: b
   if (isAuthCallbackUrl(path)) {
     deliverCallback(path)
     return initial ? '/' : null
+  }
+  // 다른 앱의 공유 시트로 받은 링크 — 링크 화면으로. 링크가 없는 글을 공유했어도 링크 화면이
+  // "찾지 못했어요"를 보여준다. 공유 확장은 늘 앱으로 넘어와서, 아무것도 안 열면 앱만 켜진다.
+  if (isShareUrl(path)) {
+    const target = importPath(takeSharedProductUrl())
+    if (initial || canEnter()) return target
+    tellShareBlocked()
+    return null
   }
   return planIncomingLink(path, initial, canEnter())
 }
