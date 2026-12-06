@@ -41,17 +41,31 @@ export function WardrobeControls({
   return (
     <View style={styles.root}>
       <View style={styles.searchRow}>
-        <TextInput
-          value={query}
-          onChangeText={onQueryChange}
-          accessibilityLabel="옷 검색"
-          placeholder="이름, 브랜드, 메모, 태그"
-          placeholderTextColor={theme.colors.fg.subtle}
-          returnKeyType="search"
-          clearButtonMode="while-editing"
-          autoCorrect={false}
-          style={styles.search}
-        />
+        <View style={styles.searchBox}>
+          <TextInput
+            value={query}
+            onChangeText={onQueryChange}
+            accessibilityLabel="옷 검색"
+            placeholder="이름, 브랜드, 메모, 태그"
+            placeholderTextColor={theme.colors.fg.subtle}
+            returnKeyType="search"
+            autoCorrect={false}
+            style={styles.search}
+          />
+          {/* iOS의 `clearButtonMode`가 아니라 직접 — Android에는 그것이 없고, 키보드를 내린 뒤에도
+              지울 수 있어야 한다. */}
+          {query !== '' && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="검색어 지우기"
+              onPress={() => onQueryChange('')}
+              hitSlop={8}
+              style={({ pressed }) => [styles.clear, pressed && styles.pressed]}
+            >
+              <Text style={styles.clearGlyph}>✕</Text>
+            </Pressable>
+          )}
+        </View>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={filterCount > 0 ? `필터 ${filterCount}개 적용됨` : '필터'}
@@ -100,7 +114,7 @@ export function WardrobeControls({
             <Chip
               key={entry.key}
               label={entry.label}
-              trailing="✕"
+              removable
               accessibilityLabel={`${entry.label} 필터 해제`}
               on
               onPress={() => onRemoveApplied(entry)}
@@ -123,14 +137,28 @@ const styles = StyleSheet.create((theme) => ({
     gap: theme.space(2),
     paddingHorizontal: theme.space(5),
   },
+  searchBox: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: theme.radii.field,
+    backgroundColor: theme.colors.bg.subtle,
+  },
   search: {
     ...theme.text.body,
     flex: 1,
     minHeight: 44,
     paddingHorizontal: theme.space(3),
-    borderRadius: theme.radii.field,
     color: theme.colors.fg.DEFAULT,
-    backgroundColor: theme.colors.bg.subtle,
+  },
+  clear: {
+    paddingHorizontal: theme.space(3),
+    alignSelf: 'stretch',
+    justifyContent: 'center',
+  },
+  clearGlyph: {
+    ...theme.text.caption,
+    color: theme.colors.fg.muted,
   },
   filterButton: {
     minHeight: 44,

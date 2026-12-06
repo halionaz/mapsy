@@ -3,6 +3,7 @@ import { ActivityIndicator, Alert, ScrollView, Text, View } from 'react-native'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
 import { useSession } from '@mapsy/core/auth'
+import { isSupabaseConfigured } from '@mapsy/core/supabase'
 import { useWardrobe } from '@mapsy/core/item'
 import { errorMessage, formatDayAgo, useToday } from '@mapsy/core/lib'
 import { attachWears, useWears } from '@mapsy/core/wear'
@@ -27,12 +28,14 @@ export default function SettingsScreen() {
   const signedIn = session.status === 'authenticated'
 
   // 착용 이력을 붙인다. 이 화면에서는 카드의 줄이 그 옷을 놓아주기 전 마지막으로 입은 때로 읽힌다.
+  // `undefined`는 옷장이 아직 답하지 않았다는 뜻이다. 미리보기 모드에서는 쿼리가 꺼져 영영 답하지
+  // 않으므로, 기다리지 않고 빈 목록이 답이다.
   const disposed = useMemo(
     () =>
-      data === undefined
+      data === undefined && isSupabaseConfigured()
         ? undefined
         : attachWears(
-            data.filter((item) => item.status === 'disposed'),
+            (data ?? []).filter((item) => item.status === 'disposed'),
             wearData ?? [],
           ),
     [data, wearData],

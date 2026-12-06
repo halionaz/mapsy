@@ -121,7 +121,9 @@ export function WardrobePage() {
   const filterCount = applied.length
   const ownedCount = entries.filter((entry) => entry.status === 'owned').length
   const activeGroup = filters.groupIds[0] ?? null
-  const hasWardrobe = entries.length > 0 || pending.length > 0
+  // 처분한 옷만 남은 옷장은 빈 옷장이다. 그것을 `noMatches`로 그리면 풀어도 아무것도 바뀌지
+  // 않는 "필터 모두 해제"를 내민다.
+  const hasWardrobe = inWardrobe.length > 0 || pending.length > 0
 
   /**
    * 이 옷장이 쓸 데가 있는 카테고리 칩.

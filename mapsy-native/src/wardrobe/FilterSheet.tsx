@@ -54,112 +54,116 @@ export function FilterSheet({
       onRequestClose={onClose}
     >
       {/* 위 여백은 Android의 상태 표시줄 몫이다. iOS의 카드는 그 밑에서 시작해 0이 된다. */}
-      <SafeAreaView edges={['top', 'bottom']} style={styles.root}>
-        <Text accessibilityRole="header" style={styles.title}>
-          필터
-        </Text>
+      {/* 배경은 `SafeAreaView`가 아니라 안쪽 `View`에 — Unistyles가 테마 전환 때 갈아 끼우는 것은
+          `react-native`의 컴포넌트뿐이라, 거기 둔 색은 시트를 연 채 다크 모드로 바꾸면 남는다. */}
+      <SafeAreaView edges={['top', 'bottom']} style={styles.safeArea}>
+        <View style={styles.root}>
+          <Text accessibilityRole="header" style={styles.title}>
+            필터
+          </Text>
 
-        <ScrollView contentContainerStyle={styles.body}>
-          {/* 정렬은 끌 수 있는 축이 아니라 다시 눌러도 풀리지 않는다 — `applyFilters`에는
+          <ScrollView contentContainerStyle={styles.body}>
+            {/* 정렬은 끌 수 있는 축이 아니라 다시 눌러도 풀리지 않는다 — `applyFilters`에는
               "정렬 없음"이 없다. */}
-          <View style={styles.group}>
-            <Text style={styles.label} accessibilityRole="header">
-              정렬
-            </Text>
-            <View style={styles.chips}>
-              {SORT_OPTIONS.map((option) => (
+            <View style={styles.group}>
+              <Text style={styles.label} accessibilityRole="header">
+                정렬
+              </Text>
+              <View style={styles.chips}>
+                {SORT_OPTIONS.map((option) => (
+                  <Chip
+                    key={option.id}
+                    label={option.label}
+                    on={filters.sort === option.id}
+                    onPress={() => onChange({ ...filters, sort: option.id })}
+                  />
+                ))}
+              </View>
+            </View>
+
+            <View style={styles.group}>
+              <Text style={styles.label} accessibilityRole="header">
+                즐겨찾기
+              </Text>
+              <View style={styles.chips}>
                 <Chip
-                  key={option.id}
-                  label={option.label}
-                  on={filters.sort === option.id}
-                  onPress={() => onChange({ ...filters, sort: option.id })}
+                  label="즐겨찾기만 보기"
+                  on={filters.favoriteOnly}
+                  onPress={() => onChange({ ...filters, favoriteOnly: !filters.favoriteOnly })}
                 />
-              ))}
+              </View>
             </View>
-          </View>
 
-          <View style={styles.group}>
-            <Text style={styles.label} accessibilityRole="header">
-              즐겨찾기
-            </Text>
-            <View style={styles.chips}>
-              <Chip
-                label="즐겨찾기만 보기"
-                on={filters.favoriteOnly}
-                onPress={() => onChange({ ...filters, favoriteOnly: !filters.favoriteOnly })}
+            <ChipGroup
+              label="색상"
+              options={CLOTHING_COLORS.map((color) => ({
+                value: color.id,
+                label: color.label,
+                icon: <ColorDot color={color.id} />,
+              }))}
+              selected={filters.colors}
+              onChange={(colors: ColorId[]) => onChange({ ...filters, colors })}
+              multiple
+            />
+
+            <ChipGroup
+              label="계절"
+              options={SEASONS.map((season) => ({ value: season.id, label: season.label }))}
+              selected={filters.seasons}
+              onChange={(seasons: SeasonId[]) => onChange({ ...filters, seasons })}
+              multiple
+            />
+
+            {/* 값이 없는 축은 빈 제목이 아니라 아무것도 그리지 않는다(`deriveFilterOptions`). */}
+            {options.brands.length > 0 && (
+              <ChipGroup
+                label="브랜드"
+                options={options.brands.map((brand) => ({ value: brand, label: brand }))}
+                selected={filters.brands}
+                onChange={(brands) => onChange({ ...filters, brands })}
+                multiple
               />
-            </View>
+            )}
+
+            {options.sizes.length > 0 && (
+              <ChipGroup
+                label="사이즈"
+                options={options.sizes.map((size) => ({ value: size, label: size }))}
+                selected={filters.sizes}
+                onChange={(sizes) => onChange({ ...filters, sizes })}
+                multiple
+              />
+            )}
+
+            {options.fits.length > 0 && (
+              <ChipGroup
+                label="핏"
+                options={options.fits.map((fit) => ({ value: fit, label: fit }))}
+                selected={filters.fits}
+                onChange={(fits) => onChange({ ...filters, fits })}
+                multiple
+              />
+            )}
+
+            {options.tags.length > 0 && (
+              <ChipGroup
+                label="태그"
+                options={options.tags.map((tag) => ({ value: tag, label: `#${tag}` }))}
+                selected={filters.tags}
+                onChange={(tags) => onChange({ ...filters, tags })}
+                multiple
+              />
+            )}
+          </ScrollView>
+
+          <View style={styles.footer}>
+            <Button
+              label="초기화"
+              onPress={() => onChange(clearFilters(filters))}
+              disabled={count === 0}
+            />
+            <Button variant="solid" full label={`${resultCount}벌 보기`} onPress={onClose} />
           </View>
-
-          <ChipGroup
-            label="색상"
-            options={CLOTHING_COLORS.map((color) => ({
-              value: color.id,
-              label: color.label,
-              icon: <ColorDot color={color.id} />,
-            }))}
-            selected={filters.colors}
-            onChange={(colors: ColorId[]) => onChange({ ...filters, colors })}
-            multiple
-          />
-
-          <ChipGroup
-            label="계절"
-            options={SEASONS.map((season) => ({ value: season.id, label: season.label }))}
-            selected={filters.seasons}
-            onChange={(seasons: SeasonId[]) => onChange({ ...filters, seasons })}
-            multiple
-          />
-
-          {/* 값이 없는 축은 빈 제목이 아니라 아무것도 그리지 않는다(`deriveFilterOptions`). */}
-          {options.brands.length > 0 && (
-            <ChipGroup
-              label="브랜드"
-              options={options.brands.map((brand) => ({ value: brand, label: brand }))}
-              selected={filters.brands}
-              onChange={(brands) => onChange({ ...filters, brands })}
-              multiple
-            />
-          )}
-
-          {options.sizes.length > 0 && (
-            <ChipGroup
-              label="사이즈"
-              options={options.sizes.map((size) => ({ value: size, label: size }))}
-              selected={filters.sizes}
-              onChange={(sizes) => onChange({ ...filters, sizes })}
-              multiple
-            />
-          )}
-
-          {options.fits.length > 0 && (
-            <ChipGroup
-              label="핏"
-              options={options.fits.map((fit) => ({ value: fit, label: fit }))}
-              selected={filters.fits}
-              onChange={(fits) => onChange({ ...filters, fits })}
-              multiple
-            />
-          )}
-
-          {options.tags.length > 0 && (
-            <ChipGroup
-              label="태그"
-              options={options.tags.map((tag) => ({ value: tag, label: `#${tag}` }))}
-              selected={filters.tags}
-              onChange={(tags) => onChange({ ...filters, tags })}
-              multiple
-            />
-          )}
-        </ScrollView>
-
-        <View style={styles.footer}>
-          <Button
-            label="초기화"
-            onPress={() => onChange(clearFilters(filters))}
-            disabled={count === 0}
-          />
-          <Button variant="solid" full label={`${resultCount}벌 보기`} onPress={onClose} />
         </View>
       </SafeAreaView>
     </Modal>
@@ -167,6 +171,9 @@ export function FilterSheet({
 }
 
 const styles = StyleSheet.create((theme) => ({
+  safeArea: {
+    flex: 1,
+  },
   root: {
     flex: 1,
     backgroundColor: theme.colors.bg.DEFAULT,

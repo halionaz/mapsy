@@ -9,8 +9,11 @@ interface ChipProps {
   disabled?: boolean
   /** 라벨 앞의 그림(색 점). 장식이라 읽지 않는다. */
   icon?: React.ReactNode
-  /** 라벨 뒤의 글리프(✕). 장식이라 읽지 않는다 — 뜻은 `accessibilityLabel`이 말한다. */
-  trailing?: string
+  /**
+   * 누르면 사라지는 칩(적용된 필터). 뒤에 ✕를 그리고 "선택됨"을 싣지 않는다 — 켜고 끄는 것이
+   * 아니라 지우는 동작이라, 뜻은 `accessibilityLabel`이 말한다.
+   */
+  removable?: boolean
   accessibilityLabel?: string
 }
 
@@ -21,14 +24,14 @@ export function Chip({
   onPress,
   disabled,
   icon,
-  trailing,
+  removable,
   accessibilityLabel,
 }: ChipProps) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
-      accessibilityState={{ selected: on, disabled }}
+      accessibilityState={{ selected: removable ? undefined : on, disabled }}
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [
@@ -39,7 +42,7 @@ export function Chip({
     >
       {icon}
       <Text style={[styles.label, on && styles.labelOn]}>{label}</Text>
-      {trailing != null && <Text style={[styles.label, on && styles.labelOn]}>{trailing}</Text>}
+      {removable && <Text style={[styles.label, on && styles.labelOn]}>✕</Text>}
     </Pressable>
   )
 }

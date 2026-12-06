@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   AccessibilityInfo,
   ActivityIndicator,
@@ -90,7 +90,9 @@ export default function WardrobeScreen() {
   const applied = appliedFilters(filters)
   const ownedCount = entries.filter((entry) => entry.status === 'owned').length
   const activeGroup = filters.groupIds[0] ?? null
-  const hasWardrobe = entries.length > 0 || pending.length > 0
+  // 처분한 옷만 남은 옷장은 빈 옷장이다. 그것을 `noMatches`로 그리면 풀어도 아무것도 바뀌지
+  // 않는 "필터 모두 해제"를 내민다.
+  const hasWardrobe = inWardrobe.length > 0 || pending.length > 0
 
   // 이 옷장에 있는 대분류만. 고른 것은 비어도 남는다 — 켜진 칩이 지금 보는 갈래를 말하는 유일한
   // 것이라, 사라지면 화면이 이유 없이 빈다.
@@ -134,6 +136,28 @@ export default function WardrobeScreen() {
   useEffect(() => {
     if (isSelecting) AccessibilityInfo.announceForAccessibility('오늘 입은 옷을 고르는 중이에요.')
   }, [isSelecting])
+
+  // 조건이 바뀌어 결과의 수가 달라지면 읽어 준다 — 웹의 늘 마운트된 `role="status"`. 격자가 바뀌는
+  // 것은 보는 사람에게만 보인다. 처음 보일 때는 읽지 않는다(그건 화면이 열린 것이다). 치는 동안
+  // 글자마다 끼어들지 않도록 멈춘 뒤에 한 번.
+  const resultCount = browsing ? visible.length : null
+  const announcedCount = useRef<number | null>(null)
+  useEffect(() => {
+    if (resultCount === null) {
+      announcedCount.current = null
+      return
+    }
+    if (announcedCount.current === null) {
+      announcedCount.current = resultCount
+      return
+    }
+    if (announcedCount.current === resultCount) return
+    const timer = setTimeout(() => {
+      announcedCount.current = resultCount
+      AccessibilityInfo.announceForAccessibility(`옷 ${resultCount}벌`)
+    }, 700)
+    return () => clearTimeout(timer)
+  }, [resultCount])
 
   // 검색창의 키보드가 시트 위로 따라 올라오지 않게.
   function openSheet() {
@@ -351,7 +375,8 @@ function WardrobeTitle({ ownedCount }: { ownedCount: number }) {
 function SettingsLink() {
   return (
     <Link href="/settings" asChild>
-      <Pressable accessibilityRole="button" hitSlop={8}>
+      {/* 역할은 `Link`가 싣는다(링크) — 화면을 옮기는 것이 맞다. */}
+      <Pressable hitSlop={8}>
         <Text style={styles.headerAction}>설정</Text>
       </Pressable>
     </Link>
