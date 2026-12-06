@@ -16,7 +16,12 @@ vi.mock('expo-apple-authentication', () => ({
 vi.mock('expo-crypto', () => ({
   CryptoDigestAlgorithm: { SHA256: 'SHA-256' },
   randomUUID: () => 'raw-nonce',
-  digestStringAsync: async (_: string, value: string) => `sha256(${value})`,
+  // 알고리즘·인코딩이 바뀌면 Supabase가 토큰 안의 해시와 맞추지 못한다(소문자 hex SHA-256).
+  digestStringAsync: async (algorithm: string, value: string, options?: unknown) => {
+    if (algorithm !== 'SHA-256' || options !== undefined)
+      throw new Error('nonce는 hex SHA-256이어야 함')
+    return `sha256(${value})`
+  },
 }))
 vi.mock('@mapsy/core/supabase', () => ({ getSupabase: () => ({ auth }) }))
 
@@ -35,6 +40,8 @@ describe('signInWithApple', () => {
       token: 'id-token',
       nonce: 'raw-nonce',
     })
+    // 두 번째 로그인부터 Apple은 이름을 주지 않는다 — 그때 덮어써 지우면 안 된다.
+    expect(auth.updateUser).not.toHaveBeenCalled()
   })
 
   it('시트를 닫으면 실패가 아니라 취소다', async () => {

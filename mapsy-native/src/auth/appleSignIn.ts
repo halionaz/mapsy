@@ -2,6 +2,7 @@ import * as AppleAuthentication from 'expo-apple-authentication'
 import { CryptoDigestAlgorithm, digestStringAsync, randomUUID } from 'expo-crypto'
 
 import { getSupabase } from '@mapsy/core/supabase'
+import { resetExchangeState } from './callbackInbox'
 
 /**
  * Apple로 로그인 — iOS의 시스템 시트에서 받은 ID 토큰을 Supabase 세션으로 바꾼다.
@@ -16,6 +17,8 @@ import { getSupabase } from '@mapsy/core/supabase'
  * 길이 없다(Apple ID 설정에서 이 앱의 연결을 끊었다 다시 맺기 전까지). 실패해도 로그인은 된 것이다.
  */
 export async function signInWithApple(): Promise<'signed-in' | 'cancelled'> {
+  // Google 시도와 같이, 시트 밖 콜백의 지난 실패가 이번 시도 위에 남아 보이지 않게.
+  resetExchangeState()
   const rawNonce = randomUUID()
   const hashedNonce = await digestStringAsync(CryptoDigestAlgorithm.SHA256, rawNonce)
 

@@ -39,7 +39,9 @@ Redirect URLs에 `mapsy://**`를 더한다. 없으면 Google 로그인 뒤 Supab
   Android는 같은 프로필로 받은 APK를 바로 깔면 된다.
 
 한 번 깔고 나면 JS 변경은 `pnpm dev:native`(Metro)에 붙어 바로 반영되고, 네이티브 모듈을 더할 때만
-다시 빌드한다. 개발 빌드의 JS는 로컬 Metro가 주므로 `.env.local`을 그대로 읽는다. preview·production
+다시 빌드한다. config plugin·엔타이틀먼트·`app.json`의 네이티브 설정이 바뀌었으면 먼저
+`npx expo prebuild --clean -p ios`로 `ios/`를 다시 만든다 — `expo run:ios`는 `ios/`가 이미 있으면
+prebuild를 건너뛰어, 예를 들어 Apple 로그인 엔타이틀먼트 없이 빌드된다. 개발 빌드의 JS는 로컬 Metro가 주므로 `.env.local`을 그대로 읽는다. preview·production
 빌드는 EAS 서버에서 번들을 만들어 `.env.local`(gitignore됨)이 없으므로, 그때는 `eas env`에
 `EXPO_PUBLIC_*`를 넣어야 한다.
 
@@ -248,10 +250,9 @@ npx eas-cli@latest build --platform ios --profile production --auto-submit
 
 **스토어 심사 전에 남은 것** — TestFlight 내부 테스트에는 필요 없다.
 
-- **계정 삭제.** 계정을 만들 수 있는 앱은 앱 안에서 지울 수도 있어야 한다(App Review 5.1.1(v)) —
-  MAPSY-17.
-- **Sign in with Apple.** 제3자 로그인(Google)만 있는 앱은 그에 준하는 로그인 — 이메일을 숨길 수 있는
-  것 — 을 함께 내야 한다(4.8).
+- **Apple 토큰 철회.** Apple로 로그인한 사람이 계정을 지우면 Apple REST API로 토큰을 철회해야 한다
+  (5.1.1(v)). 계정 삭제(설정 → 계정 삭제)와 Apple 로그인은 있다 — 철회만 Apple 키가 있어야 해 MAPSY-36.
+- **Apple 로그인 켜기.** Supabase의 Apple 공급자에 번들 ID — `supabase/README.md` 4-1.
 - **개인정보 처리방침 URL**, 스토어 스크린샷·설명, App Privacy 설문.
 - **아이콘·스플래시** — 아래 "아직 없는 것".
 

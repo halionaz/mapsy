@@ -56,6 +56,11 @@
         }
       ]
     ],
+    "locales": {
+      "ko": {
+        "CFBundleDisplayName": "mapsy"
+      }
+    },
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true

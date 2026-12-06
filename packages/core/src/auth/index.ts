@@ -7,6 +7,7 @@
  */
 
 export { authKeys } from './queryKeys'
+export { providerLabel } from './providerLabel'
 export {
   DELETE_ACCOUNT_KEY,
   deleteAccount,

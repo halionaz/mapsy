@@ -127,7 +127,10 @@ iOS 앱만 쓴다 — Google 같은 제3자 로그인만 있는 앱은 이메일
    `com.halion.mapsy`. 토큰의 `aud`가 번들 ID라 이것이 없으면 교환이 거절된다.
 
 같은 이메일의 Google 계정이 이미 있으면 Supabase가 한 계정으로 잇는다. "이메일 가리기"를 고르면
-Apple의 중계 주소라 새 계정이 된다. 계정 삭제 때 Apple 토큰 철회는 MAPSY-36.
+Apple의 중계 주소라 새 계정이 된다.
+
+로그인에는 비밀 키가 필요 없지만, 계정 삭제 때 Apple 토큰을 철회하려면 Apple의 Sign in with Apple 키
+(.p8)가 함수 시크릿으로 있어야 한다 — 스토어 심사 전에 해야 하는 일이다(MAPSY-36).
 
 ### 5. Edge Function 배포
 
