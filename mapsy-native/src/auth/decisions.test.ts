@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { planDelivered, signOutSucceeded } from './decisions'
+import { planDelivered, planIncomingLink, signOutSucceeded } from './decisions'
 
 describe('signOutSucceeded', () => {
   it('에러가 있어도 그 호출 동안 세션이 끝났으면 성공이다', () => {
@@ -39,5 +39,27 @@ describe('planDelivered', () => {
       kind: 'fail',
       detail: '남의 문장',
     })
+  })
+})
+
+describe('planIncomingLink', () => {
+  const item = 'mapsy://items/abc'
+
+  it('로그인 전에 실행 중 열린 링크는 무시한다', () => {
+    // 열면 라우터가 상세를 push하고 가드가 그 자리를 로그인으로 바꿔, 로그인 화면이 하나 더 쌓인다.
+    expect(planIncomingLink(item, false, false)).toBeNull()
+  })
+
+  it('새로 켜질 때는 들어가지 못해도 그대로 연다 — 쌓일 스택이 없다', () => {
+    expect(planIncomingLink(item, true, false)).toBe(item)
+  })
+
+  it('들어간 사람에게는 그대로 연다', () => {
+    expect(planIncomingLink(item, false, true)).toBe(item)
+  })
+
+  it('로그인 링크는 실행 중이면 머물고, 새로 켜졌으면 홈으로', () => {
+    expect(planIncomingLink('mapsy://login', false, true)).toBeNull()
+    expect(planIncomingLink('mapsy:///login?x=1', true, false)).toBe('/')
   })
 })

@@ -1,4 +1,4 @@
-import type { AuthCallback } from './parseAuthCallback'
+import { linkPath, type AuthCallback } from './parseAuthCallback'
 
 /**
  * 로그인·로그아웃에서 무엇을 할지 정하는 판단만 — 훅과 Supabase 호출에서 떼어 둔 것은
@@ -34,4 +34,22 @@ export function planDelivered(callback: AuthCallback, signedIn: boolean): Delive
   if (callback.type === 'cancelled') return { kind: 'reset' }
   if (callback.type === 'error') return { kind: 'fail', detail: callback.message }
   return { kind: 'exchange', code: callback.code }
+}
+
+/**
+ * 딥링크를 어디로 열지(`app/+native-intent.tsx`). null은 지금 화면에 머문다는 뜻이다. 로그인
+ * 콜백은 여기 오기 전에 빠진다.
+ *
+ * - `mapsy://login`은 열지 않는다. 로그인 화면은 게이트가 정하는 자리라, 로그인된 채 그리로 가면
+ *   게이트가 옷장으로 되돌리며 스택에 옷장이 둘 쌓인다. 새로 켜졌으면 홈으로 — 게이트가 고른다.
+ * - 들어가지 못하는 사람이 실행 중에 연 링크는 무시한다. 라우터가 그 화면을 push하고 가드가 그
+ *   자리를 로그인으로 REPLACE하는데, expo-router의 REPLACE는 포커스된 자리만 바꾸고 중복을 지우지
+ *   않아 로그인 화면이 하나씩 쌓인다(MAPSY-32). 새로 켜질 때는 쌓일 것이 없어 그대로 둔다.
+ *   버린 링크는 로그인 뒤에도 열리지 않는다(웹의 `from`과 다르다). 세션을 아직 읽는 중이거나
+ *   `offline`일 때 들어온 링크도 같이 버려진다 — 그때도 들어갈 화면이 없다.
+ */
+export function planIncomingLink(path: string, initial: boolean, canEnter: boolean): string | null {
+  if (linkPath(path) === 'login') return initial ? '/' : null
+  if (!initial && !canEnter) return null
+  return path
 }

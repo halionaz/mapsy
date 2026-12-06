@@ -1,7 +1,8 @@
-import { TriangleAlert } from 'lucide-react'
+import { TriangleAlert, WifiOff } from 'lucide-react'
 import { Link, Navigate, Outlet, useLocation } from 'react-router'
 
 import { useSession } from '@mapsy/core/auth'
+import { EmptyState } from '@/shared/ui/EmptyState'
 import * as styles from './AppLayout.css'
 
 /**
@@ -24,6 +25,25 @@ export function AppLayout() {
   if (session.status === 'anonymous') {
     // `from`이 로그인 화면에게 사용자가 열었던 딥링크로 돌려보낼 곳을 알려준다.
     return <Navigate to="/login" replace state={{ from: location.pathname }} />
+  }
+
+  if (session.status === 'offline') {
+    // 로그인 화면이 아니다 — 로그아웃되지 않았다. 연결이 돌아와 토큰이 갱신되면 저절로
+    // 들어간다. 다시 시도 버튼이 없는 이유는 `useSession`의 `offline`.
+    return (
+      <div className={styles.shell}>
+        {/* 빈 로딩 화면이 이것으로 바뀌는 것은 보는 사람에게만 보인다. `alert`는 새로 끼워지는
+            순간 읽힌다 — 이 요소가 그렇게 들어온다. 누를 것도 제목도 없는 화면이라 달리 닿을 곳이
+            없다. */}
+        <div role="alert" className={styles.offline}>
+          <EmptyState
+            icon={<WifiOff size={24} />}
+            title="서버에 연결하지 못했어요"
+            description="로그인은 그대로예요. 연결되면 저절로 옷장으로 돌아가요."
+          />
+        </div>
+      </div>
+    )
   }
 
   return (
