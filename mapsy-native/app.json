@@ -16,6 +16,9 @@
     },
     "ios": {
       "bundleIdentifier": "com.halion.mapsy",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
       "icon": "./assets/expo.icon"
     },
     "android": {
