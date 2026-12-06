@@ -32,11 +32,16 @@ export function AppLayout() {
     // 들어간다. 다시 시도 버튼이 없는 이유는 `useSession`의 `offline`.
     return (
       <div className={styles.shell}>
-        <EmptyState
-          icon={<WifiOff size={24} />}
-          title="서버에 연결하지 못했어요"
-          description="로그인은 그대로예요. 연결되면 저절로 옷장으로 돌아가요."
-        />
+        {/* 빈 로딩 화면이 이것으로 바뀌는 것은 보는 사람에게만 보인다. `alert`는 새로 끼워지는
+            순간 읽힌다 — 이 요소가 그렇게 들어온다. 누를 것도 제목도 없는 화면이라 달리 닿을 곳이
+            없다. */}
+        <div role="alert" className={styles.offline}>
+          <EmptyState
+            icon={<WifiOff size={24} />}
+            title="서버에 연결하지 못했어요"
+            description="로그인은 그대로예요. 연결되면 저절로 옷장으로 돌아가요."
+          />
+        </div>
       </div>
     )
   }

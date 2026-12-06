@@ -37,7 +37,8 @@ import { authKeys } from './queryKeys'
  * 그래서 화면에 다시 시도 버튼을 두지 않는다. auth-js는 같은 갱신 토큰의 실패를 60초 동안 캐시해
  * (`REFRESH_FAILURE_COOLDOWN_MS`) 그동안은 다시 물어도 네트워크에 나가지 않는다 — 눌러도 아무 일이
  * 없는 버튼이 된다. 다른 계정으로 로그인하는 길도 두지 않는다 — 갱신이 닿지 못하는 auth 서버에는
- * 로그인도 닿지 못한다.
+ * 로그인도 닿지 못한다(코드 교환도 같은 `/token`이다). 로그아웃도 이때는 auth-js가 세션 에러를 보고
+ * 지우지 않는다(`_signOut`).
  */
 export type SessionState =
   | { status: 'loading' }

@@ -36,3 +36,6 @@ export const previewLink = css({
   rounded: 'sm',
   layerStyle: 'focusable',
 })
+
+/** offline 안내를 감싸는 `alert` — `EmptyState`의 `flex: 1`이 여전히 화면을 채우도록 그 자리를 잇는다. */
+export const offline = css({ display: 'flex', flexDirection: 'column', flex: '1' })
