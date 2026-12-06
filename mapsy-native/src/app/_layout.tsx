@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ActivityIndicator, AppState, View } from 'react-native'
-import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { focusManager, QueryClientProvider } from '@tanstack/react-query'
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import * as SplashScreen from 'expo-splash-screen'
@@ -10,7 +10,10 @@ import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 import { useAuthListener, useSession } from '@mapsy/core/auth'
 import { getSupabase, isSupabaseConfigured } from '@mapsy/core/supabase'
 import { useExchangeDeliveredCallback, useForgetOnSignOut } from '@/auth/signIn'
+import { queryClient } from '@/lib/queryClient'
 import { setupSupabase } from '@/lib/supabase'
+import { Button } from '@/ui/Button'
+import { EmptyState } from '@/ui/EmptyState'
 
 export { ErrorBoundary } from 'expo-router'
 
@@ -28,19 +31,6 @@ void SplashScreen.preventAutoHideAsync()
  * 멈춘 스플래시는 앱이 죽은 것처럼 보인다. 이 시간이 지나면 스피너로 바꾼다.
  */
 const SPLASH_LIMIT_MS = 1000
-
-/**
- * 웹의 `AppProviders`와 같은 기본값 — 옷장은 한 번 통째로 받아 클라이언트에서 거른다(PRD §8.4).
- */
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 30 * 60 * 1000,
-      gcTime: 60 * 60 * 1000,
-      retry: 2,
-    },
-  },
-})
 
 /**
  * 웹의 `refetchOnWindowFocus`를 앱에 잇는다. react-query는 React Native에서 포커스를 모른다.
@@ -124,6 +114,20 @@ function RootStack() {
     ) : null
   }
 
+  // 로그인 화면이 아니다 — 로그아웃되지 않았다. 연결이 돌아와 토큰이 갱신되면 저절로 들어간다
+  // (`useSession`). 스택 밖에 그리는 것은 로딩과 같다 — 들어갈 화면도, 로그인 화면도 아니다.
+  if (session.status === 'offline') {
+    return (
+      <View style={styles.offline}>
+        <EmptyState
+          title="연결을 확인해주세요"
+          description="로그인은 그대로예요. 연결되면 옷장을 다시 불러와요."
+          action={<Button label="다시 시도" onPress={session.retry} />}
+        />
+      </View>
+    )
+  }
+
   const navigationTheme = rt.colorScheme === 'dark' ? DarkTheme : DefaultTheme
 
   return (
@@ -162,6 +166,11 @@ function RootStack() {
 }
 
 const styles = StyleSheet.create((theme) => ({
+  offline: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: theme.colors.bg.DEFAULT,
+  },
   loading: {
     flex: 1,
     alignItems: 'center',

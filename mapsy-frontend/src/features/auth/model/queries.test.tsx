@@ -1,10 +1,10 @@
 /** @vitest-environment jsdom */
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react'
-import type { Session } from '@supabase/supabase-js'
+import { AuthApiError, AuthRetryableFetchError, type Session } from '@supabase/supabase-js'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { useAuthListener, useSession } from '@mapsy/core/auth'
+import { useAuthListener, useSession, type SessionState } from '@mapsy/core/auth'
 
 /**
  * 인증 게이트가 무엇을 언제 말하는가.
@@ -36,7 +36,7 @@ vi.mock('@mapsy/core/supabase', () => ({
 
 const session = { user: { id: 'u1' } } as Session
 
-function renderSession(hook: () => unknown = useSession) {
+function renderSession<T = SessionState>(hook: () => T = useSession as () => T) {
   // 재시도를 앱과 같게 둔다(`AppProviders`의 `retry: 2`) — 훅이 스스로 끄는 것이
   // 여기서 꺼두면, 그 한 줄을 지워도 아무것도 달라지지 않는다.
   const client = new QueryClient({ defaultOptions: { queries: { retry: 2 } } })
@@ -94,6 +94,48 @@ describe('useSession', () => {
 
     await waitFor(() => expect(result.current).toEqual({ status: 'anonymous' }))
     expect(auth.getSession).toHaveBeenCalledOnce()
+  })
+
+  /**
+   * 만료된 토큰으로 오프라인에서 켠 경우(MAPSY-31). auth-js는 저장된 세션을 지우지 않고 세션 없이
+   * 이 에러만 준다. `anonymous`로 읽으면 로그아웃하지 않은 사람에게 로그인 화면을 보인다.
+   */
+  it('갱신이 연결 때문에 실패하면 anonymous가 아니라 offline이다', async () => {
+    auth.getSession.mockResolvedValue({
+      data: { session: null },
+      error: new AuthRetryableFetchError('Failed to fetch', 0),
+    })
+
+    const { result } = renderSession()
+
+    await waitFor(() => expect(result.current).toMatchObject({ status: 'offline' }))
+  })
+
+  it('offline에서 다시 물어 세션이 돌아오면 들어간다', async () => {
+    auth.getSession.mockResolvedValueOnce({
+      data: { session: null },
+      error: new AuthRetryableFetchError('Failed to fetch', 0),
+    })
+    const { result } = renderSession()
+    await waitFor(() => expect(result.current).toMatchObject({ status: 'offline' }))
+
+    auth.getSession.mockResolvedValueOnce({ data: { session }, error: null })
+    act(() => {
+      if (result.current.status === 'offline') result.current.retry()
+    })
+
+    await waitFor(() => expect(result.current).toEqual({ status: 'authenticated', session }))
+  })
+
+  it('연결이 아닌 이유로 갱신이 거절되면 anonymous다 — auth-js가 세션을 지웠다', async () => {
+    auth.getSession.mockResolvedValue({
+      data: { session: null },
+      error: new AuthApiError('Invalid Refresh Token', 400, 'refresh_token_not_found'),
+    })
+
+    const { result } = renderSession()
+
+    await waitFor(() => expect(result.current).toEqual({ status: 'anonymous' }))
   })
 
   it('미리보기 모드는 anonymous가 아니라 unconfigured이고, 백엔드를 부르지 않는다', () => {
