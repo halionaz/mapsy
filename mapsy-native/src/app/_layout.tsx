@@ -150,7 +150,16 @@ function RootStack() {
         },
       }}
     >
-      <Stack screenOptions={{ headerShadowVisible: false }}>
+      {/* 헤더 배경을 페이지와 같은 색으로 못박는다. 비워 두면 iOS 26부터 expo-router가 시스템의 반투명
+          유리 막대를 쓰고 화면을 그 밑(상태 표시줄까지)으로 올린다 — `contentInsetAdjustmentBehavior`가
+          `automatic`인 스크롤 뷰만 비켜 가고, 옷장의 검색창이나 링크 등록의 웹뷰는 그 밑에 깔린다.
+          웹과 같이 헤더와 페이지가 한 면이다. */}
+      <Stack
+        screenOptions={{
+          headerShadowVisible: false,
+          headerStyle: { backgroundColor: theme.colors.bg.DEFAULT },
+        }}
+      >
         <Stack.Protected guard={canEnter}>
           <Stack.Screen name="index" options={{ title: '내 옷장' }} />
           <Stack.Screen name="settings" options={{ title: '설정', headerBackTitle: '옷장' }} />

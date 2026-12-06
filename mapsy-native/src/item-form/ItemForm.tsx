@@ -230,7 +230,8 @@ export function ItemForm({
       ref={scroll}
       style={styles.screen}
       contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 24 }]}
-      contentInsetAdjustmentBehavior="automatic"
+      // 홈 인디케이터 영역은 위 `paddingBottom`에 이미 들어 있다. iOS가 또 비우면 여백이 두 번이 된다.
+      contentInsetAdjustmentBehavior="never"
       keyboardShouldPersistTaps="handled"
       automaticallyAdjustKeyboardInsets
     >
