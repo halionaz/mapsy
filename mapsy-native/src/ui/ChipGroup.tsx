@@ -1,9 +1,12 @@
-import { Pressable, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
+
+import { Chip } from './Chip'
 
 interface ChipGroupProps<T extends string> {
   label: string
-  options: readonly { value: T; label: string }[]
+  /** `icon`은 라벨 앞의 그림(색 점). */
+  options: readonly { value: T; label: string; icon?: React.ReactNode }[]
   selected: readonly T[]
   onChange: (next: T[]) => void
   /** 여러 개를 고를 수 있는지. 아니면 다시 누르면 풀리는 하나짜리. */
@@ -44,23 +47,15 @@ export function ChipGroup<T extends string>({
       <View style={styles.chips}>
         {options.map((option) => {
           const on = selected.includes(option.value)
-          const locked = !on && full
           return (
-            <Pressable
+            <Chip
               key={option.value}
-              accessibilityRole="button"
-              accessibilityLabel={option.label}
-              accessibilityState={{ selected: on, disabled: locked }}
-              disabled={locked}
+              label={option.label}
+              icon={option.icon}
+              on={on}
+              disabled={!on && full}
               onPress={() => toggle(option.value)}
-              style={({ pressed }) => [
-                styles.chip,
-                on && styles.chipOn,
-                (pressed || locked) && styles.dimmed,
-              ]}
-            >
-              <Text style={[styles.chipLabel, on && styles.chipLabelOn]}>{option.label}</Text>
-            </Pressable>
+            />
           )
         })}
       </View>
@@ -84,27 +79,5 @@ const styles = StyleSheet.create((theme) => ({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: theme.space(2),
-  },
-  chip: {
-    minHeight: 36,
-    paddingHorizontal: theme.space(3),
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: theme.colors.border.strong,
-    justifyContent: 'center',
-  },
-  chipOn: {
-    borderColor: theme.colors.fg.DEFAULT,
-    backgroundColor: theme.colors.fg.DEFAULT,
-  },
-  chipLabel: {
-    ...theme.text.caption,
-    color: theme.colors.fg.DEFAULT,
-  },
-  chipLabelOn: {
-    color: theme.colors.fg.inverted,
-  },
-  dimmed: {
-    opacity: 0.5,
   },
 }))

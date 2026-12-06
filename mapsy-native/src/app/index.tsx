@@ -3,15 +3,17 @@ import {
   AccessibilityInfo,
   ActivityIndicator,
   Alert,
+  Keyboard,
   Pressable,
   RefreshControl,
   ScrollView,
   Text,
   View,
 } from 'react-native'
-import { router, Stack } from 'expo-router'
+import { Link, router, Stack } from 'expo-router'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
+import { CATEGORY_GROUPS, groupIdOf, type CategoryGroupId } from '@mapsy/core/config'
 import {
   groupSections,
   useDiscardUpload,
@@ -21,27 +23,37 @@ import {
 } from '@mapsy/core/item'
 import { errorMessage, useToday } from '@mapsy/core/lib'
 import { isSupabaseConfigured } from '@mapsy/core/supabase'
-import { applyFilters, EMPTY_FILTERS } from '@mapsy/core/wardrobe-filter'
+import {
+  applyFilters,
+  appliedFilters,
+  clearFilters,
+  deriveFilterOptions,
+  EMPTY_FILTERS,
+  removeApplied,
+  SORT_OPTIONS,
+  type WardrobeFilters,
+} from '@mapsy/core/wardrobe-filter'
 import { attachWears, useWears } from '@mapsy/core/wear'
 import { useKnownWears, useWearSelection, type WearSubmitOutcome } from '@mapsy/core/wear-log'
-import { useSignOut } from '@/auth/signIn'
 import { subscribeAppResume } from '@/lib/appResume'
 import { Button } from '@/ui/Button'
 import { EmptyState } from '@/ui/EmptyState'
 import { PreviewNotice } from '@/ui/PreviewNotice'
-import { WardrobeGrid } from '@/wardrobe/WardrobeGrid'
+import { FilterSheet } from '@/wardrobe/FilterSheet'
+import { WardrobeControls } from '@/wardrobe/WardrobeControls'
 import { WardrobeDock } from '@/wardrobe/WardrobeDock'
+import { WardrobeGrid } from '@/wardrobe/WardrobeGrid'
 
-/** 이 화면이 될 수 있는 넷. 검색·필터가 오면 웹처럼 `noMatches`가 붙는다. */
-type ScreenState = 'loading' | 'failed' | 'empty' | 'grid'
+/** 이 화면이 될 수 있는 다섯 가지 — 웹의 `View`와 같다. */
+type ScreenState = 'loading' | 'failed' | 'empty' | 'noMatches' | 'grid'
 
 /**
- * 내 옷장 — 홈 화면 (PRD §6.1). 웹의 `pages/wardrobe`에서 검색·필터만 빼고 옮겼다.
+ * 내 옷장 — 홈 화면 (PRD §6.1). 웹의 `pages/wardrobe`.
  *
- * 검색·칩·필터 시트는 다음 브랜치다. 그래도 목록은 웹과 같은 길로 짓는다 —
- * 착용 이력을 붙이고(`attachWears`), 기본 필터로 거르고 정렬한 뒤(`applyFilters` —
- * 보유한 옷만, 최근 등록순), 카테고리 구획으로 나눈다(`groupSections`). 필터가 오면 이
- * 자리에 값 하나가 들어갈 뿐이다.
+ * 검색창·카테고리 칩·필터 시트가 각자 상태를 갖지 않고 `WardrobeFilters` 값 하나를 고친다.
+ * 적용된 필터 줄이 그 전부를 한 번에 서술하고 하나씩 뺄 수 있어야 해서다. 목록은 착용 이력을
+ * 붙이고(`attachWears`), 그 값으로 거르고 정렬한 뒤(`applyFilters`), 카테고리 구획으로
+ * 나눈다(`groupSections`).
  */
 export default function WardrobeScreen() {
   const { data, isLoading, isFetching, error, refetch } = useWardrobe()
@@ -63,8 +75,30 @@ export default function WardrobeScreen() {
   }
   const today = useToday(subscribeAppResume)
 
+  const [filters, setFilters] = useState<WardrobeFilters>(EMPTY_FILTERS)
+  const [sheetOpen, setSheetOpen] = useState(false)
+
   const entries = useMemo(() => attachWears(data ?? [], wears), [data, wears])
-  const visible = useMemo(() => applyFilters(entries, EMPTY_FILTERS), [entries])
+  const visible = useMemo(() => applyFilters(entries, filters), [entries, filters])
+  // 검색과 칩 이전의 옷장. 칩과 시트의 선택지는 걸러진 결과가 아니라 여기서 읽는다 — 결과에서
+  // 읽으면 한 글자 칠 때마다 잡고 있던 칩이 손가락 밑에서 사라진다.
+  const inWardrobe = useMemo(
+    () => entries.filter((entry) => entry.status === filters.status),
+    [entries, filters.status],
+  )
+  const options = useMemo(() => deriveFilterOptions(inWardrobe), [inWardrobe])
+  const applied = appliedFilters(filters)
+  const ownedCount = entries.filter((entry) => entry.status === 'owned').length
+  const activeGroup = filters.groupIds[0] ?? null
+  const hasWardrobe = entries.length > 0 || pending.length > 0
+
+  // 이 옷장에 있는 대분류만. 고른 것은 비어도 남는다 — 켜진 칩이 지금 보는 갈래를 말하는 유일한
+  // 것이라, 사라지면 화면이 이유 없이 빈다.
+  const railGroups = useMemo(() => {
+    const present = new Set<CategoryGroupId>(inWardrobe.map((entry) => groupIdOf(entry.categoryId)))
+    return CATEGORY_GROUPS.filter((group) => present.has(group.id) || group.id === activeGroup)
+  }, [inWardrobe, activeGroup])
+
   const sections = useMemo(() => groupSections(visible), [visible])
   // 구획이 하나뿐이면 제목은 화면 위 타이틀이 이미 하는 말이다.
   const sectioned = sections.length > 1
@@ -76,16 +110,21 @@ export default function WardrobeScreen() {
     ? 'loading'
     : error != null && !answered
       ? 'failed'
-      : visible.length === 0 && pending.length === 0
+      : !hasWardrobe
         ? 'empty'
-        : 'grid'
+        : visible.length === 0 && pending.length === 0
+          ? 'noMatches'
+          : 'grid'
+  // 옷을 보여주거나, 보여줄 수 있는데 조건이 다 가린 화면. 컨트롤과 아래 줄은 둘 다에 있다 —
+  // 조건을 풀 자리가 사라지면 안 되고, 고르던 착용 기록이 검색 한 번에 닫히면 안 된다.
+  const browsing = view === 'grid' || view === 'noMatches'
 
   // 무엇을 골랐고 낼 수 있는지는 웹과 같은 `useWearSelection`이 정한다. 이 화면이 답하는 것은
   // 고를 옷을 보여주고 있는지뿐이다.
-  const wearLog = useWearSelection({ today, screenReady: view === 'grid' })
+  const wearLog = useWearSelection({ today, screenReady: browsing })
   // 미리보기 모드에는 올릴 곳이 없다.
   const register = isSupabaseConfigured() ? () => router.push('/items/new') : null
-  const showDock = view === 'grid' && (register != null || wearLog.canRecord)
+  const showDock = browsing && (register != null || wearLog.canRecord)
   const { canRecord, selecting, recordedIds, selectedIds } = wearLog
   const [dockHeight, setDockHeight] = useState(0)
 
@@ -96,6 +135,20 @@ export default function WardrobeScreen() {
     if (isSelecting) AccessibilityInfo.announceForAccessibility('오늘 입은 옷을 고르는 중이에요.')
   }, [isSelecting])
 
+  // 검색창의 키보드가 시트 위로 따라 올라오지 않게.
+  function openSheet() {
+    Keyboard.dismiss()
+    setSheetOpen(true)
+  }
+
+  function setGroup(groupId: CategoryGroupId | null) {
+    setFilters((current) => ({ ...current, groupIds: groupId ? [groupId] : [] }))
+  }
+
+  const sortLabel = SORT_OPTIONS.find((option) => option.id === filters.sort)?.label ?? ''
+  // 구획은 카테고리 순서로 돌아가 정렬은 한 구획 안에서만 산다. 둘 다 말한다(웹과 같다).
+  const orderLabel = sectioned ? `갈래별 · ${sortLabel}` : sortLabel
+
   async function submitSelection() {
     const outcome = await wearLog.submit()
     if (outcome !== null) reportSubmit(outcome)
@@ -105,10 +158,23 @@ export default function WardrobeScreen() {
     <View style={styles.screen}>
       <Stack.Screen
         options={{
-          headerTitle: () => <WardrobeTitle ownedCount={visible.length} />,
-          headerRight: isSupabaseConfigured() ? () => <SignOutButton /> : undefined,
+          headerTitle: () => <WardrobeTitle ownedCount={ownedCount} />,
+          headerRight: () => <SettingsLink />,
         }}
       />
+
+      {browsing && (
+        <WardrobeControls
+          query={filters.query}
+          onQueryChange={(query) => setFilters((current) => ({ ...current, query }))}
+          applied={applied}
+          onOpenSheet={openSheet}
+          onRemoveApplied={(entry) => setFilters((current) => removeApplied(current, entry))}
+          railGroups={railGroups}
+          activeGroup={activeGroup}
+          onGroupChange={setGroup}
+        />
+      )}
 
       {view === 'grid' ? (
         <WardrobeGrid
@@ -126,7 +192,20 @@ export default function WardrobeScreen() {
           // 옷장 대신이 아니라 옷장 위에. 화면의 행은 진짜이고 몇 분 지났을 뿐이다.
           // 미리보기 안내는 여기 없다 — 미리보기 모드에는 그릴 행이 없어 격자에 닿지 않는다.
           header={
-            error != null ? <Text style={styles.stale}>최신 목록을 불러오지 못했어요</Text> : null
+            <View>
+              {error != null && <Text style={styles.stale}>최신 목록을 불러오지 못했어요</Text>}
+              <View style={styles.listMeta}>
+                <Text style={styles.listCount}>{visible.length}벌</Text>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`정렬, ${orderLabel}`}
+                  onPress={openSheet}
+                  hitSlop={8}
+                >
+                  <Text style={styles.sortLabel}>{orderLabel} ▾</Text>
+                </Pressable>
+              </View>
+            </View>
           }
         />
       ) : (
@@ -145,6 +224,36 @@ export default function WardrobeScreen() {
                 <Button label="다시 시도" loading={isFetching} onPress={() => void refetch()} />
               }
             />
+          ) : view === 'noMatches' ? (
+            <ScrollView
+              contentContainerStyle={[
+                styles.emptyScroll,
+                showDock && dockHeight > 0 && { paddingBottom: dockHeight },
+              ]}
+              keyboardDismissMode="on-drag"
+              keyboardShouldPersistTaps="handled"
+              refreshControl={<RefreshControl refreshing={pulling} onRefresh={refresh} />}
+            >
+              {error != null && <Text style={styles.stale}>최신 목록을 불러오지 못했어요</Text>}
+              <EmptyState
+                title="조건에 맞는 옷이 없어요"
+                description="검색어를 줄이거나 필터를 풀어보세요."
+                action={
+                  // 시트의 초기화에 이 버튼만 볼 수 있는 둘(검색창과 카테고리 칩)을 더한다.
+                  // 정렬은 남긴다 — 필터가 아니다.
+                  <Button
+                    label="필터 모두 해제"
+                    onPress={() =>
+                      setFilters((current) => ({
+                        ...clearFilters(current),
+                        query: '',
+                        groupIds: [],
+                      }))
+                    }
+                  />
+                }
+              />
+            </ScrollView>
           ) : (
             // 당겨서 새로고침이 되는 빈 화면 — 웹에서 등록하고 돌아온 사람이 옷장의
             // `staleTime`(30분)을 기다리지 않게.
@@ -189,6 +298,15 @@ export default function WardrobeScreen() {
           onHeightChange={setDockHeight}
         />
       )}
+
+      <FilterSheet
+        open={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+        filters={filters}
+        onChange={setFilters}
+        options={options}
+        resultCount={visible.length}
+      />
     </View>
   )
 }
@@ -229,38 +347,14 @@ function WardrobeTitle({ ownedCount }: { ownedCount: number }) {
   )
 }
 
-/**
- * 로그아웃 — 웹에서는 설정 화면에 있는데, 설정이 아직 없어 헤더에 둔다.
- *
- * 확인을 묻는 것은 웹과 같은 이유다. 되돌리는 길이 브라우저를 다시 거치는 로그인이다.
- */
-function SignOutButton() {
-  const signOut = useSignOut()
-
-  function confirm() {
-    Alert.alert('로그아웃할까요?', '이 기기에 받아 둔 사진도 함께 지워져요.', [
-      { text: '취소', style: 'cancel' },
-      {
-        text: '로그아웃',
-        style: 'destructive',
-        onPress: () =>
-          signOut.mutate(undefined, {
-            onError: (e) =>
-              Alert.alert('로그아웃하지 못했어요', errorMessage(e, '잠시 후 다시 시도해주세요.')),
-          }),
-      },
-    ])
-  }
-
+/** 설정 — 계정, 처분한 옷, 로그아웃(PRD §6.4). */
+function SettingsLink() {
   return (
-    <Pressable
-      accessibilityRole="button"
-      disabled={signOut.isPending}
-      onPress={confirm}
-      hitSlop={8}
-    >
-      <Text style={styles.headerAction}>로그아웃</Text>
-    </Pressable>
+    <Link href="/settings" asChild>
+      <Pressable accessibilityRole="button" hitSlop={8}>
+        <Text style={styles.headerAction}>설정</Text>
+      </Pressable>
+    </Link>
   )
 }
 
@@ -299,6 +393,21 @@ const styles = StyleSheet.create((theme) => ({
     color: theme.colors.fg.muted,
     paddingHorizontal: 6,
     paddingBottom: theme.space(3),
+  },
+  listMeta: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 6,
+    paddingBottom: theme.space(2),
+  },
+  listCount: {
+    ...theme.text.caption,
+    color: theme.colors.fg.muted,
+  },
+  sortLabel: {
+    ...theme.text.caption,
+    color: theme.colors.fg.muted,
   },
   emptyScroll: {
     flexGrow: 1,

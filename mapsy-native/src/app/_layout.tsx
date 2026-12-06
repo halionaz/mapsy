@@ -143,8 +143,10 @@ function RootStack() {
       <Stack screenOptions={{ headerShadowVisible: false }}>
         <Stack.Protected guard={canEnter}>
           <Stack.Screen name="index" options={{ title: '내 옷장' }} />
+          <Stack.Screen name="settings" options={{ title: '설정', headerBackTitle: '옷장' }} />
           <Stack.Screen name="items/new" options={{ title: '옷 등록', headerBackTitle: '옷장' }} />
-          <Stack.Screen name="items/[id]/index" options={{ title: '', headerBackTitle: '옷장' }} />
+          {/* 뒤로 가기 라벨을 정하지 않는다 — 옷장에서도, 설정의 처분한 옷에서도 열린다. */}
+          <Stack.Screen name="items/[id]/index" options={{ title: '' }} />
           <Stack.Screen
             name="items/[id]/edit"
             options={{ title: '옷 편집', headerBackTitle: '취소' }}
