@@ -23,6 +23,7 @@
     "check:workspace": "node scripts/check-package-scripts.mjs",
     "check:react-types": "node scripts/check-react-types.mjs",
     "test:db": "bash supabase/tests/run.sh",
+    "test:functions": "bash supabase/functions/test.sh",
     "cf:deploy": "pnpm --filter mapsy-frontend cf:deploy",
     "cf:upload": "pnpm --filter mapsy-frontend cf:upload",
     "cf:dev": "pnpm --filter mapsy-frontend cf:dev",

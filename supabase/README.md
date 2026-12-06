@@ -115,7 +115,22 @@ supabase db push
 
 이게 빠지면 로그인 버튼을 눌러도 구글에서 `redirect_uri_mismatch`로 되돌아온다.
 
-### 5. 타입 생성
+### 5. Edge Function 배포
+
+계정 삭제(`functions/delete-account`)가 Edge Function이다. 사진을 지우는 Storage API와 계정을 지우는
+Admin API가 둘 다 비밀 키를 요구해서 앱에서는 할 수 없다.
+
+```bash
+supabase functions deploy delete-account --project-ref <your-project-ref> --no-verify-jwt
+```
+
+**`--no-verify-jwt`를 빼면 안 된다.** 게이트웨이의 JWT 검사는 예전 대칭 키를 전제하는데, 이 프로젝트의
+세션은 비대칭 서명 키로 서명된다. 함수가 요청의 세션을 Auth 서버에 직접 물어 확인한다. 비밀 키는
+함수 런타임이 `SUPABASE_SECRET_KEYS`로 넣어 주므로 따로 등록할 것이 없다.
+
+검사는 `pnpm test:functions`(Deno — 타입 검사와 테스트)다.
+
+### 6. 타입 생성
 
 ```bash
 pnpm types:gen
@@ -128,7 +143,7 @@ pnpm types:gen
 
 스키마를 바꿀 때마다 다시 돌려야 컬럼 이름과 nullability가 컴파일 타임에 검증된다.
 
-### 6. 확인
+### 7. 확인
 
 `pnpm dev`로 띄워서 로그인 → 옷 등록 → 그리드에 보이는지 → 상세 → 편집 → 삭제까지
 한 번 밟아본다. **이 경로는 자동 테스트가 없다** (아래 참고).
@@ -289,10 +304,8 @@ RPC(`set_item_images`, `set_item_wears`)는 노출돼야 하는 것이 맞지만
 
 ## 아직 안 된 것
 
-- **계정 삭제 시 스토리지 정리.** `auth.users` 삭제는 `items` → `item_images`까지
-  캐스케이드되지만 `storage.objects`에는 외래키가 없어 사진이 남는다. `item_images`에
-  `after delete` 트리거를 걸거나 Edge Function이 필요하다. 1인용인 동안은 급하지 않지만
-  외부에 열기 전엔 해야 한다.
+- **업로드 실패로 남은 고아 사진 정리.** 계정 삭제는 그 사람 폴더를 통째로 지우지만, 계정이 살아
+  있는 동안 행 삽입이 실패한 업로드가 남긴 사진은 그대로다(MAPSY-17).
 - **서버 사이드 필터링.** PRD §8.4 기준 1,000벌부터. GIN 인덱스는 이미 있어서 쿼리만
   바꾸면 된다.
 - **스토리지 용량 알림 기준.**

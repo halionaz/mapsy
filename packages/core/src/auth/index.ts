@@ -7,5 +7,11 @@
  */
 
 export { authKeys } from './queryKeys'
+export {
+  DELETE_ACCOUNT_KEY,
+  deleteAccount,
+  SIGN_OUT_KEY,
+  useDeleteAccountBlocked,
+} from './deleteAccount'
 export { useAuthListener, useSession, type SessionState } from './queries'
 export { useCurrentUserId } from './useCurrentUserId'

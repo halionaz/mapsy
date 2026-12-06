@@ -4,7 +4,7 @@ import { Image } from 'expo-image'
 import * as Linking from 'expo-linking'
 import * as WebBrowser from 'expo-web-browser'
 
-import { authKeys } from '@mapsy/core/auth'
+import { authKeys, SIGN_OUT_KEY } from '@mapsy/core/auth'
 import { getSupabase, isSupabaseConfigured } from '@mapsy/core/supabase'
 import { errorMessage } from '@mapsy/core/lib'
 import {
@@ -96,6 +96,7 @@ export function useSignIn() {
 
 export function useSignOut() {
   return useMutation({
+    mutationKey: SIGN_OUT_KEY,
     mutationFn: async () => {
       const auth = getSupabase().auth
       // 성공은 이 호출 동안 `SIGNED_OUT`이 왔는지로 정한다 — 이유는 `decisions.ts`.
