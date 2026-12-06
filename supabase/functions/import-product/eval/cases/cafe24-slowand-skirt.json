@@ -1,0 +1,133 @@
+{
+ "note": "슬로우앤드 플라워 맥시 스커트 2색, 다른 상품 섞임",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "bottom.skirt"
+  ],
+  "colors": [
+   "black",
+   "gray"
+  ],
+  "cover": [
+   "https://slowand.com/web/product/big/202611/437d3ca88657846a88aec37504f38f8e.webp",
+   "https://slowand.com/web/product/extra/big/202611/9b171e3aecaa91f493c138f89dce2d73.jpg",
+   "https://slowand.com/web/product/extra/small/202611/a92c8ff54b7787a0ff4a21ec6b00a047.jpg",
+   "https://slowand.com/web/product/extra/small/202611/b0eb8f19fc625355fac3a110ff472475.jpg",
+   "https://slowand.com/web/product/extra/small/202611/9b171e3aecaa91f493c138f89dce2d73.jpg",
+   "https://slowand.com/web/upload/NNEditor/20261123/copy-1795401912-2.gif"
+  ],
+  "exclude": [
+   "https://slowand.com/web/product/tiny/202610/7ca778f77f615ad7238864cf0da02406.jpg",
+   "https://slowand.com/web/product/tiny/202611/f5c4d32a30d79847c7aed1cbeb84de85.jpg",
+   "https://slowand.com/web/upload/NNEditor/20261123/copy-1795401898-1.jpg",
+   "https://slowand.com/web/upload/notice/pc_washing_final_01.jpg"
+  ],
+  "title": "마레 플라워 밴딩 맥시 스커트"
+ },
+ "page": {
+  "url": "https://slowand.com/product/detail.html?product_no=11265",
+  "title": "[트렌디템] made. 마레 플라워 밴딩 맥시 롱스커트 - 2 color - 슬로우앤드",
+  "meta": {
+   "path_role": "PRODUCT_DETAIL",
+   "author": "슬로우앤드",
+   "keywords": "[트렌디템] made. 마레 플라워 밴딩 맥시 롱스커트 - 2 color, SLOWAND,슬로우앤드,슬앤,기본템,데일리,하객룩,소개팅,미팅,직장인,출근,데이트룩,대학생,카페룩,카공,도서관,스터디,여행,빈티지,신상,코디,옷,룩,겨울,한파,플라워,트임,맥시,롱,치마,밴딩, 슬로우앤드, 전체보기",
+   "google-site-verification": "Z-W2FHYRnexz_G_sKDSS8DW6l3P6aAlRgmm4clbbR6E",
+   "naver-site-verification": "cdc66033ac54c3c0175fba92d71c46317e5c78e1",
+   "description": "리얼 데일리룩, 편안하고 담백한 우리의 슬로우앤드",
+   "og:image:width": "256",
+   "og:image:height": "256",
+   "og:image": "/web/upload/plain/OGIMG2.png",
+   "viewport-fit=cover": "width=device-width",
+   "facebook-domain-verification": "emv8l5gnr218wufyrqir42chnr8p08",
+   "og:url": "https://slowand.com/product/트렌디템-made-마레-플라워-밴딩-맥시-롱스커트-2-color/11265/",
+   "og:title": "[트렌디템] made. 마레 플라워 밴딩 맥시 롱스커트 - 2 color",
+   "og:site_name": "슬로우앤드",
+   "og:type": "product",
+   "product:price:amount": "43000",
+   "product:price:currency": "KRW",
+   "product:sale_price:amount": "43000",
+   "product:sale_price:currency": "KRW",
+   "product:productId": "11265",
+   "product:retailer_item_id": "11265"
+  },
+  "jsonLd": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"ProductGroup\",\"@id\":\"https://slowand.com/product/트렌디템-made-마레-플라워-밴딩-맥시-롱스커트-2-color/11265/\",\"name\":\"[트렌디템] made. 마레 플라워 밴딩 맥시 롱스커트 - 2 color\",\"productGroupID\":\"cafe24_anne2173_1_11265\",\"variesBy\":[\"color\"],\"hasVariant\":[{\"@type\":\"Product\",\"name\":\"[트렌디템] made. 마레 플라워 밴딩 맥시 롱스커트 - 2 color 챠콜\",\"image\":[\"https://slowand.com/web/product/big/202611/437d3ca88657846a88aec37504f38f8e.webp\"],\"description\":\"\",\"brand\":{\"@type\":\"Brand\",\"name\":\"슬로우앤드\"},\"sku\":\"cafe24_anne2173_1_11265_P0000QRH000B\",\"color\":\"챠콜\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://slowand.com/product/트렌디템-made-마레-플라워-밴딩-맥시-롱스커트-2-color/11265/?item_code=P0000QRH000B\",\"priceCurrency\":\"KRW\",\"price\":43000,\"availability\":\"https://schema.org/InStock\"},\"aggregateRating\":{\"@type\":\"AggregateRating\",\"ratingValue\":5,\"reviewCount\":4}},{\"@type\":\"Product\",\"name\":\"[트렌디템] made. 마레 플라워 밴딩 맥시 롱스커트 - 2 color 블랙\",\"image\":[\"https://slowand.com/web/product/big/202611/437d3ca88657846a88aec37504f38f8e.webp\"],\"description\":\"\",\"brand\":{\"@type\":\"Brand\",\"name\":\"슬로우앤드\"},\"sku\":\"cafe24_anne2173_1_11265_P0000QRH000C\",\"color\":\"블랙\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://slowand.com/product/트렌디템-made-마레-플라워-밴딩-맥시-롱스커트-2-color/11265/?item_code=P0000QRH000C\",\"priceCurrency\":\"KRW\",\"price\":43000,\"availability\":\"https://schema.org/InStock\"},\"aggregateRating\":{\"@type\":\"AggregateRating\",\"ratingValue\":5,\"reviewCount\":4}}],\"aggregateRating\":{\"@type\":\"AggregateRating\",\"ratingValue\":\"5.0\",\"reviewCount\":5,\"bestRating\":5,\"worstRating\":1}}",
+   "\n    {\n     \"@context\": \"http://schema.org\",\n     \"@type\": \"Person\",\n     \"name\": \"슬로우앤드\",\n     \"url\": \"https://slowand.com\",\n     \"sameAs\": [\n       \"https://www.instagram.com/slow.and\",\n       \"https://www.facebook.com/slowandmore\"\n     ]\n    }\n",
+   "[{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"@id\":\"https://slowand.com/#organization\",\"name\":\"\\uc2ac\\ub85c\\uc6b0\\uc564\\ub4dc\",\"url\":\"https://slowand.com/\",\"contactPoint\":{\"@type\":\"ContactPoint\",\"telephone\":\"070-7705-5595\",\"email\":\"contact@example.com\",\"contactType\":\"customer service\"},\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"○○○\",\"postalCode\":\"○○○\",\"addressCountry\":\"KR\"},\"alternateName\":[\"(\\uc8fc) \\uc564\\ub4dc\\ubaa8\\uc5b4 / ANDMORE COMPANY\"],\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://slowand.com/web/upload/category/logo/879dc6b6f36fbc7af37c96e4ff9ff6b5_k8OpyUr7aF_14_top.jpg\"},\"description\":\"\\ub9ac\\uc5bc \\ub370\\uc77c\\ub9ac\\ub8e9, \\ud3b8\\uc548\\ud558\\uace0 \\ub2f4\\ubc31\\ud55c \\uc6b0\\ub9ac\\uc758 \\uc2ac\\ub85c\\uc6b0\\uc564\\ub4dc\",\"sameAs\":[\"https://www.instagram.com/slow.and\",\"https://apps.apple.com/kr/app/%EC%8A%AC%EB%A1%9C%EC%9A%B0%EC%95%A4%EB%93%9C/id1403242302\",\"https://play.google.com/store/apps/details?id=com.slowand2.byapps\"],\"knowsAbout\":[{\"@type\":\"Thing\",\"name\":\"\\ubca0\\uc2a4\\ud2b8\"},{\"@type\":\"Thing\",\"name\":\"\\uc2ac\\ub85c\\uc6b0\\uc564\\ub4dcX\\uc54c\\ub85c\\ud558\"},{\"@type\":\"Thing\",\"name\":\"\\uc2e0\\uc0c1\"},{\"@type\":\"Thing\",\"name\":\"\\uc624\\ub298\\ub4dc\\ub9bc\"},{\"@type\":\"Thing\",\"name\":\"SLOWMADE\"},{\"@type\":\"Thing\",\"name\":\"LENTO\"},{\"@type\":\"Thing\",\"name\":\"\\uc804\\uccb4\\ubcf4\\uae30\"},{\"@type\":\"Thing\",\"name\":\"\\uc544\\uc6b8\\ub81b\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"@id\":\"https://slowand.com/#website\",\"url\":\"https://slowand.com/\",\"name\":\"\\uc2ac\\ub85c\\uc6b0\\uc564\\ub4dc\",\"publisher\":{\"@id\":\"https://slowand.com/#organization\"},\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https://slowand.com/product/search.html?keyword={search_term_string}\"},\"query-input\":\"required name=search_term_string\"}}]"
+  ],
+  "images": [
+   {
+    "src": "https://slowand.com/web/product/big/202611/437d3ca88657846a88aec37504f38f8e.webp",
+    "width": 720,
+    "height": 960
+   },
+   {
+    "src": "https://slowand.com/web/product/extra/big/202611/9b171e3aecaa91f493c138f89dce2d73.jpg",
+    "width": 720,
+    "height": 960
+   },
+   {
+    "src": "https://slowand.com/web/product/extra/small/202611/a92c8ff54b7787a0ff4a21ec6b00a047.jpg",
+    "width": 720,
+    "height": 960
+   },
+   {
+    "src": "https://slowand.com/web/product/extra/small/202611/b0eb8f19fc625355fac3a110ff472475.jpg",
+    "width": 720,
+    "height": 960
+   },
+   {
+    "src": "https://slowand.com/web/product/extra/small/202611/9b171e3aecaa91f493c138f89dce2d73.jpg",
+    "width": 720,
+    "height": 960
+   },
+   {
+    "src": "https://slowand.com/web/product/tiny/202610/7ca778f77f615ad7238864cf0da02406.jpg",
+    "width": 1080,
+    "height": 1080
+   },
+   {
+    "src": "https://slowand.com/web/product/tiny/202611/f5c4d32a30d79847c7aed1cbeb84de85.jpg",
+    "width": 1080,
+    "height": 1080
+   },
+   {
+    "src": "https://slowand.com/web/upload/NNEditor/20261123/copy-1795401898-1.jpg",
+    "width": 1000,
+    "height": 6345
+   },
+   {
+    "src": "https://slowand.com/web/upload/NNEditor/20261123/copy-1795401912-2.gif",
+    "width": 1000,
+    "height": 1294
+   },
+   {
+    "src": "https://slowand.com/web/upload/notice/pc_washing_final_01.jpg",
+    "width": 4200,
+    "height": 805
+   },
+   {
+    "src": "https://slowand.com/web/upload/notice/pc_cctv_final.jpg",
+    "width": 3150,
+    "height": 1917
+   },
+   {
+    "src": "https://slowand.com/web/upload/notice/model-info_261125_pc.jpg",
+    "width": 2100,
+    "height": 1536
+   },
+   {
+    "src": "https://slowand.com/web/product/small/202610/047463073606173ac3c993cb5122399a.jpg",
+    "width": 1080,
+    "height": 1080
+   },
+   {
+    "src": "https://slowand.com/web/product/small/202611/4fc92c2e4401283714aea4babec5f0b4.jpg",
+    "width": 1080,
+    "height": 1080
+   }
+  ],
+  "text": "DETAIL\nWITH ITEM\nGUIDE\nREVIEW\n5\n화려하지 않아 더 눈길이 가는 플라워 패턴\n입체적인 결감이 매력적인 롱스커트\n플라워 패턴은 좋아하지만\n너무 소녀스럽거나 사랑스러운 느낌보다는\n조금 더 차분하고 어른스러운 분위기로\n즐기고 싶으셨다면 이 스커트를 주목해주세요 :)\n특히 겨울에는 포근한 니트나 코트와 함께\n은은하게 포인트가 되어줄 스커트가 끌리는데요.\n이번에는 플라워 특유의 분위기는 살리면서도\n소재 자체에서 고급스러움이 느껴진답니다.\n가장 눈여겨봐 주셨으면 하는 건\n원단 위에 입체적으로 표현된 플라워 패턴이에요.\n꽃무늬를 단순히 프린팅한 방식이 아니라\n실제 플로킹 가공을 더해 꽃잎 부분에\n 벨벳처럼 보송한 결감이 느껴지는데요.\n매끈한 바탕 원단과 보송한 플라워 패턴이\n서로 다른 텍스쳐로 대비를 이루면서\n가까이서 볼수록 섬세한 입체감이 돋보여요.\n컬러에 따라서도 매력이 꽤 다른데요.\n블랙 바탕에 플라워 패턴이 은은하게 녹아들어\n차분하고 고급스러운 분위기의 블랙,\n챠콜 바탕과 블랙 플라워의 대비가 선명해\n입체적인 꽃무늬가 더욱 돋보이는 챠콜까지 -\n같은 패턴이지만 컬러에 따라\n전혀 다른 분위기를 느껴보실 수 있답니다 :)\n허리는 편안하게, 하체를 커버하는 H라인 실루엣\n허리 전체에 밴딩이 더해져 있어\n복부를 편안하게 감싸주면서\n체형에 맞춰 안정감 있게 착용되는 스커트예요.\n허리부터 골반까지 부하게 뜨지 않고\n힙 라인을 따라 차분하게 내려오다가\n밑단까지 길게 이어지는 일자 실루엣입니다.\n몸에 달라붙지 않는 적당한 여유감으로\n골반과 허벅지 라인을 부드럽게 감싸주고,\n발목 가까이 내려오는 롱한 기장 덕분에\n하체가 한층 길고 슬림해 보인답니다.\nFABRIC\n챠콜-레이온35+나일론10+폴리에스터50+스판5\n블랙-레이온15+폴리에스터80+스판5\n안감-폴리에스테르100\nSIZE(F)\n허리33.5/힙44/밑단49/트임길이28.5/안감기장56/안감밑단52.5/총장88\nFITTING\nhyo / 전컬러착용\n*model : hyo\nwith item\n-made. 로건 니트라이크 딥브이 맨투맨\n-made. 아우터 업뎃예정\n*소장품>쥬얼리,슈즈\n*model : hyo\nwith item\n-made. 워셔블 컴포트 V-여리핏 가디건\n-슬리브리스 업뎃예정\n*소장품>쥬얼리,슈즈\nDETAIL\nWITH ITEM\nGUIDE\nREVIEW\n5\n[오늘드림🚚/무료배송] made. 워셔블 컴포트 V-여리핏 가디건 - 6 color\n34,900원\n[레이어드룩/무료배송] made. 딥V넥 니트라이크 맨투맨 - 3 color\n29,900원\nDETAIL\nWITH ITEM\nGUIDE\nREVIEW\n5\n상품결제정보\n배송정보\n교환 및 반품정보\nDETAIL\nWITH ITEM\nGUIDE\nREVIEW\n5"
+ }
+}

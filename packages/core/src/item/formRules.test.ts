@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { optionalText, parsePrice, parseTags, priceProblem, tagProblem } from './formRules'
-import { LIMITS } from './limits'
+import { LIMITS } from '../config'
 
 describe('parseTags', () => {
   it('쉼표로 나누고, 앞뒤 공백과 앞의 #을 떼고, 빈 조각을 버린다', () => {

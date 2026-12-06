@@ -10,6 +10,7 @@
     "./item-delete": "./src/item-delete/index.ts",
     "./item-photos": "./src/item-photos/index.ts",
     "./lib": "./src/lib/index.ts",
+    "./product-import": "./src/product-import/index.ts",
     "./storage": "./src/storage/index.ts",
     "./supabase": "./src/supabase/index.ts",
     "./tokens": "./src/tokens/index.ts",

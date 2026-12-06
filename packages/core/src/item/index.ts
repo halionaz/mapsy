@@ -10,7 +10,8 @@ export type { Item, ItemDraft, ItemImage, ItemStatus, ItemWithImages, WardrobeIt
 
 export { coverOf } from './cover'
 export { optionalText, parsePrice, parseTags, priceProblem, tagProblem } from './formRules'
-export { LIMITS, MAX_PHOTOS } from './limits'
+// DB 상한의 사본은 `../config`에 있다. 폼이 쓰던 이름 그대로 여기서도 연다.
+export { LIMITS, MAX_PHOTOS } from '../config'
 export {
   useCreateItem,
   // 화면이 아니라 `@mapsy/core/item-delete`가 쓴다 — 이것만으로는 착용 기록 캐시가 남는다.

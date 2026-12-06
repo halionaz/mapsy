@@ -1,0 +1,127 @@
+{
+ "note": "츄 스트라이프 헨리넥 긴팔티, 사이즈표 얹은 컷",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "top.tshirt_long"
+  ],
+  "colors": [
+   "multi",
+   "white",
+   "navy",
+   "gray"
+  ],
+  "cover": [
+   "https://chuu.co.kr/web/product/big/202610/e72d16506fa13074303bf3b5c99af48b.jpg",
+   "https://chuu.co.kr/web/product/extra/big/202610/5b0ec01ee32abb2162dc2e619a2477c6.jpg",
+   "https://chuu.co.kr/web/product/extra/big/202610/6db8d88554d39b72e35408e2831663a7.jpg",
+   "https://chuu.co.kr/web/product/extra/big/202610/319c8d00fba148971dcced4b1af1b5e2.jpg",
+   "https://chuu.co.kr/web/product/medium/202610/d1ece64ad60f1291958917bbf460a02d.jpg",
+   "https://chuu.co.kr/web/product/extra/medium/202610/5b0ec01ee32abb2162dc2e619a2477c6.jpg",
+   "https://chuu.co.kr/web/product/extra/medium/202610/6db8d88554d39b72e35408e2831663a7.jpg",
+   "https://chuu.co.kr/web/product/extra/medium/202610/319c8d00fba148971dcced4b1af1b5e2.jpg"
+  ],
+  "exclude": [
+   "https://chuu.co.kr/web/product/extra/big/202610/c1fb1717e85c1aa7e4b240bd69c6a804.jpg",
+   "https://chuu.co.kr/web/product/extra/medium/202610/c1fb1717e85c1aa7e4b240bd69c6a804.jpg"
+  ],
+  "title": "스트라이프 티셔츠"
+ },
+ "page": {
+  "url": "https://chuu.co.kr/product/detail.html?product_no=43634",
+  "title": "츄(chuu) | CHUU 스트라이프 티셔츠 FHAJ003Z",
+  "meta": {
+   "path_role": "PRODUCT_DETAIL",
+   "author": "츄(chuu.co.kr)",
+   "keywords": ", 츄(chuu)",
+   "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.5, minimum-scale=1.0, user-scalable=no",
+   "google-site-verification": "I4xIYKm2PR_z0bnfpxCN0helc1FNTp329too4qAVdb4",
+   "naver-site-verification": "4542461ca67929ae01cc29f9e90f5161774d463f",
+   "facebook-domain-verification": "4cu7tkbkh796m2fx8tmi9jpmowzjle",
+   "og:url": "https://chuu.co.kr/product/chuu-스트라이프-티셔츠-fhaj003z/43634/",
+   "og:title": "CHUU 스트라이프 티셔츠 FHAJ003Z by 츄(chuu)",
+   "og:description": "​​​​",
+   "og:site_name": "www.chuu.co.kr",
+   "og:type": "product",
+   "og:image": "https://chuu.co.kr/web/product/big/202610/e72d16506fa13074303bf3b5c99af48b.jpg",
+   "product:price:amount": "49000",
+   "product:price:currency": "KRW",
+   "product:sale_price:amount": "49000",
+   "product:sale_price:currency": "KRW",
+   "product:productId": "43634",
+   "product:retailer_item_id": "43634"
+  },
+  "jsonLd": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"CHUU 스트라이프 티셔츠 FHAJ003Z\",\"image\":[\"https://chuu.co.kr/web/product/big/202610/e72d16506fa13074303bf3b5c99af48b.jpg\",\"https://chuu.co.kr/web/product/extra/big/202610/5b0ec01ee32abb2162dc2e619a2477c6.jpg\",\"https://chuu.co.kr/web/product/extra/big/202610/6db8d88554d39b72e35408e2831663a7.jpg\",\"https://chuu.co.kr/web/product/extra/big/202610/319c8d00fba148971dcced4b1af1b5e2.jpg\",\"https://chuu.co.kr/web/product/extra/big/202610/c1fb1717e85c1aa7e4b240bd69c6a804.jpg\"],\"description\":\"나답고 특별하게. Be your own CHUU\",\"brand\":{\"@type\":\"Brand\",\"name\":\"츄(chuu)\"},\"sku\":\"cafe24_chuukr_1_43634\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://chuu.co.kr/product/chuu-스트라이프-티셔츠-fhaj003z/43634/\",\"priceCurrency\":\"KRW\",\"price\":49000,\"availability\":\"https://schema.org/InStock\"}}",
+   "[{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"@id\":\"https://chuu.co.kr/#website\",\"url\":\"https://chuu.co.kr/\",\"name\":\"\\uce04(chuu)\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https://chuu.co.kr/product/search.html?keyword={search_term_string}\"},\"query-input\":\"required name=search_term_string\"}}]"
+  ],
+  "images": [
+   {
+    "src": "https://chuu.co.kr/web/product/medium/202610/d1ece64ad60f1291958917bbf460a02d.jpg",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://chuu.co.kr/web/product/extra/medium/202610/5b0ec01ee32abb2162dc2e619a2477c6.jpg",
+    "width": 1440,
+    "height": 1440
+   },
+   {
+    "src": "https://chuu.co.kr/web/product/extra/medium/202610/6db8d88554d39b72e35408e2831663a7.jpg",
+    "width": 1440,
+    "height": 1440
+   },
+   {
+    "src": "https://chuu.co.kr/web/product/extra/medium/202610/319c8d00fba148971dcced4b1af1b5e2.jpg",
+    "width": 1440,
+    "height": 1440
+   },
+   {
+    "src": "https://chuu.co.kr/web/product/extra/medium/202610/c1fb1717e85c1aa7e4b240bd69c6a804.jpg",
+    "width": 1300,
+    "height": 1300
+   },
+   {
+    "src": "https://chuu.co.kr/web/upload/NNEditor/20261029/copy-1793265585-a2028129.jpg",
+    "width": 1493,
+    "height": 2000
+   },
+   {
+    "src": "https://chuu.co.kr/web/upload/NNEditor/20261029/copy-1793265581-a2028229.jpg",
+    "width": 1499,
+    "height": 2000
+   },
+   {
+    "src": "https://chuu.co.kr/web/upload/NNEditor/20261029/copy-1793265584-c2028129.jpg",
+    "width": 1493,
+    "height": 2000
+   },
+   {
+    "src": "https://chuu.co.kr/web/upload/NNEditor/20261029/copy-1793265584-c2028329.jpg",
+    "width": 1493,
+    "height": 2000
+   },
+   {
+    "src": "https://chuu.co.kr/web/upload/NNEditor/20261029/copy-1793265584-c2028429.jpg",
+    "width": 1493,
+    "height": 2000
+   },
+   {
+    "src": "https://chuu.co.kr/web/upload/NNEditor/20261029/copy-1793265585-c2028629.jpg",
+    "width": 1493,
+    "height": 2000
+   },
+   {
+    "src": "https://chuu.co.kr/web/upload/NNEditor/20261029/copy-1793265584-c2028729.jpg",
+    "width": 1493,
+    "height": 2000
+   },
+   {
+    "src": "https://chuu.co.kr/web/upload/NNEditor/20261029/g.jpg",
+    "width": 2000,
+    "height": 2000
+   }
+  ],
+  "text": "전체상품목록 바로가기\n본문 바로가기\n모든 상품\n매월 신상\n-5KG 청바지\n테마 시리즈\n아우터\n드레스\n탑\n바텀\n악세사리\nKO\n▾\nCHUU 스트라이프 티셔츠 FHAJ003Z\nKRW 49,000\nCOLOR\nSIZE\n00\nBUY IT NOW\nADD TO BAG\n♡ WISHLIST\nDETAILS\nDELIVERY\nSIZE GUIDE\n소재 · 겉감 1: 면 95.2% 스판덱스 4.8% 겉감 2: 면 96.4% 스판덱스 3.6%\n세탁 및 취급 주의\n손세탁, 최고 세탁 온도 40℃\n표백 금지\n눕혀서 건조\n회전 건조 금지\n다리미판 최고 온도 110℃\n드라이클리닝 금지\n원산지 중국 · 수입원 제이엘챕터\nMORE FROM THE COLLECTION\nCHUU 스트라이프 프레피 니트 GHNC004W\nKRW 75,000\nCHUU 레터 레오파드 프린트 라운드넥 슬림핏 긴팔 티셔츠 GHAH013W\nKRW 39,000\nCHUU 레이어드 패치워크 와이드 팬츠 FHEE006V\nKRW 75,000\nCHUU 레이스 트림 하이웨스트 펌킨 미니 스커트 GHPJ002W\nKRW 60,000\n상호명제이엘챕터 주식회사대표자○○○사업자등록번호000-00-00000통신판매업신고번호0000-○○-0000주소○○○\ncontact@example.com\nCS CENTER\n배송 문의\n교환·반품·환불\n상품 문의\n입금·기타 문의\n주문 취소·변경\n1:1 맞춤상담\n매장 안내\n개인정보처리방침이용약관\nINSTAGRAM\n나이스 올더게이트 안전거래(에스크로) 가맹점 · 서비스 가입사실 확인\n© 2026 JL CHAPTER CO., LTD. ALL RIGHTS RESERVED."
+ }
+}

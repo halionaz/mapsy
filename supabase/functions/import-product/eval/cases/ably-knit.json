@@ -1,0 +1,97 @@
+{
+ "note": "에이블리 헨리넥 니트, 여러 색, 다른 상품 사진 섞임",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "top.knit"
+  ],
+  "colors": [
+   "red",
+   "purple",
+   "beige",
+   "white"
+  ],
+  "cover": [
+   "https://imgb.a-bly.com/data/goods/3a329b9cafae85670130668be99a6317.gif",
+   "https://d3ha2047wt6x28.cloudfront.net/J_eovZ9w9Lg/pr:GOODS_DETAIL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzLzIwMjYxMTE5XzE3OTUwNTU1OTc0MzQyOTFtLmpwZw",
+   "https://d3ha2047wt6x28.cloudfront.net/NUfho4Cgrzg/pr:GOODS_DETAIL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzLzIwMjYxMTE5XzE3OTUwNTU1OTczMzI1NTZtLmpwZw",
+   "https://d3ha2047wt6x28.cloudfront.net/vCN_mKtDscM/pr:GOODS_DETAIL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzLzIwMjYxMTE5XzE3OTUwNTU1OTczNDM2MDJtLmpwZw"
+  ],
+  "exclude": [
+   "https://d3ha2047wt6x28.cloudfront.net/42PKaC_k52k/pr:NEW_GOODS_THUMB_STILL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzL2IwYjBlOTExNTBhMjc0YWYwZjc2MDcyM2EzYmQ0ZjUyLmdpZg",
+   "https://d3ha2047wt6x28.cloudfront.net/DN2eBj01BqQ/pr:NEW_GOODS_THUMB_STILL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzLzIxMDllNjBiM2MzOThkOTc4MzA5YTc5YTFmMjRmNWQ1LmdpZg",
+   "https://d3ha2047wt6x28.cloudfront.net/YsKZGu6-iqc/pr:NEW_GOODS_THUMB_STILL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzL2YzZDcxNDBjZmFjZjAwYjgzNTM1OTRmMDNkYmUxZTg1LmdpZg"
+  ],
+  "brand": "홀리",
+  "title": "헨리넥 울 루즈핏 니트"
+ },
+ "page": {
+  "url": "https://mobile.a-bly.com/goods/77460812",
+  "title": "홀리 루아스겨울ver🔥[울*여리코어🪡/도톰헤어리🧶] made 페어 헨리넥 울 루즈핏 니트 - 에이블리 스토어",
+  "meta": {
+   "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no",
+   "title": "루아스겨울ver🔥[울*여리코어🪡/도톰헤어리🧶] made 페어 헨리넥 울 루즈핏 니트 - 에이블리",
+   "description": "패션부터 뷰티까지, 에이블리 한 곳에서 스타일의 모든 것을 쇼핑하세요!",
+   "og:type": "website",
+   "og:url": "https://m.a-bly.com/goods/77460812",
+   "og:title": "루아스겨울ver🔥[울*여리코어🪡/도톰헤어리🧶] made 페어 헨리넥 울 루즈핏 니트 - 에이블리",
+   "og:description": "패션부터 뷰티까지, 에이블리 한 곳에서 스타일의 모든 것을 쇼핑하세요!",
+   "og:image": "https://imgb.a-bly.com/data/goods/3a329b9cafae85670130668be99a6317.gif",
+   "twitter:card": "summary_large_image",
+   "twitter:url": "https://m.a-bly.com/goods/77460812",
+   "twitter:title": "루아스겨울ver🔥[울*여리코어🪡/도톰헤어리🧶] made 페어 헨리넥 울 루즈핏 니트 - 에이블리",
+   "twitter:description": "패션부터 뷰티까지, 에이블리 한 곳에서 스타일의 모든 것을 쇼핑하세요!",
+   "twitter:image": "https://imgb.a-bly.com/data/goods/3a329b9cafae85670130668be99a6317.gif",
+   "keywords": "홀리, 루아스겨울ver🔥[울*여리코어🪡/도톰헤어리🧶] made 페어 헨리넥 울 루즈핏 니트, 상의, 니트",
+   "product:brand": "홀리",
+   "product:availability": "in stock",
+   "product:price:amount": "28,850",
+   "product:price:currency": "KRW",
+   "product:retailer_item_id": "77460812"
+  },
+  "jsonLd": [],
+  "images": [
+   {
+    "src": "https://d3ha2047wt6x28.cloudfront.net/J_eovZ9w9Lg/pr:GOODS_DETAIL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzLzIwMjYxMTE5XzE3OTUwNTU1OTc0MzQyOTFtLmpwZw",
+    "width": 720,
+    "height": 720
+   },
+   {
+    "src": "https://d3ha2047wt6x28.cloudfront.net/NUfho4Cgrzg/pr:GOODS_DETAIL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzLzIwMjYxMTE5XzE3OTUwNTU1OTczMzI1NTZtLmpwZw",
+    "width": 720,
+    "height": 720
+   },
+   {
+    "src": "https://d3ha2047wt6x28.cloudfront.net/3U_GAm0MUbQ/pr:GOODS_DETAIL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzLzIwMjYxMTE5XzE3OTUwNTU1OTczMzQyNTRtLmpwZw",
+    "width": 720,
+    "height": 720
+   },
+   {
+    "src": "https://d3ha2047wt6x28.cloudfront.net/vCN_mKtDscM/pr:GOODS_DETAIL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzLzIwMjYxMTE5XzE3OTUwNTU1OTczNDM2MDJtLmpwZw",
+    "width": 720,
+    "height": 720
+   },
+   {
+    "src": "https://d3ha2047wt6x28.cloudfront.net/42PKaC_k52k/pr:NEW_GOODS_THUMB_STILL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzL2IwYjBlOTExNTBhMjc0YWYwZjc2MDcyM2EzYmQ0ZjUyLmdpZg",
+    "width": 640,
+    "height": 768
+   },
+   {
+    "src": "https://d3ha2047wt6x28.cloudfront.net/DN2eBj01BqQ/pr:NEW_GOODS_THUMB_STILL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzLzIxMDllNjBiM2MzOThkOTc4MzA5YTc5YTFmMjRmNWQ1LmdpZg",
+    "width": 640,
+    "height": 768
+   },
+   {
+    "src": "https://d3ha2047wt6x28.cloudfront.net/YCJUzJHxb0c/pr:NEW_GOODS_THUMB_STILL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzL2FkNjk5Y2I3NDZiNTU4MWVjZGQ4ZDcyNDhiNTMyNWZmLmdpZg",
+    "width": 640,
+    "height": 768
+   },
+   {
+    "src": "https://d3ha2047wt6x28.cloudfront.net/YsKZGu6-iqc/pr:NEW_GOODS_THUMB_STILL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzL2YzZDcxNDBjZmFjZjAwYjgzNTM1OTRmMDNkYmUxZTg1LmdpZg",
+    "width": 640,
+    "height": 768
+   }
+  ],
+  "text": "앱에서 더 많은 상품을 볼 수 있어요!\n앱에서 보기\n상품정보\n28%\n28,780\n[울*잘록-여리코어🪡] made 캐츠 울 헤어리 여리핏 니트가디건 - 4color\n34%\n28,060\n[*기모🖤/하이넥가능!] made 빈즈 기모 스냅 후드티 - 3color\n33%\n19,900\n[니트+나시set!] 플로리 앙고라 딥브이넥 오프숄더 루즈핏 긴팔니트\n26%\n65,920\n(기본,롱)[도톰후리스❤️‍🔥/set*] made 솜사탕 후리스 트레이닝 세트 - 4color\n관련 상품 더보기\n홀리\n138만\n최저가 도전\nABLY 단독\n루아스겨울ver🔥[울*여리코어🪡/도톰헤어리🧶] made 페어 헨리넥 울 루즈핏 니트\n니트 구매 16위\n쿠폰적용가\n42,000원\n31%\n28,850원\n최대 678원 받기\n공유하기\n상품정보\n리뷰 185\n사이즈\n문의\n06 : 21 : 26 내 주문하면 내일 도착\n4,035명이 이 상품을 구매하는 중이에요\n7.9천\n선물하기\n구매하기"
+ }
+}

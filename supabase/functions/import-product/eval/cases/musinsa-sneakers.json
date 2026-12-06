@@ -1,0 +1,205 @@
+{
+ "note": "노스페이스 메리제인 스니커즈 브라운",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "shoes.sneakers"
+  ],
+  "colors": [
+   "brown"
+  ],
+  "cover": [
+   "https://image.msscdn.net/images/goods_img/20261110/7752895/7752895_17942892764485_500.jpg",
+   "https://image.msscdn.net/images/prd_img/20261110/7752895/detail_7752895_17942892770556_500.jpg",
+   "https://image.msscdn.net/images/prd_img/20261110/7752895/detail_7752895_17942892773308_500.jpg",
+   "https://image.msscdn.net/images/prd_img/20261110/7752895/detail_7752895_17942892774792_500.jpg"
+  ],
+  "exclude": [],
+  "brand": "노스페이스",
+  "title": "클리프 메리 제인 스니커즈"
+ },
+ "page": {
+  "url": "https://www.musinsa.com/products/7752895",
+  "title": "노스페이스(THE NORTH FACE) WJH3GT001B 클리프 메리 제인 스니커즈 BROWN - 사이즈 & 후기 | 무신사",
+  "meta": {
+   "viewport": "width=device-width, initial-scale=1",
+   "og:type": "product",
+   "description": "제품분류 :신발 > 스니커즈 브랜드 : 노스페이스(THE NORTH FACE) 제품번호 : WJH3GT001B 제품 : WJH3GT001B 클리프 메리 제인 스니커즈 BROWN - 129,000",
+   "fb:app_id": "648837775133366",
+   "og:title": "노스페이스(THE NORTH FACE) WJH3GT001B 클리프 메리 제인 스니커즈 BROWN - 사이즈 & 후기 | 무신사",
+   "og:site_name": "무신사",
+   "og:image": "https://image.msscdn.net/images/goods_img/20261110/7752895/7752895_17942892764485_500.jpg",
+   "og:description": "제품분류 :신발 > 스니커즈 브랜드 : 노스페이스(THE NORTH FACE) 제품번호 : WJH3GT001B 제품 : WJH3GT001B 클리프 메리 제인 스니커즈 BROWN - 129,000",
+   "og:url": "https://www.musinsa.com/products/7752895",
+   "product:brand": "노스페이스",
+   "product:availability": "주문가능",
+   "product:condition": "신규",
+   "product:price:amount": "129000",
+   "product:price:currency": "KRW",
+   "product:retailer_item_id": "㈜영원아웃도어",
+   "product:price:normal_price": "129000",
+   "product:price:sale_rate": "0",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "노스페이스(THE NORTH FACE) WJH3GT001B 클리프 메리 제인 스니커즈 BROWN - 사이즈 & 후기 | 무신사",
+   "twitter:description": "제품분류 :신발 > 스니커즈 브랜드 : 노스페이스(THE NORTH FACE) 제품번호 : WJH3GT001B 제품 : WJH3GT001B 클리프 메리 제인 스니커즈 BROWN - 129,000",
+   "twitter:image": "https://image.msscdn.net/images/goods_img/20261110/7752895/7752895_17942892764485_500.jpg",
+   "Baiduspider": "noindex,nofollow"
+  },
+  "jsonLd": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https://www.musinsa.com/products/7752895#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"무신사\",\"item\":\"https://www.musinsa.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"신발\",\"item\":\"https://www.musinsa.com/category/103/goods?gf=A\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"스니커즈\",\"item\":\"https://www.musinsa.com/category/103004/goods?gf=A\"},{\"@type\":\"ListItem\",\"position\":4,\"name\":\"패션스니커즈화\",\"item\":\"https://www.musinsa.com/category/103004004/goods?gf=A\"}]},{\"@type\":\"Product\",\"@id\":\"https://www.musinsa.com/products/7752895\",\"url\":\"https://www.musinsa.com/products/7752895\",\"sku\":\"7752895\",\"mpn\":\"WJH3GT001B\",\"name\":\"WJH3GT001B 클리프 메리 제인 스니커즈 BROWN\",\"description\":\"제품분류 :신발 \\u003E 스니커즈 브랜드 : 노스페이스(THE NORTH FACE) 제품번호 : WJH3GT001B 제품 : WJH3GT001B 클리프 메리 제인 스니커즈 BROWN - 129,000\",\"image\":[\"https://image.msscdn.net/images/goods_img/20261110/7752895/7752895_17942892764485_500.jpg\",\"https://image.msscdn.net/images/prd_img/20261110/7752895/detail_7752895_17942892770556_500.jpg\",\"https://image.msscdn.net/images/prd_img/20261110/7752895/detail_7752895_17942892771919_500.jpg\",\"https://image.msscdn.net/images/prd_img/20261110/7752895/detail_7752895_17942892773308_500.jpg\",\"https://image.msscdn.net/images/prd_img/20261110/7752895/detail_7752895_17942892774792_500.jpg\",\"https://image.msscdn.net/images/prd_img/20261110/7752895/detail_7752895_17942892776239_500.jpg\",\"https://image.msscdn.net/images/prd_img/20261110/7752895/detail_7752895_17942892778053_500.jpg\",\"https://image.msscdn.net/images/prd_img/20261110/7752895/detail_7752895_17942892779607_500.jpg\",\"https://image.msscdn.net/images/prd_img/20261110/7752895/detail_7752895_17942892781048_500.jpg\",\"https://image.msscdn.net/images/prd_img/20261110/7752895/detail_7752895_17942892782796_500.jpg\"],\"brand\":{\"@type\":\"Brand\",\"name\":\"노스페이스\",\"alternateName\":\"THE NORTH FACE\",\"url\":\"https://www.musinsa.com/brand/thenorthface\"},\"category\":\"신발 \\u003E 스니커즈\",\"color\":\"BROWN\",\"aggregateRating\":{\"@type\":\"AggregateRating\",\"ratingValue\":5,\"reviewCount\":1,\"bestRating\":5,\"worstRating\":1},\"offers\":{\"@type\":\"Offer\",\"url\":\"https://www.musinsa.com/products/7752895\",\"price\":129000,\"priceCurrency\":\"KRW\",\"availability\":\"https://schema.org/InStock\",\"itemCondition\":\"https://schema.org/NewCondition\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingRate\":{\"@type\":\"MonetaryAmount\",\"value\":0,\"currency\":\"KRW\"},\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"KR\"}},\"hasMerchantReturnPolicy\":{\"@type\":\"MerchantReturnPolicy\",\"applicableCountry\":\"KR\",\"returnPolicyCategory\":\"https://schema.org/MerchantReturnFiniteReturnWindow\",\"merchantReturnDays\":7,\"returnMethod\":\"https://schema.org/ReturnByMail\",\"returnFees\":\"https://schema.org/ReturnShippingFees\",\"returnShippingFeesAmount\":{\"@type\":\"MonetaryAmount\",\"value\":6000,\"currency\":\"KRW\"}}}}]}"
+  ],
+  "images": [
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/prd_img/20261110/7752895/detail_7752895_17942892782796_big.jpg?w=1200",
+    "width": 1200,
+    "height": 1440
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261110/7752895/7752895_17942892764485_big.jpg?w=1200",
+    "width": 1200,
+    "height": 1440
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/prd_img/20261110/7752895/detail_7752895_17942892770556_big.jpg?w=1200",
+    "width": 1200,
+    "height": 1440
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/prd_img/20261110/7752895/detail_7752895_17942892771919_big.jpg?w=1200",
+    "width": 1200,
+    "height": 1440
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261110/7752921/7752921_17942894031307_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/images/goodsdetail/banner/2026/11/30/33e7e9fb36f54ca79e58a7ad9fe5f393.jpg",
+    "width": 1125,
+    "height": 750
+   },
+   {
+    "src": "https://image.msscdn.net/images/goodsdetail/banner/2026/12/02/a7cd42822c254370977fdce177944e15.jpg",
+    "width": 1125,
+    "height": 750
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261104/7700797/7700797_17937550717635_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261026/7622263/7622263_17950579669027_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261106/7725866/7725866_17939304303707_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261026/7614448/7614448_17944663296269_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20240920/4447776/4447776_17907517540050_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261116/7799207/7799207_17947943346165_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20211102/2212455/2212455_17929820276118_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20250325/4942279/4942279_17726856029455_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20250317/4902502/4902502_17960860802556_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20171129/680655/680655_17700099085263_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20250523/5142248/5142248_17809022476483_big.png?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261006/7459892/7459892_17912693077863_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20240522/4147497/4147497_17949014664386_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20191108/1218467/1218467_17703589541937_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260515/6490302/6490302_17792615454063_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260109/5882779/5882779_17963664505487_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260308/6096436/6096436_17948070665339_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260602/6591497/6591497_17809037754426_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20250923/5515337/5515337_17769300364326_big.png?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20250918/5485906/5485906_17932515735309_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20240808/4307508/4307508_17658607748422_big.png?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/prd_img/20260907/7264831/detail_7264831_17887677181261_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260310/6110230/6110230_17950510069730_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   }
+  ],
+  "text": "AI 추천\n비슷한 상품\nAI\n1 / 10\n노스페이스 메리 제인\n노스페이스\nWJH3GT001A 클리프 메리 제인 스니커즈 BLACK\n5%\n122,550원\n노스페이스\nWJH3GT001B 클리프 메리 제인 스니커즈 BROWN\n5%\n122,550원\n노스페이스\nNS82S01D 여성 썬라이즈 메리 제인 DARK PINK\n49%\n65,790원\n노스페이스\nNS94S65J 여성 마티스 메리 제인 BLACK\n28%\n92,880원\n노스페이스\nNS82S01C 여성 썬라이즈 메리 제인 SILVER\n49%\n65,790원\n노스페이스\nNS82S01B 여성 썬라이즈 메리 제인 CREAM\n49%\n65,790원\n노스페이스\nNS82S01A 여성 썬라이즈 메리 제인 BLACK\n49%\n65,790원\n노스페이스\nNS82S66K 화이트라벨 여성 쉘던 메리 제인 LIGHT PINK\n28%\n92,880원\n노스페이스\nNS82S66L 화이트라벨 여성 쉘던 메리 제인 CREAM\n23%\n98,690원\n노스페이스\nNS94S65M 여성 마티스 메리 제인 SILVER\n28%\n92,880원\n노스페이스\nNS94S65L 여성 마티스 메리 제인 LIGHT PINK\n23%\n98,690원\n노스페이스\nNS94S65K 여성 마티스 메리 제인 CREAM\n28%\n92,880원\n품절\n노스페이스\nNS82S66M 화이트라벨 여성 쉘던 메리 제인 BROWN\n23%\n98,690원\n정보\n사이즈\n추천\n스냅·후기\n1\n문의\n킥스\n다양한 종류의 킥스 브랜드 상품을 만나보세요.\n온라인 공식 판매처\n인증\n본 상품은 공식으로 수입된 노스페이스 본사 인증 정품입니다.\n브랜드 공식 택이 제공됩니다.\n품번\nWJH3GT001B\n성별\n여\n시즌\n2027 ALL\n조회수\n9.5천 회 이상 (최근 1개월)\n■ 취급사항\n물 세탁이나 드라이 클리닝하지 마세요.\n산소계, 염소계 표백제를 사용하지 마세요.\n신발 뒤꿈치에 보형물이 있는 제품은 꺾어 신지 마세요.\n신발에 기름 성분이 묻으면 미끄러질 위험이 있으며 신발이 변형될 수 있습니다.\n천연 가죽이나 천 소재는 물기 및 마찰에 의해 색깔이 변형될 수 있으며 의복 등의 탈색 및 변색에 주의하십시오.\n젖거나 언 노면, 맨홀, 타일 바닥 등의 장소에서는 미끄러질 수 있으니 주의하십시오.\n성인이 아동용 제품을 착용 시 부상을 입을 수 있습니다.\n신발끈이 느슨하면 사고 위험이 있으니 꽉 묶어 주십시오.\n사용 중 신발끈이 풀려서 반대편 신발의 고리 등에 걸리거나 발에 걸려 넘어져 다칠 우려가 있으니 주의하십시오.\n착화 전 발톱이 길거나 짧으면 운동 및 보행 시 부상 위험이 있으니 주의 바랍니다.\n등산, 런닝 등 해당 운동에 맞는 양말을 착용바랍니다.\n신발의 바닥이 심하게 마모된 경우는 미끄러질 수 있으니 무리하게 신지 마십시오.\n염분(바닷물)이 있는 곳에서 착용하면 신발이 쉽게 부식됩니다.\n방수 기능이 없는 일반 신발에는 물이 스며들 수 있습니다.\n화기나 열, 불꽃 등으로 변형 또는 화재의 위험이 있으므로 주의하십시오.\n신발이 에스컬레이터 등에 낄 수 있으므로 주의하십시오.\n작은 부품이 탈락되면 유아가 삼킬 수 있으므로 주의하십시오.\n창갈이가 가능한 제품은 구입처에 확인 후, 유상으로 가능합니다. 단, 제품과 동일한 창으로 창갈이는 불가합니다.\n창갈이 시 갑피가 변형되어 방수 기능을 상실할 수 있고, 갑피 손상 등의 이유로 접착력이 낮아져 창이 쉽게 떨어질 우려가 있으며, 부상의 위험이 있으니 주의바랍니다.\n신발의 중창, 깔창에 사용되는 폴리우레탄(Polyurethane) 소재는 제품의 사용 빈도와 온도와 습도 등에 의해 산화되어 가루가 되는 가수분해 현상이 발생할 수 있습니다.\n안전한 거래를 위해 확인해주세요\n•\n무신사 시스템 외부에서 거래는 보호받을 수 없습니다. 거래를 제안 받은 경우 안전거래센터로 알려주세요.\n•\n상품 정보가 사실과 다르거나 오류가 있는 경우 제보해 주세요.\n무신사 안전거래센터 신고하기\n노스페이스\n미국 · Since 1966\n노스페이스(THE NORTH FACE)는 브랜드 고유의 디자인 과학과 기술 혁신을 통해 인간이 자연과의 더 나은 공존을 경험할 수 있도록 지원해오고 있으며, 브랜드 모토인 '끊임없는 탐험(Never Stop Exploring)'을 실천하여 탐험과 도전을 통해 나아가는 브랜드입니다.\n29만\n브랜드숍 바로가기\n무진장 26 겨울 블프 결산 보고서\n구매 확정 인증하고 적립금 받기\n자세히 보기\n최대 200만원 당첨 무신사 행운권 이벤트\n롯데리아에서 무신사 무진장 팩 구매하기\n자세히 보기\n사이즈 정보\n남성 의류\n여성 의류\n아동 의류\n신발 일반\n신발 아동\n한국(mm)\n일본(cm)\n인터내셔널 사이즈\n남\n여\n미국\n남\n여\n영국\n남\n여\n유럽\n남\n여\n220\t225\t230\t235\t240\t245\t250\t255\t260\t265\t270\t275\t280\t285\t290\t295\t300\t305\t310\t315\t320\n22\t22.5\t23\t23.5\t24\t24.5\t25\t25.5\t26\t26.5\t27\t27.5\t28\t28.5\t29\t29.5\t30\t30.5\t31\t31.5\t32\n-\t-\tXXXS\tXXS\tXS\tS\tM\tL\tXL\tXXL\t-\t-\t-\nXXXS\tXXS\tXS\tS\tM\tL\tXL\tXXL\t-\t-\t-\t-\t-\n-\t-\t-\t-\t6\t6.5\t7\t7.5\t8\t8.5\t9\t9.5\t10\t10.5\t11\t11.5\t12\t12.5\t13\t13.5\t14\n5\t5.5\t6\t6.5\t7\t7.5\t8\t8.5\t9\t9.5\t10\t10.5\t11\t11.5\t12\t12.5\t13\t-\t-\t-\t-\n-\t-\t-\t-\t5\t-\t6\t-\t7\t7.5\t8\t8.5\t9\t9.5\t10\t10.5\t11\t11.5\t12\t-\t13\n3\t3.5\t4\t4.5\t5\t5.5\t6\t6.5\t7\t7.5\t8\t8.5\t9\t-\t-\t-\t-\t-\t-\t-\t-\n-\t-\t-\t-\t38\t-\t39\t-\t40.5\t41\t42\t42.5\t43\t44\t44.5\t45.5\t46\t46.5\t47\t-\t48\n36\t36.5\t37\t37.5\t38\t38.5\t39\t39.5\t40\t40.5\t41\t41.5\t42\t-\t-\t-\t-\t-\t-\t-\t-\n인터내셔널 사이즈 표입니다. 참고하시기 바랍니다.\n키즈 사이즈의 경우 한국 사이즈 80~140mm은 infant’s size(3-36개월), 145mm~220mm까지는 PS(Pre-School, 4~7세), 225mm~260mm까지는 GS(Grade-School, 8~13세)로 통상적 구분하며 브랜드 별로 구분 기준 차이가 있습니다.\n나이키의 경우 키즈 사이즈 표기 체계가 달라 별도 표기됩니다.\n노스페이스 추천 아이템\n더보기\n노스페이스\nWJF6FT101C 화이트라벨 클리프 로우 스니커즈 GRAYISH PINK\n5%\n103,550원\n노스페이스\nNS94S64J 화이트라벨 여성 쉘던 REAL BLACK\n36%\n82,560원\n노스페이스\nNS94S61M 화이트라벨 클리프 로우 스니커즈 IVORY\n5%\n103,550원\n노스페이스\nWJH3GT001A 클리프 메리 제인 스니커즈 BLACK\n5%\n122,550원\n노스페이스\nWJF6FT101A 화이트라벨 클리프 로우 스니커즈 BLACK\n5%\n103,550원\n노스페이스\nNS87S40J 일렉트론 숏 부츠 EX BLACK\n28%\n107,280원\n노스페이스\nNS87S34B 여성 눕시 부띠 숏 플랫폼 BEIGE\n5%\n170,050원\n노스페이스\nNS85S75L 일렉트론 뮬 LIGHT BEIGE\n5%\n103,550원\n노스페이스\nNS85S35B 눕시 뮬 EX LIGHT BEIGE\n28%\n64,080원\n내일도착\n노스페이스\nNS87S71K 엘라 부띠 IVORY\n5%\n141,550원\n노스페이스\nNS87S34A 여성 눕시 부띠 숏 플랫폼 REAL BLACK\n5%\n170,050원\n노스페이스\nNS87S71J 엘라 부띠 BLACK\n5%\n141,550원\n노스페이스\nNS85S71J 엘라 뮬 BLACK\n5%\n122,550원\n노스페이스\nNJ3LS38L 화이트라벨 여성 쉘던 EX 자켓 BLACK\n44%\n94,080원\n노스페이스\nNM2DS53A 보레알리스 미니 백팩 BLACK\n5%\n84,550원\n노스페이스\nNU9BS31A 여성 TNF 브리프 ONE\n5%\n33,250원\n노스페이스\nNY4MS51J 여성 스너그 삭스 BLACK\n5%\n16,150원\n노스페이스\nNT7TS33A 여성 네티 긴팔 래쉬가드 BLACK\n52%\n47,520원\n노스페이스\nNJ3NS88A 여성 베일 온"
+ }
+}

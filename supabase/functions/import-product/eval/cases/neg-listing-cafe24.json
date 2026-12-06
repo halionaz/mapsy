@@ -1,0 +1,54 @@
+{
+ "note": "육육걸즈 가방 목록 — 상품 아님, 규칙은 모르는 사이트라 받는다",
+ "expect": {
+  "isProductPage": false
+ },
+ "page": {
+  "url": "https://66girls.co.kr/product/list.html?cate_no=546",
+  "title": "자신감을 입자, 육육걸즈^^!!!",
+  "meta": {
+   "path_role": "PRODUCT_LIST",
+   "description": "가방",
+   "keywords": "가방, 육육걸즈, 당일발송",
+   "qc:admins": "205162475146663165246375",
+   "google-site-verification": "vZijtXsr6K41bIZJ2_cbXTRPiynp8QKDPhQA2UC1M4w",
+   "facebook-domain-verification": "cgv7jwbiwjf9ffb6r8gv936bgryirc",
+   "og:url": "https://66girls.co.kr/category/가방/546/",
+   "og:title": "당일발송 - 가방",
+   "og:description": "가방",
+   "og:site_name": "육육걸즈",
+   "og:type": "product.group"
+  },
+  "jsonLd": [
+   "[{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"@id\":\"https://66girls.co.kr/#organization\",\"name\":\"\\uc721\\uc721\\uac78\\uc988\",\"url\":\"https://66girls.co.kr/\",\"contactPoint\":{\"@type\":\"ContactPoint\",\"telephone\":\"1688-1360\",\"email\":\"contact@example.com\",\"contactType\":\"customer service\"},\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"○○○\",\"postalCode\":\"○○○\",\"addressCountry\":\"KR\"},\"alternateName\":[\"(\\uc8fc)\\uc721\\uc721\\uac78\\uc988\"],\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://66girls.co.kr/web/upload/category/logo/fb16d5097ac39c151d840b1810533250_53_top.jpg\"},\"knowsAbout\":[{\"@type\":\"Thing\",\"name\":\"\\uc2e0\\uc0c1 5%\"},{\"@type\":\"Thing\",\"name\":\"\\ub2f9\\uc77c\\ubc1c\\uc1a1\"},{\"@type\":\"Thing\",\"name\":\"BEST\"},{\"@type\":\"Thing\",\"name\":\"\\uc721\\uac78\\uc81c\\uc791\"},{\"@type\":\"Thing\",\"name\":\"\\uc544\\uc6b0\\ud130\"},{\"@type\":\"Thing\",\"name\":\"\\uc0c1\\uc758\"},{\"@type\":\"Thing\",\"name\":\"\\uc154\\uce20/\\ube14\\ub77c\\uc6b0\\uc2a4\"},{\"@type\":\"Thing\",\"name\":\"\\ud32c\\uce20/\\ub370\\ub2d8\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"@id\":\"https://66girls.co.kr/#website\",\"url\":\"https://66girls.co.kr/\",\"name\":\"\\uc721\\uc721\\uac78\\uc988\",\"publisher\":{\"@id\":\"https://66girls.co.kr/#organization\"},\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https://66girls.co.kr/product/search.html?keyword={search_term_string}\"},\"query-input\":\"required name=search_term_string\"}}]"
+  ],
+  "images": [
+   {
+    "src": "https://66girls.co.kr/renewwave/img/new/main_logo.png",
+    "width": 2107,
+    "height": 533
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/upload/category/shop1_103_top_878685.jpg",
+    "width": 1920,
+    "height": 512
+   },
+   {
+    "src": "https://66girls.co.kr/web/upload/images/2018/logo_kr1.png",
+    "width": 600,
+    "height": 309
+   },
+   {
+    "src": "https://66girls.co.kr/renewwave/img/new/ico_logo_fixed.png",
+    "width": 533,
+    "height": 533
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/product/big/202602/26d536f4dc2dc7803fb58887f4fdd8fa.gif",
+    "width": 600,
+    "height": 600
+   }
+  ],
+  "text": "전체상품목록 바로가기\n본문 바로가기\n오늘 단 하루! 66DAY ♥전상품 6%할인 + 무료배송♥\n회원가입\n1000원 +\n로그인 장바구니 마이페이지 게시판 \n 신상 5% 당일발송 BEST 육걸제작 아우터 상의 셔츠/블라우스 팬츠/데님 스커트 원피스 악세사리 쥬얼리 가방 신발 SALE\n재입고 BRAND 겨울신상❄️\n당일발송\n아우터 상의 셔츠/블라우스 팬츠 스커트 원피스 악세사리 쥬얼리 가방 신발 파자마\n색상\t\n해시태그\t\n SlgTho  가방  가방추천  기본템  꾸안꾸  넉넉한  데일리  데일리가방  데일리룩  데일리백  도트  도트백팩  도트숄더백  도트에코백  러블리  레터링  레터링에코백  백팩  소가죽  숄더백  수납공간  에코백  유니크  천연가죽  캐주얼  코튼에코백  키링고리  토트백  포인트  포인트룩  포인트백팩  핸드백\n펼치기/열기\n결과 내 검색\t\n 검색\nTotal : 4\n신상품 낮은가격 높은가격 조회수\n[SlgTho] 아카이브에코백\n18,000원\n큼직한 레터링이 돋보이는 캐주얼 에코백- 부담 없는 사이즈로 매일 들기 좋은 데일리 아이템!\n트래블키링도트백팩\n49,000원\n은은한 도트 패턴으로 포인트 확실한 백팩- 넉넉한 수납공간으로 실용적이에요♡\n도쿄도트숄더백\n24,000원\n도트 패턴으로 포인트를 준 데일리 숄더 에코백- 가벼운 무게감과 넉넉한 수납력으로 소장 가치 높아요\n디어스웨이드토트백\n89,000원\n고급스러운 소가죽 소재로 인스타 문의가 폭주했던 바로 그 토트백- 데일리부터 격식룩까지, 모든 룩에 이 가방 하나로 코디 끝♡\n1\n회사소개 이용약관 개인정보처리방침 이용안내\n상호명: (주) 육육걸즈 | 대표 : ○○○\n주소 : ○○○\n통신판매업신고 : 0000-○○-0000 | 사업자등록번호 : 000-00-00000 [ 사업자정보확인]\n개인정보관리책임자 : ○○○ | 제휴/협력문의 : contact@example.com\nCS CENTER\n콜센터 1688-1360\n실시간 채팅상담\nWEEK 10:00 ~ 17:00\nLUNCH 12:00 ~ 13:00\n주말, 공휴일은 휴무입니다.\nACCOUNT INFO\n농협317-6677-6677-11\n국민96677-667751\n우체국400010-02-890732\n우리1005-593-667788\n예금주: ㈜육육걸즈\nRETURN\n교환/반품 정책 확인 \n전북특별자치도 전주시 완산구 콩쥐팥쥐로 1705-124,\nCJ 대한통운 물류센터 육육걸즈 앞\n대한통운 사이트, ARS(1588-1255), 어플로 접수 가능\nCopyright © 육육걸즈 All rights reserved. Design by RENEWWAVE. Hosting by 카페24(주).\nRecently Viewed\n1\n1 ITEMS\n전체 삭제\n도쿄도트숄더백\n24,000원\n오늘 하루 안 보기"
+ }
+}

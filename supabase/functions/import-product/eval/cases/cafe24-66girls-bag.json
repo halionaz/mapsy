@@ -1,0 +1,204 @@
+{
+ "note": "육육걸즈 도트 숄더백 — 사진 대부분을 서버가 받지 못함",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "bag.shoulder",
+   "bag.tote"
+  ],
+  "colors": [
+   "navy",
+   "blue",
+   "black"
+  ],
+  "cover": [
+   "https://cafe24img.poxo.com/mall66/web/product/big/202602/26d536f4dc2dc7803fb58887f4fdd8fa.gif"
+  ],
+  "exclude": [
+   "https://cafe24img.poxo.com/mall66/web/2026/2FEB/1/260204-ldh-1.jpg"
+  ],
+  "title": "도쿄 도트 숄더백"
+ },
+ "page": {
+  "url": "https://66girls.co.kr/product/%EB%8F%84%EC%BF%84%EB%8F%84%ED%8A%B8%EC%88%84%EB%8D%94%EB%B0%B1/159336/category/546/display/1/",
+  "title": "자신감을 입자, 육육걸즈^^!!!",
+  "meta": {
+   "path_role": "PRODUCT_DETAIL",
+   "description": "도트, 에코백, 숄더백, 가방, 도트에코백, 도트숄더백",
+   "keywords": "도쿄도트숄더백, 가방,도트,에코백,유니크,숄더백,데일리,데일리백,포인트,도트에코백,도트숄더백,데일리룩,가방추천,데일리가방, 육육걸즈, 가방",
+   "design_html_path": "/product/detail.html",
+   "qc:admins": "205162475146663165246375",
+   "google-site-verification": "vZijtXsr6K41bIZJ2_cbXTRPiynp8QKDPhQA2UC1M4w",
+   "facebook-domain-verification": "cgv7jwbiwjf9ffb6r8gv936bgryirc",
+   "og:url": "https://66girls.co.kr/product/도쿄도트숄더백/159336/",
+   "og:title": "도쿄도트숄더백",
+   "og:description": "도트, 에코백, 숄더백, 가방, 도트에코백, 도트숄더백",
+   "og:site_name": "육육걸즈",
+   "og:type": "product",
+   "og:image": "https://cafe24img.poxo.com/mall66/web/product/big/202602/26d536f4dc2dc7803fb58887f4fdd8fa.gif",
+   "product:price:amount": "24000",
+   "product:price:currency": "KRW",
+   "product:sale_price:amount": "24000",
+   "product:sale_price:currency": "KRW",
+   "product:productId": "159336",
+   "product:retailer_item_id": "159336"
+  },
+  "jsonLd": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"ProductGroup\",\"@id\":\"https://66girls.co.kr/product/도쿄도트숄더백/159336/\",\"name\":\"도쿄도트숄더백\",\"productGroupID\":\"cafe24_mall66_1_159336\",\"variesBy\":[\"color\"],\"hasVariant\":[{\"@type\":\"Product\",\"name\":\"도쿄도트숄더백 네이비\",\"image\":[\"https://cafe24img.poxo.com/mall66/web/product/big/202602/26d536f4dc2dc7803fb58887f4fdd8fa.gif\"],\"description\":\"도트, 에코백, 숄더백, 가방, 도트에코백, 도트숄더백\",\"brand\":{\"@type\":\"Brand\",\"name\":\"육육걸즈\"},\"sku\":\"cafe24_mall66_1_159336_P000JBSI000A\",\"color\":\"네이비\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://66girls.co.kr/product/도쿄도트숄더백/159336/?item_code=P000JBSI000A\",\"priceCurrency\":\"KRW\",\"price\":24000,\"availability\":\"https://schema.org/InStock\"}},{\"@type\":\"Product\",\"name\":\"도쿄도트숄더백 블랙\",\"image\":[\"https://cafe24img.poxo.com/mall66/web/product/big/202602/26d536f4dc2dc7803fb58887f4fdd8fa.gif\"],\"description\":\"도트, 에코백, 숄더백, 가방, 도트에코백, 도트숄더백\",\"brand\":{\"@type\":\"Brand\",\"name\":\"육육걸즈\"},\"sku\":\"cafe24_mall66_1_159336_P000JBSI000B\",\"color\":\"블랙\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://66girls.co.kr/product/도쿄도트숄더백/159336/?item_code=P000JBSI000B\",\"priceCurrency\":\"KRW\",\"price\":24000,\"availability\":\"https://schema.org/InStock\"}}]}",
+   "[{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"@id\":\"https://66girls.co.kr/#organization\",\"name\":\"\\uc721\\uc721\\uac78\\uc988\",\"url\":\"https://66girls.co.kr/\",\"contactPoint\":{\"@type\":\"ContactPoint\",\"telephone\":\"1688-1360\",\"email\":\"contact@example.com\",\"contactType\":\"customer service\"},\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"○○○\",\"postalCode\":\"○○○\",\"addressCountry\":\"KR\"},\"alternateName\":[\"(\\uc8fc)\\uc721\\uc721\\uac78\\uc988\"],\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://66girls.co.kr/web/upload/category/logo/fb16d5097ac39c151d840b1810533250_53_top.jpg\"},\"knowsAbout\":[{\"@type\":\"Thing\",\"name\":\"\\uc2e0\\uc0c1 5%\"},{\"@type\":\"Thing\",\"name\":\"\\ub2f9\\uc77c\\ubc1c\\uc1a1\"},{\"@type\":\"Thing\",\"name\":\"BEST\"},{\"@type\":\"Thing\",\"name\":\"\\uc721\\uac78\\uc81c\\uc791\"},{\"@type\":\"Thing\",\"name\":\"\\uc544\\uc6b0\\ud130\"},{\"@type\":\"Thing\",\"name\":\"\\uc0c1\\uc758\"},{\"@type\":\"Thing\",\"name\":\"\\uc154\\uce20/\\ube14\\ub77c\\uc6b0\\uc2a4\"},{\"@type\":\"Thing\",\"name\":\"\\ud32c\\uce20/\\ub370\\ub2d8\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"@id\":\"https://66girls.co.kr/#website\",\"url\":\"https://66girls.co.kr/\",\"name\":\"\\uc721\\uc721\\uac78\\uc988\",\"publisher\":{\"@id\":\"https://66girls.co.kr/#organization\"},\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https://66girls.co.kr/product/search.html?keyword={search_term_string}\"},\"query-input\":\"required name=search_term_string\"}}]"
+  ],
+  "images": [
+   {
+    "src": "https://66girls.co.kr/renewwave/img/new/main_logo.png",
+    "width": 2107,
+    "height": 533
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/product/big/202602/26d536f4dc2dc7803fb58887f4fdd8fa.gif",
+    "width": 600,
+    "height": 600
+   },
+   {
+    "src": "https://66girls.co.kr/renewwave/img/detail/bg_info.jpg?date=2023",
+    "width": 4918,
+    "height": 718
+   },
+   {
+    "src": "https://66girls.co.kr/renewwave/img/detail/list_01_off.png",
+    "width": 834,
+    "height": 717
+   },
+   {
+    "src": "https://66girls.co.kr/renewwave/img/detail/list_02_off.png",
+    "width": 834,
+    "height": 717
+   },
+   {
+    "src": "https://66girls.co.kr/renewwave/img/detail/list_03_off.png",
+    "width": 834,
+    "height": 717
+   },
+   {
+    "src": "https://66girls.co.kr/renewwave/img/detail/list_04_off.png",
+    "width": 834,
+    "height": 717
+   },
+   {
+    "src": "https://66girls.co.kr/renewwave/img/detail/list_05_off.png",
+    "width": 834,
+    "height": 717
+   },
+   {
+    "src": "https://66girls.co.kr/renewwave/img/detail/list_06_off.png",
+    "width": 417,
+    "height": 717
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/2026/2FEB/1/260204-ldh-1.jpg",
+    "width": 1000,
+    "height": 1938
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/2026/2FEB/2/0209bb)01.gif",
+    "width": 1000,
+    "height": 1750
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/2026/2FEB/1/260204-es-3%20(2).jpg",
+    "width": 1000,
+    "height": 5193
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/2026/2FEB/1/260204-es-3%20(3).jpg",
+    "width": 1000,
+    "height": 1840
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/2026/2FEB/1/260204-es-3%20(4).jpg",
+    "width": 1000,
+    "height": 4452
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/2026/2FEB/1/260204-es-3%20(5).jpg",
+    "width": 1000,
+    "height": 1653
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/2026/2FEB/1/260204-es-3%20(6).jpg",
+    "width": 1000,
+    "height": 3078
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/2026/2FEB/1/260204-es-3%20(7).jpg",
+    "width": 1000,
+    "height": 3037
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/2026/2FEB/1/260204-es-3%20(8).jpg",
+    "width": 1000,
+    "height": 3173
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/2026/2FEB/1/260204-es-3%20(9).jpg",
+    "width": 1000,
+    "height": 3332
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/2026/2FEB/1/260204-es-3%20(10).jpg",
+    "width": 1000,
+    "height": 3173
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/2026/2FEB/1/260204-es-3%20(11).jpg",
+    "width": 1000,
+    "height": 2784
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/2026/2FEB/1/260204-es-3%20(12).jpg",
+    "width": 1000,
+    "height": 2989
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/2026/2FEB/1/260204-es-3%20(13).jpg",
+    "width": 1000,
+    "height": 3017
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/2026/2FEB/1/260204-es-3%20(14).jpg",
+    "width": 1000,
+    "height": 3282
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/2026/2FEB/1/260204-es-3%20(15).jpg",
+    "width": 1000,
+    "height": 4402
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/2026/2FEB/1/260204-ldh-2.jpg",
+    "width": 1000,
+    "height": 7989
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/product/small/202607/c0e1305899aff8c9a6cc480ddb013786.gif",
+    "width": 600,
+    "height": 814
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/product/small/202606/fc866cbf4899a9e1f0d04980248e5c00.gif",
+    "width": 634,
+    "height": 860
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/product/small/202607/58aa50805a15b76b5a434915324b97c0.gif",
+    "width": 600,
+    "height": 814
+   },
+   {
+    "src": "https://cafe24img.poxo.com/mall66/web/product/small/202608/07e302eb093268f203327941009d2add.gif",
+    "width": 600,
+    "height": 814
+   }
+  ],
+  "text": "전체상품목록 바로가기\n본문 바로가기\n오늘 단 하루! 66DAY ♥전상품 6%할인 + 무료배송♥\n회원가입\n1000원 +\n로그인 장바구니 마이페이지 게시판 \n 신상 5% 당일발송 BEST 육걸제작 아우터 상의 셔츠/블라우스 팬츠/데님 스커트 원피스 악세사리 쥬얼리 가방 신발 SALE\n재입고 BRAND 겨울신상❄️\n도쿄도트숄더백\n판매가\t24,000원\n적립금\t240원 (1%)\n상품코드\tP000JBSI\nCOLOR\t\n- [필수] COLOR 선택 -\n-------------------\n네이비\n블랙\n상품명\t상품수\t가격\n총 상품금액 (수량) : 0 (0개)\n10,000원 이상 구매 시 무료배송\n현재 0원\n10,000원\n장바구니 담기\n빠른 결제\nNAVER 네이버 ID로 간편구매 네이버페이\n네이버페이 구매하기\n찜하기\n이전\n이벤트네이버페이\n다음\n상품상세정보 상품리뷰(5) 상품문의(0) 관련상품\nCOMMENT\n귀여운 도트 패턴이 매력적인\n숄더 에코백 소개해 드려요\n안정적인 숄더 쉐입으로\n어깨에 자연스럽게 걸쳐지며\n편하게 들기 좋은 가방이에요!\n넉넉한 수납공간으로 외출 시\n필요한 소지품을 여유 있게 담을 수 있고\n안감이 더해져 높은 완성도와\n퀄리티가 느껴진답니다👜\n가벼운 무게감으로\n장시간 착용해도 부담 없어요!\n캐주얼부터 내추럴한 코디까지\n자주 손이 가게 될 아이템이에요 :)\n굿 초이스~♡\n상품 문의\n문의하기\n게시물이 없습니다\n관련상품\n체크쉬폰이중롱SK\n26,000원\n모리보트넥골지반팔T\n14,000원\n클리어스퀘어안경\n13,900원\n새틴인밴드미디SK (2size)\n18,000원\n터보투웨이와이드P\n34,000원\n로라찰랑훌롱SK\n26,000원\n쿨헨리니트나시\n19,900원\n썸머플리츠부츠컷밴딩롱P\n19,900원\n루나머메이드롱SK\n18,000원\n빌리지피그워싱반팔T\n18,000원\n리안체크링클오버핏셔츠\n26,000원\n[SlgTho] 코스트보더스커트\n24,000원\n여름링클밴딩와이드롱P\n26,000원\n차르르루즈핏긴팔T\n16,000원\n루루스퀘어넥스트링롱OPS\n36,000원\n릴리아랩브이넥롱OPS\n19,900원\n쭈리버뮤다밴딩팬츠\n19,900원\n이론바스락스트링밴딩롱PT\n26,000원\n프릴루즈반팔셔츠\n25,000원\n뽀삐골지가디건\n19,900원\n말랑오버핏반팔T\n12,900원\n찰랑A라인롱SK\n23,000원\n프릴스트링반팔미니OPS\n34,000원\n빈티지레이스뷔스티에\n28,900원\n딥U넥반팔T+나시SET\n16,000원\n빈티지체크아노락NB\n26,000원\n유니레오파드젤리쪼리\n28,000원\n에프언발셔링루즈반팔T\n14,900원\n이중배색셔링반팔T (2size)\n16,900원\n면모달U넥절개반팔T (2size)\n14,900원\n체크쉬폰이중롱SK\n26,000원\n모리보트넥골지반팔T\n14,000원\n클리어스퀘어안경\n13,900원\n새틴인밴드미디SK (2size)\n18,000원\n터보투웨이와이드P\n34,000원\n로라찰랑훌롱SK\n26,000원\n쿨헨리니트나시\n19,900원\n썸머플리츠부츠컷밴딩롱P\n19,900원\n루나머메이드롱SK\n18,000원\n빌리지피그워싱반팔T\n18,000원\n리안체크링클오버핏셔츠\n26,000원\n[SlgTho] 코스트보더스커트\n24,000원\n1\n2\n3456789101112131415161718192021222324252627282930\n회사소개 이용약관 개인정보처리방침 이용안내\n상호명: (주) 육육걸즈 | 대표 : ○○○\n주소 : ○○○\n통신판매업신고 : 0000-○○-0000 | 사업자등록번호 : 000-00-00000 [ 사업자정보확인]\n개인정보관리책임자 : ○○○ | 제휴/협력문의 : contact@example.com\nCS CENTER\n콜센터 1688-1360\n실시간 채팅상담\nWEEK 10:00 ~ 17:00\nLUNCH 12:00 ~ 13:00\n주말, 공휴일은 휴무입니다.\nACCOUNT INFO\n농협317-6677-6677-11\n국민96677-667751\n우체국400010-02-890732\n우리1005-593-667788\n예금주: ㈜육육걸즈\nRETURN\n교환/반품 정책 확인 \n전북특별자치도 전주시 완산구 콩쥐팥쥐로 1705-124,\nCJ 대한통운 물류센터 육육걸즈 앞\n대한통운 사이트, ARS(1588-1255), 어플로 접수 가능\nCopyright © 육육걸즈 All rights reserved. Design by RENEWWAVE. Hosting by 카페24(주).\nRecently Viewed\n1\n1 ITEMS\n전체 삭제\n도쿄도트숄더백\n24,000원\n오늘 하루 안 보기"
+ }
+}

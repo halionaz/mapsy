@@ -24,6 +24,7 @@
     "check:react-types": "node scripts/check-react-types.mjs",
     "test:db": "bash supabase/tests/run.sh",
     "test:functions": "bash supabase/functions/test.sh",
+    "eval:import": "cd supabase/functions/import-product && DENO_NO_PACKAGE_JSON=1 deno run --no-lock --unstable-sloppy-imports --env-file=eval/.env --allow-net --allow-env --allow-read=. --allow-write=eval eval/run.ts",
     "cf:deploy": "pnpm --filter mapsy-frontend cf:deploy",
     "cf:upload": "pnpm --filter mapsy-frontend cf:upload",
     "cf:dev": "pnpm --filter mapsy-frontend cf:dev",
@@ -31,5 +32,11 @@
   },
   "devDependencies": {
     "oxfmt": "0.63.0"
+  },
+  "workspaces": ["mapsy-*", "packages/*"],
+  "catalog": {
+    "@supabase/supabase-js": "^2.111.0",
+    "@tanstack/react-query": "^5.101.4",
+    "oxlint": "^1.75.0"
   }
 }

@@ -1,0 +1,201 @@
+{
+ "note": "노스페이스 패딩 자켓 블랙, 인포그래픽 섞임",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "outer.padding"
+  ],
+  "colors": [
+   "black"
+  ],
+  "cover": [
+   "https://image.msscdn.net/images/goods_img/20261016/7539666/7539666_17945485512473_500.jpg",
+   "https://image.msscdn.net/images/prd_img/20261016/7539666/detail_7539666_17945485518553_500.jpg",
+   "https://image.msscdn.net/images/goods_img/20261016/7539666/7539666_17921207490472_500.jpg"
+  ],
+  "exclude": [
+   "https://image.msscdn.net/images/prd_img/20261016/7539666/detail_7539666_17921207503788_500.jpg"
+  ],
+  "brand": "노스페이스",
+  "title": "엘도라 EX 온볼 패딩 자켓"
+ },
+ "page": {
+  "url": "https://www.musinsa.com/products/7539666",
+  "title": "노스페이스(THE NORTH FACE) NJ3NS62A 남성 엘도라 EX 온볼 패딩 자켓 BLACK - 사이즈 & 후기 | 무신사",
+  "meta": {
+   "viewport": "width=device-width, initial-scale=1",
+   "og:type": "product",
+   "description": "제품분류 :스포츠/레저 > 아우터 브랜드 : 노스페이스(THE NORTH FACE) 제품번호 : NJ3NS62A 제품 : NJ3NS62A 남성 엘도라 EX 온볼 패딩 자켓 BLACK - 215,100",
+   "fb:app_id": "648837775133366",
+   "og:title": "노스페이스(THE NORTH FACE) NJ3NS62A 남성 엘도라 EX 온볼 패딩 자켓 BLACK - 사이즈 & 후기 | 무신사",
+   "og:site_name": "무신사",
+   "og:image": "https://image.msscdn.net/images/goods_img/20261016/7539666/7539666_17945485512473_500.jpg",
+   "og:description": "제품분류 :스포츠/레저 > 아우터 브랜드 : 노스페이스(THE NORTH FACE) 제품번호 : NJ3NS62A 제품 : NJ3NS62A 남성 엘도라 EX 온볼 패딩 자켓 BLACK - 215,100",
+   "og:url": "https://www.musinsa.com/products/7539666",
+   "product:brand": "노스페이스",
+   "product:availability": "주문가능",
+   "product:condition": "신규",
+   "product:price:amount": "215100",
+   "product:price:currency": "KRW",
+   "product:retailer_item_id": "㈜영원아웃도어",
+   "product:price:normal_price": "239000",
+   "product:price:sale_rate": "10",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "노스페이스(THE NORTH FACE) NJ3NS62A 남성 엘도라 EX 온볼 패딩 자켓 BLACK - 사이즈 & 후기 | 무신사",
+   "twitter:description": "제품분류 :스포츠/레저 > 아우터 브랜드 : 노스페이스(THE NORTH FACE) 제품번호 : NJ3NS62A 제품 : NJ3NS62A 남성 엘도라 EX 온볼 패딩 자켓 BLACK - 215,100",
+   "twitter:image": "https://image.msscdn.net/images/goods_img/20261016/7539666/7539666_17945485512473_500.jpg",
+   "Baiduspider": "noindex,nofollow"
+  },
+  "jsonLd": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https://www.musinsa.com/products/7539666#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"무신사\",\"item\":\"https://www.musinsa.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"스포츠/레저\",\"item\":\"https://www.musinsa.com/category/017/goods?gf=A\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"아우터\",\"item\":\"https://www.musinsa.com/category/017018/goods?gf=A\"},{\"@type\":\"ListItem\",\"position\":4,\"name\":\"숏 패딩/숏 헤비 아우터\",\"item\":\"https://www.musinsa.com/category/017018014/goods?gf=A\"}]},{\"@type\":\"Product\",\"@id\":\"https://www.musinsa.com/products/7539666\",\"url\":\"https://www.musinsa.com/products/7539666\",\"sku\":\"7539666\",\"mpn\":\"NJ3NS62A\",\"name\":\"NJ3NS62A 남성 엘도라 EX 온볼 패딩 자켓 BLACK\",\"description\":\"제품분류 :스포츠/레저 \\u003E 아우터 브랜드 : 노스페이스(THE NORTH FACE) 제품번호 : NJ3NS62A 제품 : NJ3NS62A 남성 엘도라 EX 온볼 패딩 자켓 BLACK - 215,100\",\"image\":[\"https://image.msscdn.net/images/goods_img/20261016/7539666/7539666_17945485512473_500.jpg\",\"https://image.msscdn.net/images/prd_img/20261016/7539666/detail_7539666_17945485518553_500.jpg\",\"https://image.msscdn.net/images/goods_img/20261016/7539666/7539666_17921207490472_500.jpg\",\"https://image.msscdn.net/images/prd_img/20261016/7539666/detail_7539666_17921207497194_500.jpg\",\"https://image.msscdn.net/images/prd_img/20261016/7539666/detail_7539666_17921207498941_500.jpg\",\"https://image.msscdn.net/images/prd_img/20261016/7539666/detail_7539666_17921207500653_500.jpg\",\"https://image.msscdn.net/images/prd_img/20261016/7539666/detail_7539666_17921207502232_500.jpg\",\"https://image.msscdn.net/images/prd_img/20261016/7539666/detail_7539666_17921207503788_500.jpg\",\"https://image.msscdn.net/images/prd_img/20261016/7539666/detail_7539666_17921207505415_500.jpg\",\"https://image.msscdn.net/images/prd_img/20261016/7539666/detail_7539666_17921207507017_500.jpg\",\"https://image.msscdn.net/images/prd_img/20261016/7539666/detail_7539666_17921207508551_500.jpg\"],\"brand\":{\"@type\":\"Brand\",\"name\":\"노스페이스\",\"alternateName\":\"THE NORTH FACE\",\"url\":\"https://www.musinsa.com/brand/thenorthface\"},\"category\":\"스포츠/레저 \\u003E 아우터\",\"color\":\"BLACK\",\"aggregateRating\":{\"@type\":\"AggregateRating\",\"ratingValue\":4.9,\"reviewCount\":84,\"bestRating\":5,\"worstRating\":1},\"offers\":{\"@type\":\"Offer\",\"url\":\"https://www.musinsa.com/products/7539666\",\"price\":215100,\"priceCurrency\":\"KRW\",\"availability\":\"https://schema.org/InStock\",\"itemCondition\":\"https://schema.org/NewCondition\",\"priceSpecification\":[{\"@type\":\"UnitPriceSpecification\",\"priceType\":\"https://schema.org/StrikethroughPrice\",\"price\":239000,\"priceCurrency\":\"KRW\"}],\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingRate\":{\"@type\":\"MonetaryAmount\",\"value\":0,\"currency\":\"KRW\"},\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"KR\"}},\"hasMerchantReturnPolicy\":{\"@type\":\"MerchantReturnPolicy\",\"applicableCountry\":\"KR\",\"returnPolicyCategory\":\"https://schema.org/MerchantReturnFiniteReturnWindow\",\"merchantReturnDays\":7,\"returnMethod\":\"https://schema.org/ReturnByMail\",\"returnFees\":\"https://schema.org/ReturnShippingFees\",\"returnShippingFeesAmount\":{\"@type\":\"MonetaryAmount\",\"value\":6000,\"currency\":\"KRW\"}}}}]}"
+  ],
+  "images": [
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/prd_img/20261016/7539666/detail_7539666_17921207508551_big.jpg?w=1200",
+    "width": 1200,
+    "height": 1440
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261016/7539666/7539666_17945485512473_big.jpg?w=1200",
+    "width": 1200,
+    "height": 1440
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/prd_img/20261016/7539666/detail_7539666_17945485518553_big.jpg?w=1200",
+    "width": 1200,
+    "height": 1440
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261016/7539666/7539666_17921207490472_big.jpg?w=1200",
+    "width": 1200,
+    "height": 1440
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261126/7894870/7894870_17956686868374_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261123/7864142/7864142_17953996076731_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261123/7863015/7863015_17953937503214_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261113/7789455/7789455_17945478106811_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261016/7539639/7539639_17921205062197_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261015/7536315/7536315_17920750053616_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261015/7536266/7536266_17942989972275_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/images/goodsdetail/banner/2026/11/30/33e7e9fb36f54ca79e58a7ad9fe5f393.jpg",
+    "width": 1125,
+    "height": 750
+   },
+   {
+    "src": "https://image.msscdn.net/images/goodsdetail/banner/2026/12/02/a7cd42822c254370977fdce177944e15.jpg",
+    "width": 1125,
+    "height": 750
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/ocmp/contents/content/file_1795049715063_1874ee542b49.jpg?w=1000",
+    "width": 1000,
+    "height": 1200
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/ocmp/contents/content/file_1794449467612_eb0698896339.jpg?w=1000",
+    "width": 1000,
+    "height": 1200
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/ocmp/contents/content/file_1795656053645_84fbdcd2ad8e.jpg?w=1000",
+    "width": 1000,
+    "height": 1200
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/ocmp/contents/content/file_1792558237291_26f3b06fb619.jpg?w=1000",
+    "width": 1000,
+    "height": 1200
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/ocmp/contents/content/file_1792557320341_95862b5fb577.jpg?w=1000",
+    "width": 1000,
+    "height": 1198
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/ocmp/contents/content/file_1794966219167_94f9952172d5.jpg?w=1000",
+    "width": 1000,
+    "height": 667
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/ocmp/contents/content/file_1796202678398_45e9eecd593b.jpg?w=1000",
+    "width": 1000,
+    "height": 667
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/ocmp/contents/content/file_1796202787480_06fc975e6ab9.jpg?w=1000",
+    "width": 1000,
+    "height": 667
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/ocmp/contents/content/file_1796202869392_eac5c257502d.jpg?w=1000",
+    "width": 1000,
+    "height": 667
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/ocmp/contents/content/file_1795500338621_06b116b2a902.jpg?w=1000",
+    "width": 1000,
+    "height": 667
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/ocmp/contents/content/file_1795495103467_c434650dae2d.jpg?w=1000",
+    "width": 1000,
+    "height": 667
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/ocmp/contents/content/file_1796202171154_6d650878e595.jpg?w=1000",
+    "width": 1000,
+    "height": 667
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/ocmp/contents/content/file_1796202493244_27628fcc5132.jpg?w=1000",
+    "width": 1000,
+    "height": 667
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/ocmp/contents/content/file_1796201694560_1531d7dc854c.jpg?w=1000",
+    "width": 1000,
+    "height": 667
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/ocmp/contents/content/file_1793940965080_61a67a683351.jpg?w=1000",
+    "width": 1000,
+    "height": 667
+   },
+   {
+    "src": "https://image.msscdn.net/mfile_s01/_brand/free_medium/thenorthface.png?1783066857232",
+    "width": 700,
+    "height": 321
+   }
+  ],
+  "text": "AI 추천\n비슷한 상품\nAI\n1 / 11\n노스페이스 패딩\n노스페이스\nNJ3NS89A 여성 노벨티 베일 온볼 패딩 자켓 VANILLA\n369,000원\n노스페이스\nNJ3NS88B 여성 베일 온볼 패딩 자켓 MILKY BLUE\n20%\n279,200원\n노스페이스\nNJ3NS88A 여성 베일 온볼 패딩 자켓 BLACK\n20%\n279,200원\n노스페이스\nNJ3NS63B 남성 엘도라 EX 온볼 패딩 후디 자켓 WHITE SAND\n28%\n193,680원\n노스페이스\nNJ3NS63A 남성 엘도라 EX 온볼 패딩 후디 자켓 BLACK\n28%\n193,680원\n노스페이스\nNJ3NS86A 여성 베일 패딩 자켓 MILKY BLUE\n5%\n417,050원\n노스페이스\nNJ3NS62B 남성 엘도라 EX 온볼 패딩 자켓 BROWN\n28%\n172,080원\n노스페이스\nWBJ3NS301D 여성 벤투스 27 온볼 패딩 자켓 GRAYISH PINK\n228,000원\n노스페이스\nNJ2VS61D 남성 무스코 울 히트 패딩 봄버 DARK NAVY\n24%\n250,040원\n노스페이스\nNJ2VS61C 남성 무스코 울 히트 패딩 봄버 EBONY\n24%\n250,040원\n노스페이스\nNJ2VS61B 남성 무스 코 울 히트 패딩 봄버 DRIED HERB\n24%\n250,040원\n노스페이스\nWBJ3NS301B 여성 벤투스 27 온볼 패딩 자켓 MISTY BLUE\n228,000원\n노스페이스\nWBJ3NS301C 여성 벤투스 27 온볼 패딩 자켓 VANILLA\n228,000원\n노스페이스\nNJ3NS54K 데이드라이브 EX 온볼 패딩 자켓 GRAYISH BLUE\n36%\n158,720원\n노스페이스\nNJ2VS61A 남성 무스코 울 히트 패딩 봄버 BLUE BLACK\n24%\n250,040원\n노스페이스\nNJ3NS83D 여성 눕시 온볼 패딩 자켓 TEA\n5%\n265,050원\n노스페이스\nNJ3NS62A 남성 엘도라 EX 온볼 패딩 자켓 BLACK\n28%\n172,080원\n노스페이스\nNJ3NS70D 남성 눕시 온볼 패딩 자켓 MINERAL BLUE\n5%\n265,050원\n노스페이스\nNJ3NS70C 남성 눕시 온볼 패딩 자켓 DARK GRAY\n5%\n265,050원\n노스페이스\nNJ3NS70B 남성 눕시 온볼 패딩 자켓 REAL BLACK\n5%\n265,050원\n노스페이스\nNJ3NS70A 남성 눕시 온볼 패딩 자켓 BLACK\n5%\n265,050원\n노스페이스\nNJ3NS81J 여성 웨이브 라이트 온볼 패딩 자켓 BLACK\n238,000원\n노스페이스\nNJ3NS55D 남성 알토르 온볼 패딩 자켓 DARK YELLOW\n249,000원\n노스페이스\nNJ3NS66L 벡트 온볼 패딩 EX 자켓 DUNE\n28%\n214,560원\n노스페이스\nNJ3NS66J 벡트 온볼 패딩 EX 자켓 BLACK\n28%\n214,560원\n노스페이스\nNJ3NS85C 여성 알토르 온볼 패딩 자켓 METAL GRAY\n249,000원\n품절\n노스페이스\nWAJ3NS301B 벤투스 27 온볼 패딩 자켓 SILVER\n238,000원\n품절\n노스페이스\nNJ3NS85D 여성 알토르 온볼 패딩 자켓 REAL BLACK\n249,000원\n품절\n노스페이스\nNJ3NS66K 벡트 온볼 패딩 EX 자켓 DARK SLATE\n28%\n214,560원\n품절\n노스페이스\nNJ3NS55E 남성 알토르 온볼 패딩 자켓 REAL BLACK\n249,000원\n정보\n사이즈\n추천\n스냅·후기\n84\n문의\n100\n스포츠\n스포츠와 레저, 액티비티를 즐기는 분들을 위한 전문 쇼핑 공간입니다.\n온라인 공식 판매처\n인증\n본 상품은 공식으로 수입된 노스페이스 본사 인증 정품입니다.\n브랜드 공식 택이 제공됩니다.\n품번\nNJ3NS62A\n성별\n남\n시즌\n2026 FW\n조회수\n24만 회 이상 (최근 1개월)\n누적판매\n2.9천 개 이상\n치수항목\t090(S)\t095(M)\t100(L)\t105(XL)\t110(XXL)\t115(XXXL)\n앞기장\t67\t69\t71\t73\t75\t75\n뒷기장\t68\t70\t72\t74\t76\t76\n가슴둘레\t116\t121\t126\t131\t136\t141\n밑단둘레\t110\t115\t120\t125\t130\t135\n어깨너비\t48\t50\t52\t54\t56\t58\n소매길이\t63\t64\t65\t66.5\t68\t69.5\n■ 세탁정보\n■ 취급사항\n통풍이 잘 되는 그늘에서 건조 바라며, 완전히 마르면 가볍게 두드려 충전재를 고르게 펴 주십시오.\n원단을 통하여 빠져나온 충전재는 뽑지 마시고 뒷면으로 당겨 원단 안으로 넣으십시오.\n주의! 작은 부품이 탈락되어 삼키지 않도록 조심하세요.\n착용 시 끈이나 장식자재가 돌발상황 시 위험할 수 있으니 주의하십시오.\n표백제 및 강력효소 세제는 절대 사용하지 마십시오.\n본 제품은 소재 특성상 마찰에 의해 보푸라기(필링) 현상이 발생할 수 있으니 세탁 시 유의하십시오.\n담뱃불 또는 불꽃에 의해 인화되므로 주의하여 주십시오.\n모자 등의 부위에 탈부착 모피 트리밍이 있는 제품은 트리밍을 분리한 후 세탁하십시오.\n고온 건조 시에는 수축 등 제품 형태의 변형이 발생되니 금지하여 주시고 반드시 자연 건조 시켜 주시기 바랍니다.\n섬유 유연제 사용은 제품의 방수 발수 기능을 저하시킬 수 있으므로 사용을 삼가하여 주시기 바랍니다.\n세탁 시 이염 및 오염될 우려가 있으니 타 의류와 함께 세탁하지 마십시오.\n안전한 거래를 위해 확인해주세요\n•\n무신사 시스템 외부에서 거래는 보호받을 수 없습니다. 거래를 제안 받은 경우 안전거래센터로 알려주세요.\n•\n상품 정보가 사실과 다르거나 오류가 있는 경우 제보해 주세요.\n무신사 안전거래센터 신고하기\n노스페이스\n미국 · Since 1966\n노스페이스(THE NORTH FACE)는 브랜드 고유의 디자인 과학과 기술 혁신을 통해 인간이 자연과의 더 나은 공존을 경험할 수 있도록 지원해오고 있으며, 브랜드 모토인 '끊임없는 탐험(Never Stop Exploring)'을 실천하여 탐험과 도전을 통해 나아가는 브랜드입니다.\n29만\n브랜드숍 바로가기\n무진장 26 겨울 블프 결산 보고서\n구매 확정 인증하고 적립금 받기\n자세히 보기\n최대 200만원 당첨 무신사 행운권 이벤트\n롯데리아에서 무신사 무진장 팩 구매하기\n자세히 보기\n사이즈 정보\n회원님의 체형정보를 입력하고\n비슷한 체형이 많이 구매한 사이즈를 찾아보세요\ncm\nkg\n100\n100% (2명 구매)\n해당 정보는 무신사 회원 평균 체형의 구매 데이터를 기반으로 합니다. 체형 정보를 입력하시면 맞춤 사이즈를 제안해드립니다.\n남성 의류\n여성 의류\n아동 의류\n신발 일반\n신발 아동\n구분\nXS\nS\nM\nL\nXL\nXXL\n한국\t미국\t영국\t일본\t프랑스\t유럽\n85\t85-90\t14\t0\tS\t36\t40\t44-46\n90\t90-95\t15\t1\tM\t38\t42, 44\t46\n95\t95-100\t15.5-16\t2\tL\t40\t46, 48\t48\n100\t100-105\t16.5\t3\tLL, XL\t42\t50, 52\t50\n105\t105-110\t17.5\t4\t-\t44\t54, 56, 58\t52\n110\t110-\t-\t5\t-\t46\t60, 62\t54\n인터내셔널 사이즈 표입니다. 참고하시기 바랍니다.\n키즈 사이즈의 경우 한국 사이즈 80~140mm은 infant’s size(3-36개월), 145mm~220mm까지는 PS(Pre-School, 4~7세), 225mm~260mm까지는 GS(Grade-School, 8~13세)로 통상적 구분하며 브랜드 별로 구분 기준 차이가 있습니다.\n나이키의 경우 키즈 사이즈 표기 체계가 달라 별도 표기됩니다.\n노스페이스 추천 아이템\n더보기\n노스페이스\nNJ1DR62B 남성 클라우드 눕시 다운 자켓 (RDS) REAL BLACK\n39%\n275,500원\n노스페이스\nNJ3NS62B 남성 엘도라 EX 온볼 패딩 자켓 BROWN\n28%\n172,080원\n노스페이스\nNJ1DR62C 남성 클라우드 눕시 다운 자켓 (RDS) CREAM\n39%\n275,500원\n노스페이스\nNJ3NS70A 남성 눕시 온볼 패딩 자켓 BLACK\n5%\n265,050원\n노스페이스\nNJ3NS63A 남성 엘도라 EX 온볼 패딩 후디 자켓 BLACK\n28%\n193,680원\n노스페이스\nNJ3NS63B 남성 엘도라 EX 온볼 패딩 후디 자켓 WHITE SAND\n28%\n193,680원\n노스페이스\nNJ1DS61B 남성 라이트 팩 다운 자켓 BLUE GRAY\n20%\n279,"
+ }
+}

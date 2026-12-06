@@ -1,0 +1,202 @@
+{
+ "note": "W컨셉 연청 플레어진, 제목이 사이트명뿐, 다른 핏·색 사진 섞임",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "bottom.denim"
+  ],
+  "colors": [
+   "sky",
+   "blue"
+  ],
+  "cover": [
+   "https://product-image.wconcept.co.kr/productimg/image/img2/66/307187866_YQ21290.jpg",
+   "https://product-image.wconcept.co.kr/productimg/image/img0/66/307187866_YQ21290.jpg",
+   "https://product-image.wconcept.co.kr/productimg/image/img0/66/307187866_add1_QB25046.jpg?thumbnail=60x80",
+   "https://product-image.wconcept.co.kr/productimg/image/img0/66/307187866_add2_YA29318.jpg?thumbnail=60x80",
+   "https://product-image.wconcept.co.kr/productimg/image/img0/66/307187866_add3_XL57288.jpg?thumbnail=60x80",
+   "https://product-image.wconcept.co.kr/productimg/image/img0/66/307187866_add4_XF70484.jpg?thumbnail=60x80",
+   "https://product-image.wconcept.co.kr/productimg/image/img0/66/307187866_add6_NB60614.jpg?thumbnail=60x80"
+  ],
+  "exclude": [
+   "https://product-image.wconcept.co.kr/productimg/image/img1/66/307188066_MX90392.jpg?RS=300",
+   "https://product-image.wconcept.co.kr/productimg/image/img1/26/307187926_PD97021.jpg?RS=300"
+  ],
+  "brand": "어스",
+  "title": "US102 레귤러 플레어진 연청"
+ },
+ "page": {
+  "url": "https://www.wconcept.co.kr/Product/307187866",
+  "title": "[어스][11차리오더][기장선택가능] US102 레귤러 플레어진 (연청)",
+  "meta": {
+   "viewport": "width=1440",
+   "description": "[USS 어스] [11차리오더][기장선택가능] US102 레귤러 플레어진 (연청) - W컨셉(W CONCEPT)",
+   "keywords": "W컨셉, W CONCEPT, 디자이너 브랜드, 편집샵, 디자이너 브랜드 추천",
+   "google-site-verification": "eyo18xnzIK2sEwN8BXCFe2NmDc7fcWsKEmRnGivTbvY",
+   "facebook-domain-verification": "am3129bbk8ltms7h0yhojano599msw",
+   "og:title": "[W CONCEPT]",
+   "og:type": "website",
+   "og:site_name": "WCONCEPT",
+   "fb:app_id": "",
+   "og:url": "https://www.wconcept.co.kr/Product/307187866",
+   "og:description": "[USS 어스] [11차리오더][기장선택가능] US102 레귤러 플레어진 (연청)",
+   "og:image": "https://product-image.wconcept.co.kr/productimg/image/img2/66/307187866_YQ21290.jpg"
+  },
+  "jsonLd": [
+   "\n        {\n        \"@context\": \"http://schema.org\",\n        \"@type\": \"Organization\",\n        \"name\": \"W Concept\",\n        \"url\": \"https://www.wconcept.co.kr\",\n        \"sameAs\": [\n        \"https://www.facebook.com/wconceptkorea\",\n        \"https://www.instagram.com/wconceptkorea/\",\n        \"https://www.youtube.com/channel/UCZjTWc0OTtcgKZ1rD-dMI7g\"\n        ]\n        }\n    "
+  ],
+  "images": [
+   {
+    "src": "https://product-image.wconcept.co.kr/productimg/image/img0/66/307187866_YQ21290.jpg",
+    "width": 525,
+    "height": 700
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/productimg/image/img0/66/307187866_add1_QB25046.jpg?thumbnail=60x80",
+    "width": 525,
+    "height": 700
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/productimg/image/img0/66/307187866_add2_YA29318.jpg?thumbnail=60x80",
+    "width": 525,
+    "height": 700
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/productimg/image/img0/66/307187866_add3_XL57288.jpg?thumbnail=60x80",
+    "width": 525,
+    "height": 700
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/productimg/image/img0/66/307187866_add4_XF70484.jpg?thumbnail=60x80",
+    "width": 525,
+    "height": 700
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/productimg/image/img0/66/307187866_add5_UX34246.jpg?thumbnail=60x80",
+    "width": 525,
+    "height": 700
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/productimg/image/img0/66/307187866_add6_NB60614.jpg?thumbnail=60x80",
+    "width": 525,
+    "height": 700
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/productimg/image/img1/66/307188066_MX90392.jpg?RS=300",
+    "width": 300,
+    "height": 400
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/productimg/image/img1/26/307187926_PD97021.jpg?RS=300",
+    "width": 300,
+    "height": 400
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/productimg/image/img1/66/308705366_HK26375.jpg?RS=300",
+    "width": 300,
+    "height": 400
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/productimg/image/img1/20/307187920_PW49767.jpg?RS=300",
+    "width": 300,
+    "height": 400
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/productimg/image/img1/05/307188205_EA58599.jpg?RS=300",
+    "width": 300,
+    "height": 400
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/productimg/image/img1/48/307153048_GV58355.jpg?RS=300",
+    "width": 300,
+    "height": 400
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/productimg/image/img1/83/308510883_AI51685.jpg?RS=300",
+    "width": 300,
+    "height": 400
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/productimg/image/img1/78/308510878_MC81595.jpg?RS=300",
+    "width": 300,
+    "height": 400
+   },
+   {
+    "src": "https://image.wconcept.co.kr/images/event/P261201112024_6JD.jpg",
+    "width": 750,
+    "height": 581
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/images/upload/board/307187866/2026041013473464.jpg",
+    "width": 750,
+    "height": 1000
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/images/upload/board/307187866/2025070212544087.jpg",
+    "width": 1587,
+    "height": 2245
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/images/upload/board/307187866/2025070212553176.jpg",
+    "width": 1500,
+    "height": 22236
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/images/upload/board/307187866/2025070212554410.jpg",
+    "width": 1500,
+    "height": 22236
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/images/upload/board/307187866/2025070212555234.jpg",
+    "width": 900,
+    "height": 1125
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/images/upload/board/307187866/2025070212555964.jpg",
+    "width": 900,
+    "height": 1125
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/images/upload/board/307187866/2025070212560574.jpg",
+    "width": 900,
+    "height": 1125
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/images/upload/board/307187866/2025070212561052.jpg",
+    "width": 900,
+    "height": 1125
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/images/upload/board/307187866/2025070212561513.jpg",
+    "width": 900,
+    "height": 1125
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/images/upload/board/307187866/2025070212562197.jpg",
+    "width": 900,
+    "height": 1125
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/images/upload/board/307187866/2025070212562728.jpg",
+    "width": 900,
+    "height": 1125
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/images/upload/board/307187866/2025122912071413.jpg",
+    "width": 1000,
+    "height": 1000
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/productimg/image/img1/28/307388128_JK29153.jpg?RS=300",
+    "width": 300,
+    "height": 400
+   },
+   {
+    "src": "https://product-image.wconcept.co.kr/productimg/image/img1/76/308222976_BS12697.jpg?RS=300",
+    "width": 300,
+    "height": 400
+   }
+  ],
+  "text": "skip menu\n본문 영역 바로가기(Go to content)\n메인 메뉴 영역 바로가기(Go to main menu)\n하단 영역 바로가기(Go to footer)\nW CONCEPT\n로그인/회원가입\n마이하트\n마이페이지\n쇼핑백\n0\n카테고리\nW홀리데이\n홈\n베스트\n우먼\n맨\n액티브\n라이프\n뷰티\n키즈\n단독\n세일\n신상\n추천\n발견\n검색\n홈\n여성\n의류\n데님\n부츠컷진\n관련 기획전\n- 기다림 없이 빠르게 받아요\n- W BENEFIT\n어스\nW홀리데이\nMY  BRAND\n[한정특가]\n[11차리오더][기장선택가능] US102 레귤러 플레어진 (연청)\n공유하기\n4.9\n777개 리뷰\n118,000원\n52%\n56,531\n원\n할인내역\n쿠폰받기\n신규회원가\n51,392\n원\n가입 혜택 보기\n추가혜택가\nKakaoPay 할인 40,000원 할인\n카카오페이머니 100만원 이상 결제 시\nKakaoPay 할인 60,000원 할인\n카카오페이머니 150만원 이상 결제 시\nW컨셉 삼성카드 할인 40,000원 할인\nW컨셉 삼성카드 7만원 이상 첫 결제 시\nW컨셉 삼성카드 할인 8,000원 할인\nW컨셉 삼성카드 10만원 이상 결제 시\n현대카드 사용 3,212포인트 사용\n현대카드 10만원 이상 결제 시\nToss Pay 할인 1,000원 할인\n토스페이 머니/계좌 5만원 이상 결제 시\nToss Pay 할인 8,000원 할인\n토스페이로 삼성카드 15만원 이상 결제 시\nKakaoPay 할인 3,000원 할인\n카카오페이머니 12만원 이상 결제 시\nKakaoPay 할인 5,000원 할인\n카카오페이머니 20만원 이상 결제 시\nKakaoPay 할인 20,000원 할인\n카카오페이머니 50만원 이상 결제 시\nKakaoPay 할인 40,000원 할인\n카카오페이머니 100만원 이상 결제 시\nKakaoPay 할인 60,000원 할인\n카카오페이머니 150만원 이상 결제 시\nW컨셉 삼성카드 할인 40,000원 할인\nW컨셉 삼성카드 7만원 이상 첫 결제 시\nW컨셉 삼성카드 할인 8,000원 할인\nW컨셉 삼성카드 10만원 이상 결제 시\n이전\n다음\n추가혜택 더보기\n무이자 할부\n최대 6개월(10,707원 X 6개월) 카드안내\n쇼핑가이드\n쿠폰\n배송정보\n도움말\n오늘출발\n결제완료 후 평균 1일 이내 출발(주말/공휴일 제외)\n배송비\n배송비 무료 (제주 : 3,000원 / 도서산간 : 3,000원 추가)\n색상\n선택해 주세요.\n사이즈\n선택해 주세요.\n사이즈 가이드\n바로 구매\n쇼핑백 담기\n선물하기\n9,999+\n상품 요약 정보\n상품코드\n307187866\n소재\n면 100%\n제조사/제조국\n어스코리아 / 대한민국\n어스의 다른 상품\nDETAIL\nREVIEW (777)\nQ&A\nRETURN & DELIVERY\nUSS102 Regular flare jean - Light blue\nFABRIC & DETAIL\n- 소재 : cotton 100% / 색상 : 연청\n- S/S 시즌에 잘 어울리는 경쾌하고 시원한 무드의 연청 컬러 팬츠입니다.\n- 사계절 착용 가능한 11.5oz의 탄탄한 원단으로 얇지 않아 안정된 실루엣을 유지합니다.\n- 과하게 타이트하지 않은 여유 있는 실루엣으로 편안한 착용감을 제공합니다.\n- 무릎 아래로 자연스럽게 퍼지는 은은한 플레어 핏이 체형을 자연스럽게 보완해주는 아이템입니다.\nSIZE GUIDE\n- 160cm 이하 S size 추천\n- 161cm ~ 165cm M size 추천\n- 165cm 이상 L size 추천\n* Model Size - 173cm , 31-24-34.5 / S size 착용하였으며 길이 5cm 추가된 촬영용 샘플을 착용하였습니다. \n* 체형별 size 추천은 길이감 위주에 추천으로 개개인마다 다를 수 있으며 참고용으로만 봐주시길 바랍니다.\n* 맨 아래 Size 표가 있습니다. \nHOW TO WASH\n- 첫세탁은 드라이크리닝 권장\n- 또는 뒤집어서 찬물로 단독 손세탁\n- 건조기 사용 금지\n- 서늘한곳에서 자연건조\n                                                                           *  데님 바지 특성상 1~2cm 오차가 발생될 수 있으며, 상품불량 사유에 해당되지 않습니다.\n상품정보 더보기\n이 상품을 활용한 스타일링 wdna style로 이동하기\nPrevious\nNext\n상품 정보 고시\n판매자 정보\n다른 고객이 함께 본 상품\n어반드레스\nContour Fit Bootscut Pants BLACK\n51,955\n72,000\n27%\n로 페이드\nLong Line Semi Flaer Bootcut Denim - Faded Indigo\n76,125\n125,000\n39%\n시야쥬\nSIJN6088 90s 로우라이즈 부츠컷 데님_Deep blue\n68,886\n103,000\n33%\n반원 아틀리에\nP3268 로우 라이즈 플레어 진\n54,810\n87,000\n37%\n프론트로우\nMid-rise Bootscut Denim Pants_2color\n63,360\n99,000\n36%\n드로우핏 우먼\n[드로우핏우먼 X 주미니] 세미 부츠컷 데님 팬츠 [2COLORS]\n48,510\n77,000\n37%\n룩캐스트\n305 모션 부츠컷 데님 팬츠 / 305 MOTION BOOTS CUT DE...\n58,800\n98,000\n40%\n와르 포 우먼\n[기장선택][빅사이즈추가] W1105 BOOTCUT DENIM PANTS ...\n43,680\n78,000\n44%\n시코마\n[무료교환][4차리오더] CMJ36 소프트 아이보리 플레어 팬츠[숏...\n42,840\n72,000\n40%\n와르 포 우먼\n[빅사이즈 기모 숏기장 추가] W53 DENIM PANTS(3COLORS)\n40,040\n71,500\n44%\n메무아\n[모찌언니 PICK] 스터닝 링사 부츠컷 데님\n48,594\n89,000\n45%\n마롭\n[기모 옵션] 9134 레귤러 부츠컷 데님 (블랙)\n74,774\n109,000\n31%\n리올그\n[단독] FRA SLIM DENIM PANTS BLACK\n73,304\n119,000\n38%\n어반드레스\n사이드 라인 플레어 팬츠_2Colors\n56,285\n78,000\n27%\n마롭\n[기모 옵션] 9134 레귤러 부츠컷 데님 (미디움인디고)\n74,774\n109,000\n31%\n오브유이\n[기장선택] 슬림 부츠컷 데님 팬츠 _ 2color\n58,344\n78,000\n25%\n프론트로우\nTailored Bootcut Denim Pants_2color\n61,040\n109,000\n44%\n이십칠와이\n미들블루 와이드 부츠컷 - D002\n57,781\n98,000\n41%\n어반드레스\nContour Fit Bootscut Pants BLACK\n51,955\n72,000\n27%\n로 페이드\nLong Line Semi Flaer Bootcut Denim - Faded Indigo\n76,125\n125,000\n39%\n시야쥬\nSIJN6088 90s 로우라이즈 부츠컷 데님_Deep blue\n68,886\n103,000\n33%\n반원 아틀리에\nP3268 로우 라이즈 플레어 진\n54,810\n87,000\n37%\n프론트로우\nMid-rise Bootscut Denim Pants_2color\n63,360\n99,000\n36%\n드로우핏 우먼\n[드로우핏우먼 X 주미니] 세미 부츠컷 데님 팬츠 [2COLORS]\n48,510\n77,000\n37%\n룩캐스트\n305 모션 부츠컷 데님 팬츠 / 305 MOTION BOOTS CUT DE...\n58,800\n98,000\n40%\n와르 포 우먼\n[기장선택][빅사이즈추가] W1105 BOOTCUT DENIM PANTS ...\n43,680\n78,000\n44%\n시코마\n[무료교환][4차리오더] CMJ36 소프트 아이보리 플레어 팬츠[숏...\n42,840\n72,000\n40%\n와르 포 우먼\n[빅사이즈 기모 숏기장 추가] W53 DENIM PANTS(3COLORS)\n40,040\n71,500\n44%\n메무아\n[모찌언니 PICK] 스터닝 링사 부츠컷 데님\n48,594\n89,000\n45%\n마롭\n[기모 옵션] 9134 레귤러 부츠컷 데님 (블랙)\n74,"
+ }
+}

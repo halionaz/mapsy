@@ -1,0 +1,173 @@
+{
+ "note": "무신사 카테고리 목록 — 상품 아님",
+ "expect": {
+  "isProductPage": false
+ },
+ "page": {
+  "url": "https://www.musinsa.com/category/003002/goods?gf=A",
+  "title": "데님 팬츠 👖 쇼핑하기 | 무신사 FASHION",
+  "meta": {
+   "viewport": "width=device-width, initial-scale=1",
+   "description": "지금 찾고 있는 데님 팬츠도 다 무신사랑 해! MUSINSA가 엄선한 인기 아이템부터 새롭게 주목받는 상품까지 지금 바로 할인 혜택으로 구매하세요.",
+   "og:type": "website",
+   "og:title": "데님 팬츠 👖 쇼핑하기 | 무신사 FASHION",
+   "og:description": "지금 찾고 있는 데님 팬츠도 다 무신사랑 해! MUSINSA가 엄선한 인기 아이템부터 새롭게 주목받는 상품까지 지금 바로 할인 혜택으로 구매하세요.",
+   "og:image": "https://image.msscdn.net/static/assets/bi/og/og_musinsa.png",
+   "Baiduspider": "noindex,nofollow"
+  },
+  "jsonLd": [],
+  "images": [
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20251105/5689875/5689875_17739882390422_big.jpg?w=1200&w=192",
+    "width": 1200,
+    "height": 1441
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261113/7788122/7788122_17951580887094_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261110/7757395/7757395_17954157508154_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261118/7822973/7822973_17949790570708_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261102/7683927/7683927_17936108002535_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261111/7767243/7767243_17954763653255_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260119/5911596/5911596_17714785760505_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261120/7860686/7860686_17951414612470_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261111/7764092/7764092_17943696183630_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261127/7905208/7905208_17957577199770_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20251202/5796897/5796897_17654319532700_big.jpg?w=780",
+    "width": 780,
+    "height": 935
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261118/7820717/7820717_17949664274354_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261106/7729734/7729734_17939507239476_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261111/7765711/7765711_17943770832608_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260119/5910453/5910453_17688084206792_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260324/6184013/6184013_17778833751095_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261116/7799904/7799904_17947976955471_big.png?w=780",
+    "width": 780,
+    "height": 1040
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20221221/2992790/2992790_17909215705559_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261111/7765262/7765262_17943751145789_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260220/6038060/6038060_17774808868987_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20240822/4360670/4360670_17352652730555_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261113/7792328/7792328_17949718300021_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261125/7887789/7887789_17955939645297_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260813/7074631/7074631_17926642832998_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260930/7425640/7425640_17925457780947_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20230731/3435748/3435748_17909218573097_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260324/6184162/6184162_17778725956989_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260916/7348563/7348563_17917812214489_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260929/7412833/7412833_17906693910281_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20220915/2796118/2796118_17809663324954_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   }
+  ],
+  "text": "전체\n트레이닝/조거 팬츠\n코튼 팬츠\n데님 팬츠\n레깅스\n슈트 팬츠/슬랙스\n기타 하의\n점프 슈트/오버올\n숏 팬츠\n인기 키워드를 분석했어요\n속 기모 따뜻 데님\nTOP 10 브랜드\n라인 사는 커브드\n다리 길어 보이는 부츠컷\n앉아도 편한 스판\n군더더기 없는 슬림\n구제 느낌 디스트로이드\n후기 좋은 데님\n가성비 아이템\n부티크 브랜드\n허리 편한 밴딩 진\n와이드 다음 곡선 배럴\n논페이드 생지\n과하지 않은 와이드\n일자로 툭 스트레이트\n핀턱 포인트\n판매량 UP\n데님 전문 브랜드\n해외 브랜드\n브랜드\n무신사 스탠다드\n무신사 스탠다드 우먼\n트릴리온\n디미트리블랙\n스파오\n언탭트 스튜디오\n에잇세컨즈\n토피\n아워데이즈\n위캔더스\n드로우핏\n필루미네이트\n리바이스\n브랜디드\n캘빈클라인 진\n더보기\n컬러\n블랙\n블루\n다크 블루\n다크 그레이\n스카이 블루\n데님\n다크 네이비\n흑청\n연청\n중청\n그레이\n네이비\n라이트 그레이\n아이보리\n화이트\n더보기\n핏\n와이드\n스트레이트\n부츠컷\n슬림\n테이퍼드\n배기\n루즈\n벌룬\n조거\n클래식 슈즈위크\n단독\n스페셜\n4.7 이상\n쿠폰\n최저가\n남\n여\n추천\n컬러\n패턴\n소재\n스타일\n후기/좋아요\n가격\n사이즈\n핏\n브랜드\n스토어\n혜택\n상세옵션\n상품유형\n상품\n25,544\n브랜드\n1,946\n스냅\n9,439\n유즈드\n38,779\n25,544개\n무신사 추천순\n미쏘\n[미쏘x지애] 기모 세미와이드핏 데님_MIWTJH19AA\n20%\n47,920원\n1.9천\n4.3\n(50)\n쿠폰\n무신사에디션\n옵션\n여성\n하츠코시\nGRAY-SHI ARCHIVE LOOSE DENIM\n35%\n73,440원\n3.5천\n4.0\n(1)\n쿠폰\n최저가 도전\n옵션\n여성\n서울어패럴\n로우라이즈 슬림 플레어 부츠컷 데님 팬츠 (진청)\n35%\n44,900원\n116\n옵션\n여성\n페이지플린\n플랩 포켓 융기모 와이드 데님 팬츠_P6DPT005C\n71%\n39,900원\n40\n4.0\n(1)\n최저가 도전\n아울렛\n옵션\n여성\n미쏘\n포근 핏업데님 부츠컷_MIWTJH110J\n20%\n47,920원\n109\n5.0\n(2)\n쿠폰\n옵션\n여성\n칙스\n빈티지 워싱 와이드핏 데님 팬츠 블랙\n53%\n39,900원\n122\n5.0\n(8)\n단독\n옵션\n여성\n르아브\n스플릿 아크 커브드 카고 팬츠 네이비\n15%\n135,150원\n429\n5.0\n(7)\n단독\n옵션\n남성\n메르고\nM401 와이드 플레어 진 [인디고]\n84,000원\n26\n5.0\n(2)\n옵션\n남성\n포레스트핏\n백포켓 절개 와이드 워싱 데님 팬츠 (딥블루) FRD26008DB\n20%\n32,160원\n71\n쿠폰\n최저가 도전\n옵션\n여성\n로우그\n컷팅 워시드 데님 팬츠_다크블루\n20%\n49,600원\n1.4천\n4.7\n(3)\n단독\n옵션\n여성\n무센트\n지브 레이스 워싱 부츠컷 팬츠\n47%\n55,920원\n307\n쿠폰\n무료반품\n옵션\n여성\n리바이스\n555 릴랙스 스트레이트 진 000LO-0064\n11%\n141,550원\n78\n5.0\n(3)\n최저가 도전\n옵션\n남성\n진마니아\n여성 보온 밍크기모 스판 와이드 데님 팬츠 (블랙)\n24%\n37,900원\n114\n4.7\n(7)\n옵션\n여성\n칙스\n부츠컷 워싱 데님팬츠 진청\n53%\n36,900원\n763\n4.8\n(17)\n단독\n옵션\n여성\n에잇세컨즈\n세미 배럴핏 데님 블랙\n40%\n35,900원\n192\n4.6\n(18)\n옵션\n여성\n게이트리스\nLILLY BOOTCUT\n15%\n143,400원\n231\n5.0\n(1)\n최저가 도전\n옵션\n여성\n데케트\nMid Rise Wide Jeans DCPT027BlueCenter\n50%\n31,000원\n1.7천\n4.8\n(349)\n단독\n아울렛\n옵션\n남성\n진마니아\n여성 보온 밍크기모 스판 와이드 데님 팬츠 (블루)\n24%\n37,900원\n154\n5.0\n(11)\n옵션\n여성\n에잇세컨즈\n틴워싱 세미와이드 데님 스카이 블루\n40%\n32,900원\n166\n4.8\n(9)\n옵션\n여성\n리트리버클럽\nLIL RABBIT DENIM [INDIGO BLACK]\n58%\n28,900원\n5.0만\n4.8\n(1천+)\n최저가 도전\n옵션\n공용\n카고브로스 포 우먼\n[기모선택] 빈티지 워싱 플레어 데님 팬츠 (옐로우)\n40%\n42,000원\n107\n옵션\n여성\n굿라이프웍스\n[unisex] 세미 와이드 데님 팬츠 셀비지\n20%\n63,200원\n20\n옵션\n공용\n기준\n[예린 PICK] GARMENT DYED WIDE DENIM PANTS_BEIGE\n20%\n103,200원\n415\n5.0\n(3)\n쿠폰\n옵션\n여성\n내일(월) 도착보장\n락케이크\nBonnie Low Rise Straight Jeans - Black\n10%\n125,100원\n1.1천\n5.0\n(6)\n단독\n옵션\n여성\n내일(월) 도착보장\n데케트\nCurved Wide Jeans DCPT033Blue\n10%\n55,800원\n6.9천\n4.9\n(970)\n단독\n옵션\n남성\n에잇세컨즈\n피그먼트 커브드 와이드 그레이\n40%\n35,900원\n288\n4.9\n(40)\n옵션\n여성\n스키즘 인듀싱\n[나우아임영 PICK] DESTROYED WAX JEANS BLACK\n5%\n188,100원\n292\n5.0\n(2)\n옵션\n남성\n내일(월) 도착보장\n디앤에스알\n레가시 세미 플레어 데님 팬츠 빈티지블루\n10%\n89,100원\n427\n5.0\n(12)\n단독\n옵션\n남성\n밀리언코르\n레브 캣 브러쉬 슬림 진청 부츠컷 데님팬츠\n42%\n34,420원\n1.6만\n4.7\n(1천+)\n최저가 도전\n옵션\n여성\n파코서플라이\n올데이진 블루\n10%\n161,100원\n768\n5.0\n(7)\n최저가 도전\n옵션\n공용\n밀로 아카이브\n리플렉트 커브드 팬츠 [버건디]\n22%\n69,000원\n4.3천\n4.9\n(432)\n옵션\n공용\n굿라이프웍스\n논페이드 커브드 와이드 데님 팬츠 인디고 블루\n20%\n39,800원\n421\n5.0\n(2)\n옵션\n남성\n에잇세컨즈\n원턱 와이드 데님 아이보리\n40%\n32,900원\n137\n4.7\n(14)\n옵션\n여성\n무신사 스탠다드\n루즈 스트레이트 데님 팬츠 [딥 인디고]\n5%\n47,390원\n3.2천\n4.8\n(618)\n단독\n아울렛\n옵션\n남성\n내일(월) 도착보장\n판도라핏\n[BOOTSCUT] Herring Jeans\n20%\n62,900원\n7.6천\n4.9\n(396)\n옵션\n여성\n모드나인\nLakeside Ghost - MOD7ww\n153,000원\n393\n4.9\n(8)\n옵션\n공용\n칙스\n페이드 워싱 루즈 와이드핏 데님 팬츠 블루\n34%\n39,900원\n92\n3.5\n(2)\n단독\n옵션\n여성\n더콜디스트모먼트\nTCM curved raw denim pants (blue)\n60%\n47,600원\n8.7천\n4.8\n(83)\n단독\n아울렛\n옵션\n여성\n음\n헤비기모안감 옆턱 밴딩와이드 데님팬츠 3COLOR\n30%\n39,800원\n48\n옵션\n남성\n모덴아르더\n와이드 플레어 데님 (블랙)\n30%\n68,600원\n61\n4.9\n(7)\n최저가 도전\n옵션\n남성\n토피\n레귤러 스트레이트 데님 팬츠 (MID BLUE)\n30%\n45,500원\n27\n단독\n옵션\n남성\n기준\n[니들 PICK] GARMENT DYED WIDE DENIM PANTS_NAVY\n23%\n99,360원\n920\n4.8\n(8)\n쿠폰\n최저가 도전\n옵션\n여성\n내일(월) 도착보장\n리바이스\n550™ 릴랙스드 진 00550-0260\n5%\n94,050원\n381\n4.7\n(7)\n최저가 도전\n옵션\n남성\n무신사 스탠다드\n라이트웨이트 와이드 데님 팬츠 [라이트 인디고]\n35%\n32,390원\n1.3천\n4.8\n(202)\n단독\n아울렛\n옵션\n남성\n내일(월) 도착보장\n몽돌\n스트레이트 데님진 딥블루 MDPT056DBLUE\n51%\n48,270원\n2.3천\n4.4\n(49)\n쿠폰\n옵션\n여성\n하츠코시\nSTONE BLUE WASHED DENIM\n30%\n89,740원\n214\n쿠폰\n최저가 도전\n옵션\n여성\n아디다스\n데님 3S 트랙 팬츠 - 블랙 / JD3109\n30%\n93,990원\n2.2천\n4.9\n(76)\n최저가 도전\n옵션\n여성\n내일(월) 도착보장\n게스\n[ON] 1color 여성 BBK 기모 세미와이드 OQ4DE115\n119,000원\n217\n5.0\n(6)\n옵션\n여성"
+ }
+}

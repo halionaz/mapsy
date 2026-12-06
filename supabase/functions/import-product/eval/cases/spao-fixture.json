@@ -1,0 +1,39 @@
+{
+ "note": "스파오 후드 경량 패딩 재킷",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "outer.padding",
+   "outer.jacket"
+  ],
+  "colors": [
+   "gray",
+   "beige"
+  ],
+  "cover": [
+   "https://spao-item.elandrs.com/r/image/item/2026-11-25/6d0df925-23c2-407d-a411-99641136e1a1.jpg"
+  ],
+  "exclude": [],
+  "brand": "스파오",
+  "title": "후드 재킷"
+ },
+ "page": {
+  "url": "https://www.spao.com/i/item?itemNo=2607013428&lowerVendNo=LV26000002",
+  "title": "[씬라이트] 후드 재킷_SPJPG4TC24 | 스파오닷컴 공식 스토어",
+  "meta": {
+   "description": "스파오닷컴 공식 스토어의 [씬라이트] 후드 재킷_SPJPG4TC24 제품을 만나보세요. 리뷰, 사이즈를 확인하고 나만의 스타일링을 완성하세요.",
+   "keywords": "[씬라이트] 후드 재킷_SPJPG4TC24,SPJPG4TC24",
+   "og:title": "[씬라이트] 후드 재킷_SPJPG4TC24 | 스파오닷컴 공식 스토어",
+   "og:description": "스파오닷컴 공식 스토어의 [씬라이트] 후드 재킷_SPJPG4TC24 제품을 만나보세요. 리뷰, 사이즈를 확인하고 나만의 스타일링을 완성하세요.",
+   "og:url": "http://www.spao.com/i/item?itemNo=2607013428&lowerVendNo=LV26000002",
+   "og:type": "website",
+   "og:image": "https://spao-item.elandrs.com/r/image/item/2026-11-25/6d0df925-23c2-407d-a411-99641136e1a1.jpg",
+   "og:site_name": "스파오닷컴 공식 스토어"
+  },
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@graph\": [{\"name\": \"SPAO\", \"url\": \"https://www.spao.com\", \"@type\": \"Organization\"}, {\"name\": \"[씬라이트] 후드 재킷_SPJPG4TC24\", \"image\": \"https://spao-item.elandrs.com/r/image/item/2026-11-25/6d0df925-23c2-407d-a411-99641136e1a1.jpg\", \"sku\": \"SPJPG4TC24\", \"productID\": \"2607013428\", \"brand\": {\"name\": \"스파오\", \"@type\": \"Brand\"}, \"category\": \"맨, 아우터, 씬라이트\", \"color\": \"(16)Light Gray, (19)Black, (75)Purple, (85)Brown, (AH)Lime, (B7)Powder Blue, (GW)Glossy White, (IP)Indian Pink, (LO)Lemon Olive, (PB)Pale Blue, (SG)Sage Green\", \"size\": \"XS(085), S(090), M(095), L(100), XL(105), XXL(110), XXXL(115)\", \"gender\": \"공용\", \"material\": \"겉감 나일론 100% 충전재 폴리에스터100%\\n\", \"offers\": {\"price\": \"56900\", \"priceCurrency\": \"KRW\", \"availability\": \"https://schema.org/InStock\", \"url\": \"https://www.spao.com/i/item?itemNo=2607013428&amp;lowerVendNo=LV26000002\", \"itemCondition\": \"판매진행\", \"seller\": {\"name\": \"SPAO\", \"@type\": \"Organization\"}, \"@type\": \"Offer\"}, \"@type\": \"Product\", \"@id\": \"https://www.spao.com/i/item?itemNo=2607013428&amp;lowerVendNo=LV26000002#product\"}]}"
+  ],
+  "images": [],
+  "text": ""
+ }
+}

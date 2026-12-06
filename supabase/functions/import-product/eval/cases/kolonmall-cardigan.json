@@ -1,0 +1,211 @@
+{
+ "note": "코오롱몰 V넥 니트 가디건 그레이",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "outer.cardigan"
+  ],
+  "colors": [
+   "gray"
+  ],
+  "cover": [
+   "https://images.kolonmall.com/Prod_Img/LC/2026/LS19/LYWCW26220GYM_LS19.jpg",
+   "https://images.kolonmall.com/Prod_Img/LC/2026/LM16/LYWCW26220GYM_LM16.jpg",
+   "https://images.kolonmall.com/Prod_Img/LC/2026/LM17/LYWCW26220GYM_LM17.jpg",
+   "https://images.kolonmall.com/Prod_Img/LC/2026/LM18/LYWCW26220GYM_LM18.jpg",
+   "https://images.kolonmall.com/Prod_Img/LC/2026/LM19/LYWCW26220GYM_LM19.jpg",
+   "https://images.kolonmall.com/Prod_Img/LC/2026/LM20/LYWCW26220GYM_LM20.jpg",
+   "https://images.kolonmall.com/Prod_Img/LC/2026/LM21/LYWCW26220GYM_LM21.jpg",
+   "https://images.kolonmall.com/Prod_Img/LC/2026/LM22/LYWCW26220GYM_LM22.jpg"
+  ],
+  "exclude": [],
+  "brand": "LUCKY CHOUETTE",
+  "title": "리본 포인트 V넥 니트 가디건"
+ },
+ "page": {
+  "url": "https://www.kolonmall.com/Product/LYWCW26220GYM",
+  "title": "[럭키슈에뜨] Ribbon Point V-neck Cardigan",
+  "meta": {
+   "viewport": "width=device-width, initial-scale=0.1, maximum-scale=0, viewport-fit=cover, user-scalable=no",
+   "apple-mobile-web-app-capable": "no",
+   "mobile-web-app-capable": "no",
+   "theme-color": "#fffffe",
+   "description": "여성용 울 가디건 Ribbon Point V-neck Knit Cardigan을 코오롱몰에서 30% 할인 혜택으로 만나보세요! #가을필수템 #가디건추천 #럭키슈에뜨가디건 #그레이",
+   "keywords": "LUCKY CHOUETTE, Ribbon Point V-neck Knit Cardigan, 여성, 니트/가디건, 코오롱몰",
+   "naver-site-verification": "8c36796732448cabaa855104f41ecf384198f9b6",
+   "google-site-verification": "_GZeIkRKDPPJUbCb_poP17rX7y7cGLepPSn6ssZwsYU",
+   "format-detection": "telephone=no",
+   "og:title": "Ribbon Point V-neck Cardigan",
+   "og:description": "럭키슈에뜨 Ribbon Point V-neck Knit Cardigan, 코오롱몰에서 30% 할인 받아 구매하세요! #가을필수템 #가디건추천 #그레이",
+   "og:url": "https://www.kolonmall.com/Product/LYWCW26220GYM",
+   "og:image": "https://images.kolonmall.com/Prod_Img/LC/2026/LS19/LYWCW26220GYM_LS19.jpg",
+   "og:image:width": "300",
+   "og:image:height": "450",
+   "og:type": "website",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "Ribbon Point V-neck Cardigan",
+   "twitter:description": "럭키슈에뜨 Ribbon Point V-neck Knit Cardigan, 코오롱몰에서 30% 할인 받아 구매하세요! #가을필수템 #가디건추천 #그레이",
+   "twitter:image": "https://images.kolonmall.com/Prod_Img/LC/2026/LS19/LYWCW26220GYM_LS19.jpg",
+   "twitter:image:width": "300",
+   "twitter:image:height": "450",
+   "next-size-adjust": ""
+  },
+  "jsonLd": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"@id\":\"https://www.kolonmall.com/Product/LYWCW26220GYM#product\",\"url\":\"https://www.kolonmall.com/Product/LYWCW26220GYM\",\"name\":\"Ribbon Point V-neck Knit Cardigan\",\"sku\":\"LYWCW26220GYM\",\"brand\":{\"@type\":\"Brand\",\"name\":\"LUCKY CHOUETTE\"},\"image\":[\"https://images.kolonmall.com/Prod_Img/LC/2026/LS19/LYWCW26220GYM_LS19.jpg\"],\"offers\":{\"@type\":\"Offer\",\"url\":\"https://www.kolonmall.com/Product/LYWCW26220GYM\",\"price\":\"238800\",\"priceCurrency\":\"KRW\",\"availability\":\"https://schema.org/InStock\",\"itemCondition\":\"https://schema.org/NewCondition\"},\"description\":\"**리본 포인트 브이넥 니트 가디건**은 부드러운 촉감의 울 소재로 제작되어 봄, 가을, 겨울철에 따뜻하게 착용할 수 있는 두꺼운 두께감의 여성용 상의입니다. 깔끔한 무지 패턴의 그레이 컬러에 루즈핏 실린더 디자인과 긴소매, 레귤러 기장으로 구성되어 캐주얼하면서도 베이직한 분위기를 연출합니다. 목선을 예쁘게 드러내 주는 브이넥 네크라인과 편리한 싱글버튼 여밈 방식을 적용하였으며, 리본과 포켓 디테일로 러블리한 디자인 장식을 더했습니다. 뛰어난 보온성으로 일상에서 편안하게 입기 좋으며, 데이트룩, 산책룩, 모임룩 등 다양한 상황에서 클래식하고 미니멀한 스타일로 연출하기 좋습니다.\",\"color\":\"GREY\",\"material\":[\"울\"],\"aggregateRating\":{\"@type\":\"AggregateRating\",\"ratingValue\":\"4.9\",\"reviewCount\":\"28\"},\"additionalProperty\":[{\"@type\":\"PropertyValue\",\"name\":\"Season\",\"value\":\"WINTER\"},{\"@type\":\"PropertyValue\",\"name\":\"Style\",\"value\":\"캐주얼\"},{\"@type\":\"PropertyValue\",\"name\":\"Style\",\"value\":\"클래식\"},{\"@type\":\"PropertyValue\",\"name\":\"Style\",\"value\":\"미니멀\"},{\"@type\":\"PropertyValue\",\"name\":\"Usage\",\"value\":\"데이트룩\"},{\"@type\":\"PropertyValue\",\"name\":\"Usage\",\"value\":\"산책룩\"},{\"@type\":\"PropertyValue\",\"name\":\"Usage\",\"value\":\"모임룩\"},{\"@type\":\"PropertyValue\",\"name\":\"Gender\",\"value\":\"여성용\"}],\"mainEntity\":{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"어떤 상황이나 모임에 입고 가기 좋은가요?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"캐주얼하면서도 러블리한 디자인으로 일상복은 물론 데이트룩, 산책룩, 모임룩 등 다양한 자리에 클래식하게 연출하기 좋습니다.\"}},{\"@type\":\"Question\",\"name\":\"소재감은 어떻고 어느 계절에 입기 적당한가요?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"부드러운 촉감의 울 소재와 두꺼운 두께감으로 제작되어 봄, 가을, 겨울철에 따뜻하고 편안하게 착용할 수 있습니다.\"}},{\"@type\":\"Question\",\"name\":\"보온성이나 여밈 방식 같은 기능적 특징은 무엇인가요?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"울 소재를 사용해 보온성이 뛰어나며, 싱글버튼 여밈 방식을 적용하여 입고 벗기 편리합니다.\"}}]}}",
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"아울렛\",\"item\":\"https://www.kolonmall.com/Category/List/133010030000\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"여성\",\"item\":\"https://www.kolonmall.com/Category/List/133010080600\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"니트/가디건\",\"item\":\"https://www.kolonmall.com/Category/List/133010080603\"},{\"@type\":\"ListItem\",\"position\":4,\"name\":\"Ribbon Point V-neck Knit Cardigan\",\"item\":\"https://www.kolonmall.com/Product/LYWCW26220GYM\"}]}"
+  ],
+  "images": [
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LM10/LYWCW26220GYM_LM10.jpg",
+    "width": 610,
+    "height": 915
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LM11/LYWCW26220GYM_LM11.jpg",
+    "width": 610,
+    "height": 915
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LM16/LYWCW26220GYM_LM16.jpg",
+    "width": 610,
+    "height": 915
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LM17/LYWCW26220GYM_LM17.jpg",
+    "width": 610,
+    "height": 915
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LM18/LYWCW26220GYM_LM18.jpg",
+    "width": 610,
+    "height": 915
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LM19/LYWCW26220GYM_LM19.jpg",
+    "width": 610,
+    "height": 915
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LM20/LYWCW26220GYM_LM20.jpg",
+    "width": 610,
+    "height": 915
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LM21/LYWCW26220GYM_LM21.jpg",
+    "width": 610,
+    "height": 915
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LM22/LYWCW26220GYM_LM22.jpg",
+    "width": 610,
+    "height": 915
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LM5/LYWCW26220GYM_LM5.jpg",
+    "width": 610,
+    "height": 915
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LM6/LYWCW26220GYM_LM6.jpg",
+    "width": 610,
+    "height": 915
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LM7/LYWCW26220GYM_LM7.jpg",
+    "width": 610,
+    "height": 915
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LM8/LYWCW26220GYM_LM8.jpg",
+    "width": 610,
+    "height": 915
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LM9/LYWCW26220GYM_LM9.jpg",
+    "width": 610,
+    "height": 915
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LS16/LYWCW26220GYM_LS16.jpg",
+    "width": 300,
+    "height": 450
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LS17/LYWCW26220GYM_LS17.jpg",
+    "width": 300,
+    "height": 450
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LS18/LYWCW26220GYM_LS18.jpg",
+    "width": 300,
+    "height": 450
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LS19/LYWCW26220GYM_LS19.jpg",
+    "width": 300,
+    "height": 450
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LS20/LYWCW26220GYM_LS20.jpg",
+    "width": 300,
+    "height": 450
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LS21/LYWCW26220GYM_LS21.jpg",
+    "width": 300,
+    "height": 450
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LS22/LYWCW26220GYM_LS22.jpg",
+    "width": 300,
+    "height": 450
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LS5/LYWCW26220GYM_LS5.jpg",
+    "width": 300,
+    "height": 450
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LS6/LYWCW26220GYM_LS6.jpg",
+    "width": 300,
+    "height": 450
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LS7/LYWCW26220GYM_LS7.jpg",
+    "width": 300,
+    "height": 450
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LS8/LYWCW26220GYM_LS8.jpg",
+    "width": 300,
+    "height": 450
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LS9/LYWCW26220GYM_LS9.jpg",
+    "width": 300,
+    "height": 450
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LS10/LYWCW26220GYM_LS10.jpg",
+    "width": 300,
+    "height": 450
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LS11/LYWCW26220GYM_LS11.jpg",
+    "width": 300,
+    "height": 450
+   },
+   {
+    "src": "https://images3.kolonmall.com/upload/content/4246019b-842f-4010-a2a7-ede608a9c658/8c16cd27-d1be-4e31-b9b4-acedc584b281.png",
+    "width": 512,
+    "height": 320
+   },
+   {
+    "src": "https://images.kolonmall.com/Prod_Img/LC/2026/LL16/LYWCW26220GYM_LL16.jpg",
+    "width": 1040,
+    "height": 1560
+   }
+  ],
+  "text": "홈\n윈터 페스티벌\n정은채 다운\n코오롱스포츠\n타임딜\n세일\n남성\n여성\n잡화\n스포츠/골프\n라이프\n랭킹\n신상품\n아울렛\n브랜드\n기획전\n이벤트\n타임딜\n윈터 페스티벌 ~90%\n장바구니 ~12% 쿠폰+데일리 출석체크 이벤트\n쿠폰 받기\n상세정보\n사이즈\n리뷰\n28\n문의\n공지사항\n오프라인 매장과 동시 판매되는 상품으로, 결제 완료 후 또는 입고 확정 이후에도 품절/결품이 발생될 수 있으며, 재고 확인으로 인한 발송 지연도 있을 수 있습니다.\n결제 완료 이후 품절/결품이 발생한 경우, 고객님께 문자서비스를 통해 품절/결품 안내를 드리고 있습니다.\n상세 설명\n[아울렛단독]\n* 본 제품은 아울렛 전용으로 출시된 제품입니다.\n* 가격택에는 소비자가가 아닌, 할인 판매가로 표기되어 있습니다.\n- 앞판 리본 장식으로 포인트를 준 브이넥 니트 가디건.\n- 울 혼방 소재로 제작되어 부드럽고 보온성이 뛰어남.\n- 브이넥과 풀 버튼 여밈으로 탈착장이 편리하며,\n  각 끝단에 리브 마감을 적용하여 늘어짐을 방지함.\n- 양 사이드 아웃포켓으로 간단한 소지품 수납을 제공함.\n- 넉넉한 핏과 기장감으로 편하게 입기 좋은 데일리 아이템.\n상세 정보 더보기\nLUCKY CHOUETTE\n럭키슈에뜨\n42,342\n사이즈\tXXX\n총길이\t66.5\n가슴둘레\t60\n어깨너비\t56\n소매길이\t51.5\n소매통너비\t21\n소매단너비\t13\n* 둘레 사이즈 측정은 상품을 바닥에 펼쳐놓은 상태로 끝선과 끝선을 잰 후 X2 합니다.\n* 사이즈 단위는 cm이며, 재는 위치에 따라 약간의 오차가 생길 수 있습니다.\n* 이미지의 색상은 모니터 사양 또는 해상도에 따라 약간의 차이가 있을 수 있습니다.\n* 위 사항들은 교환 및 반품, 환불의 사유가 될 수 없으며, 고객님의 단순변심으로 분류됩니다.\n럭키슈에뜨 인기 상품\n럭키슈에뜨\nStripe Sailor Collar Knit\n50%\n184,000원\n368,000원\n베스트\n럭키슈에뜨\nReversible Dot Knit Cardigan (navy)\n30%\n313,600원\n448,000원\n베스트\n타임딜\n럭키슈에뜨\nRibbon Point Stripe Knit Cardigan\n40%\n208,800원\n348,000원\n베스트\n타임딜\n럭키슈에뜨\nRuffle Color Block V-neck Knit Cardigan\n50%\n199,000원\n398,000원\n베스트\n타임딜\n럭키슈에뜨\nDot Pattern Full Zip-Up Knit Cardigan\n45%\n218,900원\n398,000원\n베스트\n럭키슈에뜨\nRibbon Point Cable Knit Cardigan\n30%\n278,600원\n398,000원\n베스트\n니트/가디건 인기 상품\n럭키슈에뜨\nRibbon Point Cable Knit Cardigan\n30%\n278,600원\n398,000원\n베스트\n빔바이롤라\n[26FW] 빔바이롤라 롱 초콜릿 울 레이스 스웨터 브라운 B266AWK006BRB\n15%\n250,750원\n295,000원\n올앤선드리\n[26WT] 울 블렌드 판초 홀가먼트 가디건 - DARK BROWN A6WAK11275\n54%\n152,240원\n332,000원\n비씨비지\n[26WT] 페어아일 버튼업 니트가디건 - MULTI M GRAY B6DAK11697\n54%\n197,370원\n438,000원\n비씨비지\n[26WT] 페어아일 V넥 오픈베스트 - KHAKI BROWN B6DAK51085\n54%\n136,170원\n298,000원\n디오디\n여성) 템프니트 가디건(D.CHARCOAL GREY)\n40%\n100,560원\n169,000원\n베스트\n올앤선드리\n[26WT] 알파카 블렌드 헤어리 가디건 - MULTI M GRAY A6WAK11197\n69%\n101,150원\n332,000원\n이로\nMAURYNE 버튼 니트 탱크탑\n60%\n131,600원\n329,000원\n올앤선드리\n[26WT] 솔리드 라운드넥 니트 베스트 - CHARCOAL GRAY A6WAK51198\n67%\n118,150원\n365,000원\n왁\n[WAAC X JONES] Women's Micro Fleece Half-Zip\n40%\n174,000원\n290,000원\n빔바이롤라\n[26FW] 빔바이롤라 롱 다크 멜란지 울 레이스 스웨터 그레이 B266AWK005GRB\n15%\n250,750원\n295,000원\n비씨비지\n[25WT] 케이블 카라 가디건 - DARK BROWN B5D9K10875\n64%\n159,000원\n454,000원\n1:1문의\n럭키슈에뜨 상품 관련한 모든 문의는 1:1 문의로 도와드리고 있어요. (답변은 마이페이지 > 1:1문의에서 확인하실 수 있습니다.)\n1:1 문의하기\n상품정보제공고시\n세탁 및 상품 주의사항\n배송/교환/반품 안내\n수선품 접수 안내\n관련 기획전\nJOIN US! WE ARE THE LUCKY GIRLS #7\nChampagne Girls\nCHOUETTIES 2ND DROP\n코오롱몰 크루가 입어 본 여성 가을 코디템 ep.1\n럭키슈에뜨\nRibbon Point V-neck Knit Cardigan\n4.9\n리뷰 28\nLYWCW26220GYM\n398,000원\n238,800원\n40%\n타임딜\n베스트\n구매정보\n적용된 혜택보기\n예상구매가\n쿠폰 받기\n238,800원\n추가혜택\n자세히 보기\n토스 퀵계좌이체 즉시할인 최대 6천원\n더보기\n배송정보\n무료배송\n배송비 2,500원\n(3만원 이상 구매 시, 무료)\nXXX\n238,800원\n배송방법\n택배\n쿠폰 할인\n회원가입하고 쿠폰 받기\n배송비\n(3만원 이상 구매 시, 무료)\n무료배송\n총 상품 금액\n238,800원\n할인 수단에 따라 결제 금액이 달라질 수 있어요\n562\n장바구니\n구매하기\n코오롱인더스트리㈜ FnC부문\n대표이사\n○○○\n서울특별시 강남구 삼성로 518\nTEL\n1588-7667 (유료)\nMAIL\ncontact@example.com\n통신판매업신고\n0000-○○-0000\n사업자등록번호\n000-00-00000\n고객님은 안전거래를 위해 결제 시 저희 사이트에서 구입한 구매안전 서비스를 이용하실 수 있습니다.\n토스페이먼츠 가입확인\n로그인\n사업자 정보 확인\n매장안내\n입점문의\n이용약관\n앱 다운로드\nOLO 멤버십 안내\n개인정보처리방침\n고객센터\n운영시간: 09:30 ~ 18:00 (주말/공휴일 휴무)\n1588-7667 (유료)\nFAMILY SITE\n코오롱 온라인 쇼핑몰 서비스\n유효기간 2026. 10. 04 ~ 2029. 10. 03\nⓒ BY KOLONMALL. ALL RIGHT RESERVED"
+ }
+}

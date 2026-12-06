@@ -1,0 +1,206 @@
+{
+ "note": "무신사 화장품 — 상품이지만 옷장 카테고리 없음",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [],
+  "cover": [
+   "https://image.msscdn.net/images/goods_img/20261117/7811692/7811692_17955075263162_500.jpg",
+   "https://image.msscdn.net/thumbnails/images/goods_img/20261117/7811692/7811692_17955075263162_big.jpg?w=1200",
+   "https://image.msscdn.net/thumbnails/images/goods_img/20240326/3992824/3992824_17942868649396_big.jpg?w=780",
+   "https://image.msscdn.net/thumbnails/images/goods_img/20261124/7873548/7873548_17955076067751_big.jpg?w=780"
+  ],
+  "exclude": [
+   "https://image.msscdn.net/images/goodsdetail/banner/2026/11/30/33e7e9fb36f54ca79e58a7ad9fe5f393.jpg",
+   "https://image.msscdn.net/images/goodsdetail/banner/2026/12/02/a7cd42822c254370977fdce177944e15.jpg",
+   "https://image.msscdn.net/thumbnails/images/goods_img/20240417/4061155/4061155_17877252979862_big.jpg?w=780",
+   "https://image.msscdn.net/thumbnails/images/goods_img/20250404/4989897/4989897_17913316040128_big.jpg?w=780",
+   "https://image.msscdn.net/thumbnails/images/goods_img/20260903/7238795/7238795_17914455461817_big.jpg?w=780"
+  ],
+  "brand": "에스트라",
+  "title": "아토베리어 크림"
+ },
+ "page": {
+  "url": "https://www.musinsa.com/products/7811692",
+  "title": "에스트라(AESTURA) 홀리데이 아토베리어 크림 150ml - 후기 | 무신사",
+  "meta": {
+   "viewport": "width=device-width, initial-scale=1",
+   "og:type": "product",
+   "description": "제품분류 :뷰티 > 스킨케어 브랜드 : 에스트라(AESTURA) 제품번호 : 150100765 제품 : 홀리데이 아토베리어 크림 150ml - 55,000",
+   "fb:app_id": "648837775133366",
+   "og:title": "에스트라(AESTURA) 홀리데이 아토베리어 크림 150ml - 후기 | 무신사",
+   "og:site_name": "무신사",
+   "og:image": "https://image.msscdn.net/images/goods_img/20261117/7811692/7811692_17955075263162_500.jpg",
+   "og:description": "제품분류 :뷰티 > 스킨케어 브랜드 : 에스트라(AESTURA) 제품번호 : 150100765 제품 : 홀리데이 아토베리어 크림 150ml - 55,000",
+   "og:url": "https://www.musinsa.com/products/7811692",
+   "product:brand": "에스트라",
+   "product:availability": "주문가능",
+   "product:condition": "신규",
+   "product:price:amount": "55000",
+   "product:price:currency": "KRW",
+   "product:retailer_item_id": "(주) 아모레퍼시픽",
+   "product:price:normal_price": "55000",
+   "product:price:sale_rate": "0",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "에스트라(AESTURA) 홀리데이 아토베리어 크림 150ml - 후기 | 무신사",
+   "twitter:description": "제품분류 :뷰티 > 스킨케어 브랜드 : 에스트라(AESTURA) 제품번호 : 150100765 제품 : 홀리데이 아토베리어 크림 150ml - 55,000",
+   "twitter:image": "https://image.msscdn.net/images/goods_img/20261117/7811692/7811692_17955075263162_500.jpg",
+   "Baiduspider": "noindex,nofollow"
+  },
+  "jsonLd": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https://www.musinsa.com/products/7811692#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"무신사\",\"item\":\"https://www.musinsa.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"뷰티\",\"item\":\"https://www.musinsa.com/category/104/goods?gf=A\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"스킨케어\",\"item\":\"https://www.musinsa.com/category/104001/goods?gf=A\"},{\"@type\":\"ListItem\",\"position\":4,\"name\":\"크림/아이크림\",\"item\":\"https://www.musinsa.com/category/104001013/goods?gf=A\"},{\"@type\":\"ListItem\",\"position\":5,\"name\":\"크림\",\"item\":\"https://www.musinsa.com/category/104001013001/goods?gf=A\"}]},{\"@type\":\"Product\",\"@id\":\"https://www.musinsa.com/products/7811692\",\"url\":\"https://www.musinsa.com/products/7811692\",\"sku\":\"7811692\",\"mpn\":\"150100765\",\"name\":\"홀리데이 아토베리어 크림 150ml\",\"alternateName\":\"HOLIDAY Atobarrier Cream 150ml\",\"description\":\"제품분류 :뷰티 \\u003E 스킨케어 브랜드 : 에스트라(AESTURA) 제품번호 : 150100765 제품 : 홀리데이 아토베리어 크림 150ml - 55,000\",\"image\":[\"https://image.msscdn.net/images/goods_img/20261117/7811692/7811692_17955075263162_500.jpg\"],\"brand\":{\"@type\":\"Brand\",\"name\":\"에스트라\",\"alternateName\":\"AESTURA\",\"url\":\"https://www.musinsa.com/brand/aestura\"},\"category\":\"뷰티 \\u003E 스킨케어\",\"aggregateRating\":{\"@type\":\"AggregateRating\",\"ratingValue\":4.5,\"reviewCount\":2,\"bestRating\":5,\"worstRating\":1},\"offers\":{\"@type\":\"Offer\",\"url\":\"https://www.musinsa.com/products/7811692\",\"price\":55000,\"priceCurrency\":\"KRW\",\"availability\":\"https://schema.org/InStock\",\"itemCondition\":\"https://schema.org/NewCondition\",\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingRate\":{\"@type\":\"MonetaryAmount\",\"value\":0,\"currency\":\"KRW\"},\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"KR\"}},\"hasMerchantReturnPolicy\":{\"@type\":\"MerchantReturnPolicy\",\"applicableCountry\":\"KR\",\"returnPolicyCategory\":\"https://schema.org/MerchantReturnFiniteReturnWindow\",\"merchantReturnDays\":7,\"returnMethod\":\"https://schema.org/ReturnByMail\",\"returnFees\":\"https://schema.org/ReturnShippingFees\",\"returnShippingFeesAmount\":{\"@type\":\"MonetaryAmount\",\"value\":6000,\"currency\":\"KRW\"}}}}]}"
+  ],
+  "images": [
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261117/7811692/7811692_17955075263162_big.jpg?w=1200",
+    "width": 1200,
+    "height": 1440
+   },
+   {
+    "src": "https://amc.apglobal.com/asset/384224417642/image_eqn53agq0h3rr3nbk007h4e11j?content-disposition=inline/aestura/official_store_top/gif",
+    "width": 860,
+    "height": 352
+   },
+   {
+    "src": "https://image.msscdn.net/images/goodsdetail/banner/2026/11/30/33e7e9fb36f54ca79e58a7ad9fe5f393.jpg",
+    "width": 1125,
+    "height": 750
+   },
+   {
+    "src": "https://image.msscdn.net/images/goodsdetail/banner/2026/12/02/a7cd42822c254370977fdce177944e15.jpg",
+    "width": 1125,
+    "height": 750
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20240326/3992824/3992824_17942868649396_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261124/7873548/7873548_17955076067751_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20240417/4061155/4061155_17877252979862_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20250404/4989897/4989897_17913316040128_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260903/7238795/7238795_17914455461817_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20250516/5119038/5119038_17876287677495_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260810/7039115/7039115_17888350961088_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20220629/2638240/2638240_17871215585101_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20250814/5325200/5325200_17582494662200_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20221208/2976849/2976849_17945485174125_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261104/7701604/7701604_17948147756414_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20250408/4999073/4999073_17953943003867_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20250406/4991373/4991373_17950593056671_big.png?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20250416/5036061/5036061_17447968565543_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20250108/4703798/4703798_17479781825002_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260508/6446030/6446030_17913327636516_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260130/5959816/5959816_17811574982193_big.png?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20251021/5621778/5621778_17948175695261_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261014/7520570/7520570_17925910343315_big.png?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260326/6204044/6204044_17762309694048_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260824/7148427/7148427_17882456671309_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260804/6991391/6991391_17858325473032_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20250529/5156943/5156943_17588753052787_big.jpg?w=780",
+    "width": 780,
+    "height": 780
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260904/7246222/7246222_17884847084054_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20260211/6011642/6011642_17719028536946_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261013/7499404/7499404_17919364864736_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   }
+  ],
+  "text": "AI 추천\n비슷한 상품\nAI\n정보\n추천\n스냅·후기\n2\n문의\n뷰티\n나만의 아름다움을 완성할 수 있는 스타일리시 뷰티 스토어입니다.\n품번\n150100765\n성별\n성별무관\n조회수\n4.2천 회 이상 (최근 1개월)\n안전한 거래를 위해 확인해주세요\n•\n무신사 시스템 외부에서 거래는 보호받을 수 없습니다. 거래를 제안 받은 경우 안전거래센터로 알려주세요.\n•\n상품 정보가 사실과 다르거나 오류가 있는 경우 제보해 주세요.\n무신사 안전거래센터 신고하기\n에스트라\n한국 · Since 2012\n에스트라(AESTURA)는 1982년 태평양제약에서 시작된 에스트라는 피부 전문성을 기반으로 한 실체 있는 연구와 피부 전문가와의 협업을 통해 민감 피부에 특화된 솔루션을 제공하는 No.1 더모코스메틱 브랜드입니다.\n4만\n브랜드숍 바로가기\n무진장 26 겨울 블프 결산 보고서\n구매 확정 인증하고 적립금 받기\n자세히 보기\n최대 200만원 당첨 무신사 행운권 이벤트\n롯데리아에서 무신사 무진장 팩 구매하기\n자세히 보기\n에스트라 추천 아이템\n더보기\n에스트라\n아토베리어365 크림 80ml 3개\n30%\n69,300원\n에스트라\n[무신사 단독] 아토베리어365 하이드로 수딩크림 80ml 2개\n28%\n47,520원\n에스트라\n아토베리어365 크림 80ml 2개\n28%\n47,520원\n에스트라\n아토베리어365 하이드로 수딩크림 80ml\n20%\n26,400원\n에스트라\n아토베리어365 크림 80ml\n20%\n26,400원\n에스트라\n아토베리어365 하이드로 수딩크림 80ml X 3개\n30%\n69,300원\n에스트라\n홀리데이 아토베리어 크림 150ml 2개\n23%\n84,800원\n에스트라\n에이시카 365 수분토너 pH4.5 200ml\n24%\n21,280원\n에스트라\n아토베리어365 로션 150ml 2개\n28%\n47,520원\n에스트라\n아토베리어365 세라-히알 속수분 앰플 30ml\n24%\n25,080원\n에스트라\n아토베리어365 로션 150ml\n20%\n26,400원\n에스트라\n아토베리어365 캡슐토너 300ml\n20%\n24,000원\n에스트라\n아토베리어365 크림미스트 120ML 2개\n25%\n34,480원\n에스트라\n아토베리어365 하이드로 에센스 200ml 2개\n28%\n46,080원\n에스트라\n아토베리어365 크림미스트 120ml\n22%\n17,940원\n에스트라\n에이시카 365 크림 pH4.5 60ml\n24%\n22,800원\n에스트라\n테라크네365 하이드로 액티브 토너 200ml\n24%\n22,800원\n에스트라\n에이시카 365 흔적진정세럼 pH4.5 40ml 2개\n28%\n54,720원\n에스트라\n에이시카 365 흔적진정세럼 pH4.5 40ml\n24%\n28,880원\n에스트라\n리제덤365 모공탄력 캡슐세럼 30ML\n24%\n36,480원\n에스트라\n아토베리어365 세라-히알 속수분 앰플 30ml 3개\n28%\n71,280원\n에스트라\n아토베리어365 하이드로 에센스 200ml\n24%\n24,320원\n에스트라\n에이시카 365 수딩 리페어 마스크 pH4.5 5매\n20%\n16,000원\n에스트라\n더마UV365 비타C 광채수분 선크림 40ml\n24%\n23,560원\n에스트라\n아토베리어365 젠틀 포밍클렌저 150ml\n24%\n15,200원\n에스트라\n에이시카 365 수분토너 pH4.5 200ml + 흔적진정세럼 pH4.5 40ml\n24%\n50,160원\n에스트라\n테라크네365 바디미스트 200ml + 100ml 기획세트\n24%\n21,280원\n에스트라\n아토베리어365 바디로션 400ml 2개\n28%\n47,520원\n에스트라\n테라크네365 클리어 딥 클렌징 폼 200g x2\n28%\n33,120원\n에스트라\n더마 UV365 레드진정 톤업 선크림 40ml * 2\n28%\n44,640원\n이 상품과 비슷한 상품\n더보기\n에스트라\n홀리데이 아토베리어 크림 150ml 2개\n23%\n84,800원\n에스트라\n아토베리어365 하이드로 수딩크림 80ml\n20%\n26,400원\n에스트라\n아토베리어365 바디크림 250ml\n24%\n22,800원\n에스트라\n아토베리어365 크림 80ml\n20%\n26,400원\n에스트라\n아토베리어365 크림 80ml 2개\n28%\n47,520원\n에스트라\n아토베리어365 바디크림 250ml 2개\n28%\n43,200원\n에스트라\n아토베리어365 크림 80ml 3개\n30%\n69,300원\n에스트라\n아토베리어365 바디로션 400ml 2개\n28%\n47,520원\n에스트라\n아토베리어365 로션 150ml 2개\n28%\n47,520원\n에스트라\n아토베리어365 하이드로 수딩크림 80ml X 3개\n30%\n69,300원\n다른 고객이 함께 찾은 상품\n더보기\n에스트라\n아토베리어365 캡슐토너 300ml\n20%\n24,000원\n에스트라\n아토베리어365 크림미스트 120ml\n22%\n17,940원\n에스트라\n아토베리어365 하이드로 에센스 200ml\n24%\n24,320원\n에스트라\n아토베리어365 크림 80ml 3개\n30%\n69,300원\n라보에이치\n[증정] 탈모증상완화 샴푸 두피강화 (본품+리필) 400ml 2입 기획\n40%\n28,800원\n일리윤\n[증정] 히알루론 모이스춰 수분크림 100ml 2입\n35%\n18,200원\n에스트라\n더마UV365 레드진정 톤업 선크림 40ml\n24%\n23,560원\n에스더블유나인틴\nSW19 3pm 핸드 & 바디 로션\n5%\n37,050원\n에스트라\n아토베리어365 로션 150ml 2개\n28%\n47,520원\n엘리자베스아덴\n에잇아워크림 오리지널 50ml +링클케어 마스크팩 1매 증정\n27%\n30,510원\n티엘라\n퍼퓸 너리싱 바디크림 200ml\n38%\n24,820원\n내일도착\n스킨유\n이노센트 결케어 샤워젤 500g\n19,900원\n무신사 스탠다드 뷰티\n[2개부터 구매가능] 퍼펙트 실드 라이트 선스틱\n16%\n6,600원\n내일도착\n파티온\n노스카나인 클렌징 젤 200ml\n19%\n17,900원\n박준뷰티랩\nLPP 단백질 트리트먼트 헤어 팩 1000ml, 오리지널\n59%\n23,900원\n내일도착\n라운드랩\n1025 독도 토너 200ml + 독도 로션 200ml\n20%\n28,000원\n에스트라\n아토베리어365 로션 150ml\n20%\n26,400원\n일리윤\n[증정] 속보습 세라마이드 아토 집중 캡슐 크림 230ml 2입\n32%\n29,600원\n유리아쥬\n스틱레브르 오리지널 4G X 2개\n8%\n24,000원\n메디힐\n[서울에디션] 마데카소사이드 더마 세럼 50+50ml (러기지택 증정)\n42%\n24,900원\n아비브\n어성초 카밍 토너 스킨 부스터 200ml 2개\n25%\n34,500원\n크림 뷰티 아이템 추천\n더보기\n에스트라\n아토베리어365 크림 80ml 2개\n28%\n47,520원\n리얼베리어\n[조슈아 PICK/진짜장벽회복크림] 익스트림 크림 65ml 오리지널 (tube)X 2개\n43%\n43,900원\n센텔리안24\n[퍼글러 에디션] 마데카크림 타임리버스 제로 기획세트 (80ml+30ml)\n72%\n20,900원\n내일도착\n옵션비\n이즈앤트리\n[2PACK] 어니언 뉴페어 겔크림 플러스 50ml+50ml (증정: 겔크림 20ml)\n30%\n44,800원\n헤브블루\n피톤 스쿠아 수딩 슬리핑 마스크\n43%\n22,900원\n내일도착\n듀이트리\n[2EA] 아쿠아 콜라겐 펩타이드 EX 멀티 크림 80ml(토너 9ml 증정)\n77%\n12,900원\n블랙몬스터\n블랙몬스터 5in1 올데이 보습 올인원 100ml\n12,000원\n닥터지\n레드 블레미쉬 클리어 수딩 크림 50mLx3개\n62%\n35,500원\n엘리자베스아덴\n에잇아워크림 오리지널 50ml +링클케어 마스크팩 1매 증정\n27%\n30,510원\n원씽\n[증정] 원씽 병풀 수딩 인텐시브 밤 크림 100ml (밤 크림 20ml + 팩 클렌저 20ml)\n5%\n28,500원\n리브엠\n워터핏 8중 수분착붙 크림 100ml[여행용샘플키트증정]\n12,900원\n퓨어케이\nD판테놀 10% 시카 리페어 장벽 크림 80ml\n15%\n19,470원\n나인위시스\n미라클 화이트 크림 50ml (사용기한 2027-06-12)\n20%\n24,800원\n셀퓨전씨\n포스트 알파 시카 카밍 다운 크림 50ml\n59%\n14,900원\n아토팜\nMLE 크림 (튜브형) 160ML X 2개\n35%\n65,000원\n아른\n블랭킷 수딩 밤 듀오 (총 20g)\n10%\n55,800원\n코르씨\n[홀리데이_단품] 지성용 에메랄드 아쿠아볼 맑은 수분크림_리미티드"
+ }
+}

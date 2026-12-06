@@ -5,6 +5,7 @@
   "ignorePatterns": [
     "packages/core/src/supabase/database.types.ts",
     "packages/core/src/config/dbConstraints.generated.ts",
+    "supabase/functions/import-product/vocab.generated.ts",
     "**/*.md",
     "**/*.json",
     "**/*.jsonc",
