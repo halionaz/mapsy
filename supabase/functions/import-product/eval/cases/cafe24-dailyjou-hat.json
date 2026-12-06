@@ -1,0 +1,103 @@
+{
+ "note": "데일리쥬 니트 비니, 모자가 작게 나오고 다른 상품 섞임",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "accessory.hat"
+  ],
+  "colors": [
+   "gray",
+   "black"
+  ],
+  "cover": [
+   "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/product/big/202610/198afa4ddcf0834deee17ce308720bdb.webp",
+   "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/upload/NNEditor/20261030/copy-1793344905-10_22028229.jpg",
+   "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/upload/NNEditor/20261030/copy-1793344905-10_22028329.jpg",
+   "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/product/medium/202610/f4c22b92f6360dc61cd35a97b5c3a1c7.webp",
+   "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/product/medium/202610/82c21656c7869cf2feef8c8fa2c65119.webp"
+  ],
+  "exclude": [
+   "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/upload/NNEditor/20261030/copy-1793344905-10_22028129.jpg",
+   "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/upload/NNEditor/20261102/copy-1793582760-100.jpg",
+   "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/product/medium/202611/c25ef0e997325d8e0ff7afb3ffae1f08.webp",
+   "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/product/medium/202611/91350a3c5721aaa70a76a701195ba77a.webp"
+  ],
+  "title": "디에즈 셔링 니트 비니"
+ },
+ "page": {
+  "url": "https://www.dailyjou.com/product/detail.html?product_no=24497",
+  "title": "한국어 쇼핑몰 | 디에즈 셔링 니트 비니",
+  "meta": {
+   "path_role": "PRODUCT_DETAIL",
+   "author": "한국어 쇼핑몰",
+   "description": "디에즈 셔링 니트 비니, 셔링 디테일로 얼굴선을 자연스럽게 감싸주는 포근한 겨울 비니예요. 부드러운 니트 감촉과 데일리한 컬러로 매일 손이 가는 감성 아이템.",
+   "keywords": "디에즈 셔링 니트 비니, 니트 비니, 겨울 모자, 셔링 디테일, 데일리룩, 감성 코디, 따뜻한 포근함, 한국어 쇼핑몰 큐레이션",
+   "viewport": "width=device-width, initial-scale=1",
+   "facebook-domain-verification": "j8x1xxy7auai5wkqs8eappuwlnib98",
+   "og:url": "https://dailyjou.com/product/디에즈-셔링-니트-비니/24497/",
+   "og:title": "디에즈 셔링 니트 비니",
+   "og:site_name": "데일리쥬",
+   "og:type": "product",
+   "og:image": "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/product/big/202610/198afa4ddcf0834deee17ce308720bdb.webp",
+   "product:price:amount": "22000",
+   "product:price:currency": "KRW",
+   "product:sale_price:amount": "22000",
+   "product:sale_price:currency": "KRW",
+   "product:productId": "24497",
+   "product:retailer_item_id": "24497",
+   "naver-site-verification": "111a8851d9320a32e1c21b2666915e79fa6d7da3"
+  },
+  "jsonLd": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"ProductGroup\",\"@id\":\"https://www.dailyjou.com/product/디에즈-셔링-니트-비니/24497/\",\"name\":\"디에즈 셔링 니트 비니\",\"productGroupID\":\"cafe24_cocomimi93_1_24497\",\"variesBy\":[\"color\"],\"hasVariant\":[{\"@type\":\"Product\",\"name\":\"디에즈 셔링 니트 비니 아이보리\",\"image\":[\"https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/product/big/202610/198afa4ddcf0834deee17ce308720bdb.webp\"],\"description\":\"디에즈 셔링 니트 비니, 셔링 디테일로 얼굴선을 자연스럽게 감싸주는 포근한 겨울 비니예요. 부드러운 니트 감촉과 데일리한 컬러로 매일 손이 가는 감성 아이템.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"데일리쥬\"},\"sku\":\"cafe24_cocomimi93_1_24497_P000BKGF000A\",\"color\":\"아이보리\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://www.dailyjou.com/product/디에즈-셔링-니트-비니/24497/?item_code=P000BKGF000A\",\"priceCurrency\":\"KRW\",\"price\":22000,\"availability\":\"https://schema.org/InStock\"}},{\"@type\":\"Product\",\"name\":\"디에즈 셔링 니트 비니 베이지\",\"image\":[\"https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/product/big/202610/198afa4ddcf0834deee17ce308720bdb.webp\"],\"description\":\"디에즈 셔링 니트 비니, 셔링 디테일로 얼굴선을 자연스럽게 감싸주는 포근한 겨울 비니예요. 부드러운 니트 감촉과 데일리한 컬러로 매일 손이 가는 감성 아이템.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"데일리쥬\"},\"sku\":\"cafe24_cocomimi93_1_24497_P000BKGF000B\",\"color\":\"베이지\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://www.dailyjou.com/product/디에즈-셔링-니트-비니/24497/?item_code=P000BKGF000B\",\"priceCurrency\":\"KRW\",\"price\":22000,\"availability\":\"https://schema.org/InStock\"}},{\"@type\":\"Product\",\"name\":\"디에즈 셔링 니트 비니 오렌지\",\"image\":[\"https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/product/big/202610/198afa4ddcf0834deee17ce308720bdb.webp\"],\"description\":\"디에즈 셔링 니트 비니, 셔링 디테일로 얼굴선을 자연스럽게 감싸주는 포근한 겨울 비니예요. 부드러운 니트 감촉과 데일리한 컬러로 매일 손이 가는 감성 아이템.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"데일리쥬\"},\"sku\":\"cafe24_cocomimi93_1_24497_P000BKGF000C\",\"color\":\"오렌지\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://www.dailyjou.com/product/디에즈-셔링-니트-비니/24497/?item_code=P000BKGF000C\",\"priceCurrency\":\"KRW\",\"price\":22000,\"availability\":\"https://schema.org/InStock\"}},{\"@type\":\"Product\",\"name\":\"디에즈 셔링 니트 비니 핑크\",\"image\":[\"https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/product/big/202610/198afa4ddcf0834deee17ce308720bdb.webp\"],\"description\":\"디에즈 셔링 니트 비니, 셔링 디테일로 얼굴선을 자연스럽게 감싸주는 포근한 겨울 비니예요. 부드러운 니트 감촉과 데일리한 컬러로 매일 손이 가는 감성 아이템.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"데일리쥬\"},\"sku\":\"cafe24_cocomimi93_1_24497_P000BKGF000D\",\"color\":\"핑크\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://www.dailyjou.com/product/디에즈-셔링-니트-비니/24497/?item_code=P000BKGF000D\",\"priceCurrency\":\"KRW\",\"price\":22000,\"availability\":\"https://schema.org/InStock\"}},{\"@type\":\"Product\",\"name\":\"디에즈 셔링 니트 비니 그린\",\"image\":[\"https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/product/big/202610/198afa4ddcf0834deee17ce308720bdb.webp\"],\"description\":\"디에즈 셔링 니트 비니, 셔링 디테일로 얼굴선을 자연스럽게 감싸주는 포근한 겨울 비니예요. 부드러운 니트 감촉과 데일리한 컬러로 매일 손이 가는 감성 아이템.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"데일리쥬\"},\"sku\":\"cafe24_cocomimi93_1_24497_P000BKGF000E\",\"color\":\"그린\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://www.dailyjou.com/product/디에즈-셔링-니트-비니/24497/?item_code=P000BKGF000E\",\"priceCurrency\":\"KRW\",\"price\":22000,\"availability\":\"https://schema.org/InStock\"}},{\"@type\":\"Product\",\"name\":\"디에즈 셔링 니트 비니 차콜\",\"image\":[\"https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/product/big/202610/198afa4ddcf0834deee17ce308720bdb.webp\"],\"description\":\"디에즈 셔링 니트 비니, 셔링 디테일로 얼굴선을 자연스럽게 감싸주는 포근한 겨울 비니예요. 부드러운 니트 감촉과 데일리한 컬러로 매일 손이 가는 감성 아이템.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"데일리쥬\"},\"sku\":\"cafe24_cocomimi93_1_24497_P000BKGF000F\",\"color\":\"차콜\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://www.dailyjou.com/product/디에즈-셔링-니트-비니/24497/?item_code=P000BKGF000F\",\"priceCurrency\":\"KRW\",\"price\":22000,\"availability\":\"https://schema.org/InStock\"}},{\"@type\":\"Product\",\"name\":\"디에즈 셔링 니트 비니 블랙\",\"image\":[\"https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/product/big/202610/198afa4ddcf0834deee17ce308720bdb.webp\"],\"description\":\"디에즈 셔링 니트 비니, 셔링 디테일로 얼굴선을 자연스럽게 감싸주는 포근한 겨울 비니예요. 부드러운 니트 감촉과 데일리한 컬러로 매일 손이 가는 감성 아이템.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"데일리쥬\"},\"sku\":\"cafe24_cocomimi93_1_24497_P000BKGF000G\",\"color\":\"블랙\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://www.dailyjou.com/product/디에즈-셔링-니트-비니/24497/?item_code=P000BKGF000G\",\"priceCurrency\":\"KRW\",\"price\":22000,\"availability\":\"https://schema.org/InStock\"}}]}",
+   "[{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"@id\":\"https://dailyjou.com/#organization\",\"name\":\"\\ub370\\uc77c\\ub9ac\\uc96c\",\"url\":\"https://dailyjou.com/\",\"contactPoint\":{\"@type\":\"ContactPoint\",\"telephone\":\"1661-0823\",\"email\":\"contact@example.com\",\"contactType\":\"customer service\"},\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"○○○\",\"postalCode\":\"○○○\",\"addressCountry\":\"KR\"},\"alternateName\":[\"Layer Base Corp.\"],\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://dailyjou.com/web/upload/category/logo/56f7515a28a77246a26e86f1fd6f4784_QOXo50D65l_28_top.jpg\"},\"description\":\"Feels Like Sunday!\",\"sameAs\":[\"https://apps.apple.com/kr/app/%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%A5%AC/id1480319260\",\"https://www.instagram.com/dailyjou.official/\",\"https://www.facebook.com/dailyjou\",\"https://www.youtube.com/@videodailyjou9227\"],\"knowsAbout\":[{\"@type\":\"Thing\",\"name\":\"new+app15%\"},{\"@type\":\"Thing\",\"name\":\"best\"},{\"@type\":\"Thing\",\"name\":\"made\"},{\"@type\":\"Thing\",\"name\":\"outer\"},{\"@type\":\"Thing\",\"name\":\"top\"},{\"@type\":\"Thing\",\"name\":\"bottom\"},{\"@type\":\"Thing\",\"name\":\"dress skirt\"},{\"@type\":\"Thing\",\"name\":\"bag shoes\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"@id\":\"https://dailyjou.com/#website\",\"url\":\"https://dailyjou.com/\",\"name\":\"\\ub370\\uc77c\\ub9ac\\uc96c\",\"publisher\":{\"@id\":\"https://dailyjou.com/#organization\"},\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https://dailyjou.com/product/search.html?keyword={search_term_string}\"},\"query-input\":\"required name=search_term_string\"}}]"
+  ],
+  "images": [
+   {
+    "src": "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/product/big/202610/198afa4ddcf0834deee17ce308720bdb.webp",
+    "width": 640,
+    "height": 768
+   },
+   {
+    "src": "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/upload/NNEditor/20261030/copy-1793344905-10_22028129.jpg",
+    "width": 1000,
+    "height": 4175
+   },
+   {
+    "src": "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/upload/NNEditor/20261030/copy-1793344905-10_22028229.jpg",
+    "width": 1000,
+    "height": 2686
+   },
+   {
+    "src": "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/upload/NNEditor/20261030/copy-1793344905-10_22028329.jpg",
+    "width": 1000,
+    "height": 2679
+   },
+   {
+    "src": "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/upload/NNEditor/20261102/copy-1793582760-100.jpg",
+    "width": 1000,
+    "height": 9911
+   },
+   {
+    "src": "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/product/medium/202610/f4c22b92f6360dc61cd35a97b5c3a1c7.webp",
+    "width": 640,
+    "height": 768
+   },
+   {
+    "src": "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/product/medium/202610/82c21656c7869cf2feef8c8fa2c65119.webp",
+    "width": 640,
+    "height": 768
+   },
+   {
+    "src": "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/product/medium/202611/c25ef0e997325d8e0ff7afb3ffae1f08.webp",
+    "width": 640,
+    "height": 768
+   },
+   {
+    "src": "https://cafe24.poxo.com/ec01/cocomimi93/Kcc0fQ0DsTHpcxHYW7fqLaBIC/o2a/jM6bRPEprGgUE2Ahi38o9n6QY5e//FBcVGbltRbal2kV5zxlu1744asA==/_/web/product/medium/202611/91350a3c5721aaa70a76a701195ba77a.webp",
+    "width": 640,
+    "height": 768
+   }
+  ],
+  "text": "BAG0\nshop\narchive\nCS\nNew item. Get it at a 5% discount!\nLet me tell you our new story!\n디에즈 셔링 니트 비니\n22,000\n색상\n- [필수] 옵션을 선택해 주세요 -\n-------------------\n아이보리\n베이지\n오렌지\n핑크\n그린\n차콜\n블랙\n상품명\t상품수\t가격\nADD TO CART\n0\nNAVER 네이버 ID로 간편구매 네이버페이\n네이버페이 구매하기\n찜하기\n이전\n이벤트네이버페이\n다음\nYou may also like\n쇼엔 빈티지 오버핏 토글 퍼 패딩\n54,000\n[🤍윈터] 히겐 노르딕 투웨이 니트 집업\n59,000\n[OOT] 포젠 로우라이즈 카고 스트레이트 코튼 팬츠\n68,000\n브키 라운드넥 기모 긴소매 티셔츠\n13,000\nREVIEW\nQ & A\nWrite View all\n게시물이 없습니다\nAgreement\nPrivacy Policy\nGuide\nCS\nCompany Info\nInstagram"
+ }
+}

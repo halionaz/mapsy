@@ -1,0 +1,165 @@
+{
+ "note": "뉴발란스 991 블랙 하운드투스, JSON-LD 없고 다른 상품 섞임",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "shoes.sneakers"
+  ],
+  "colors": [
+   "black",
+   "multi",
+   "brown"
+  ],
+  "cover": [
+   "https://image.nbkorea.com/NBRB_Product/20261201/NB20261201155411543001.jpg",
+   "https://image.nbkorea.com/NBRB_Product/20261201/NB20261201155420497001.jpg",
+   "https://image.nbkorea.com/NBRB_Product/20261201/NB20261201155413682001.jpg",
+   "https://image.nbkorea.com/NBRB_Product/20261201/NB20261201155415390001.jpg"
+  ],
+  "exclude": [
+   "https://image.nbkorea.com/NBRB_Collection/20251231/NB20261231104242027001.jpg",
+   "https://image.nbkorea.com/NBRB_Board/20261204/NB20261204080751040001.jpg",
+   "https://image.nbkorea.com/NBRB_Product/20261201/NB20261201131351227001.jpg",
+   "https://image.nbkorea.com/NBRB_Product/20261124/NB20261124134659822001.jpg"
+  ],
+  "title": "991 하운드투스"
+ },
+ "page": {
+  "url": "https://www.nbkorea.com/product/productDetail.action?styleCode=NBPZGF032B&colCode=19&cIdx=1283",
+  "title": "뉴발란스 공식 온라인스토어",
+  "meta": {
+   "og:url": "https://www.nbkorea.com/product/productDetail.action?styleCode=NBPZGF032B&colCode=19",
+   "og:image": "https://image.nbkorea.com/NBRB_Product/20261201/NB20261201155411543001.jpg",
+   "description": "뉴발란스 공식 온라인 스토어",
+   "og:description": "뉴발란스 공식 온라인 스토어",
+   "og:title": "M991HT1",
+   "eg:type": "product",
+   "eg:gender": "3",
+   "eg:itemId": "NBPZGF032B19",
+   "eg:itemName": "M991HT1",
+   "eg:itemImage": "https://image.nbkorea.com/NBRB_Product/20261201/NB20261201155411543001.jpg",
+   "eg:itemUrl": "https://www.nbkorea.com/product/productDetail.action?styleCode=NBPZGF032B&colCode=19",
+   "eg:originalPrice": "329000",
+   "eg:salePrice": "329000",
+   "eg:category1": "1279",
+   "eg:category2": "1280",
+   "eg:category3": "1283",
+   "eg:brandId": "N",
+   "eg:brandName": "NB",
+   "eg:regDate": "2026-12-04T11:00:00",
+   "eg:updateDate": "2026-12-04T11:00:59.247",
+   "eg:stock": "140",
+   "eg:state": "available",
+   "eg:description": "<p>&nbsp;</p>",
+   "eg:extraImage": "N",
+   "eg:etc1": "N",
+   "eg:locale": "KR",
+   "google-site-verification": "wKYrIzDGoSDO_K5K-CR8xg072nSr1zz6jU3lVG4tMmU",
+   "p:domain_verify": "089c14325a9eed0d9e9c02331724aee1",
+   "msapplication-TileColor": "#FFFFFF",
+   "msapplication-TileImage": "https://image.nbkorea.com/NBRB_Favicon/ios_152.png",
+   "facebook-domain-verification": "9g1lln7l4yt9hsxok0q7846qw1aozv",
+   "keywords": "뉴발란스,뉴발란스 신상품, 뉴발란스키즈,뉴발,뉴발란스키즈 신상품, 뉴발란스 키즈 운동화, 뉴발란스 운동화, 뉴발란스327, 뉴발란스992, 뉴발란스530",
+   "user_id": ""
+  },
+  "jsonLd": [],
+  "images": [
+   {
+    "src": "https://image.nbkorea.com/NBRB_Collection/20251231/NB20261231104242027001.jpg",
+    "width": 720,
+    "height": 840
+   },
+   {
+    "src": "https://image.nbkorea.com/NBRB_Product/20261201/NB20261201155420497001.jpg",
+    "width": 1200,
+    "height": 1200
+   },
+   {
+    "src": "https://image.nbkorea.com/NBRB_Product/20261201/NB20261201155411543001.jpg",
+    "width": 1200,
+    "height": 1200
+   },
+   {
+    "src": "https://image.nbkorea.com/NBRB_Product/20261201/NB20261201155413682001.jpg",
+    "width": 1200,
+    "height": 1200
+   },
+   {
+    "src": "https://image.nbkorea.com/NBRB_Product/20261201/NB20261201155415390001.jpg",
+    "width": 1200,
+    "height": 1200
+   },
+   {
+    "src": "https://image.nbkorea.com/NBRB_Product/20261201/NB20261201155417100001.jpg",
+    "width": 1200,
+    "height": 1200
+   },
+   {
+    "src": "https://image.nbkorea.com/NBRB_Product/20261201/NB20261201155418791001.jpg",
+    "width": 1200,
+    "height": 1200
+   },
+   {
+    "src": "https://image.nbkorea.com/NBRB_Board/20261204/NB20261204080751040001.jpg",
+    "width": 800,
+    "height": 2572
+   },
+   {
+    "src": "https://image.nbkorea.com/NBRB_Product/20261201/NB20261201131351227001.jpg",
+    "width": 1200,
+    "height": 1200
+   },
+   {
+    "src": "https://image.nbkorea.com/NBRB_Product/20261124/NB20261124134659822001.jpg",
+    "width": 1200,
+    "height": 1200
+   },
+   {
+    "src": "https://image.nbkorea.com/NBRB_Product/20261022/NB20261022131354476001.jpg",
+    "width": 1200,
+    "height": 1200
+   },
+   {
+    "src": "https://image.nbkorea.com/NBRB_Product/20261201/NB20261201131400531001.jpg",
+    "width": 1200,
+    "height": 1200
+   },
+   {
+    "src": "https://image.nbkorea.com/NBRB_Product/20260731/NB20260731103112329001.jpg",
+    "width": 1200,
+    "height": 1200
+   },
+   {
+    "src": "https://image.nbkorea.com/NBRB_Product/20261102/NB20261102154759917001.jpg",
+    "width": 1200,
+    "height": 1200
+   },
+   {
+    "src": "https://image.nbkorea.com/NBRB_Product/20260731/NB20260731103121985001.jpg",
+    "width": 1200,
+    "height": 1200
+   },
+   {
+    "src": "https://image.nbkorea.com/NBRB_Product/20260820/NB20260820154309790001.jpg",
+    "width": 1200,
+    "height": 1200
+   },
+   {
+    "src": "https://image.nbkorea.com/NBRB_Product/20260731/NB20260731103059641001.jpg",
+    "width": 1200,
+    "height": 1200
+   },
+   {
+    "src": "https://image.nbkorea.com/NBRB_Product/20261124/NB20261124134651054001.jpg",
+    "width": 1200,
+    "height": 1200
+   },
+   {
+    "src": "https://image.nbkorea.com/NBRB_PC/event/bf2020/newpop.jpg",
+    "width": 380,
+    "height": 510
+   }
+  ],
+  "text": " \n매장찾기\n공지사항\nFAQS\n이벤트\nNew Balance\nMen\nWomen\nKids\n런칭캘린더\n검색\n 로그인 회원가입\n장바구니\n상품정보\n사이즈\n상품리뷰\n상품문의\n상품정보\nThe Made in UK Allerdale & 991v1 'Tweed'\n뉴발란스 MIUK의 신규 스페셜팩 'Tweed' UADWHTW, 991HT1이 출시 됩니다.\n스페셜팩의 어퍼에는 세계적으로 유명한 해리스 트위드 헤브리디스(Harris Tweed Hebrides) 원단이 적용되었습니다. \nAllerdale과 991v1은 부드러운 블랙 텀블드 가죽과 블랙, 탄, 브라운 톤의\n클래식한 하운드투스 패턴이 돋보이는 소재가 조화를 이룹니다.\n이 패턴은 스코틀랜드의 직조 전통에 대한 역사적인 오마주로,\n수백 년에 걸쳐 이어져 온 영국의 장인 정신과 전통을 반영합니다.\n뉴발란스 Made in UK의 클래식과 헤리티지를 새롭게 보여주는 'Tweed' 팩을 만나보세요. \n■ 해당 상품은 쿠폰 할인 적용이 불가한 상품입니다\n■ 해당 상품은 무통장입금 결제수단 사용이 불가합니다\n■ 재고 품절 시(불량 포함) 환불만 가능하오니, 구매 시 유의해 주시기 바랍니다\n■ 모니터 해상도 및 기기에 따라 실제 색상이 다를 수 있으니 양해 부탁드립니다\n■ 공식 뉴발란스 홈페이지 구매 상품은 오프라인 매장에서 동일 상품의사이즈로만 교환이 가능하며, 환불은 구매하신 홈페이지를 통해서만 진행할 수 있습니다\n컬러\n(19)Black\n스타일코드\nNBPZGF032B\n발볼 넓이\nD(보통)\n더 보기\n상품정보 더 보기\n사이즈\n발 길이(성인)\n남성\t여성\n한국\n(mm)\t미국\t한국\n(mm)\t미국\n240\t6\t220\t5\n245\t6½\t225\t5½\n250\t7\t230\t6\n255\t7½\t235\t6½\n260\t8\t240\t7\n265\t8.5\t245\t7.5\n270\t9\t250\t8\n275\t9.5\t255\t8.5\n280\t10\t260\t9\n285\t10.5\t\t\n290\t11\t\t\n295\t11.5\t\t\n300\t12\t\t\n발볼 넓이\n성별\tB\tD\t2E\t4E\tM\n남성\t좁음\t보통\t약간 넓음\t넓음\t보통\n여성\t보통\t약간 넓음\t넓음\t-\t보통\n상품리뷰\n배송 완료 후 30일 이내에 상품평 작성 시, 최대 2,000 마일리지의 혜택을 드립니다.\n상세보기\n상품문의\n비밀글 제외\n문의하기\n등록된 문의글이 없습니다.\n배송 및 반품\n세탁 및 손질방법\nA/S 안내\nMADE IN UK\nM991HT1\n329,000원\n쿠폰 적용 불가 상품\n 0.0/5 0개 리뷰 보기\n색상\n사이즈\n사이즈 가이드\n사이즈를 선택해주세요\n구매하기\n장바구니\n관심상품\n배송안내\n일반배송\n택배 배송 (무료배송) / 평균 3일 이내 도착\n빠른도착\n내일도착 (무료배송) /\n오늘 15시 전까지 결제 완료 시 내일 도착\n오늘도착 (3,000원) /\n오늘 11시 전까지 결제 완료 시 오늘 도착\n연관 상품을 추천드려요\nU991BW2\n329,000원\nU990GR4\n299,000원\nMR993GL\n289,000원\nU991WP2\n329,000원\nU992TB (TRIPLE BLACK)\n309,000원\nU991EY2\n309,000원\nU992NY (NAVY)\n309,000원\nMR993BK\n289,000원\nU992BK (BLACK)\n309,000원\nU990BL4\n299,000원\nFIND A STORE\n매장안내\nTEAM WEAR\n팀 / 단체복 구매\nMEMBER JOIN\n회원가입\nDOWNLOAD APP\nApp 다운로드\nNEED HELP\n고객센터\nFAQs\n공지사항\n1:1 문의\n매장 찾기\nApp 다운로드\nINFORMATION\n통합 마일리지 안내\n팀/단체복 주문안내\n배송 및 반품 안내\n세탁 및 손질 방법 안내\n이용약관\nSITE MAP\nINSIDE NB\nINSIDE NB\nMADE IN USA ⁄ UK\nNBx GUIDE\nINSTAGRAM\nNBRC\nYOUTUBE\nNB KIDS\n개인정보 처리방침 / 이용약관 / ㈜이랜드월드패션사업부 / 서울특별시 강서구 마곡동로 146(마곡동)\n온라인 고객센터 : 1566-0086, AS/오프라인 고객센터 : 080-999-0456\n대표 이메일 : contact@example.com\n호스팅 서비스 제공자 : (주)포비즈코리아\n대표이사 : ○○○ 사업자등록번호 : 000-00-00000 통신판매업신고 : 0000-○○-0000\n개인정보보호책임자 : ○○○사업자정보조회\n온라인디지털콘텐츠산업발전법에 의한 콘텐츠보호안내 자세히보기\n[인증범위] 이랜드월드 온라인 서비스 운영\n[유효기간] 2026.05.03~2029.05.02\nCopyright 2018. New Balance"
+ }
+}

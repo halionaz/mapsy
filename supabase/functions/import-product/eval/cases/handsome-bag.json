@@ -1,0 +1,79 @@
+{
+ "note": "한섬 캔버스 숄더백 다크브라운",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "bag.shoulder",
+   "bag.tote"
+  ],
+  "colors": [
+   "brown",
+   "khaki",
+   "black"
+  ],
+  "cover": [
+   "https://cdn-img.thehandsome.com/studio/goods/SY/2H/SS/SY2H1ABG126W_DB_W01.jpg?rs=684X1032",
+   "https://cdn-img.thehandsome.com/studio/goods/SY/2H/SS/SY2H1ABG126W_DB_W02.jpg?rs=684X1032",
+   "https://cdn-img.thehandsome.com/studio/goods/SY/2H/SS/SY2H1ABG126W_DB_W03.jpg?rs=684X1032"
+  ],
+  "exclude": [],
+  "brand": "SYSTEM",
+  "title": "투웨이 캔버스 컬러 블록 숄더백"
+ },
+ "page": {
+  "url": "https://www.thehandsome.com/ko/PM/productDetail/SY2H1ABG126W?itmNo=001",
+  "title": "더한섬닷컴 | THE HANDSOME.COM",
+  "meta": {
+   "viewport": "width=device-width, initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover",
+   "description": "타임, 마인, 시스템, SJSJ 등 프리미엄 패션 브랜드 및 골프, 뷰티, 라이프스타일까지! 더 섬세한 스타일 플랫폼",
+   "format-detection": "telephone=no",
+   "robots": "all",
+   "groobee:member_id": "",
+   "groobee:member_grade": "",
+   "groobee:member_gender": "",
+   "groobee:member_type": "",
+   "groobee:member_age": "",
+   "og:title": "[SYSTEM] 투웨이 캔버스 컬러 블록 숄더백",
+   "og:description": "&nbsp;",
+   "og:image": "https://cdn-img.thehandsome.com/studio/goods/SY/2H/SS/SY2H1ABG126W_DB_W01.jpg?rs=684X1032",
+   "og:type": "product",
+   "og:url": ""
+  },
+  "jsonLd": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://www.thehandsome.com/#org\",\"name\":\"THE HANDSOME\",\"url\":\"https://www.thehandsome.com/\"},{\"@type\":\"Product\",\"@id\":\"https://www.thehandsome.com/ko/PM/productDetail/SY2H1ABG126W#product\",\"name\":\"투웨이 캔버스 컬러 블록 숄더백\",\"url\":\"https://www.thehandsome.com/ko/PM/productDetail/SY2H1ABG126W\",\"image\":\"https://cdn-img.thehandsome.com/studio/goods/SY/2H/SS/SY2H1ABG126W_DB_W01.jpg?rs=684X1032\",\"description\":\"100% 면 소재의 탄탄한 캔버스 텍스처와 차분한 컬러 배색이 어우러져 캐주얼하면서도 세련된 분위기를 자아내는 숄더백입니다. 가로로 넓게 펼쳐지는 스퀘어 바디와 길이가 다른 두 가지 스트랩이 간결한 실루엣을 완성하며, 앞면의 로고 탭이 깔끔한 포인트를 더해줍니다. 마그네틱 클로징으로 간편하게 여닫을 수 있으며, 내부에는 1개의 인포켓을 더해 소지품을 정리하기 좋습니다. 토트백과 숄더백 두 가지 형태로 연출할 수 있으며, 여유로운 수납공간과 군더더기 없는 디자인으로 다양한 데일리 스타일에 편안하게 매치하기 좋은 아이템입니다.\",\"sku\":\"SY2H1ABG126W\",\"mpn\":\"SY2H1ABG126W\",\"brand\":{\"@type\":\"Brand\",\"name\":\"SYSTEM\"},\"color\":\"DARK BROWN\",\"category\":\"잡화 > 여성백 > 숄더/크로스\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://www.thehandsome.com/ko/PM/productDetail/SY2H1ABG126W\",\"price\":165000,\"priceCurrency\":\"KRW\",\"availability\":\"https://schema.org/InStock\",\"itemCondition\":\"https://schema.org/NewCondition\",\"seller\":{\"@id\":\"https://www.thehandsome.com/#org\"}}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"잡화\",\"item\":\"https://www.thehandsome.com/ko/DP/shopList/BR03/605\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"여성백\",\"item\":\"https://www.thehandsome.com/ko/DP/shopList/BR03/2115\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"숄더/크로스\",\"item\":\"https://www.thehandsome.com/ko/DP/shopList/BR03/2129\"}]}]}"
+  ],
+  "images": [
+   {
+    "src": "https://cdn-img.thehandsome.com/studio/goods/SY/2H/SS/SY2H1ABG126W_DB_W01.jpg?rs=684X1032",
+    "width": 684,
+    "height": 1032
+   },
+   {
+    "src": "https://cdn-img.thehandsome.com/studio/goods/SY/2H/SS/SY2H1ABG126W_DB_W02.jpg?rs=684X1032",
+    "width": 684,
+    "height": 1032
+   },
+   {
+    "src": "https://cdn-img.thehandsome.com/studio/goods/SY/2H/SS/SY2H1ABG126W_DB_W03.jpg?rs=684X1032",
+    "width": 684,
+    "height": 1032
+   },
+   {
+    "src": "https://cdn-img.thehandsome.com/studio/goods/SY/2H/SS/SY2H1ABG126W_DB_W04.jpg?rs=684X1032",
+    "width": 684,
+    "height": 1032
+   },
+   {
+    "src": "https://cdn-img.thehandsome.com/studio/goods/SY/2H/SS/SY2H1ABG126W_DB_W05.jpg?rs=684X1032",
+    "width": 684,
+    "height": 1032
+   },
+   {
+    "src": "https://cdn-img.thehandsome.com/studio/goods/SY/2H/SS/SY2H1ABG126W_DB_W06.jpg?rs=684X1032",
+    "width": 684,
+    "height": 1032
+   }
+  ],
+  "text": "확대\nSYSTEM\n잡화\n여성백\n숄더/크로스\nSYSTEM\n공유\n찜\n15\n투웨이 캔버스 컬러 블록 숄더백\nSY2H1ABG126W_DB\n0\n(0)\n165,000\n원\n최대혜택가 보기\n사용 가능한 쿠폰이 있어요!\n쿠폰받기\n혜택\n한섬마일리지 8,250M (5%)\nH.Point 165P (0.1%)\n더한섬 신한카드 결제 시 청구 할인(5%)\n카드사 혜택\n배송비\n실결제금액 기준\n30,000원 이상 구매 시 무료배송\n30,000원 미만 구매 시 배송비 3,000원 부과\n퀵배송 시 5,000원 별도 (서울지역만 가능)\n더한섬닷컴 배송\n컬러\nDARK BROWN\nKHAKI\nDARK BROWN\n사이즈\n사이즈 선택\n수량\n감소\n추가\n총합계\n165,000원\n찜\n15\n선물하기\n쇼핑백\n바로구매\n상세정보\n사이즈\n상품평\n스타일 \n상세정보\n100% 면 소재의 탄탄한 캔버스 텍스처와 차분한 컬러 배색이 어우러져 캐주얼하면서도 세련된 분위기를 자아내는 숄더백입니다. 가로로 넓게 펼쳐지는 스퀘어 바디와 길이가 다른 두 가지 스트랩이 간결한 실루엣을 완성하며, 앞면의 로고 탭이 깔끔한 포인트를 더해줍니다. 마그네틱 클로징으로 간편하게 여닫을 수 있으며, 내부에는 1개의 인포켓을 더해 소지품을 정리하기 좋습니다. 토트백과 숄더백 두 가지 형태로 연출할 수 있으며, 여유로운 수납공간과 군더더기 없는 디자인으로 다양한 데일리 스타일에 편안하게 매치하기 좋은 아이템입니다.\n상품추가정보\n100% 면 소재\n상단에 마그네틱 클로징\n내부에 1개의 인포켓\n상품정보고시\n열기/닫기\n배송/교환/반품\n상품 Q&A\n사이즈\n가방\n가방\n32.5cm*29cm*14cm*71cm\n가로*세로*폭*스트랩길이\n원단특성과 측정방법에 따라 약간의 오차 가능성이 있습니다.\n상품 상품평\n구매 후 상품평 작성하시면, 마일리지를 드려요!\n운영 정책\n툴팁보기\n정상상품: 0.5% / 아울렛상품: 0.1%\n온/오프라인 베스트 상품평:5000M\n입점사 정상상품 / 아울렛상품: 0.1%\n도움이 되었어요: 100M\n포토/동영상 상품평(최초/일반): 2,000M/1,000M\n(*입점사 상품 제외)\n상품평 작성 혜택\n상품평 쓰기\n좋아하실 상품이에요\n툴팁보기\nSYSTEM\n캔버스 컬러 블록 숄더백\n165,000\n찜\nSYSTEM\n플리츠 레더 스트랩 숄더백\n215,000\n찜\nSYSTEM\n스웨이드 텍스처 숄더백\n265,000\n찜\nSYSTEM\n레더 디테쳐블 참 숄더백\n255,000\n찜\nSJSJ\n레더 텍스처 버킷 토트백\n225,000\n찜\nSJSJ\n레더 텍스처 숄더백\n255,000\n찜\nSYSTEM\n레더 스퀘어 숄더백\n255,000\n찜\nSYSTEM\nKLYN│클린 위빙 버킷백\n185,000\n찜\nO'2nd\n퍼 텍스처 숄더백 & 폼폼 키링\n148,000\n찜\nO'2nd\n레더 텍스처 토트백\n268,000\n찜\nSYSTEM\n캔버스 토트백\n155,000\n찜\nSYSTEM\n레더 텍스처 트리밍 숄더백\n185,000\n찜"
+ }
+}

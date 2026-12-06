@@ -1,0 +1,72 @@
+{
+ "note": "스파오 투턱 와이드 팬츠 차콜, 썸네일 띠·핏 가이드 섞임",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "bottom.slacks",
+   "bottom.cotton"
+  ],
+  "colors": [
+   "black",
+   "gray",
+   "navy"
+  ],
+  "cover": [
+   "https://spao-item.elandrs.com/r/image/oa/2026-09-03/238282d4-25e6-4365-ac09-8dc13ab1890b.jpg",
+   "https://spao-item.elandrs.com/r/image/oa/2026-09-22/857c1659-7e32-48ad-bca4-5db14a84231f.jpg"
+  ],
+  "exclude": [
+   "https://item-imghub.eland.co.kr/detail-pages/fn7c3jiookm7ezgo8i5d15vu/o4km7wwertcmlc3jo074mvjt/gfczxglanlvpvfelgcshz2dm.jpg",
+   "https://item-imghub.eland.co.kr/detail-pages/fn7c3jiookm7ezgo8i5d15vu/o4km7wwertcmlc3jo074mvjt/dibsjj97k4vq0cywk3yztsjw-BASE-thqisqagxxfqnhe4ggfjvm8i.jpg",
+   "https://spao-item.elandrs.com/r/image/item/2026-12-03/be69bb21-fe44-427b-9fd7-5cd550e53123.png"
+  ],
+  "brand": "스파오",
+  "title": "투턱 와이드 팬츠"
+ },
+ "page": {
+  "url": "https://www.spao.com/i/item?itemNo=2608016250&lowerVendNo=LV26000002",
+  "title": "투턱 와이드 팬츠_SPTCG49M02 | 스파오닷컴 공식 스토어",
+  "meta": {
+   "title": "투턱 와이드 팬츠_SPTCG49M02 | 스파오닷컴 공식 스토어",
+   "description": "스파오닷컴 공식 스토어의 투턱 와이드 팬츠_SPTCG49M02 제품을 만나보세요. 리뷰, 사이즈를 확인하고 나만의 스타일링을 완성하세요.",
+   "keywords": "투턱 와이드 팬츠_SPTCG49M02,SPTCG49M02",
+   "og:title": "투턱 와이드 팬츠_SPTCG49M02 | 스파오닷컴 공식 스토어",
+   "og:description": "스파오닷컴 공식 스토어의 투턱 와이드 팬츠_SPTCG49M02 제품을 만나보세요. 리뷰, 사이즈를 확인하고 나만의 스타일링을 완성하세요.",
+   "og:url": "http://www.spao.com/i/item?itemNo=2608016250&lowerVendNo=LV26000002",
+   "og:type": "website",
+   "og:image": "https://spao-item.elandrs.com/r/image/oa/2026-09-03/238282d4-25e6-4365-ac09-8dc13ab1890b.jpg",
+   "og:site_name": "스파오닷컴 공식 스토어",
+   "viewport": "width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0",
+   "google-site-verification": "1VNa_IawRqDYKCdUJDFYZD4ojOc_HUGQtiAUnmsJmdQ",
+   "naver-site-verification": "8578276bf79a92dedb8f37d1f55f80ba740b5eae",
+   "format-detection": "telephone=no",
+   "facebook-domain-verification": "uqqy8p3h84h3zk90miof5g1x62uq9i"
+  },
+  "jsonLd": [
+   "{\n  \"@context\" : \"https://schema.org\",\n  \"@graph\" : [ {\n    \"name\" : \"SPAO\",\n    \"url\" : \"https://www.spao.com\",\n    \"logo\" : \"https://www.spao.com/로고경로값고정\",\n    \"sameAs\" : [ \"https://www.facebook.com/SPAOSTORY\", \"https://www.instagram.com/spao_kr/\", \"https://www.youtube.com/user/SPAOKOREA\", \"https://twitter.com/SpaoKr\" ],\n    \"description\" : \"SPAO는 합리적인 가격과 트렌디한 디자인을 기반으로 한 글로벌 SPA 브랜드입니다.\",\n    \"@type\" : \"Organization\"\n  }, {\n    \"name\" : \"투턱 와이드 팬츠_SPTCG49M02\",\n    \"description\" : \"투턱 와이드 팬츠_SPTCG49M02 | 맨, 팬츠, 와이드 핏 | 색상: (15)Gray, (60)Charcoal | 소재: 면 : 56%, 폴리아미드 : 44%\\n(60)Charcoal: 면 58%, 나일론42%\\n\",\n    \"image\" : \"https://spao-item.elandrs.com/r/image/oa/2026-09-03/238282d4-25e6-4365-ac09-8dc13ab1890b.jpg\",\n    \"sku\" : \"SPTCG49M02\",\n    \"productID\" : \"2608016250\",\n    \"brand\" : {\n      \"name\" : \"스파오\",\n      \"@type\" : \"Brand\"\n    },\n    \"category\" : \"맨, 팬츠, 와이드 핏\",\n    \"color\" : \"(15)Gray, (60)Charcoal\",\n    \"size\" : \"28(074), 30(078), 32(082), 34(086), 36(090)\",\n    \"gender\" : \"공용\",\n    \"material\" : \"면 : 56%, 폴리아미드 : 44%\\n(60)Charcoal: 면 58%, 나일론42%\\n\",\n    \"offers\" : {\n      \"price\" : \"34900\",\n      \"priceCurrency\" : \"KRW\",\n      \"availability\" : \"https://schema.org/InStock\",\n      \"url\" : \"https://www.spao.com/i/item?itemNo=2608016250&amp;lowerVendNo=LV26000002\",\n      \"itemCondition\" : \"판매진행\",\n      \"seller\" : {\n        \"name\" : \"SPAO\",\n        \"@type\" : \"Organization\"\n      },\n      \"shippingDetails\" : {\n        \"shippingRate\" : {\n          \"value\" : \"0\",\n          \"currency\" : \"KRW\",\n          \"@type\" : \"MonetaryAmount\"\n        },\n        \"deliveryTime\" : {\n          \"handlingTime\" : {\n            \"minValue\" : 2,\n            \"maxValue\" : 3,\n            \"unitCode\" : \"DAY\",\n            \"@type\" : \"QuantitativeValue\"\n          },\n          \"transitTime\" : {\n            \"minValue\" : 3,\n            \"maxValue\" : 7,\n            \"unitCode\" : \"DAY\",\n            \"@type\" : \"QuantitativeValue\"\n          },\n          \"@type\" : \"ShippingDeliveryTime\"\n        },\n        \"shippingDestination\" : {\n          \"addressCountry\" : \"KR\",\n          \"@type\" : \"DefinedRegion\"\n        },\n        \"@type\" : \"OfferShippingDetails\"\n      },\n      \"hasMerchantReturnPolicy\" : {\n        \"applicableCountry\" : \"KR\",\n        \"returnPolicyCategory\" : \"https://schema.org/MerchantReturnFiniteReturnWindow\",\n        \"merchantReturnDays\" : 7,\n        \"returnMethod\" : \"https://schema.org/ReturnByMail\",\n        \"refundType\" : \"https://schema.org/RefundTypeFullRefund\",\n        \"returnFees\" : \"https://schema.org/ReturnShippingFees\",\n        \"description\" : \"신용카드,간편페이 결제는 결제 취소되며 계좌이체는 환불계좌 입력후에 반환됩니다. 결제 취소 또는 환불 확정일로 부터 3~7일 시간이 소요 됩니다. 단순변심에 경우 왕복배송비가 부과될 수 있습니다. 단, 상품에 불량 하자가 있을 경우 배송비가 부과되지 않습니다.\",\n        \"@type\" : \"MerchantReturnPolicy\"\n      },\n      \"@type\" : \"Offer\"\n    },\n    \"@type\" : \"Product\",\n    \"@id\" : \"https://www.spao.com/i/item?itemNo=2608016250&amp;lowerVendNo=LV26000002#product\"\n  } ]\n}"
+  ],
+  "images": [
+   {
+    "src": "https://spao-item.elandrs.com/r/image/oa/2026-09-22/857c1659-7e32-48ad-bca4-5db14a84231f.jpg",
+    "width": 710,
+    "height": 1050
+   },
+   {
+    "src": "https://item-imghub.eland.co.kr/detail-pages/fn7c3jiookm7ezgo8i5d15vu/o4km7wwertcmlc3jo074mvjt/gfczxglanlvpvfelgcshz2dm.jpg",
+    "width": 1080,
+    "height": 10234
+   },
+   {
+    "src": "https://item-imghub.eland.co.kr/detail-pages/fn7c3jiookm7ezgo8i5d15vu/o4km7wwertcmlc3jo074mvjt/dibsjj97k4vq0cywk3yztsjw-BASE-thqisqagxxfqnhe4ggfjvm8i.jpg",
+    "width": 1080,
+    "height": 9758
+   },
+   {
+    "src": "https://spao-item.elandrs.com/r/image/item/2026-12-03/be69bb21-fe44-427b-9fd7-5cd550e53123.png",
+    "width": 800,
+    "height": 1428
+   }
+  ],
+  "text": "SPAO\n상품상세\n카테고리\n검색\n찜하기\n마이\n장바구니 이동\n상품 상세 정보\n투턱 와이드 팬츠_SPTCG49M02\n공용\n28(074)-36(090)\n별점\n5.0리뷰 6\nAI 요약 보기\n(15)Gray\n(60)Charcoal\n컬러 : (60)Charcoal\n출시가\n59,900\n할인율\n41%\n판매가\n34,900원\n툴팁 열기\n색상\n(60)Charcoal\n사이즈\n사이즈\n찜하기\n공유하기\n장바구니\n바로구매\n적립금\n툴팁 열기\n최대 1,500원\n배송비\n2,500원 (30,000원 이상 구매시 무료배송)\n픽업 가능 매장 찾기\n이전보기\n다음보기\n이전보기\n다음보기\n상품정보\n사이즈\n추천\n리뷰(6)\n구매정보\n상품정보\n상품코드\nSPTCG49M02\n상품 코드 복사하기\n소재\n면 : 56%, 폴리아미드 : 44% (60)Charcoal: 면 58%, 나일론42%\n색상\n(15)Gray, (60)Charcoal\n모델 정보\n상품상세 참조\n착장 사이즈\n상품상세 참조\n상품 정보 더보기\n이 상품과 함께 찾는 상품\n관심\n배색 플리스 반오픈 풀오버 (RE)_SPFWH11C03\n할인율\n7%\n판매가\n36,900\n원\n관심\n[WARM] 와이드 커브드 진_SPTJG4VC53\n할인율\n20%\n판매가\n39,900\n원\n관심\n베이직 퍼플리스 집업 (RE)_SPFZH11C01\n할인율\n6%\n판매가\n27,900\n원\n관심\n[WARM] 여성 코듀로이 와이드 커브드 팬츠_SPTCG4VG03\n할인율\n8%\n판매가\n45,900\n원\n관심\n[WARM] 코듀로이 와이드 팬츠_SPTCG4VC01\n할인율\n8%\n판매가\n45,900\n원\n관심\n[WARM] 와이드 기어 팬츠_SPTCG4VCY1\n할인율\n8%\n판매가\n45,900\n원\n관심\n카고 와이드 커브드 팬츠_SPTCG49C04\n할인율\n33%\n판매가\n39,900\n원\n관심\n여성 리버서블 덤블 점퍼_SPJPG4TG33\n할인율\n22%\n판매가\n69,900\n원\n관심\n[리사이클] 베이직 퍼플리스 집업_SPFZG4TC01\n할인율\n6%\n판매가\n27,900\n원\n관심\n[WARM] 코듀로이 와이드 커브드 팬츠_SPTCG4VC02\n할인율\n8%\n판매가\n45,900\n원\n관심\n[WARM] 히든밴딩 와이드 슬랙스_SPTAG4VM51\n할인율\n8%\n판매가\n45,900\n원\n관심\n와이드 커브드 진_SPTJG49C53\n할인율\n20%\n판매가\n39,900\n원\n관심\n[소프트얀] 헨리넥 니트_SPKWG49C01\n할인율\n20%\n판매가\n39,900\n원\n관심\n[프렌치테리] 카고 와이드 스웨트팬츠 (기모)_SPMTG4TC03\n판매가\n39,900\n원\n관심\n[프렌치테리] 와이드 스웨트팬츠 (기모)_SPMTG4TC01\n판매가\n39,900\n원\n교환/반품 배송비 안내\n교환/반품 안내\n교환/환불 불가 안내\n카드결제 환불 안내\nSPAO\n매장찾기\n고객센터\n대량구매신청\n채용안내\n(주)이랜드월드 패션사업부\n마케팅 협찬 문의 : contact@example.com\n대표이사 : ○○○\n서울특별시 강서구 마곡동로 146 이랜드 사옥\n사업자등록번호 : 000-00-00000 [사업자정보확인]\n통신판매업신고번호 : 0000-○○-0000\n개인정보 보호책임자 : ○○○\n호스팅 서비스 제공자 : ㈜이랜드이노플\n사옥 주소로 상품을 발송하시면 교환/환불이 불가하므로, 교환/환불은 사이트 내에서 신청해주시기 바랍니다.\n개인정보처리방침\n이용약관\n쇼핑가이드(회원혜택)\n고객센터\n1670-9600\n상담시간 : 오전 10시 ~오후 5시\n(주말 및 공휴일 휴무)\n대상 - Korea Consumer Awards - 2021대한민국소비자대상2021\nCopyright ⓒ 스파오닷컴 All Rights Reserved."
+ }
+}

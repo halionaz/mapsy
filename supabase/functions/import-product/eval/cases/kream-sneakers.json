@@ -1,0 +1,76 @@
+{
+ "note": "KREAM 에어포스 1 화이트",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "shoes.sneakers"
+  ],
+  "colors": [
+   "white"
+  ],
+  "cover": [
+   "https://kream-phinf.pstatic.net/MjAyNDA2MjJfMTMx/MDAxNzE5MDI5ODMzOTg2.8TsdHQrXy3-tcIMHceZOG5eBSdl_-ybtjFhLVIZDOXEg.TUQIZNOi5ptP4zsfcdsi3EBAgTwh2jruSeKGnbMekaQg.PNG/a_56586590956f4404862cbdaeff6a5e63.png",
+   "https://kream-phinf.pstatic.net/MjAyNDA2MjJfMjI2/MDAxNzE5MDI5ODMzOTc1.sseSNUwicAPzvu_fO0oLsCTRlwEsHRvybBT0mLooUJMg.0Zm8gGIwFFm8OOm1fVcpBBw4b3ObcGXHYh-827hAsSYg.PNG/a_508230f8492343b1a2ab16972b6eaecd.png",
+   "https://kream-phinf.pstatic.net/MjAyNDA2MjJfNDkg/MDAxNzE5MDI5ODM0MDAz.EMIuy3j0TfHuroVBVIOifnPEp-Ju0Za-RUqh7JHQI9og.jC0HKDGTfvAKPUULLeMI2VWVnCCC9oE160MHlanX31Ag.PNG/a_aa65b394930f4867844230968764e864.png",
+   "https://kream-phinf.pstatic.net/MjAyNDA2MjJfMjE5/MDAxNzE5MDI5ODM0MDU4.X7eC8IlTPccLHiErNAX8E_WFW5fcT2MI_MMdG3dgLtwg.zG3cIAWychkBdiuetHvh3IP9lDETjvwrEjHvCcpxpagg.PNG/a_824991508ab94e9493c7b6c1f9df7163.png",
+   "https://kream-phinf.pstatic.net/MjAyNDA2MjJfMTMx/MDAxNzE5MDI5ODMzOTg2.8TsdHQrXy3-tcIMHceZOG5eBSdl_-ybtjFhLVIZDOXEg.TUQIZNOi5ptP4zsfcdsi3EBAgTwh2jruSeKGnbMekaQg.PNG/a_56586590956f4404862cbdaeff6a5e63.png?type=l_webp"
+  ],
+  "exclude": [],
+  "brand": "Nike",
+  "title": "에어포스 1 '07 로우 화이트"
+ },
+ "page": {
+  "url": "https://kream.co.kr/products/12831",
+  "title": "나이키 에어포스 1 '07 로우 화이트 정품 안심 거래 | KREAM",
+  "meta": {
+   "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover",
+   "description": "나이키 에어포스 1 '07 로우 화이트(315122-111/CW2288-111), 정품 검수 완료, 실시간 시세 확인",
+   "apple-mobile-web-app-title": "KREAM",
+   "application-name": "KREAM",
+   "msapplication-TileColor": "#111111",
+   "theme-color": "#ffffff",
+   "msapplication-config": "/browserconfig.xml",
+   "google-site-verification": "n9xvZpoumVa_cedth9bLo1fgwQfIoGkw0Jmkray34FM",
+   "naver-site-verification": "ecf6ec0ed503754fbcec5f8c0a1fa4e94297f425",
+   "twitter:card": "summary_large_image",
+   "og:type": "product",
+   "og:title": "Nike Air Force 1 '07 Low White",
+   "og:description": "나이키 에어포스 1 '07 로우 화이트(315122-111/CW2288-111), 정품 검수 완료, 실시간 시세 확인",
+   "og:image": "https://kream-phinf.pstatic.net/MjAyNDA2MjJfMTMx/MDAxNzE5MDI5ODMzOTg2.8TsdHQrXy3-tcIMHceZOG5eBSdl_-ybtjFhLVIZDOXEg.TUQIZNOi5ptP4zsfcdsi3EBAgTwh2jruSeKGnbMekaQg.PNG/a_56586590956f4404862cbdaeff6a5e63.png",
+   "og:image:width": "1200",
+   "og:image:height": "630",
+   "og:site_name": "KREAM",
+   "format-detection": "telephone=no",
+   "type": "website",
+   "title": "나이키 에어포스 1 '07 로우 화이트 정품 안심 거래 | KREAM",
+   "keywords": "315122-111/CW2288-111,나이키 에어포스 1 '07 로우 화이트,Nike Air Force 1 '07 Low White",
+   "og:url": "https://kream.co.kr/products/12831",
+   "product:price:amount": "92000",
+   "product:price:currency": "KRW",
+   "product:brand": "Nike",
+   "product:availability": "in stock",
+   "robots": "max-image-preview:large",
+   "applink.ios_url": "kreamapp://shop/product?id=12831",
+   "applink.ios_app_store_id": "1490580239",
+   "applink.ios_app_name": "KREAM",
+   "applink.android_url": "kreamapp://shop/product?id=12831",
+   "applink.android_app_name": "KREAM (크림)",
+   "applink.android_package": "com.fstudio.kream",
+   "product:retailer_item_id": "12831",
+   "page-name": "product_detail"
+  },
+  "jsonLd": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Nike Air Force 1 '07 Low White\",\"description\":\"나이키 에어포스 1 '07 로우 화이트(315122-111/CW2288-111), 정품 검수 완료, 실시간 시세 확인\",\"image\":[\"https://kream-phinf.pstatic.net/MjAyNDA2MjJfMTMx/MDAxNzE5MDI5ODMzOTg2.8TsdHQrXy3-tcIMHceZOG5eBSdl_-ybtjFhLVIZDOXEg.TUQIZNOi5ptP4zsfcdsi3EBAgTwh2jruSeKGnbMekaQg.PNG/a_56586590956f4404862cbdaeff6a5e63.png\",\"https://kream-phinf.pstatic.net/MjAyNDA2MjJfMTgw/MDAxNzE5MDI5ODM0MDAx.yFijEKKYtreGbej-5mMTER-hJa8o1DmHebsnDd1yGVMg.Vd-7xhomlNoOykYhqmcnjvsjbz5ND4SZTBSybm4b46Ig.PNG/a_d93c2b402f584dfcae14ee138cfa3f3a.png\",\"https://kream-phinf.pstatic.net/MjAyNDA2MjJfMjI2/MDAxNzE5MDI5ODMzOTc1.sseSNUwicAPzvu_fO0oLsCTRlwEsHRvybBT0mLooUJMg.0Zm8gGIwFFm8OOm1fVcpBBw4b3ObcGXHYh-827hAsSYg.PNG/a_508230f8492343b1a2ab16972b6eaecd.png\",\"https://kream-phinf.pstatic.net/MjAyNDA2MjJfNDkg/MDAxNzE5MDI5ODM0MDAz.EMIuy3j0TfHuroVBVIOifnPEp-Ju0Za-RUqh7JHQI9og.jC0HKDGTfvAKPUULLeMI2VWVnCCC9oE160MHlanX31Ag.PNG/a_aa65b394930f4867844230968764e864.png\",\"https://kream-phinf.pstatic.net/MjAyNDA2MjJfMjE5/MDAxNzE5MDI5ODM0MDU4.X7eC8IlTPccLHiErNAX8E_WFW5fcT2MI_MMdG3dgLtwg.zG3cIAWychkBdiuetHvh3IP9lDETjvwrEjHvCcpxpagg.PNG/a_824991508ab94e9493c7b6c1f9df7163.png\",\"https://kream-phinf.pstatic.net/MjAyNDA2MjJfNTkg/MDAxNzE5MDI5ODM0MDIw.1j61I0f_Ft02tJpNYWkb7nPB4R8ZnjYc2iAAY9Trhjog.3sS-cmk9z_tFbhN0y0tDh63ge--fdbzY6RXR3FluaJ4g.PNG/a_d65b2e0957524ec0a745dad2e22a5b95.png\",\"https://kream-phinf.pstatic.net/MjAyNDA2MjJfMjUw/MDAxNzE5MDI5ODM0MTQ2.yCHAicE2BhAgCuYBTCu0x9laBRJMbDI6iQI6b3YOiF8g.9uunll8Pb25c969M1HpH5jANftXYO_WaQROpxf3zin0g.PNG/a_979222daa3b9453da3d4a720a16bf22f.png\",\"https://kream-phinf.pstatic.net/MjAyNDA2MjJfMTQ2/MDAxNzE5MDI5ODM0MTQy.ei42tajZI1Htwiq94XaJfEzbD7OH6hRVxw44ahO4Qoog.fS8CCxETNveEEezGMKgLc9g34gEcn30x0ZvdM7SpAYcg.PNG/a_cb8e4484b4554976aff8d39b29fb390a.png\"],\"sku\":\"315122-111/CW2288-111\",\"brand\":{\"@type\":\"Brand\",\"name\":\"Nike\"},\"offers\":{\"@type\":\"Offer\",\"url\":\"https://kream.co.kr/products/12831\",\"price\":92000,\"priceCurrency\":\"KRW\",\"availability\":\"https://schema.org/InStock\",\"itemCondition\":\"https://schema.org/NewCondition\"},\"aggregateRating\":{\"@type\":\"AggregateRating\",\"ratingValue\":4.9,\"reviewCount\":26680,\"bestRating\":5,\"worstRating\":1},\"productID\":\"12831\",\"@id\":\"https://kream.co.kr/products/12831\"}",
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"KREAM\",\"item\":\"https://kream.co.kr\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Nike\",\"item\":\"https://kream.co.kr/brands/Nike\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Nike Air Force 1 '07 Low White\"}]}",
+   "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"KREAM\",\"url\":\"https://kream.co.kr/\",\"logo\":\"https://kream.co.kr/images/logo.png\",\"sameAs\":[\"https://apps.apple.com/app/id1490580239\",\"https://play.google.com/store/apps/details?id=com.fstudio.kream\",\"https://www.instagram.com/kream.co.kr/\",\"https://www.youtube.com/channel/UCHbInfTxnIbWlUFin7drigw\",\"https://www.wikidata.org/wiki/Q141227308\",\"https://ko.wikipedia.org/wiki/KREAM\"]}"
+  ],
+  "images": [
+   {
+    "src": "https://kream-phinf.pstatic.net/MjAyNDA2MjJfMTMx/MDAxNzE5MDI5ODMzOTg2.8TsdHQrXy3-tcIMHceZOG5eBSdl_-ybtjFhLVIZDOXEg.TUQIZNOi5ptP4zsfcdsi3EBAgTwh2jruSeKGnbMekaQg.PNG/a_56586590956f4404862cbdaeff6a5e63.png?type=l_webp",
+    "width": 1120,
+    "height": 1120
+   }
+  ],
+  "text": "본문 바로가기\n고객센터\n마이페이지\n관심\n알림\n로그인\nHOME\nSTYLE\nSHOP\n상품 특이사항 안내 해당 상품 거래 시 주의하세요.\n주간 전체 1위\n5,065명이 보고 있어요\n유사 상품\n스타일 리뷰 1만\n+ 스타일 올리기\n스타일 더보기\n스타일 운영기준\n일반 리뷰 2.7만\n4.9\n정사이즈로 나왔어요 23,630\n정사이즈로 구매했어요 19,921\n착화감이 편해요 14,409\n발볼이 보통이에요 20,765\n306개\n더보기\n리뷰 더보기\n리뷰 운영기준\n관련 기획전\n12월 수수료 할인 프로모션\n수수료 최대 100% 할인\n놓치면 손해!\n인기 정가 아래부터 특별한 모음전까지!\n95점 동일 상품\n95\n285\n3%\n92,000원\n95\n285\n3%\n92,000원\n95\n285\n2%\n93,000원\n95\n275\n1%\n94,000원\n95\n260\n3%\n94,000원\n95\n290\n94,000원\n95\n260\n3%\n94,000원\n95\n285\n95,000원\n95점 동일 상품 더보기\n브랜드\nNike\n나이키 · \n관심 67.5만\n사이즈\nKR\nUS (M)\nUS (W)\nUK\nJP\nEU\n225\t230\t235\t235\t240\t240\t245\t250\t255\t260\t265\t270\t275\t280\t285\t290\t295\t300\t305\t310\t315\t320\t325\t330\t335\t340\t345\t350\t355\t360\t365\t370\t375\t380\t385\t390\t395\t400\n3.5\t4\t4.5\t5\t5.5\t6\t6.5\t7\t7.5\t8\t8.5\t9\t9.5\t10\t10.5\t11\t11.5\t12\t12.5\t13\t13.5\t14\t14.5\t15\t15.5\t16\t16.5\t17\t17.5\t18\t18.5\t19\t19.5\t20\t20.5\t21\t21.5\t22\n5\t5.5\t6\t6.5\t7\t7.5\t8\t8.5\t9\t9.5\t10\t10.5\t11\t11.5\t12\t12.5\t13\t13.5\t14\t14.5\t15\t15.5\t16\t16.5\t17\t17.5\t18\t18.5\t19\t19.5\t20\t20.5\t21\t21.5\t22\t22.5\t23\t23.5\n3\t3.5\t4\t4.5\t5\t5.5\t6\t6\t6.5\t7\t7.5\t8\t8.5\t9\t9.5\t10\t10.5\t11\t11.5\t12\t12.5\t13\t13.5\t14\t14.5\t15\t15.5\t16\t16.5\t17\t17.5\t18\t18.5\t19\t19.5\t20\t20.5\t21\n22.5\t23\t23.5\t23.5\t24\t24\t24.5\t25\t25.5\t26\t26.5\t27\t27.5\t28\t28.5\t29\t29.5\t30\t30.5\t31\t31.5\t32\t32.5\t33\t33.5\t34\t34.5\t35\t35.5\t36\t36.5\t37\t37.5\t38\t38.5\t39\t39.5\t40\n35.5\t36\t36.5\t37.5\t38\t38.5\t39\t40\t40.5\t41\t42\t42.5\t43\t44\t44.5\t45\t45.5\t46\t47\t47.5\t48\t48.5\t49\t49.5\t50\t50.5\t51\t51.5\t52\t52.5\t53\t53.5\t54\t54.5\t55\t55.5\t56\t56.5\n·\n해당 사이즈 정보는 고객 이해를 위한 참고용이며, 브랜드마다 또는 상품 카테고리마다 차이가 있을 수 있습니다. 정확한 내용은 실물 상품 기준으로 공식 제조사/유통사에 확인해 주시기 바랍니다.\n상세 정보\n상품 추가 정보\n취소 및 반품 안내\n함께 본 상품\n신발\n스니커즈\n(Nike)\n발매가 149,000원\n38%\n92,000원\n나이키 에어포스 1 '07 로우 화이트\nNike Air Force 1 '07 Low White\n4.9\n리뷰 36,796\n주간 전체 1위\n · \n위클리 베스트\n23.4만\n공유\n판매\n구매하기\n100% 정품 보증 ∙ 전문가 책임 검수 ∙ 가품 3배 보상 \n빠른배송 5,000원 내일 12/7(월) 도착 예정\n일반배송 3,000원 5-7영업일 내 도착 예정\n해외배송 3,000원 6-10영업일 내 도착 예정\n창고보관 첫 30일 내 판매 시 100원 환급\n모델번호 315122-111/CW2288-111\n발매가 149,000원\n색상 White/White\n계좌 간편결제 시 1% 적립\n혜택 더보기\n거래 82.7만\n- 0원(0%)\n옵션 선택\n체결 거래\n판매 입찰\n구매 입찰\n옵션\n거래가\n거래일\n270\n99,000원\n1분 전\n270\n99,000원\n1분 전\n270\n99,000원\n3분 전\n270\n99,000원\n3분 전\n270\n99,000원\n3분 전\n모든 시세는 로그인 후 확인 가능합니다.\n로그인\n거래 내역 더보기\n이용 안내\n검수 과정\n검수 기준\n이용 정책\n커뮤니티 가이드라인\n판매자 지원\n판매자 방문접수\n전문셀러 입점 신청\n브랜드 입점 신청\n오프라인 스토어\n도산 플래그십 스토어\n잠실 스토어\n더현대 스토어\n바로가기\n카테고리\n브랜드\n공지사항\n고객센터1588-7813\n운영시간 평일 10:00 - 19:00 (토∙일, 공휴일 휴무)\n점심시간 평일 13:00 - 14:00\n1:1 문의하기는 앱에서만 가능합니다.\n자주 묻는 질문\n회사소개\n인재채용\n제휴제안\n이용약관\n개인정보처리방침\n크림 주식회사 · 대표 ○○○\n사업자등록번호 : 000-00-00000 사업자정보확인\n통신판매업 : 0000-○○-0000\n사업장소재지 : ○○○\n호스팅 서비스 : 네이버 클라우드 ㈜\n전화 : 1588-7813\n이메일 : contact@example.com\n신한은행 채무지급보증 안내\n당사는 고객님의 현금 결제 금액에 대해 신한은행과 채무지급보증 계약을 체결하여 안전거래를 보장하고 있습니다. 서비스가입 사실 확인\n크림(주)는 통신판매 중개자로서 통신판매의 당사자가 아닙니다. 본 상품은 개별판매자가 등록한 상품으로 상품, 상품정보, 거래에 관한 의무와 책임은 각 판매자에게 있습니다. 단, 이용약관 및 정책, 기타 거래 체결 과정에서 고지하는 내용 등에 따라 검수하고 보증하는 내용에 대한 책임은 크림(주)에 있습니다.\n© KREAM.Corp."
+ }
+}

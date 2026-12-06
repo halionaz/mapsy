@@ -1,0 +1,77 @@
+{
+ "note": "에이블리 화이트 미니 원피스, 다른 원피스·글 섞인 컷",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "onepiece.dress"
+  ],
+  "colors": [
+   "white"
+  ],
+  "cover": [
+   "https://imgb.a-bly.com/data/goods/57b1149837b933e19d5ced1c057642cb.jpg",
+   "https://d3ha2047wt6x28.cloudfront.net/PI6_P5krvmk/pr:NEW_GOODS_THUMB_STILL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzLzI0ZDllNjg3ZDJmMjMwNGJiNjVmMWQ3Y2QwODcyM2YzLmdpZg",
+   "https://d3ha2047wt6x28.cloudfront.net/gd4NCr4QYcE/pr:NEW_GOODS_THUMB_STILL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzLzM0ZjdlZmIzODdiYmQyZTE5NzAxNjk1ZjBmNTU0OWQwLmdpZg"
+  ],
+  "exclude": [
+   "https://d3ha2047wt6x28.cloudfront.net/hHLlukf-eh0/pr:GOODS_DETAIL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzLzIwMjYwODI0XzE3ODc1NTI3Nzk5MDI0NzZtLnBuZw",
+   "https://d3ha2047wt6x28.cloudfront.net/AuCflPSu9pw/pr:NEW_GOODS_THUMB_STILL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzL2E4MTE1NDQ2ZWYyMTU5Y2FiMDdkMWQ5ZDczM2YxNTlmLmdpZg"
+  ],
+  "brand": "블리엘",
+  "title": "화이트 오브 미니 원피스"
+ },
+ "page": {
+  "url": "https://mobile.a-bly.com/goods/76184625",
+  "title": "블리엘 화이트 오브 미니 원피스 - 에이블리 스토어",
+  "meta": {
+   "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no",
+   "title": "화이트 오브 미니 원피스 - 에이블리",
+   "description": "패션부터 뷰티까지, 에이블리 한 곳에서 스타일의 모든 것을 쇼핑하세요!",
+   "og:type": "website",
+   "og:url": "https://m.a-bly.com/goods/76184625",
+   "og:title": "화이트 오브 미니 원피스 - 에이블리",
+   "og:description": "패션부터 뷰티까지, 에이블리 한 곳에서 스타일의 모든 것을 쇼핑하세요!",
+   "og:image": "https://imgb.a-bly.com/data/goods/57b1149837b933e19d5ced1c057642cb.jpg",
+   "twitter:card": "summary_large_image",
+   "twitter:url": "https://m.a-bly.com/goods/76184625",
+   "twitter:title": "화이트 오브 미니 원피스 - 에이블리",
+   "twitter:description": "패션부터 뷰티까지, 에이블리 한 곳에서 스타일의 모든 것을 쇼핑하세요!",
+   "twitter:image": "https://imgb.a-bly.com/data/goods/57b1149837b933e19d5ced1c057642cb.jpg",
+   "keywords": "블리엘, 화이트 오브 미니 원피스, 원피스/세트, 미니원피스",
+   "product:brand": "블리엘",
+   "product:availability": "in stock",
+   "product:price:amount": "37,060",
+   "product:price:currency": "KRW",
+   "product:retailer_item_id": "76184625"
+  },
+  "jsonLd": [],
+  "images": [
+   {
+    "src": "https://d3ha2047wt6x28.cloudfront.net/hHLlukf-eh0/pr:GOODS_DETAIL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzLzIwMjYwODI0XzE3ODc1NTI3Nzk5MDI0NzZtLnBuZw",
+    "width": 720,
+    "height": 720
+   },
+   {
+    "src": "https://d3ha2047wt6x28.cloudfront.net/PI6_P5krvmk/pr:NEW_GOODS_THUMB_STILL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzLzI0ZDllNjg3ZDJmMjMwNGJiNjVmMWQ3Y2QwODcyM2YzLmdpZg",
+    "width": 500,
+    "height": 600
+   },
+   {
+    "src": "https://d3ha2047wt6x28.cloudfront.net/AuCflPSu9pw/pr:NEW_GOODS_THUMB_STILL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzL2E4MTE1NDQ2ZWYyMTU5Y2FiMDdkMWQ5ZDczM2YxNTlmLmdpZg",
+    "width": 640,
+    "height": 768
+   },
+   {
+    "src": "https://d3ha2047wt6x28.cloudfront.net/gd4NCr4QYcE/pr:NEW_GOODS_THUMB_STILL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzLzM0ZjdlZmIzODdiYmQyZTE5NzAxNjk1ZjBmNTU0OWQwLmdpZg",
+    "width": 500,
+    "height": 600
+   },
+   {
+    "src": "https://d3ha2047wt6x28.cloudfront.net/mX_0JCel6v4/pr:NEW_GOODS_THUMB_STILL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzLzBiZDhkODU1MTRmYWVlMjZkZGZkZjAwMDUwNTI5NWFmLmdpZg",
+    "width": 640,
+    "height": 768
+   }
+  ],
+  "text": "앱에서 더 많은 상품을 볼 수 있어요!\n앱에서 보기\n상품정보\n21%\n29,800\n글로우 실크 레이어드 원피스\n50%\n23,940\n[허얇핏/핀터레스트무드🍓] 포린 핀턱셔링 절개라인 뒷지퍼 허리끈 이중겹 나시 미니원피스 데이트룩 휴양지룩\n45%\n25,550\n*최저가* [페미닌!/바캉스룩!] 샤샤 쉬폰원피스 시스루원피스 레이스원피스 셔링원피스 프릴원피스 브이넥 레이어드원피스 플레어원피스 슬립원피스 뷔스티에 나시원피스 미니원피스 하객룩\n18%\n22,520\n휴양지여신🖤 콤마 백리스 나시 비치원피스 홀터넥 섹시 허니문 바캉스 발리룩 미니원피스 휴가룩\n관련 상품 더보기\n블리엘\n1.6천\n화이트 오브 미니 원피스\n쿠폰적용가\n43,600원\n15%\n37,060원\n최대 872원 받기\n공유하기\n상품정보\n리뷰\n사이즈\n문의\n2명이 이 상품을 구매하는 중이에요\n9\n선물하기\n구매하기"
+ }
+}

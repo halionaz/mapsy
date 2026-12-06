@@ -147,6 +147,37 @@ supabase functions deploy delete-account --project-ref <your-project-ref> --no-v
 
 검사는 `pnpm test:functions`(Deno — 타입 검사와 테스트)다.
 
+링크로 옷 등록(`functions/import-product`)도 Edge Function이다. 앱이 웹뷰에서 모은 상품 페이지를 LLM에
+보여 판단을 받는다. **사용자별 호출 상한을 붙이기 전에는 배포하지 않는다** — 로그인한 누구나 모델 비용을
+쓸 수 있다.
+
+```bash
+supabase secrets set --project-ref <your-project-ref> GEMINI_API_KEY=… # 경로의 회사 것만
+supabase functions deploy import-product --project-ref <your-project-ref> --no-verify-jwt
+```
+
+기본 경로는 `google/gemini-3.1-flash-lite/minimal`이다. Gemini 무료 등급은 분당·하루 호출 수가 작고
+입력을 학습에 쓸 수 있으니, 운영 키는 결제를 연결한 프로젝트의 것이어야 한다.
+
+사진은 함수가 직접 받고, 받기 전에 이름을 `Deno.resolveDns`로 풀어 공개 주소인지 본다. 배포한 런타임에서
+이것이 되지 않으면 사진을 하나도 받지 못하고 판단이 글만으로 나간다. 회사 SDK는 경로의 회사 것만
+동적으로 불러온다. 그래서 첫 배포 뒤 함수 로그의 한 줄(`task: "import-product"`)에서 다음을 본다.
+
+- 그 줄이 찍히는지 — 대신 `import-product` 오류가 찍히면 내용을 본다. 모듈을 불러오지 못했다는
+  오류면 SDK, 상태 코드(401·429·503)면 키·한도, timeout·abort면 마감이다
+- `images`가 0이 아닌지, `costUsd`가 0보다 큰지
+- 배포 출력의 번들 크기
+
+모델·프롬프트는 배포 없이 시크릿으로 바꾼다: `IMPORT_PRODUCT_ROUTE`(`회사/모델/effort`),
+`IMPORT_PRODUCT_PROMPT`(`v1` …). 무엇으로 바꿀지는 평가로 정한다:
+
+```bash
+pnpm eval:import -- --route rules --route google/gemini-3.1-flash-lite/minimal --rpm 12
+```
+
+평가 세트는 `functions/import-product/eval/cases/`(실제 페이지 + 사람이 붙인 정답)이고, 결과는
+`eval/results/`에 쌓인다(커밋하지 않음). 키는 셸 환경 변수나 `eval/.env`(커밋되지 않음)로 넘긴다.
+
 ### 6. 타입 생성
 
 ```bash

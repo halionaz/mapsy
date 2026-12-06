@@ -1,0 +1,85 @@
+{
+ "note": "지그재그 스트라이프 후드 니트, 후보 대부분이 배너·다른 상품",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "top.knit",
+   "top.sweatshirt"
+  ],
+  "colors": [
+   "white",
+   "beige",
+   "multi"
+  ],
+  "cover": [
+   "https://cf.product-image.s.zigzag.kr/original/c/16/576/572/165765722-7144366361171365600.gif?width=720&height=720&quality=80&format=jpeg",
+   "https://cf.product-image.s.zigzag.kr/original/c/16/576/572/165765722-7144366361171365600.gif?width=720&amp;height=720&amp;quality=80&amp;format=jpeg"
+  ],
+  "exclude": [
+   "https://cf.image-farm.s.zigzag.kr/original/mkt/2026/7/22/202607221238320882_38117.png?quality=80",
+   "https://cf.image-farm.s.zigzag.kr/original/ad/2026/12/1/202612011945220753_63938.png?format=webp&quality=80&transparent=true",
+   "https://cf.shop.s.zigzag.kr/images/missu.jpg?29778137",
+   "https://cf.image-farm.s.zigzag.kr/original/cms/2026/12/04/202612040353354744_024969.jpg?format=webp&quality=80"
+  ],
+  "title": "리쿠아 후드 니트"
+ },
+ "page": {
+  "url": "https://zigzag.kr/catalog/products/165765722",
+  "title": "미스유 리쿠아 후드 니트",
+  "meta": {
+   "viewport": "width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover",
+   "og:image:type": "image/png",
+   "og:image:width": "800",
+   "og:image:height": "400",
+   "naver-site-verification": "e3eb8252cc5871414c3a546ee4181a2478795dbf",
+   "robots": "index,follow",
+   "description": "미스유 리쿠아 후드 니트 · 심플베이직,캐주얼 · 26,800원",
+   "og:title": "미스유 리쿠아 후드 니트",
+   "og:description": "미스유 리쿠아 후드 니트 · 심플베이직,캐주얼 · 26,800원",
+   "og:url": "https://zigzag.kr/catalog/products/165765722",
+   "og:type": "website",
+   "og:image": "https://cf.product-image.s.zigzag.kr/original/c/16/576/572/165765722-7144366361171365600.gif?width=720&height=720&quality=80&format=jpeg",
+   "og:image:alt": "미스유 리쿠아 후드 니트",
+   "og:locale": "ko_KR",
+   "product:retailer_item_id": "165765722",
+   "product:availability": "in stock",
+   "product:condition": "new",
+   "product:price:amount": "26800",
+   "product:price:currency": "KRW",
+   "google-site-verification": "_eqrtVgvAMWVSLeA_-4VE-HDDr10LOvfWbTncC-edpU",
+   "facebook-domain-verification": "0214coglhtedhhzyfomebgy8yflf33"
+  },
+  "jsonLd": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"지그재그 스토어\",\"url\":\"https://www.zigzag.kr\",\"sameAs\":[\"https://www.youtube.com/@ZIGZAG\",\"https://www.instagram.com/zigzag_korea\",\"https://apps.apple.com/kr/app/zigzag/id976131101\",\"https://play.google.com/store/apps/details?id=com.croquis.zigzag\"]}",
+   "{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"sku\":\"165765722\",\"description\":\"미스유 리쿠아 후드 니트 · 심플베이직,캐주얼 · 26,800원\",\"image\":[\"https://cf.product-image.s.zigzag.kr/original/c/16/576/572/165765722-7144366361171365600.gif?width=720&amp;height=720&amp;quality=80&amp;format=jpeg\"],\"offers\":{\"price\":\"26800\",\"priceCurrency\":\"KRW\",\"availability\":\"https://schema.org/InStock\",\"itemCondition\":\"https://schema.org/NewCondition\",\"url\":\"https://zigzag.kr/catalog/products/165765722\",\"@type\":\"Offer\",\"seller\":{\"@type\":\"Organization\",\"name\":\"미스유\"}},\"name\":\"미스유 리쿠아 후드 니트\"}"
+  ],
+  "images": [
+   {
+    "src": "https://cf.product-image.s.zigzag.kr/original/c/16/576/572/165765722-7144366361171365600.gif?width=720&height=720&quality=80&format=jpeg",
+    "width": 720,
+    "height": 900
+   },
+   {
+    "src": "https://cf.image-farm.s.zigzag.kr/original/mkt/2026/7/22/202607221238320882_38117.png?quality=80",
+    "width": 360,
+    "height": 360
+   },
+   {
+    "src": "https://cf.image-farm.s.zigzag.kr/original/ad/2026/12/1/202612011945220753_63938.png?format=webp&quality=80&transparent=true",
+    "width": 6480,
+    "height": 864
+   },
+   {
+    "src": "https://cf.shop.s.zigzag.kr/images/missu.jpg?29778137",
+    "width": 300,
+    "height": 300
+   },
+   {
+    "src": "https://cf.image-farm.s.zigzag.kr/original/cms/2026/12/04/202612040353354744_024969.jpg?format=webp&quality=80",
+    "width": 1029,
+    "height": 570
+   }
+  ],
+  "text": "앱으로 이동\n GIF\n미스유\n리쿠아 후드 니트\n1.0\n3개의 리뷰 보기\n35%\n41,400\n26,800\n원\n쿠폰 받기\n신규가입 시 최대 20% 6종 쿠폰팩\n지그재그 신한카드로6,800원에 구매하기\n적립\n마일리지 최대 500M 적립\n지그재그 카드 결제 시 최대 20% 적립\n결제 혜택\n행사카드 결제 시 최대 3만원 할인\n(지그재그페이 X 지그재그 신한카드\n·\n지그재그페이 X 비씨카드\n·\n지그재그페이 X KB국민카드 외 3개)\n무이자 혜택보기\n배송\n일반배송\n무료배송\n12. 24(목) 이내 판매자 발송예정\n2\n/\n4\n미스유\n30대\n심플베이직\n캐주얼\n상품정보\n사이즈\n리뷰\n3\n추천\n문의\n쇼핑몰에서 정보를 확인하고 싶나요?\n쇼핑몰 가기\nMD COMMENT\n✔ 스트라이프 포인트로 캐주얼한 무드 강조❕\n✔ 여유로운 후드 디자인으로 편안한 착용감\n✔ 루즈핏 실루엣으로 자연스럽게 체형 커버\n✔ 티셔츠, 데님, 스커트 등 다양한 아이템과 매치 가능\n✔ 간절기부터 초겨울까지 활용도 높은 시즌리스 아이템\n[ 인기상품💌 / 캐주얼무드 ]\n심플한 스트라이프 포인트가\n유행타지 않고 캐주얼하게 입기 좋아요\n루즈한 핏과 넉넉한 후드 디자인 덕분에\n편안하면서도 여유로운 실루엣을 완성해주고\n데일리로 부담 없이 즐겨 입기 좋아요👍🏻\n부드러운 니트 소재가 피부에 자극없이 입기 좋고\n체형을 자연스럽게 커버하면서\n스타일리시한 분위기까지 연출할 수 있어요\n간절기부터 초겨울까지 단독으로 착용하거나\n아우터 속 이너로 활용하기 좋은 시즌리스 아이템이랍니다❕\n깔끔하게 입기 좋아서 적극추천드리고 있어요🔥\n바로 소장해보세요~\n#후드니트 #스트라이프포인트 #루즈핏니트 #데일리캐주얼룩 #캐주얼무드 #간절기니트 #편안한데일리룩 #트렌디후드니트 #체형커버아이템 #시즌리스니트\n리쿠아 후드 니트\n﻿__\nColor 단일색상\nFabric 니트혼방\nDetail 비침 없음 / 두께 보통 / 신축성 있음\n💡SIZE TIP\nONE SIZE로 제작되었습니다.\n상세 사이즈표는 하단을 참고해주세요!\n사이즈 정보\n(단위:cm)\n사이즈\n총장\n가슴둘레\n소매\n어깨\n추천사이즈\nONE SIZE\n58\n114\n41\n56\n44-77\n- 사이즈는 측정방법에 따라 2~5cm 정도 오차가 있을 수 있습니다.\n- 제품색상은 사용자의 모니터의 해상도에 따라 실제 색상과 다소 차이가 있을 수 있습니다.\n- 제품컷의 색상이 실제 제품 색상과 가장 비슷합니다.\n착용 정보\n계절감\n\t봄/가을\t여름\t겨울\n착용감\n\t슬림핏\t적당함\t루즈핏\n신축성\n\t없음\t적당함\t좋음\n상세정보\n세탁방법\n드라이클리닝\n단독손세탁\n비틀기금지\n표백금지\n제조사\n미스유 협력업체\n원산지\n중국\nA/S정보 및 담당자\n미스유 고객센터/1522-2784\n상품정보 더 보기\n당신을 위한 추천 상품\n이 상품과 연관된 상품을 추천해 드려요\n지그재그는 상품에 직접 관여하지 않으며 상품 주문, 배송 및\n환불의 의무와 책임은 각 판매업체에 있습니다.\n구매안전서비스\n당사는 고객님의 안전거래를 위해 관련 법률에 의거하여 나이스정보통신(주)의 에스크로 서비스를 적용하고 있습니다.\n서비스 가입사실 확인\n당사는 고객님이 현금 결제한 금액에 대해 신한은행과 채무지급보증 계약을 체결하여 안전거래를 보장하고 있습니다.\n서비스 가입사실 확인\n 리뷰\n(3)\n찜\n구매하기"
+ }
+}

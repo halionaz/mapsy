@@ -1,4 +1,4 @@
-import { LIMITS } from './limits'
+import { LIMITS } from '../config'
 
 /**
  * 등록·편집 폼이 입력을 읽는 법과 막는 기준 — 웹과 네이티브의 폼이 같은 것을 쓴다. 한쪽만 고치면

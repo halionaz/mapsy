@@ -1,0 +1,40 @@
+{
+ "note": "에이블리 레이스 긴팔티, JSON-LD 없음",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "top.tshirt_long"
+  ],
+  "colors": [
+   "beige",
+   "white"
+  ],
+  "cover": [
+   "https://imgb.a-bly.com/data/goods/e0b50a22f27f07812751e0053a9fc2ae.webp"
+  ],
+  "exclude": [],
+  "brand": "아이레브",
+  "title": "에블린 레이스 슬림 핏티"
+ },
+ "page": {
+  "url": "https://mobile.a-bly.com/goods/78127381",
+  "title": "아이레브 [연말✨/허리보정핏*] REBE MADE 에블린 레이스 슬림 핏티 - 에이블리 스토어",
+  "meta": {
+   "description": "패션부터 뷰티까지, 에이블리 한 곳에서 스타일의 모든 것을 쇼핑하세요!",
+   "og:type": "website",
+   "og:url": "https://m.a-bly.com/goods/78127381",
+   "og:title": "[연말✨/허리보정핏*] REBE MADE 에블린 레이스 슬림 핏티 - 에이블리",
+   "og:description": "패션부터 뷰티까지, 에이블리 한 곳에서 스타일의 모든 것을 쇼핑하세요!",
+   "og:image": "https://imgb.a-bly.com/data/goods/e0b50a22f27f07812751e0053a9fc2ae.webp",
+   "keywords": "아이레브, [연말✨/허리보정핏*] REBE MADE 에블린 레이스 슬림 핏티, 상의, 긴소매티셔츠",
+   "product:brand": "아이레브",
+   "product:availability": "in stock",
+   "product:price:amount": "25,080",
+   "product:price:currency": "KRW",
+   "product:retailer_item_id": "78127381"
+  },
+  "jsonLd": [],
+  "images": [],
+  "text": ""
+ }
+}

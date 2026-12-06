@@ -1,0 +1,108 @@
+{
+ "note": "무신사 옛 주소(/app/goods), 코듀로이 티어드 스커트 그린, 배너·다른 상품 섞임",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "bottom.skirt"
+  ],
+  "colors": [
+   "green",
+   "khaki"
+  ],
+  "cover": [
+   "https://image.msscdn.net/images/goods_img/20261110/7756095/7756095_17942997570819_500.jpg",
+   "https://image.msscdn.net/thumbnails/images/goods_img/20261110/7756095/7756095_17942997570819_big.jpg?w=1200"
+  ],
+  "exclude": [
+   "https://ireco.hhosting.co.kr/spaigeflynn/S6DSK007A.jpg",
+   "https://image.msscdn.net/images/goodsdetail/banner/2026/11/30/33e7e9fb36f54ca79e58a7ad9fe5f393.jpg",
+   "https://image.msscdn.net/images/goodsdetail/banner/2026/12/02/a7cd42822c254370977fdce177944e15.jpg",
+   "https://image.musinsa.com/images/size_type/m_detail_img/2026090711381100000095472.png",
+   "https://image.msscdn.net/thumbnails/images/goods_img/20261016/7539808/7539808_17960128496681_big.jpg?w=780",
+   "https://image.msscdn.net/thumbnails/cms/v2/content/file_1784873147058_6684942100_775odz.jpg?w=1000",
+   "https://image.msscdn.net/thumbnails/cms/v2/content/file_1774933063644_2262006200_9voire.jpg?w=1000",
+   "https://image.msscdn.net/thumbnails/cms/v2/content/file_1768789068646_3304663099_wusrto.jpg?w=1000"
+  ],
+  "brand": "페이지플린",
+  "title": "체크 배색 코듀로이 플레어 스커트"
+ },
+ "page": {
+  "url": "https://www.musinsa.com/products/7756095",
+  "title": "페이지플린(PAIGEFLYNN) 체크 배색 코듀로이 플레어 스커트_S6DSK007A - 사이즈 & 후기 | 무신사",
+  "meta": {
+   "viewport": "width=device-width, initial-scale=1",
+   "og:type": "product",
+   "description": "제품분류 :원피스/스커트 > 롱스커트 브랜드 : 페이지플린(PAIGEFLYNN) 제품번호 : S6DSK007A 제품 : 체크 배색 코듀로이 플레어 스커트_S6DSK007A - 24,900",
+   "fb:app_id": "648837775133366",
+   "og:title": "페이지플린(PAIGEFLYNN) 체크 배색 코듀로이 플레어 스커트_S6DSK007A - 사이즈 & 후기 | 무신사",
+   "og:site_name": "무신사",
+   "og:image": "https://image.msscdn.net/images/goods_img/20261110/7756095/7756095_17942997570819_500.jpg",
+   "og:description": "제품분류 :원피스/스커트 > 롱스커트 브랜드 : 페이지플린(PAIGEFLYNN) 제품번호 : S6DSK007A 제품 : 체크 배색 코듀로이 플레어 스커트_S6DSK007A - 24,900",
+   "og:url": "https://www.musinsa.com/products/7756095",
+   "product:brand": "페이지플린",
+   "product:availability": "주문가능",
+   "product:condition": "신규",
+   "product:price:amount": "24900",
+   "product:price:currency": "KRW",
+   "product:retailer_item_id": "주식회사 이래컴퍼니",
+   "product:price:normal_price": "69000",
+   "product:price:sale_rate": "64",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "페이지플린(PAIGEFLYNN) 체크 배색 코듀로이 플레어 스커트_S6DSK007A - 사이즈 & 후기 | 무신사",
+   "twitter:description": "제품분류 :원피스/스커트 > 롱스커트 브랜드 : 페이지플린(PAIGEFLYNN) 제품번호 : S6DSK007A 제품 : 체크 배색 코듀로이 플레어 스커트_S6DSK007A - 24,900",
+   "twitter:image": "https://image.msscdn.net/images/goods_img/20261110/7756095/7756095_17942997570819_500.jpg",
+   "Baiduspider": "noindex,nofollow"
+  },
+  "jsonLd": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https://www.musinsa.com/products/7756095#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"무신사\",\"item\":\"https://www.musinsa.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"원피스/스커트\",\"item\":\"https://www.musinsa.com/category/100/goods?gf=A\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"롱스커트\",\"item\":\"https://www.musinsa.com/category/100006/goods?gf=A\"}]},{\"@type\":\"Product\",\"@id\":\"https://www.musinsa.com/products/7756095\",\"url\":\"https://www.musinsa.com/products/7756095\",\"sku\":\"7756095\",\"mpn\":\"S6DSK007A\",\"name\":\"체크 배색 코듀로이 플레어 스커트_S6DSK007A\",\"alternateName\":\"S6DSK007A\",\"description\":\"제품분류 :원피스/스커트 \\u003E 롱스커트 브랜드 : 페이지플린(PAIGEFLYNN) 제품번호 : S6DSK007A 제품 : 체크 배색 코듀로이 플레어 스커트_S6DSK007A - 24,900\",\"image\":[\"https://image.msscdn.net/images/goods_img/20261110/7756095/7756095_17942997570819_500.jpg\"],\"brand\":{\"@type\":\"Brand\",\"name\":\"페이지플린\",\"alternateName\":\"PAIGEFLYNN\",\"url\":\"https://www.musinsa.com/brand/paigeflynn\"},\"category\":\"원피스/스커트 \\u003E 롱스커트\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://www.musinsa.com/products/7756095\",\"price\":24900,\"priceCurrency\":\"KRW\",\"availability\":\"https://schema.org/InStock\",\"itemCondition\":\"https://schema.org/NewCondition\",\"priceSpecification\":[{\"@type\":\"UnitPriceSpecification\",\"priceType\":\"https://schema.org/StrikethroughPrice\",\"price\":69000,\"priceCurrency\":\"KRW\"}],\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingRate\":{\"@type\":\"MonetaryAmount\",\"value\":0,\"currency\":\"KRW\"},\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"KR\"}},\"hasMerchantReturnPolicy\":{\"@type\":\"MerchantReturnPolicy\",\"applicableCountry\":\"KR\",\"returnPolicyCategory\":\"https://schema.org/MerchantReturnFiniteReturnWindow\",\"merchantReturnDays\":7,\"returnMethod\":\"https://schema.org/ReturnByMail\",\"returnFees\":\"https://schema.org/ReturnShippingFees\",\"returnShippingFeesAmount\":{\"@type\":\"MonetaryAmount\",\"value\":6000,\"currency\":\"KRW\"}}}}]}"
+  ],
+  "images": [
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261110/7756095/7756095_17942997570819_big.jpg?w=1200",
+    "width": 1200,
+    "height": 1440
+   },
+   {
+    "src": "https://ireco.hhosting.co.kr/spaigeflynn/S6DSK007A.jpg",
+    "width": 900,
+    "height": 15317
+   },
+   {
+    "src": "https://image.msscdn.net/images/goodsdetail/banner/2026/11/30/33e7e9fb36f54ca79e58a7ad9fe5f393.jpg",
+    "width": 1125,
+    "height": 750
+   },
+   {
+    "src": "https://image.msscdn.net/images/goodsdetail/banner/2026/12/02/a7cd42822c254370977fdce177944e15.jpg",
+    "width": 1125,
+    "height": 750
+   },
+   {
+    "src": "https://image.musinsa.com/images/size_type/m_detail_img/2026090711381100000095472.png",
+    "width": 1500,
+    "height": 1500
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/images/goods_img/20261016/7539808/7539808_17960128496681_big.jpg?w=780",
+    "width": 780,
+    "height": 936
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/cms/v2/content/file_1784873147058_6684942100_775odz.jpg?w=1000",
+    "width": 1000,
+    "height": 667
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/cms/v2/content/file_1774933063644_2262006200_9voire.jpg?w=1000",
+    "width": 1000,
+    "height": 667
+   },
+   {
+    "src": "https://image.msscdn.net/thumbnails/cms/v2/content/file_1768789068646_3304663099_wusrto.jpg?w=1000",
+    "width": 1000,
+    "height": 667
+   }
+  ],
+  "text": "AI 추천\n비슷한 상품\nAI\n정보\n사이즈\n추천\n스냅·후기\n문의\n아울렛\n인기 브랜드 아이템을 파격적인 할인 혜택으로 만나보세요.\n품번\nS6DSK007A\n성별\n여\n시즌\n2025 FW\n조회수\n8천 회 이상 (최근 1개월)\n누적판매\n100개 이상\n안전한 거래를 위해 확인해주세요\n•\n무신사 시스템 외부에서 거래는 보호받을 수 없습니다. 거래를 제안 받은 경우 안전거래센터로 알려주세요.\n•\n상품 정보가 사실과 다르거나 오류가 있는 경우 제보해 주세요.\n무신사 안전거래센터 신고하기\n페이지플린\n한국 · Since 2014\n페이지플린(PAIGEFLYNN)은 모던하고 시크한 감각과 세련된 현대여성을 표현하는 브랜드입니다. 롯데백화점, 현대백화점, 프리미엄아울렛 등 오프라인 매장을 함께 운영하고 있습니다.\n5.7천\n브랜드숍 바로가기\n유즈드 중고 상품 보기\n무진장 26 겨울 블프 결산 보고서\n구매 확정 인증하고 적립금 받기\n자세히 보기\n최대 200만원 당첨 무신사 행운권 이벤트\n롯데리아에서 무신사 무진장 팩 구매하기\n자세히 보기\n사이즈 정보\n회원님의 체형정보를 입력하고\n비슷한 체형이 많이 구매한 사이즈를 찾아보세요\ncm\nkg\nFREE\n100% (1명 구매)\n해당 정보는 무신사 회원 평균 체형의 구매 데이터를 기반으로 합니다. 체형 정보를 입력하시면 맞춤 사이즈를 제안해드립니다.\n실측 사이즈\n기준표 사이즈\n스커트 사이즈 실측 안내\ncm\n내 사이즈\nFREE\n1\n총장\t2\n허리단면\t3\n엉덩이단면\t4\n밑단단면\n사이즈를 직접 입력해주세요\n87\t53\t65\t-\n구매내역 실측 선택하기\n실측 직접 입력하기\n핏/계절감\n핏\n촉감\n신축성\n비침\n두께\n계절\n스키니\t슬림\t레귤러\t루즈\t오버 사이즈\n부드러움\t약간 부드러움\t보통\t약간 뻣뻣함\t뻣뻣함\n없음\t거의 없음\t보통\t약간 있음\t있음\n있음\t약간 있음\t보통\t거의 없음\t없음\n얇음\t약간 얇음\t보통\t약간 두꺼움\t두꺼움\n봄\t여름\t가을\t겨울\t\n* 주관적인 내용이므로 참고로만 활용하세요.\n페이지플린 추천 아이템\n더보기\n페이지플린\n체크 핀턱 밴딩 플리츠 스커트_P6DSK004C\n66%\n24,860원\n페이지플린\n소프트 코튼 플레어 밴딩 스커트_P6CSK003C\n69%\n24,860원\n페이지플린\n이지 핏 레이어드 일자핏 스커트_P6CSK002C\n50%\n32,000원\n페이지플린\n소프트 기모 플리츠 스커트_P6DSK002C\n70%\n24,860원\n페이지플린\n소프트 기모 히든 밴딩 플레어 스커트_P6DSK003C\n67%\n22,860원\n페이지플린\n소프트 기모 스트링 밴딩 스커트_S6DSK001C\n50%\n34,500원\n페이지플린\n소프트 기모 플레어 롱 스커트_P6DSK001C\n68%\n27,760원\n페이지플린\n절개 라인 밴딩 기모 플레어 스커트 _S6DSK003C\n50%\n29,500원\n페이지플린\n플리츠 골지 니트 스커트_S6DSK004A\n66%\n19,900원\n페이지플린\n더블 버튼 벨티드 기모 스커트_P6DSK008C\n50%\n49,500원\n페이지플린\n더블 버튼 벨티드 플레어 스커트_S6CSK001C\n69%\n34,890원\n페이지플린\n버튼 포켓 밴딩 플레어 스커트_P6CSK006C\n69%\n24,900원\n페이지플린\n코듀로이 포켓 플레어 롱 스커트_S6CSK004C\n68%\n24,860원\n페이지플린\n백 밴딩 체크 슬릿 롱 스커트_S6CSK003C\n66%\n19,900원\n페이지플린\n프론트 버튼 벨트 플레어 스커트_P6CSK008C\n64%\n27,900원\n페이지플린\n코튼 플리츠 백밴딩 롱스커트_P6ASK003M\n50%\n72,000원\n페이지플린\n백 슬릿 코듀로이 롱 스커트_P6CSK012C\n69%\n34,900원\n페이지플린\n프론트 턱 디테일 백밴딩 플레어 스커트_N6CSK002C\n69%\n27,880원\n페이지플린\n페이크 스웨이드 언발 사선 플레어 스커트_N6CSK003C\n50%\n35,000원\n페이지플린\n체크 박스 플리츠 백밴딩 스커트_P6CSK004C\n71%\n24,860원\n페이지플린\n체크 플리츠 A라인 미디 스커트_S6DSK006C\n68%\n29,900원\n페이지플린\n스웨이드 레이어드 랩 스커트_P6CSK013C\n69%\n36,900원\n페이지플린\n리본스트랩플리츠스커트_P6ASK021C\n50%\n22,000원\n페이지플린\n탈부착 후드 고밀도 니트 집업 점퍼_P6CJP009C\n79%\n29,870원\n페이지플린\n하이넥 투웨이 케이블 니트 가디건_P6DCA002C\n75%\n24,900원\n페이지플린\n하이넥 후드 숏 패딩 _S6DPD002C\n70%\n39,900원\n페이지플린\n플러피 하이넥 집업 플리스 점퍼_S6DJP001C\n73%\n19,900원\n페이지플린\n울 블렌드 헤어리 라운드넥 니트_P6CKN046C\n67%\n17,900원\n페이지플린\n울블렌드 언발 카라 와이드넥 니트_P5CKN073C\n82%\n19,900원\n페이지플린\n울 블렌드 헤어리 브이넥 니트_P6CKN050C\n50%\n47,000원\n이 상품과 비슷한 상품\n더보기\n새 상품\n유즈드 상품\n비지트인뉴욕\n티어드 밴딩 스커트(VZ7SR14)\n61%\n38,320원\n오디에르\n체크포인트 H라인 스커트-그린\n40%\n77,400원\n아우어노스텔지아\nVintage side-buckle check skirt_Green(O25-SK12)\n20%\n131,200원\n판도라핏\nLelly Check Cancan Skirt (black)\n20%\n78,900원\n썸플레이스\n체크 더블 프릴 포인트 캉캉 밴딩 볼륨 플레어 레이어드 롱 스커트 [블루]\n44%\n30,240원\n탑걸\n매트 티어드 롱 스커트_T621BT718\n25%\n47,000원\n로라로라\nCHECK TIERED LONG SKIRT BROWN\n129,000원\n카고브로스 포 우먼\n레트로 플래드 롱 스커트 (브라운)\n52%\n28,320원\n미케네\n나오미 체크 캉캉 롱 스커트\n15%\n89,760원\n페이지플린\n프론트 턱 디테일 백밴딩 플레어 스커트_N6CSK002C\n69%\n27,880원\n유사한 스타일 아이템\n더보기\n무신사 스탠다드 우먼\n우먼즈 저지 티어드 롱 스커트 [블랙]\n49,900원\n내일도착\n쿠키시\n비키 프릴 롱 스커트_도트_블랙\n112,000원\n쏘리, 투 머치 러브\nTiered Tulle Maxi Skirt_Black\n89,000원\n스타일바이미인\n핀턱골덴오픈스커트\n189,000원\n아우어노스텔지아\nLace shirring cancan skirt_Cream(O25-SK06)\n15%\n104,550원\n루시르주\nRomantic Cancan Skirt (black)\n36%\n88,960원\n치키타\nA 스커트 (코듀로이) 브라운 244403SBR\n117,000원\n링서울\ncancan shirring long skirt-ivory\n33%\n62,100원\n튜드먼트\nTIERED LONG SKIRT IVORY\n99,000원\n내일도착\n무신사 스탠다드 우먼\n우먼즈 코튼 티어드 롱 스커트 [페일 블루]\n20%\n47,890원\n내일도착\n어몽\nA PURE CANCAN SKIRT_WHITE\n30%\n76,300원\n무신사 스탠다드 우먼\n우먼즈 코튼 티어드 롱 스커트 [블랙]\n10%\n53,890원\n내일도착\n아틀리에 나인\n[72h 특가] 아몽 코튼 맥시 플레어 스커트(SK-4854)\n57%\n37,830원\n콜릿\n기모 도톰 캉캉 체크 플레어 밴딩 롱스커트 [BLACK] 가을 겨울 ver.\n15%\n47,600원\n내일도착\n플레어업\nLayered Crinkle Check Skirt (FL-269_Black)\n15%\n126,650원\n아우어노스텔지아\nFlower Corduroy Tiered Skirt_Brown(OB6SK21)\n15%\n100,300원\n아우어노스텔지아\nMora Lace Check Tiered Skirt_Light Blue(OB6SK14)\n15%\n109,650원\n호쿠스포쿠스\n샤 롱 티어드 스커트_베이지\n20%\n119,200원\n더그린랩\n캉캉 체크 티어드 롱스커트 [차콜 그레이 체크]\n25%\n74,060원\n미케네\n라이라 캉캉 셔링 롱 스커트\n10%\n97,020원\n제로스트릿\n[2컬러] 도트 캉캉 플레어 스커트\n63%\n58,400원\n치키타\nA 스커트 (코듀로이) 카키 244403SKH\n117,000원\n아우어노스텔지아\nBonnie Check Pleated Skirt_Khaki(OB6SK17)\n20%\n137,600원\n핑크파인애플\nFROST PLEATS CORDUROY LONG SKIRT_BROWN"
+ }
+}

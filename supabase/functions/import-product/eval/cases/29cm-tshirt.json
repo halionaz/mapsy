@@ -1,0 +1,184 @@
+{
+ "note": "29CM 강아지 그래픽 반팔 아이보리, 다른 옷 사진 하나",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "top.tshirt_short"
+  ],
+  "colors": [
+   "white",
+   "beige"
+  ],
+  "cover": [
+   "https://img.29cm.co.kr/item/202611/11f1e800006837b4993107b5208ce677.jpg?width=1200&format=webp",
+   "https://img.29cm.co.kr/item/202611/11f1e800006837b4993107b5208ce677.jpg",
+   "https://img.29cm.co.kr/item/202611/11f1e800006837b4993107b5208ce677.jpg?width=1440&format=webp",
+   "https://toave.cafe24.com/web/upload/NNEditor/20261125/copy-1795588069-2.jpg",
+   "https://img.29cm.co.kr/item/202611/11f1e800578628e2aa2de746ac949189.jpg",
+   "https://toave.cafe24.com/web/upload/NNEditor/20261125/3-2_1.JPG"
+  ],
+  "exclude": [
+   "https://toave.cafe24.com/web/upload/NNEditor/20261125/copy-1795588069-1.JPG"
+  ],
+  "brand": "토아베",
+  "title": "기모 퍼피 그래픽 티셔츠"
+ },
+ "page": {
+  "url": "https://www.29cm.co.kr/products/4380138",
+  "title": "토아베(TOAVE) [3차] Brushed Puppy Graphic T-Shirt (Ivory) - 모든 취향 곁에, 29CM",
+  "meta": {
+   "viewport": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no",
+   "description": "토아베의 [3차] Brushed Puppy Graphic T-Shirt (Ivory). 여성의류 > 상의 · 55,350원. 29CM에서 상세 정보와 후기를 확인해보세요.",
+   "application-name": "29CM",
+   "keywords": "29cm,29CM,이십구센티미터,29센치,디자이너 브랜드,편집샵,프라이탁,freitag,디오디너리,어나더오피스,노앙,로우로우,낫띵리튼,네이더스,브라운야드,블랭코브,마지셔우드,발란사,오소이,크로우캐년,키티버니포니,포터,스투시,마르디 메크르디,꼼데가르송",
+   "robots": "index, follow",
+   "fb:app_id": "498942463566984",
+   "og:title": "토아베(TOAVE) [3차] Brushed Puppy Graphic T-Shirt (Ivory) - 모든 취향 곁에, 29CM",
+   "og:description": "토아베의 [3차] Brushed Puppy Graphic T-Shirt (Ivory). 여성의류 > 상의 · 55,350원. 29CM에서 상세 정보와 후기를 확인해보세요.",
+   "og:image": "https://img.29cm.co.kr/item/202611/11f1e800006837b4993107b5208ce677.jpg?width=1200&format=webp",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "토아베(TOAVE) [3차] Brushed Puppy Graphic T-Shirt (Ivory) - 모든 취향 곁에, 29CM",
+   "twitter:description": "토아베의 [3차] Brushed Puppy Graphic T-Shirt (Ivory). 여성의류 > 상의 · 55,350원. 29CM에서 상세 정보와 후기를 확인해보세요.",
+   "twitter:image": "https://img.29cm.co.kr/item/202611/11f1e800006837b4993107b5208ce677.jpg?width=1200&format=webp",
+   "al:ios:url": "app29cm://product/4380138",
+   "al:ios:app_store_id": "789634744",
+   "al:ios:app_name": "29CM",
+   "al:android:url": "app29cm://product/4380138",
+   "al:android:package": "com.the29cm.app29cm",
+   "al:android:app_name": "29CM",
+   "al:web:url": "https://www.29cm.co.kr/products/4380138"
+  },
+  "jsonLd": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"@id\":\"urn:29cm:product:4380138\",\"sku\":\"4380138\",\"name\":\"[3차] Brushed Puppy Graphic T-Shirt (Ivory)\",\"image\":[{\"@type\":\"ImageObject\",\"contentUrl\":\"https://img.29cm.co.kr/item/202611/11f1e800006837b4993107b5208ce677.jpg\",\"width\":1000,\"height\":1000},{\"@type\":\"ImageObject\",\"contentUrl\":\"https://img.29cm.co.kr/item/202611/11f1e800578601d0aa2d17f65317f8ca.jpg\",\"width\":1000,\"height\":1000},{\"@type\":\"ImageObject\",\"contentUrl\":\"https://img.29cm.co.kr/item/202611/11f1e800578628e2aa2de746ac949189.jpg\",\"width\":1000,\"height\":1000}],\"brand\":{\"@type\":\"Brand\",\"@id\":\"urn:29cm:brand:101870\",\"name\":\"토아베\",\"url\":\"https://www.29cm.co.kr/store/brand/101870\"},\"offers\":{\"@type\":\"Offer\",\"price\":55350,\"priceCurrency\":\"KRW\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://www.29cm.co.kr/products/4380138\",\"itemCondition\":\"https://schema.org/NewCondition\",\"priceSpecification\":{\"@type\":\"UnitPriceSpecification\",\"priceType\":\"https://schema.org/StrikethroughPrice\",\"price\":61500,\"priceCurrency\":\"KRW\"}},\"aggregateRating\":{\"@type\":\"AggregateRating\",\"ratingValue\":5,\"reviewCount\":6,\"bestRating\":5,\"worstRating\":1},\"category\":\"반소매 티셔츠\"}",
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"홈\",\"item\":\"https://www.29cm.co.kr\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"여성의류\",\"item\":\"https://www.29cm.co.kr/store/category/list?categoryLargeCode=268100100\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"상의\",\"item\":\"https://www.29cm.co.kr/store/category/list?categoryLargeCode=268100100&categoryMediumCode=268103100\"},{\"@type\":\"ListItem\",\"position\":4,\"name\":\"반소매 티셔츠\",\"item\":\"https://www.29cm.co.kr/store/category/list?categoryLargeCode=268100100&categoryMediumCode=268103100&categorySmallCode=268103101\"}]}"
+  ],
+  "images": [
+   {
+    "src": "https://img.29cm.co.kr/item/202611/11f1e800006837b4993107b5208ce677.jpg?width=1440&format=webp",
+    "width": 409,
+    "height": 409
+   },
+   {
+    "src": "https://img.29cm.co.kr/item/202611/11f1e800578601d0aa2d17f65317f8ca.jpg?width=1440&format=webp",
+    "width": 409,
+    "height": 409
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261125/copy-1795588069-1.JPG",
+    "width": 1500,
+    "height": 1111
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261125/copy-1795588069-2.jpg",
+    "width": 1500,
+    "height": 2025
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261125/3-2_1.JPG",
+    "width": 1500,
+    "height": 2025
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261125/3-2_6.JPG",
+    "width": 1500,
+    "height": 2025
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261125/3-2_8.JPG",
+    "width": 1500,
+    "height": 2025
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261125/3-2_11.JPG",
+    "width": 1500,
+    "height": 2025
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261125/3-2_16.JPG",
+    "width": 1500,
+    "height": 2025
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261125/3-2_26.JPG",
+    "width": 1500,
+    "height": 2025
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261120/108249_1.jpg",
+    "width": 1500,
+    "height": 2250
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261120/108252_1.jpg",
+    "width": 1500,
+    "height": 2250
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261120/108254_1.jpg",
+    "width": 1500,
+    "height": 2250
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261120/108256_1.jpg",
+    "width": 1500,
+    "height": 2250
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261120/108263_1.jpg",
+    "width": 1500,
+    "height": 2250
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261120/108267_1.jpg",
+    "width": 1500,
+    "height": 2250
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261120/108268_1.jpg",
+    "width": 1500,
+    "height": 2250
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261120/108272_1.jpg",
+    "width": 1500,
+    "height": 2250
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261120/108294_1.jpg",
+    "width": 1500,
+    "height": 2250
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261120/toave_3583.jpg",
+    "width": 1500,
+    "height": 2025
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261120/toave_3584.jpg",
+    "width": 1500,
+    "height": 2025
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261120/toave_3585.jpg",
+    "width": 1500,
+    "height": 2025
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261120/toave_3586.jpg",
+    "width": 1500,
+    "height": 2025
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261120/toave_3587.jpg",
+    "width": 1500,
+    "height": 2025
+   },
+   {
+    "src": "https://toave.cafe24.com/web/upload/NNEditor/20261120/toave_3589.jpg",
+    "width": 1500,
+    "height": 2025
+   }
+  ],
+  "text": "여성의류\n상의\n반소매 티셔츠\n토아베\nTo avenue, a better you 나다움을 찾아가는 여정, 토아베\nBRAND HOME\n1 / 6\n[3차] Brushed Puppy Graphic T-Shirt (Ivory)\n6개 리뷰 보기\n단독브랜드\n조건부 무료배송\n신상품\n1.7천\n찜하기\n61,500원\n23%\n47,050원\n쿠폰받기\n25%\n45,950원\n첫 구매가\n9\n8\n7\n6\n5\n4\n3\n2\n1\n0\n9\n8\n7\n6\n5\n4\n3\n2\n1\n0\n:\n9\n8\n7\n6\n5\n4\n3\n2\n1\n0\n9\n8\n7\n6\n5\n4\n3\n2\n1\n0\n:\n9\n8\n7\n6\n5\n4\n3\n2\n1\n0\n9\n8\n7\n6\n5\n4\n3\n2\n1\n0\n남음\n나의 구매 가능 가격\n구매 적립금\n최대\n820원\n(Newbie 1.5% 적립)\n무신사머니 결제 시 1.5% 추가 적립: 820원\n무신사머니\n포인트\n최대\n5,535원\n 적립\n무신사 삼성카드 결제 시 최대 10% 적립\n무이자 할부\n최대 6개월 무이자 할부 시 월 9,225원 결제\n카드사별 할부 혜택 안내\n배송정보\n예약 배송 2026. 12. 23 이내 배송 시작\n배송비\n2,500원\n70,000원 이상 구매시 무료배송\n제주/도서산간 추가 배송비 없음\nColor\n장바구니 담기\n바로 구매하기\n상품번호\n상품번호 :\n4380138\n사이즈정보\n사이즈명 (cm)\t총길이\t어깨 너비\t가슴 너비\t소매 길이\t밑단 너비\nFREE\t67.5\t51.5\t59.0\t22.0\t59.0\n상품설명\nDETAIL\n- FW 시즌을 맞아 선보이는 스페셜 프린팅\n- 체형에 구애 없이 착용 가능한 여유로운 사이즈\n새로운 시즌의 분위기를 담아낸 반팔 프린팅 티셔츠입니다.\n스판이 혼방된 코튼 소재로 부드럽고 편안한 착용감을 선사하며,\n피치 가공을 통해 한층 포근한 터치를 더했습니다.\n가벼운 무게감과 깔끔한 착용감이 \n다양한 스타일에 부담 없이 활용하기 좋습니다.\n쌀쌀해지는 계절에 어울리는 무드에 동물 캐릭터를 더해\nTOAVE만의 특별한 감성을 완성했습니다.\n함박눈이 쌓인 벤치에 걸쳐 앉은 강아지 캐릭터는\n키치한 매력과 겨울이라는 특유 분위기를 동시에 담아냈습니다.\n편안한 라운드넥과 넉넉한 품, 여유로운 기장으로\n체형에 구애 없이 자연스럽게 입어지며\n뒷면 상단에는 TOAVE 시그니처 라벨을 배치해 작은 디테일까지 섬세하게 마무리했습니다.\nFABRIC\n- Cotton 95, Span 5\nSIZE\n사이즈 : FREE\n총장 67.5 어깨단면 51.5 가슴단면 59 밑단 59 암홀 23 소매 22\n상세 사이즈는 단면 기준입니다.(치수단위 : cm)\n상품의 치수는 재는 방법과 위치에 따라 1-3CM 오차가 있을 수 있습니다.\nMODEL SIZE\nHeight 173cm / Chest 77cm / Waist 62cm\nCARE\n사용하는 모니터 해상도에 따라 실제 색상과 다소 차이가 있을 수 있습니다.\n각 제품에 따라 취급상 주의 사항을 참고해 주세요.\n상품 제작 과정에 따라 라벨, 안감 등 착색이 되어 있을 수 있습니다.\n세탁 후에는 교환이나 반품이 불가합니다. 상품 수령 후 받아보신 상품의 제품 상태를 확인해 주세요.\n- 드라이클리닝 권장\n- 최대 30˚C로 단독 손세탁\n- 마찰에 의한 보푸라기 및 올 뜯김 등 상품 변형이 발생할 수 있음\n- 기계 세탁 시 변형, 이염, 변색, 탈색 가능성이 있음\n- 염소, 산소계 표백 성분 세제 사용 금지\n- 장시간 수분 및 햇빛 노출될 시 변형 가능성 있음\n- 건조기 사용 금지\nShopping Guide\n- 우체국 택배사를 이용합니다.\n- 상품 배송은 입고 기준으로 결제완료일로부터 2~3일 소요됩니다.\n- 예약상품인 경우 별도 공지되어있는 배송 예정일에 배송이 되는 시스템입니다.\n- 주말 및 공휴일은 배송 기간에서 제외됩니다.\n[교환/반품 안내사항]\n- 전자상거래법에 의거하여 교환/반품은 상품 수령일로부터 7일이내 가능합니다.\n- Q&A 문의게시판을 통해 교환/반품 접수 부탁드립니다.\n- 교환/반품 가능 여부 확인 후 토아베에서 우체국 택배 기사님 방문 접수를 도와드립니다.\n이 외 타택배(편의점택배 포함) 이용 시 발생하는 추가 비용은 소비자 부담입니다.\n- 교환/반품 시 본품을 포함한 모든 구성품(사은품 및 옷걸이) 동봉되어 있어야 하며, 구성품을 분실하거나 훼손(오염, 테이핑등)한 경우 부분 환불 처리될 수 있습니다.\n- 상품을 보내주실 때 교환/환불 신청서를 꼭 함께 동봉 부탁드립니다.\n- 반품 입고 후 이상 없을 시 최초 결제해주신 방법에 따라 환불이 진행됩니다\n[교환/반품(환불) 불가한 경우]\n*아래와 같은 경우는 어떠한 처리도 불가능함을 안내 드립니다. (오배송/불량상품 포함)\n- 공정거래 표준약관 제 15조 2항에 의한 이용자의 사용 또는 일부 소비에 의하여 재화 등의 가치가 현저히 감소한 경우 (착용흔적, 오염, 냄새, 세탁, 시간경과로 재판매가 어려운 경우, 택이 제거된 상품 포함)\n- 7일 이내 상품 미도착시, 교환/환불이 어렵습니다.\n- 교환/환불을 위한 의도적인 상품 훼손의 경우\n- 시착용 시에도 상품의 가치가 손실되는 경우 (이너웨어, 양말 제품 등)\n- 반품/교환 신청 접수 없이 임의로 보내는 택배는 무통보 착불 반송 처리\n- 타사 상품을 보내주실 경우 발송 주소로 착불 반송됩니다. 반품 시 주의 부탁드립니다.\n상품설명 더보기\n안전한 거래를 위해 확인해주세요\n29CM 시스템 외부에서 거래는 보호받을 수 없습니다. 거래를 제안 받은 경우 안전거래센터로 알려주세요.\n상품 정보가 사실과 다르거나 오류가 있는 경우 제보해 주세요.\n29CM 안전거래센터 신고하기\n사이즈정보\n상세 사이즈의 치수는 측정 방법과 위치에 따라 오차가 발생할 수 있습니다.\n구매 시 상세 사이즈를 확인 바랍니다.\nSIZE HELP\n사이즈명 (cm)\t총길이\t어깨 너비\t가슴 너비\t소매 길이\t밑단 너비\nFREE\t67.5\t51.5\t59.0\t22.0\t59.0\n상품정보\n제품 소재\tCotton 95%, Span 5%\n색상\tIvory\n치수\t상세 페이지 참고\n제조자\tTOAVE\n제조국\t대한민국\n세탁방법 및 취급시 주의사항\t라벨 유의사항 참조\n제조연월\t2026.10\n품질보증기준\t관련법 및 소비자분쟁 해결기준에 따름\nA/S 책임자와 전화번호\t29CM 고객센터 1660-2929 (발신전용), A/S 문의접수는 MY>1:1문의 이용\n판매자정보\n상호명\t토아베\n사업자등록번호\t0000000000\n통신판매업번호\t0000-○○-0000\n대표자\t○○○\n사업장 소재지\t○○○\n토아베\nTOAVE\nTo avenue, a better you 나다움을 찾아가는 여정, 토아베\n28452\nBrand Home\n리뷰(6)\n운영 정책\n더보기\n+1\n"
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "note": "한섬 터틀넥 니트 브라운, 다른 상품(무스탕)을 걸친 컷 섞임",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "top.knit"
+  ],
+  "colors": [
+   "brown",
+   "beige",
+   "gray"
+  ],
+  "cover": [
+   "https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W01.jpg?rs=684X1032",
+   "https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W02.jpg?rs=684X1032",
+   "https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W03.jpg?rs=684X1032",
+   "https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W05.jpg?rs=684X1032",
+   "https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W06.jpg?rs=684X1032"
+  ],
+  "exclude": [
+   "https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W07.jpg?rs=684X1032",
+   "https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W08.jpg?rs=684X1032",
+   "https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W09.jpg?rs=684X1032"
+  ],
+  "brand": "TIME",
+  "title": "울 캐시미어 홀가먼트 터틀넥 니트"
+ },
+ "page": {
+  "url": "https://www.thehandsome.com/ko/PM/productDetail/TM2GAKTO164N?itmNo=008",
+  "title": "더한섬닷컴 | THE HANDSOME.COM",
+  "meta": {
+   "viewport": "width=device-width, initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover",
+   "description": "타임, 마인, 시스템, SJSJ 등 프리미엄 패션 브랜드 및 골프, 뷰티, 라이프스타일까지! 더 섬세한 스타일 플랫폼",
+   "format-detection": "telephone=no",
+   "robots": "all",
+   "groobee:member_id": "",
+   "groobee:member_grade": "",
+   "groobee:member_gender": "",
+   "groobee:member_type": "",
+   "groobee:member_age": "",
+   "og:title": "[TIME] 울 캐시미어 홀가먼트 터틀넥 니트 탑",
+   "og:description": "&nbsp;",
+   "og:image": "https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W01.jpg?rs=684X1032",
+   "og:type": "product",
+   "og:url": ""
+  },
+  "jsonLd": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://www.thehandsome.com/#org\",\"name\":\"THE HANDSOME\",\"url\":\"https://www.thehandsome.com/\"},{\"@type\":\"Product\",\"@id\":\"https://www.thehandsome.com/ko/PM/productDetail/TM2GAKTO164N#product\",\"name\":\"울 캐시미어 홀가먼트 터틀넥 니트 탑\",\"url\":\"https://www.thehandsome.com/ko/PM/productDetail/TM2GAKTO164N\",\"image\":\"https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W01.jpg?rs=684X1032\",\"description\":\"이탈리아 수입의 울과 캐시미어 혼방 소재를 사용하여 부드럽고 포근한 촉감이 돋보이는 니트 탑입니다. 목선을 높게 감싸는 터틀넥 디자인으로 따뜻하고 단정한 분위기를 더했으며, 넥라인과 소맷단, 밑단은 촘촘한 리브 조직으로 마감해 안정감 있게 잡아줍니다. 봉제선을 최소화한 홀가먼트 기법으로 제작해 자연스럽고 편안한 착용감을 전해주며, 여유 있게 떨어지는 루즈한 실루엣으로 단독은 물론 다양한 아우터와 매치해 우아하고 세련된 스타일링을 완성하기 좋은 아이템입니다.\",\"sku\":\"TM2GAKTO164N\",\"mpn\":\"TM2GAKTO164N\",\"brand\":{\"@type\":\"Brand\",\"name\":\"TIME\"},\"color\":\"SEPIA BROWN\",\"category\":\"여성 > 탑 > 니트\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://www.thehandsome.com/ko/PM/productDetail/TM2GAKTO164N\",\"price\":465000,\"priceCurrency\":\"KRW\",\"availability\":\"https://schema.org/InStock\",\"itemCondition\":\"https://schema.org/NewCondition\",\"seller\":{\"@id\":\"https://www.thehandsome.com/#org\"}}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"여성\",\"item\":\"https://www.thehandsome.com/ko/DP/shopList/BR01/326\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"탑\",\"item\":\"https://www.thehandsome.com/ko/DP/shopList/BR01/596\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"니트\",\"item\":\"https://www.thehandsome.com/ko/DP/shopList/BR01/5002\"}]}]}"
+  ],
+  "images": [
+   {
+    "src": "https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W01.jpg?rs=684X1032",
+    "width": 684,
+    "height": 1032
+   },
+   {
+    "src": "https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W02.jpg?rs=684X1032",
+    "width": 684,
+    "height": 1032
+   },
+   {
+    "src": "https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W03.jpg?rs=684X1032",
+    "width": 684,
+    "height": 1032
+   },
+   {
+    "src": "https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W04.jpg?rs=684X1032",
+    "width": 684,
+    "height": 1032
+   },
+   {
+    "src": "https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W05.jpg?rs=684X1032",
+    "width": 684,
+    "height": 1032
+   },
+   {
+    "src": "https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W06.jpg?rs=684X1032",
+    "width": 684,
+    "height": 1032
+   },
+   {
+    "src": "https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W07.jpg?rs=684X1032",
+    "width": 684,
+    "height": 1032
+   },
+   {
+    "src": "https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W08.jpg?rs=684X1032",
+    "width": 684,
+    "height": 1032
+   },
+   {
+    "src": "https://cdn-img.thehandsome.com/studio/goods/TM/2G/FW/TM2GAKTO164N_SW_W09.jpg?rs=684X1032",
+    "width": 684,
+    "height": 1032
+   }
+  ],
+  "text": "확대\n코디&룩북\nTIME\n여성\n탑\n니트\nTIME\n공유\n찜\n989\n[SOFT LAYER] 울 캐시미어 홀가먼트 터틀넥 니트 탑\nTM2GAKTO164N_SW\n4.9\n(44)\n465,000\n원\n최대혜택가 보기\n사용 가능한 쿠폰이 있어요!\n쿠폰받기\n혜택\n한섬마일리지 23,250M (5%)\n추가 적립\n툴팁보기\nH.Point 465P (0.1%)\n더한섬 신한카드 결제 시 청구 할인(5%)\n카드사 혜택\n배송비\n실결제금액 기준\n30,000원 이상 구매 시 무료배송\n30,000원 미만 구매 시 배송비 3,000원 부과\n퀵배송 시 5,000원 별도 (서울지역만 가능)\n더한섬닷컴 배송\n컬러\nBROWN\nDARK NAVY\nGREY\nOATMEAL\nTAUPE\nBLACK\nNEUTRAL\nSEPIA BROWN\nWHITE GREY\nSEPIA BROWN\n사이즈 조견표\n사이즈\n사이즈 선택\n수량\n감소\n추가\n총합계\n465,000원\n찜\n989\n선물하기\n쇼핑백\n바로구매\n상세정보\n사이즈\n상품평 44\n스타일 \n상세정보\nThe Soft Layer\n더한섬 EXCLUSIVE\n▶ 화보 보러가기\nEXCLUSIVE\n이탈리아 수입의 울과 캐시미어 혼방 소재를 사용하여 부드럽고 포근한 촉감이 돋보이는 니트 탑입니다. 목선을 높게 감싸는 터틀넥 디자인으로 따뜻하고 단정한 분위기를 더했으며, 넥라인과 소맷단, 밑단은 촘촘한 리브 조직으로 마감해 안정감 있게 잡아줍니다. 봉제선을 최소화한 홀가먼트 기법으로 제작해 자연스럽고 편안한 착용감을 전해주며, 여유 있게 떨어지는 루즈한 실루엣으로 단독은 물론 다양한 아우터와 매치해 우아하고 세련된 스타일링을 완성하기 좋은 아이템입니다.\n피팅정보\n169cm, 55 사이즈 모델이 85 사이즈 착용\n상품추가정보\n이탈리아 수입 원사\n울과 캐시미어 혼방 소재\n터틀넥 디자인\n각 끝단을 리브 마감\n홀가먼트 제작\n소재정보\n핏\t슬림핏\t레귤러핏\t루즈핏\n신축성\t없음\t조금 있음\t있음\n비침\t없음\t약간\t있음\n두께\t얇음\t보통\t두꺼움\n안감\t없음\t부분안감\t전체 안감\n상기 정보는 주관적 내용이므로 참고해주세요.\n상품정보고시\n열기/닫기\n배송/교환/반품\n상품 Q&A 28\n사이즈\n실측사이즈\n사이즈조견표\n니트\n단위\nCM\nINCH\n니트\n사이즈\t85\n총길이\t\n61\n어깨너비\t\n59.7\n가슴단면\t\n54\n소매길이\t\n50.8\n소매부리\t\n10.2\n원단특성과 측정방법에 따라 약간의 오차 가능성이 있습니다.\n상품 상품평\n상품만족도\n구매하신 분들의 상품에 대한 평점입니다.\n4.9/5\n상품평 쓰기\n사이즈 잘맞아요\n잘맞아요\n95%\n커요\n5%\n총길이 적당해요\n적당해요\n100%\n컬러 화면과 같아요\n어두워요\n2%\n화면과 같아요\n93%\n밝아요\n5%\n4\n2\n더보기\n전체\n포토/동영상 상품평 15\n일반상품평 29\n운영 정책\n툴팁보기\n최신순\n최신순\n추천순\n44 개\n컬러/사이즈\n1\n2\n3\n4\n5\n함께 코디한 상품이에요\nTIME\nMoment | 모먼트 로퍼\n365,000\n찜\nTIME\n벨티드 부클 칼라 재킷\n1,250,000\n찜\n비슷한 상품이에요\n툴팁보기\nSYSTEM\n울 블렌드 후드 니트 탑\n455,000\n찜\nSJSJ\n램스 울 모헤어 노치넥 칼라 니트 탑\n315,000\n찜\nSJSJ\n램스 울 캐시미어 디테쳐블 칼라 니트 탑\n395,000\n찜\nLÄTT\n캐시미어 모크넥 니트 탑\n375,000\n찜\nSJSJ\n캐시미어 블렌드 하이넥 니트 탑\n177,500\n찜\nMINE\n울 캐시 머플러 브이넥 니트 탑\n545,000\n찜\nO'2nd\n울 블렌드 케이블 슬리브 브이넥 니트 탑\n358,000\n찜\nMINE\n캐시미어 블렌드 슬리브리스 투웨이 니트 탑\n177,000\n찜\nVERONICA BEARD\n프랭키 브러시드 캐시미어 풀오버\n830,000\n찜\nthe CASHMERE\n캐시미어 울 케이블 니트 탑\n725,000\n찜\nSJSJ\n캐시미어 백 슬릿 하이넥 니트 탑\n415,000\n찜\nthe CASHMERE\n캐시미어 브이넥 니트 탑\n525,000\n찜\n좋아하실 상품이에요\n툴팁보기\nthe CASHMERE\n캐시미어 홀가먼트 터틀넥 니트 탑\n845,000\n찜\nthe CASHMERE\n캐시미어 홀가먼트 터틀넥 니트 탑\n475,000\n찜\nthe CASHMERE\n캐시미어 터틀넥 홀가먼트 니트 탑\n545,000\n찜\nthe CASHMERE\n캐시미어 홀가먼트 터틀넥 니트 탑\n545,000\n찜\nthe CASHMERE\n캐시미어 홀가먼트 모크넥 니트 탑\n645,000\n찜\nthe CASHMERE\n캐시미어 홀가먼트 모크넥 니트 탑\n645,000\n찜\nthe CASHMERE\n울 캐시미어 멜란지 터틀넥 니트 탑\n745,000\n찜\nMINE\n울 캐시미어 홀가먼트 하프 집업 니트 탑\n425,000\n찜\nthe CASHMERE\n울 캐시미어 헨리넥 홀가먼트 니트 탑\n545,000\n찜\nthe CASHMERE\n캐시미어 홀가먼트 하이넥 니트 탑\n645,000\n찜\nTIME\n울 캐시미어 하이넥 집업 니트 탑\n745,000\n찜\nLÄTT\n캐시미어 모크넥 니트 탑\n525,000\n찜\n상품"
+ }
+}

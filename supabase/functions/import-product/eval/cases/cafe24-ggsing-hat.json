@@ -1,0 +1,193 @@
+{
+ "note": "고고싱 바라클라바 10색, 이름이 키워드 나열, 다른 상품 섞임",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "accessory.hat",
+   "accessory.scarf",
+   "accessory.etc"
+  ],
+  "colors": [
+   "white",
+   "beige",
+   "multi"
+  ],
+  "cover": [
+   "https://cafe24img.poxo.com/hkm0977/web/product/big/202512/d487af2d7ddfcce0f590cf7a996631fb.jpg",
+   "https://cafe24img.poxo.com/hkm0977/web/product/tiny/202611/e880e8031e432d0095063697a0fd814a.webp",
+   "https://cafe24img.poxo.com/hkm0977/web/product/extra/big/202512/bc6ecfb914dfa3b7e632d4e7f7ad5cb3.jpg",
+   "https://cafe24img.poxo.com/hkm0977/web/product/extra/big/202512/6b8381cac553e436cf6eeb18c96bc000.jpg",
+   "https://cafe24img.poxo.com/hkm0977/web/product/extra/big/202512/81ae76c88f61fcfe850e8b4f2b9617ac.jpg"
+  ],
+  "exclude": [
+   "https://cafe24img.poxo.com/hkm0977/web/product/tiny/202611/9a505a28946ac1f52e70587128052f11.webp",
+   "https://cafe24img.poxo.com/hkm0977/web/product/tiny/202611/be8567c7e4356ee1dfef0679dddb6aee.webp",
+   "https://cafe24img.poxo.com/hkm0977/web/product/tiny/202611/c5b5c6acdee5dfa26ea53fc98009a3fe.webp"
+  ],
+  "title": "소프트베어 후드 바라클라바"
+ },
+ "page": {
+  "url": "https://ggsing.com/product/detail.html?product_no=60738",
+  "title": "[울니트🔥넥워머/바라클라바] 소프트베어 후드클라마 (10color,울혼방,후드,바라클라바,후드넥워머,니트넥워머,방한템,보온,한파템,윈터,겨울) - 고고싱",
+  "meta": {
+   "path_role": "PRODUCT_DETAIL",
+   "author": "바지맛집! 입어 봐 내몸에 착! 고고싱 ",
+   "description": "[울니트🔥넥워머/바라클라바] 소프트베어 후드클라마 (10color,울혼방,후드,바라클라바,후드넥워머,니트넥워머,방한템,보온,한파템,윈터,겨울) 후드와 바라클라바를 결합한 넥워머로 무심한 듯 멋스러운 겨울 방한템으로 추천드려요:) 부들부들하고 도톰한 울혼방 소재로 헤어리함이 가득해 더욱 포근하고 따스한 무드를 선사해요!",
+   "keywords": "[울니트🔥넥워머/바라클라바] 소프트베어 후드클라마 (10color,울혼방,후드,바라클라바,후드넥워머,니트넥워머,방한템,보온,한파템,윈터,겨울), 후드클라마,겨울,겨울아이템,겨울악세,악세서리,겨울악세서리,얼굴소멸핏,방한템,보온,한파,겨울방한템,니트후드,니트클라바,후드클라바,후드넥워머,후드,바라클라바,후드바라클라바,한파템,넥워머,니트넥워머, 고고싱, 스카프/머플러",
+   "viewport": "width=device-width, initial-scale=1.0, maximum-scale=2.0, minimum-scale=1.0, user-scalable=yes",
+   "format-detection": "telephone=no",
+   "google-site-verification": "fL395TfGperZV1otH6tCqpIGim1-HnlMUuczyeiGoQ4",
+   "og:url": "https://ggsing.com/product/울니트🔥넥워머바라클라바-소프트베어-후드클라마-10color울혼방후드바라클라바후드넥워머니트넥워머방한템보온한파템윈터겨울/60738/",
+   "og:title": "[울니트🔥넥워머/바라클라바] 소프트베어 후드클라마 (10color,울혼방,후드,바라클라바,후드넥워머,니트넥워머,방한템,보온,한파템,윈터,겨울)",
+   "og:description": "후드와 바라클라바를 결합한 넥워머로 무심한 듯 멋스러운 겨울 방한템으로 추천드려요:) 부들부들하고 도톰한 울혼방 소재로 헤어리함이 가득해 더욱 포근하고 따스한 무드를 선사해요!",
+   "og:site_name": "고고싱",
+   "og:type": "product",
+   "og:image": "https://cafe24img.poxo.com/hkm0977/web/product/big/202512/d487af2d7ddfcce0f590cf7a996631fb.jpg",
+   "product:price:amount": "19800",
+   "product:price:currency": "KRW",
+   "product:sale_price:amount": "19800",
+   "product:sale_price:currency": "KRW",
+   "product:productId": "60738",
+   "product:retailer_item_id": "60738",
+   "naver-site-verification": "6fd4e44343b4b8d239167b624bfeccb9c41685ea",
+   "mobile-web-app-capable": "yes",
+   "theme-color": "#ffffff",
+   "x5-orientation": "portrait",
+   "screen-orientation": "portrait",
+   "x5-page-mode": "app",
+   "browsermode": "application"
+  },
+  "jsonLd": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"ProductGroup\",\"@id\":\"https://ggsing.com/product/울니트🔥넥워머바라클라바-소프트베어-후드클라마-10color울혼방후드바라클라바후드넥워머니트넥워머방한템보온한파템윈터겨울/60738/\",\"name\":\"[울니트🔥넥워머/바라클라바] 소프트베어 후드클라마 (10color,울혼방,후드,바라클라바,후드넥워머,니트넥워머,방한템,보온,한파템,윈터,겨울)\",\"productGroupID\":\"cafe24_hkm0977_1_60738\",\"variesBy\":[\"color\"],\"hasVariant\":[{\"@type\":\"Product\",\"name\":\"[울니트🔥넥워머/바라클라바] 소프트베어 후드클라마 (10color,울혼방,후드,바라클라바,후드넥워머,니트넥워머,방한템,보온,한파템,윈터,겨울) 밀크베이지\",\"image\":[\"https://cafe24img.poxo.com/hkm0977/web/product/big/202512/d487af2d7ddfcce0f590cf7a996631fb.jpg\"],\"description\":\"후드와 바라클라바를 결합한 넥워머로 무심한 듯 멋스러운 겨울 방한템으로 추천드려요:) 부들부들하고 도톰한 울혼방 소재로 헤어리함이 가득해 더욱 포근하고 따스한 무드를 선사해요!\",\"brand\":{\"@type\":\"Brand\",\"name\":\"고고싱\"},\"sku\":\"cafe24_hkm0977_1_60738_P000DLWC000A\",\"color\":\"밀크베이지\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://ggsing.com/product/울니트🔥넥워머바라클라바-소프트베어-후드클라마-10color울혼방후드바라클라바후드넥워머니트넥워머방한템보온한파템윈터겨울/60738/?item_code=P000DLWC000A\",\"priceCurrency\":\"KRW\",\"price\":19800,\"availability\":\"https://schema.org/InStock\"}},{\"@type\":\"Product\",\"name\":\"[울니트🔥넥워머/바라클라바] 소프트베어 후드클라마 (10color,울혼방,후드,바라클라바,후드넥워머,니트넥워머,방한템,보온,한파템,윈터,겨울) 핑크퍼플\",\"image\":[\"https://cafe24img.poxo.com/hkm0977/web/product/big/202512/d487af2d7ddfcce0f590cf7a996631fb.jpg\"],\"description\":\"후드와 바라클라바를 결합한 넥워머로 무심한 듯 멋스러운 겨울 방한템으로 추천드려요:) 부들부들하고 도톰한 울혼방 소재로 헤어리함이 가득해 더욱 포근하고 따스한 무드를 선사해요!\",\"brand\":{\"@type\":\"Brand\",\"name\":\"고고싱\"},\"sku\":\"cafe24_hkm0977_1_60738_P000DLWC000B\",\"color\":\"핑크퍼플\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://ggsing.com/product/울니트🔥넥워머바라클라바-소프트베어-후드클라마-10color울혼방후드바라클라바후드넥워머니트넥워머방한템보온한파템윈터겨울/60738/?item_code=P000DLWC000B\",\"priceCurrency\":\"KRW\",\"price\":19800,\"availability\":\"https://schema.org/InStock\"}},{\"@type\":\"Product\",\"name\":\"[울니트🔥넥워머/바라클라바] 소프트베어 후드클라마 (10color,울혼방,후드,바라클라바,후드넥워머,니트넥워머,방한템,보온,한파템,윈터,겨울) 스카이블루\",\"image\":[\"https://cafe24img.poxo.com/hkm0977/web/product/big/202512/d487af2d7ddfcce0f590cf7a996631fb.jpg\"],\"description\":\"후드와 바라클라바를 결합한 넥워머로 무심한 듯 멋스러운 겨울 방한템으로 추천드려요:) 부들부들하고 도톰한 울혼방 소재로 헤어리함이 가득해 더욱 포근하고 따스한 무드를 선사해요!\",\"brand\":{\"@type\":\"Brand\",\"name\":\"고고싱\"},\"sku\":\"cafe24_hkm0977_1_60738_P000DLWC000C\",\"color\":\"스카이블루\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://ggsing.com/product/울니트🔥넥워머바라클라바-소프트베어-후드클라마-10color울혼방후드바라클라바후드넥워머니트넥워머방한템보온한파템윈터겨울/60738/?item_code=P000DLWC000C\",\"priceCurrency\":\"KRW\",\"price\":19800,\"availability\":\"https://schema.org/OutOfStock\"}},{\"@type\":\"Product\",\"name\":\"[울니트🔥넥워머/바라클라바] 소프트베어 후드클라마 (10color,울혼방,후드,바라클라바,후드넥워머,니트넥워머,방한템,보온,한파템,윈터,겨울) 딥그레이\",\"image\":[\"https://cafe24img.poxo.com/hkm0977/web/product/big/202512/d487af2d7ddfcce0f590cf7a996631fb.jpg\"],\"description\":\"후드와 바라클라바를 결합한 넥워머로 무심한 듯 멋스러운 겨울 방한템으로 추천드려요:) 부들부들하고 도톰한 울혼방 소재로 헤어리함이 가득해 더욱 포근하고 따스한 무드를 선사해요!\",\"brand\":{\"@type\":\"Brand\",\"name\":\"고고싱\"},\"sku\":\"cafe24_hkm0977_1_60738_P000DLWC000D\",\"color\":\"딥그레이\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://ggsing.com/product/울니트🔥넥워머바라클라바-소프트베어-후드클라마-10color울혼방후드바라클라바후드넥워머니트넥워머방한템보온한파템윈터겨울/60738/?item_code=P000DLWC000D\",\"priceCurrency\":\"KRW\",\"price\":19800,\"availability\":\"https://schema.org/OutOfStock\"}},{\"@type\":\"Product\",\"name\":\"[울니트🔥넥워머/바라클라바] 소프트베어 후드클라마 (10color,울혼방,후드,바라클라바,후드넥워머,니트넥워머,방한템,보온,한파템,윈터,겨울) 다크레드\",\"image\":[\"https://cafe24img.poxo.com/hkm0977/web/product/big/202512/d487af2d7ddfcce0f590cf7a996631fb.jpg\"],\"description\":\"후드와 바라클라바를 결합한 넥워머로 무심한 듯 멋스러운 겨울 방한템으로 추천드려요:) 부들부들하고 도톰한 울혼방 소재로 헤어리함이 가득해 더욱 포근하고 따스한 무드를 선사해요!\",\"brand\":{\"@type\":\"Brand\",\"name\":\"고고싱\"},\"sku\":\"cafe24_hkm0977_1_60738_P000DLWC000E\",\"color\":\"다크레드\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://ggsing.com/product/울니트🔥넥워머바라클라바-소프트베어-후드클라마-10color울혼방후드바라클라바후드넥워머니트넥워머방한템보온한파템윈터겨울/60738/?item_code=P000DLWC000E\",\"priceCurrency\":\"KRW\",\"price\":19800,\"availability\":\"https://schema.org/InStock\"}},{\"@type\":\"Product\",\"name\":\"[울니트🔥넥워머/바라클라바] 소프트베어 후드클라마 (10color,울혼방,후드,바라클라바,후드넥워머,니트넥워머,방한템,보온,한파템,윈터,겨울) 블랙\",\"image\":[\"https://cafe24img.poxo.com/hkm0977/web/product/big/202512/d487af2d7ddfcce0f590cf7a996631fb.jpg\"],\"description\":\"후드와 바라클라바를 결합한 넥워머로 무심한 듯 멋스러운 겨울 방한템으로 추천드려요:) 부들부들하고 도톰한 울혼방 소재로 헤어리함이 가득해 더욱 포근하고 따스한 무드를 선사해요!\",\"brand\":{\"@type\":\"Brand\",\"name\":\"고고싱\"},\"sku\":\"cafe24_hkm0977_1_60738_P000DLWC000F\",\"color\":\"블랙\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://ggsing.com/product/울니트🔥넥워머바라클라바-소프트베어-후드클라마-10color울혼방후드바라클라바후드넥워머니트넥워머방한템보온한파템윈터겨울/60738/?item_code=P000DLWC000F\",\"priceCurrency\":\"KRW\",\"price\":19800,\"availability\":\"https://schema.org/InStock\"}},{\"@type\":\"Product\",\"name\":\"[울니트🔥넥워머/바라클라바] 소프트베어 후드클라마 (10color,울혼방,후드,바라클라바,후드넥워머,니트넥워머,방한템,보온,한파템,윈터,겨울) 카키그린\",\"image\":[\"https://cafe24img.poxo.com/hkm0977/web/product/big/202512/d487af2d7ddfcce0f590cf7a996631fb.jpg\"],\"description\":\"후드와 바라클라바를 결합한 넥워머로 무심한 듯 멋스러운 겨울 방한템으로 추천드려요:) 부들부들하고 도톰한 울혼방 소재로 헤어리함이 가득해 더욱 포근하고 따스한 무드를 선사해요!\",\"brand\":{\"@type\":\"Brand\",\"name\":\"고고싱\"},\"sku\":\"cafe24_hkm0977_1_60738_P000DLWC000G\",\"color\":\"카키그린\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://ggsing.com/product/울니트🔥넥워머바라클라바-소프트베어-후드클라마-10color울혼방후드바라클라바후드넥워머니트넥워머방한템보온한파템윈터겨울/60738/?item_code=P000DLWC000G\",\"priceCurrency\":\"KRW\",\"price\":19800,\"availability\":\"https://schema.org/InStock\"}},{\"@type\":\"Product\",\"name\":\"[울니트🔥넥워머/바라클라바] 소프트베어 후드클라마 (10color,울혼방,후드,바라클라바,후드넥워머,니트넥워머,방한템,보온,한파템,윈터,겨울) 카멜브라운\",\"image\":[\"https://cafe24img.poxo.com/hkm0977/web/product/big/202512/d487af2d7ddfcce0f590cf7a996631fb.jpg\"],\"description\":\"후드와 바라클라바를 결합한 넥워머로 무심한 듯 멋스러운 겨울 방한템으로 추천드려요:) 부들부들하고 도톰한 울혼방 소재로 헤어리함이 가득해 더욱 포근하고 따스한 무드를 선사해요!\",\"brand\":{\"@type\":\"Brand\",\"name\":\"고고싱\"},\"sku\":\"cafe24_hkm0977_1_60738_P000DLWC000H\",\"color\":\"카멜브라운\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://ggsing.com/product/울니트🔥넥워머바라클라바-소프트베어-후드클라마-10color울혼방후드바라클라바후드넥워머니트넥워머방한템보온한파템윈터겨울/60738/?item_code=P000DLWC000H\",\"priceCurrency\":\"KRW\",\"price\":19800,\"availability\":\"https://schema.org/OutOfStock\"}},{\"@type\":\"Product\",\"name\":\"[울니트🔥넥워머/바라클라바] 소프트베어 후드클라마 (10color,울혼방,후드,바라클라바,후드넥워머,니트넥워머,방한템,보온,한파템,윈터,겨울) 밀크화이트\",\"image\":[\"https://cafe24img.poxo.com/hkm0977/web/product/big/202512/d487af2d7ddfcce0f590cf7a996631fb.jpg\"],\"description\":\"후드와 바라클라바를 결합한 넥워머로 무심한 듯 멋스러운 겨울 방한템으로 추천드려요:) 부들부들하고 도톰한 울혼방 소재로 헤어리함이 가득해 더욱 포근하고 따스한 무드를 선사해요!\",\"brand\":{\"@type\":\"Brand\",\"name\":\"고고싱\"},\"sku\":\"cafe24_hkm0977_1_60738_P000DLWC000I\",\"color\":\"밀크화이트\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://ggsing.com/product/울니트🔥넥워머바라클라바-소프트베어-후드클라마-10color울혼방후드바라클라바후드넥워머니트넥워머방한템보온한파템윈터겨울/60738/?item_code=P000DLWC000I\",\"priceCurrency\":\"KRW\",\"price\":19800,\"availability\":\"https://schema.org/InStock\"}},{\"@type\":\"Product\",\"name\":\"[울니트🔥넥워머/바라클라바] 소프트베어 후드클라마 (10color,울혼방,후드,바라클라바,후드넥워머,니트넥워머,방한템,보온,한파템,윈터,겨울) 애쉬퍼플\",\"image\":[\"https://cafe24img.poxo.com/hkm0977/web/product/big/202512/d487af2d7ddfcce0f590cf7a996631fb.jpg\"],\"description\":\"후드와 바라클라바를 결합한 넥워머로 무심한 듯 멋스러운 겨울 방한템으로 추천드려요:) 부들부들하고 도톰한 울혼방 소재로 헤어리함이 가득해 더욱 포근하고 따스한 무드를 선사해요!\",\"brand\":{\"@type\":\"Brand\",\"name\":\"고고싱\"},\"sku\":\"cafe24_hkm0977_1_60738_P000DLWC000J\",\"color\":\"애쉬퍼플\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://ggsing.com/product/울니트🔥넥워머바라클라바-소프트베어-후드클라마-10color울혼방후드바라클라바후드넥워머니트넥워머방한템보온한파템윈터겨울/60738/?item_code=P000DLWC000J\",\"priceCurrency\":\"KRW\",\"price\":19800,\"availability\":\"https://schema.org/InStock\"}}]}",
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"OnlineStore\",\"@id\":\"https://ggsing.com/#organization\",\"name\":\"고고싱\",\"alternateName\":[\"GGSING\",\"gogosing\"],\"url\":\"https://ggsing.com/\",\"logo\":\"https://ggsing.com/uiux/cgy/logo.png\",\"slogan\":\"팬츠의 자신감\",\"foundingDate\":\"2007\",\"description\":\"팬츠, 니트, 상의, 아우터, 스커트·원피스를 판매하는 여성 의류 온라인 쇼핑몰. 한국인 체형 실측 데이터로 자체 제작한 팬츠는 키 155~165cm를 위한 기장별 옵션과 XS~XXL 사이즈를 갖추고 있다.\",\"knowsAbout\":[\"여성 의류\",\"여성 팬츠\",\"슬랙스\",\"데님\",\"니트\",\"아우터\",\"키작녀 바지\",\"기장별 바지\"],\"sameAs\":[\"https://www.instagram.com/gogosing_official/\",\"https://www.facebook.com/ggsing\"]},{\"@type\":\"WebSite\",\"@id\":\"https://ggsing.com/#website\",\"url\":\"https://ggsing.com/\",\"name\":\"고고싱\",\"inLanguage\":\"ko\",\"publisher\":{\"@id\":\"https://ggsing.com/#organization\"},\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":\"https://ggsing.com/product/search.html?keyword={search_term_string}\",\"query-input\":\"required name=search_term_string\"}}]}"
+  ],
+  "images": [
+   {
+    "src": "https://cafe24img.poxo.com/hkm0977/web/product/tiny/202611/e880e8031e432d0095063697a0fd814a.webp",
+    "width": 320,
+    "height": 426
+   },
+   {
+    "src": "https://cafe24img.poxo.com/hkm0977/web/product/big/202512/d487af2d7ddfcce0f590cf7a996631fb.jpg",
+    "width": 560,
+    "height": 560
+   },
+   {
+    "src": "https://cafe24img.poxo.com/hkm0977/web/product/extra/big/202512/bc6ecfb914dfa3b7e632d4e7f7ad5cb3.jpg",
+    "width": 560,
+    "height": 560
+   },
+   {
+    "src": "https://cafe24img.poxo.com/hkm0977/web/product/extra/big/202512/b7f71c87dd181a729e12feaf362d7fb7.jpg",
+    "width": 560,
+    "height": 560
+   },
+   {
+    "src": "https://cafe24img.poxo.com/hkm0977/web/product/extra/big/202512/6b8381cac553e436cf6eeb18c96bc000.jpg",
+    "width": 560,
+    "height": 560
+   },
+   {
+    "src": "https://cafe24img.poxo.com/hkm0977/web/product/extra/big/202512/81ae76c88f61fcfe850e8b4f2b9617ac.jpg",
+    "width": 560,
+    "height": 560
+   },
+   {
+    "src": "https://cafe24img.poxo.com/hkm0977/web/product/tiny/202611/9a505a28946ac1f52e70587128052f11.webp",
+    "width": 320,
+    "height": 426
+   },
+   {
+    "src": "https://cafe24img.poxo.com/hkm0977/web/product/tiny/202611/be8567c7e4356ee1dfef0679dddb6aee.webp",
+    "width": 320,
+    "height": 426
+   },
+   {
+    "src": "https://cafe24img.poxo.com/hkm0977/web/product/tiny/202611/c5b5c6acdee5dfa26ea53fc98009a3fe.webp",
+    "width": 320,
+    "height": 426
+   },
+   {
+    "src": "https://cafe24img.poxo.com/hkm0977/web/product/tiny/202611/2c6d11aa7555bc8f53cb90d25101d519.webp",
+    "width": 320,
+    "height": 426
+   },
+   {
+    "src": "https://cafe24img.poxo.com/hkm0977/web/product/tiny/202611/48b991c6c1b76a4828f760dde39d5e38.webp",
+    "width": 320,
+    "height": 426
+   },
+   {
+    "src": "https://cafe24img.poxo.com/hkm0977/web/product/tiny/202611/066d9e5fbf1f07e081e2567fa5fd2df3.webp",
+    "width": 320,
+    "height": 426
+   },
+   {
+    "src": "https://ggsing.com/web/product/small/202411/cadbedc2d07811c297042637b1cac1f7.jpg",
+    "width": 320,
+    "height": 426
+   },
+   {
+    "src": "https://ggsing.com/web/product/small/202611/f58e9422a7b54177a74a8a3e6e54aa8a.jpg",
+    "width": 320,
+    "height": 426
+   },
+   {
+    "src": "https://ggsing.com/web/product/small/202611/2de19bf250cea6829420d0e5fc925753.jpg",
+    "width": 320,
+    "height": 426
+   },
+   {
+    "src": "https://ggsing.com/web/product/small/202610/d4a06bc6f683af81961e1801b80db182.jpg",
+    "width": 320,
+    "height": 426
+   },
+   {
+    "src": "https://ggsing.com/web/product/small/202611/01663ffb593dbac2ca664be389d24bae.jpg",
+    "width": 320,
+    "height": 426
+   },
+   {
+    "src": "https://ggsing.com/web/product/small/202603/3d820324732329b5fd5f4a82c1c17cae.jpg",
+    "width": 320,
+    "height": 426
+   },
+   {
+    "src": "https://ggsing.com/uiux/cgy/thickness-mo.jpg",
+    "width": 800,
+    "height": 360
+   },
+   {
+    "src": "https://ggsing.com/uiux/renewal/cgy/re-design/water-drainage.png",
+    "width": 481,
+    "height": 581
+   },
+   {
+    "src": "https://ggsing.com/uiux/renewal/cgy/re-design/contamination.png",
+    "width": 577,
+    "height": 516
+   },
+   {
+    "src": "https://ggsing.com/uiux/renewal/cgy/re-design/separation3.png",
+    "width": 578,
+    "height": 518
+   },
+   {
+    "src": "https://ggsing.com/uiux/renewal/cgy/re-design/dry-caution.png",
+    "width": 558,
+    "height": 558
+   },
+   {
+    "src": "https://ggsing.com/uiux/renewal/cgy/re-design/neglect.png",
+    "width": 516,
+    "height": 477
+   },
+   {
+    "src": "https://ggsing.com/uiux/renewal/cgy/re-design/dry.png",
+    "width": 521,
+    "height": 455
+   }
+  ],
+  "text": "2 / 5\n최근 7일 4명이 구매했어요\n[울니트🔥넥워머/바라클라바] 소프트베어 후드클라마 (10color,울혼방,후드,바라클라바,후드넥워머,니트넥워머,방한템,보온,한파템,윈터,겨울)부분오늘출발배송비 무료\n19,800원\n최대 1,980원 받기 (적립 10%)\n색상\n밀크베이지\n핑크퍼플\n다크레드\n블랙\n카키그린\n밀크화이트\n애쉬퍼플\n스카이블루\n딥그레이\n카멜브라운\n끝까지 선택하면 출고일을 알려드려요.\n상품명\t상품수\t가격\nTOTAL\n0 (0개)\n바로 구매하기\n네이버페이 구매하기\n간편구매\n채널 추가\nNAVER 네이버 ID로 간편구매 네이버페이\n네이버페이 구매하기\n찜하기\n이전\n이벤트네이버페이\n다음\n카카오 톡체크아웃\n간편구매\n채널 추가\n찜\n함께 입기 좋은 아이템\n[군살커버코튼와이드🏆4만1천장] 피그먼 와이드PT (솔트워싱,사계절바지,코튼팬츠,면바지,와이드팬츠,키작녀,출근룩)\n15%39,800원\n오늘출발\n옵션 선택\n[기모티셔츠🔥목티롱슬리브] 소프트웜 기모폴라티 (7color,겨울이너티,목폴라,레이어드티,스트라이프티,단가라티,반폴라,반목티,긴팔티,출근룩)\n19,800원\n오늘출발\n일부 예약\n옵션 선택\n[New딥브이넥💜3만장돌파👍] 브이넥 루즈 나그랑 긴팔 니트 (29color,겨울니트,브이넥니트,딥브이넥니트,루즈핏니트,레이어드,긴팔니트,나그랑니트,퍼플,보라색니트,올리브,하객룩)\n29,800원\n오늘출발\n옵션 선택\n[New컬러👍8컬러/포근한니트] 몽글 여리핏 라운드 니트 (루즈핏니트,여리핏,라운드니트,긴팔니트)\n34%19,800원\n옵션 선택\n상품상세정보\n상품구매후기(0)\n상품문의(0)\n🚀 내일 출발\n오늘은 발송 쉬는 날\n지금 사면 언제 출발할까?\n12/6 15:56 기준\n내일 12/7(월) 출발\n핑크퍼플\n다크레드\n블랙\n카키그린\n애쉬퍼플\n예약 · 12/4 출고\n밀크베이지\n밀크화이트\n품절\n스카이블루\n딥그레이\n카멜브라운\n토·일·공휴일 주문은 다음 발송일에 출발해요 예약·입고 일정 보기\n📅 프리오더 일정 안내\n선택하신 컬러·사이즈의 출고 일정을 꼭 확인해 주세요\n기재되지 않은 옵션의 경우 [ 오늘출발🚀 ] 상품 입니다.\n평일 오후 5시까지 결제시[지그재그, 에이블리 의 경우 오후 4시 30] 오늘출발되며\n토·일요일, 공휴일은 다음 평일에 발송됩니다.\n※오늘출발 상품끼리 주문/결제시에만 오늘출발 가능합니다.※\n※컬러, 사이즈 옵션 일정 정확하게 확인 부탁드립니다.※\n전체옵션 10개중 2개 옵션 프리오더 진행중 입니다.\n프리오더상품과 다른 상품을 같이 주문하실 경우 프리오더상품 입고일정에 맞춰\n자동으로 묶음배송 되고 있으니 원치 않으실 경우 꼭! 따로 주문 해주세요!\n프리오더상품 입고시 이전 주문건을 포함하여 순차적으로 배송해드리고 있습니다.\n입고량이 정확하지 않아 정확한 날짜와 수량을 안내해드리기 어려운 점\n양해 부탁드립니다.\n프리오더 상품 일정 안내\n밀크베이지 (12/4 )\n밀크화이트 (12/4 )\n상품정보 더 보기\n고객님을 위한 추천상품\n[융기모추가/코듀로이밴딩와이드🏆5.6만장] 골덴 코듀로이 인밴딩 와이드팬츠\n32,900원\n따뜻양기모 와이드&조거 부들 양기모 트레이닝 팬츠\n39,800원49,800원\n[융기모🔥기모청바지] 베이직 융안감 데님팬츠\n39,900원49,900원\n[겨울까지쭉❄️/기장별트레이닝] 에센셜 스트레이트 와이드 트레이닝팬츠\n19,800원24,800원\n[겨울이너티🔥핑거홀폴라티] 소프트 워머 폴라 니트\n13,800원14,800원\n[겨울이너❄️/브이넥카라니트] 브이 카라 골지 슬림 니트\n23,800원\n모델사이즈\n소재세탁/사이즈측정안내\n배송/취소/교환&반품안내\n꼭 확인해주세요!\n고객님의 소중한 리뷰를 작성해주세요\n상품문의0\n게시물이 없습니다\n전체 보기 상품문의하기"
+ }
+}

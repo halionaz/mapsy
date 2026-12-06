@@ -35,6 +35,10 @@ mapsy-native/android/
 # Panda CSS codegen output — regenerate with `pnpm codegen`, never commit or hand-edit
 styled-system/
 
+# LLM 평가의 결과와 받아 둔 사진 — 실행마다 생기고, 사진은 쇼핑몰의 것이다
+supabase/functions/import-product/eval/results/
+supabase/functions/import-product/eval/.cache/
+
 # Supabase project URL and publishable key live here
 .env
 .env.*

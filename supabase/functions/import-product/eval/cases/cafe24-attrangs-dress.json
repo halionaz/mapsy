@@ -1,0 +1,207 @@
+{
+ "note": "아뜨랑스 카라 원피스 블랙",
+ "expect": {
+  "isProductPage": true,
+  "categoryId": [
+   "onepiece.dress"
+  ],
+  "colors": [
+   "black"
+  ],
+  "cover": [
+   "https://atimg.sonyunara.com/files/attrangs/goods/70468/1667377080_0.gif",
+   "https://atimg.sonyunara.com/files/attrangs/goods/70468/6360e773c6904.jpg",
+   "https://atimg.sonyunara.com/files/attrangs/goods/70468/6360e773c7a7a.jpg",
+   "https://atimg.sonyunara.com/files/attrangs/goods/70468/6360e773d0bd5.jpg",
+   "https://atimg.sonyunara.com/files/attrangs/goods/70468/6360e773d1e6a.jpg",
+   "https://atimg.sonyunara.com/files/attrangs/goods/70468/6360e773d2f4d.jpg"
+  ],
+  "exclude": [
+   "https://atimg.sonyunara.com/2021/renewal/lab/big-x.png"
+  ],
+  "brand": "아뜨랑스",
+  "title": "모나코 배색 카라 리본 원피스"
+ },
+ "page": {
+  "url": "https://attrangs.co.kr/shop/view.php?index_no=70468",
+  "title": "아뜨랑스 - (국내제작) 모나코 배색 카라 리본 겨울원피스",
+  "meta": {
+   "robots": "index, follow",
+   "naver-site-verification": "af0565eb908701b682e19a464020a4f0090489ee",
+   "google-site-verification": "t11_IFgMQ62X2VPniZo1A5d_PC8AHSY3oAKqMLZMfcE",
+   "facebook-domain-verification": "iyft6ebhpeg20skottlre22oous0n0",
+   "build": "2026.09.23",
+   "title": "아뜨랑스 - (국내제작) 모나코 배색 카라 리본 겨울원피스",
+   "subject": "플레어",
+   "description": "지나,아뜨랑스,attrangs,아띠블라썸,attiblossom,FREE,F,op10519,10519,blue,봄,가을,겨울,칼라넥,V넥,브이넥,배색원피스,배색,배색카라원피스,카라원피스,원피스,카라리본원피스,리본,리본원피스,스트랩원피스,버튼원피스,미디원피스,롱원피스,미디롱원피스,하객원피스,하객원피스추천,원피스추천,하객룩,오피스룩,격식룩,데이트룩,데일리룩,선..",
+   "og:title": "(국내제작) 모나코 배색 카라 리본 겨울원피스",
+   "og:url": "https://attrangs.co.kr/shop/view.php?index_no=70468",
+   "og:image": "//atimg.sonyunara.com/files/attrangs/goods/70468/1667377080_0.gif",
+   "og:description": "지나,아뜨랑스,attrangs,아띠블라썸,attiblossom,FREE,F,op10519,10519,blue,봄,가을,겨울,칼라넥,V넥,브이넥,배색원피스,배색,배색카라원피스,카라원피스,원피스,카라리본원피스,리본,리본원피스,스트랩원피스,버튼원피스,미디원피스,롱원피스,미디롱원피스,하객원피스,하객원피스추천,원피스추천,하객룩,오피스룩,격식룩,데이트룩,데일리룩,선..",
+   "product:price:amount": "99300",
+   "product:price:currency": "KRW",
+   "product:retailer_item_id": "70468",
+   "product:condition": "new",
+   "product:brand": "attrangs",
+   "product:availability": "available for order",
+   "user_id": "",
+   "email": ""
+  },
+  "jsonLd": [
+   "\n{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"(국내제작) 모나코 배색 카라 리본 겨울원피스\",\"sku\":\"70468\",\"brand\":{\"@type\":\"Brand\",\"name\":\"아뜨랑스\"},\"offers\":{\"@type\":\"Offer\",\"url\":\"https://attrangs.co.kr/shop/view.php?index_no=70468\",\"priceCurrency\":\"KRW\",\"price\":\"99300\",\"availability\":\"https://schema.org/InStock\",\"itemCondition\":\"https://schema.org/NewCondition\",\"seller\":{\"@type\":\"Organization\",\"name\":\"아뜨랑스\"}},\"image\":[\"https://atimg.sonyunara.com/files/attrangs/goods/70468/1667377080_0.gif\",\"https://atimg.sonyunara.com/files/attrangs/goods/70468/6360e773c6904.jpg\"],\"aggregateRating\":{\"@type\":\"AggregateRating\",\"ratingValue\":\"5\",\"reviewCount\":\"93\",\"bestRating\":\"5\",\"worstRating\":\"1\"}}\n"
+  ],
+  "images": [
+   {
+    "src": "https://atimg.sonyunara.com/2021/renewal/lab/big-x.png",
+    "width": 512,
+    "height": 512
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/158648/list1_6b0ffdc64c2a1.gif",
+    "width": 320,
+    "height": 427
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/168689/list1_6929e06c26e84.gif",
+    "width": 320,
+    "height": 427
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/167463/list1_6ab9461bc7ec4.gif",
+    "width": 320,
+    "height": 427
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/70468/6360e773c6904.jpg",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/70468/6360e773c7a7a.jpg",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/70468/6360e773d0bd5.jpg",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/70468/6360e773d1e6a.jpg",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/70468/6360e773d2f4d.jpg",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/70468/6360e773d42c0.jpg",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/70468/6360e773d56e4.jpg",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/70468/6360e773d6a4f.jpg",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/70468/1768206088_0.png?v=1",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/150236/1762398533_0.png?v=1",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/150236/1762398532_0.png?v=1",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/150236/1762398534_0.png?v=1",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/150236/1794791822_0.png?v=1",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/150236/1762398536_0.png?v=1",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/47832/1761097496_0.png?v=1",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/47832/1761097493_0.png?v=1",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/47832/1761097495_0.png?v=1",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/47834/1768189665_0.png?v=1",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/47834/1768189668_0.png?v=1",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goods/47834/1768189666_0.png?v=1",
+    "width": 800,
+    "height": 800
+   },
+   {
+    "src": "https://atimg.sonyunara.com/attrangs/story/op12695/83.jpg",
+    "width": 960,
+    "height": 10216
+   },
+   {
+    "src": "https://atimg.sonyunara.com/attrangs/story/op12695/84.gif",
+    "width": 960,
+    "height": 1693
+   },
+   {
+    "src": "https://atimg.sonyunara.com/attrangs/story/op12695/85.jpg",
+    "width": 960,
+    "height": 1846
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goodsm/70468/1667295040_1.jpg",
+    "width": 1150,
+    "height": 1783
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goodsm/70468/1667295040_2.jpg",
+    "width": 760,
+    "height": 1000
+   },
+   {
+    "src": "https://atimg.sonyunara.com/files/attrangs/goodsm/70468/1667295040_3.jpg",
+    "width": 674,
+    "height": 1780
+   }
+  ],
+  "text": "급할 땐 오늘출발\n아뜨랑스에서 사이즈 고민 하지마세요! 사이즈 무료교환\n오늘 밤 9시까지 주문하면 오/늘/출/발!\n앱 다운 받고, 첫 로그인하면 3천원 쿠폰을 드려요!\n아뜨랑스 카카오 채널 추가 시 3,000원 할인 쿠폰 지급♥\n급할 땐 오늘출발\n아뜨랑스에서 사이즈 고민 하지마세요! 사이즈 무료교환\nATTRANGS BEST NEW 1st 겨울룩북🧥\nN\n 하객룩\nN\n 블프특가🧨\nN\n 포근기모🧸\nN\n MADE 오늘의할인 아우터 원피스 니트 티셔츠 블라우스/셔츠 스커트 팬츠 언더웨어 악세잡화 #테마룩 전체보기 오늘출발\n로그인\n즐겨찾기\nKOR\nNext\n상품번호 : op10519 \n(국내제작) 모나코 배색 카라 리본 겨울원피스\n쿠폰할인\n 4.9 리뷰 93\n116,000   /   99,300 14%\n총 16,700원 할인 - 할인특가 08 : 05 : 26 남았습니다\n쿠폰 사용 시 최대 할인 금액 \n38% 71,490원 \n카드혜택\t무이자 혜택\n맴버십혜택\t\n등급별혜택보기\n배송예상\t\n실시간 배송정보\n 아뜨랑스 카카오 채널 추가 시 3,000원 할인 쿠폰 지급 \n오늘출발 상품만 보기\n옵션\t\n옵션을 선택해주세요\n사이즈\t\n색상을 먼저 선택해 주세요\nFree\n내 사이즈 찾기\n사이즈 추가요청\n총금액 0원\n코디상품 한번에 구매하기 +\n2,178\n선물하기\n장바구니\n구매하기\nNAVER 네이버 ID로 간편구매 네이버페이\n네이버페이 구매하기\n찜하기\n톡톡\n이전\n이벤트네이버페이\n다음\n관리 팁 폴리,폴리에스터(100%)\n모델,상품 사이즈 정보\n상품정보\n디테일\n관련상품\n구매후기 (93)\n상품문의 (42)\n쇼핑가이드\nIvory\nアイボリー\n象牙\n다른 상품 추천 받기 \n이 상품도 좋아하실 것 같아요\n160,000원\n113,000원29%\n[울함유] (실물1위/목짧아도예쁜핏/가볍고따뜻한) 엘레나 핸드메이드 하이넥 울 숏 겨울코트\n아뜨랑스\n리뷰 122개\n35,000원\n24,400원30%\n(믿고입는베스트/링클프리) 모먼트 카라 긴팔 블라우스\n아뜨랑스단독진행\n리뷰 7084개\n48,000원\n36,000원25%\n[울함유] (코지룩/원마일웨어/니트셋업♥) 위슨 후드 울 니트 밴딩 와이드 팬츠 투피스 세트\n아뜨랑스\n리뷰 26개\n42,000원\n32,000원24%\n(스카프두른듯♥/일체형) 나엘리 쉬폰 타이 레이어드 브이넥 긴팔 겨울니트\n아뜨랑스\n리뷰 7개\n65,000원\n51,900원20%\n(국내제작) (얼굴광채템♥/7부&반팔소매 추가) 로이 리본 타이 소매 겨울블라우스\n아뜨랑스\n리뷰 268개\n108,000원\n86,800원20%\n[울함유] (국내제작) (MADE/마네킹핏/하객룩) 르벨드 스퀘어넥 울 머메이드 가을 롱 겨울원피스\n[아르떼]아뜨제작\n리뷰 149개\n다른특가\n추천받기\n다른 상품 추천 받기 \n더 둘러보시겠어요?\n46%\n65,000\n35,210\n쿠폰적용가\n(MADE/숏&롱/기모안감/히든밴딩) 로젠트 2기장 노핀턱 히든 밴딩 모직 기모 겨울 부츠컷 겨울슬랙스\n아우라,다양한기장\nBEST MADE 오늘출발\n697개 구매중 ( 리뷰 20 )\nc\n46%\n259,000\n139,000\n쿠폰적용가\n(MADE/고급레더/벨트SET/전체양털안감♥) 로베 퍼 카라 덤블 안감 벨티드 레더 하프 무스탕 겨울코트\n핸드메이드&패딩\nBEST MADE\n644개 구매중 ( 리뷰 22 )\nc\n49%\n80,000\n40,460\n쿠폰적용가\n(MADE/뷔스티에&쇼츠set♥) 제스티 버튼 뷔스티에 실버 펜던트 하프밴딩 쇼츠 투피스 셋업 원피스\n아우라\nBEST MADE 오늘출발\n1,400개 구매중 ( 리뷰 23 )\nc\n48%\n47,000\n24,480\n쿠폰적용가\n(국내제작) (레이어드추천/핏예쁜니트♥) 포에치 딥브이넥 긴팔 니트\n아뜨랑스\nBEST 부분오늘출발\n3,016개 구매중 ( 리뷰 41 )\nc\n44%\n26,000\n14,620\n쿠폰적용가\n(국내제작) (기모안감/컬러추가) 베이직 면 모달 하프넥 속기모 겨울티셔츠\n아뜨랑스,다다이득\nBEST 부분오늘출발\n45,290개 구매중 ( 리뷰 767 )\nc\n51%\n39,000\n19,080\n쿠폰적용가\n(기모추가/풀밴딩/체형커버핏) 플로브 밴딩 캉캉 플레어 롱 겨울스커트\n아뜨랑스\nBEST 부분오늘출발\n61,805개 구매중 ( 리뷰 580 )\nc\n49%\n45,000\n23,040\n쿠폰적용가\n[울함유] (울+앙고라st/레이어드반팔) 나디아 울 퍼프 라운드넥 크롭 반팔 겨울니트\n아뜨랑스\nBEST 부분오늘출발\n5,285개 구매중 ( 리뷰 21 )\nc\n47%\n85,000\n44,930\n쿠폰적용가\n(MADE/2기장/탑셀러/트위드♥) 멜로샤 부클 트위드 겨울자켓\n아르떼\nBEST MADE 부분오늘출발\n99,055개 구매중 ( 리뷰 1232 )\nc\nDELIVERY\n교환/반품주소지 :\n○○○\nCUSTOMER CENTER\n전화보다 빠른 상담_\n네이버 문의하기\n1:1문의\n상담 가능 시간 _\n월~금 : am 11 ~ pm 5     점심시간 : pm 12 ~ 1\n(토/일/공휴일은 휴무)\nNOTICE +\n- 2026 추석 배송 안내\n- 8월 여름휴가 배송 공지\n- 6월 연휴 배송 공지\nABOUT ATTRANGS\n에스엔패션그룹 주식회사\n대표 : ○○○\n주소 : ○○○\n통신판매업 신고 : 0000-○○-0000\n사업자등록번호 : 000-00-00000 [사업자정보확인]\n개인정보보호책임자 : ○○○ (contact@example.com)\n제휴,협찬,유통 문의 : contact@example.com\nCopyright (c) ATTRANGS. All Rights Reserved.\nONLY ATTRANGS\n◎ 다양한 배송시스템 - 오늘출발,오늘도착\n◎ 스마트한 사이트 - 스마트서치\n◎ 2천평규모의 물류서비스 - 스팀케어부터 클린커버까지\nSOCIAL\n이용안내 이용약관 개인정보처리방침 파트너쉽 멤버십 리크루트 모바일버전\nSN Fashion Group.Co.Ltd Info   \n통합 검색\nAll\n아우터\n니트\n티셔츠\n원피스\n블라우스\n스커트\n팬츠\n언더웨어\n슈즈\n바캉스룩\n주얼리\n액세서리\n가방\n컬러 COLOR\n무지\n자체제작\n올데이 3기장 아르떼 라라플로아 데이진 쫀쫀이 핸드메이드&패딩\n배송\n오늘출발 무료배송\n계절 SEASON\n봄 여름 가을 겨울 사계절\n사이즈 SIZE\nFREE XS S M L XL 2XL 키작녀 키큰녀 44 55 66 77\nFIT\n슬림핏 정핏 루즈핏 오버핏\n모델 MODEL\n이수 \n주연 \n주하 \n효정 \n아연 \n이유 \n이유+아연 \n효정+아연 \n아연+MD \n이유+MD \nMD \n정윤 \n경은\n네크라인 NECKLINE\nV넥 라운드넥 스퀘어넥 입술넥 홀터넥 오프숄더 하이넥 U넥 칼라넥 터틀넥\n무드\n데일리 캐주얼 로맨틱 모던 러블리 오피스 모임 격식\n안감 LINING\n있음 없음 기모 털\n가격 PRICE\n0w\n300,000w\n할인율 DISCOUNT\n0%\n80%\n상품 찾기"
+ }
+}
