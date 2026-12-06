@@ -40,7 +40,7 @@ interface WardrobeGridProps {
   /** 착용 기록을 고르는 중이면 고른 옷, 아니면 null — 카드가 링크인지 토글인지가 여기 달렸다. */
   selectedIds: Set<string> | null
   onToggleItem: (itemId: string) => void
-  /** 아래에 떠 있는 버튼이 가리는 높이. 마지막 줄이 그 밑에 숨지 않게 그만큼 더 내린다. */
+  /** 아래에 떠 있는 줄이 가리는 높이(홈 인디케이터 영역 포함). 마지막 줄이 그 밑에 숨지 않게 내린다. */
   bottomInset: number
 }
 
@@ -91,7 +91,8 @@ export function WardrobeGrid({
       extraData={{ today, selectedIds }}
       ListHeaderComponent={header}
       contentContainerStyle={[styles.content, bottomInset > 0 && { paddingBottom: bottomInset }]}
-      contentInsetAdjustmentBehavior="automatic"
+      // 홈 인디케이터 영역은 `bottomInset`에 이미 들어 있다. iOS가 또 비우면 여백이 두 번이 된다.
+      contentInsetAdjustmentBehavior="never"
       // 검색창의 키보드는 목록을 끌면 내려가고, 떠 있는 동안에도 카드는 한 번에 눌린다.
       keyboardDismissMode="on-drag"
       keyboardShouldPersistTaps="handled"

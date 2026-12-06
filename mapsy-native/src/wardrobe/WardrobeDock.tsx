@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Pressable, Text, View } from 'react-native'
+import { Platform, Pressable, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { StyleSheet } from 'react-native-unistyles'
 
@@ -54,6 +54,9 @@ export function WardrobeDock({
   onHeightChange,
 }: WardrobeDockProps) {
   const insets = useSafeAreaInsets()
+  // iOS의 홈 인디케이터 영역은 거의 빈자리라 그것만으로 여백이 된다. Android의 내비게이션 바에는 누르는
+  // 버튼이 있을 수 있어 그 위로 띄운다.
+  const bottomPadding = Platform.OS === 'ios' ? Math.max(insets.bottom, 12) : insets.bottom + 12
   const [recordWidth, setRecordWidth] = useState(0)
 
   return (
@@ -61,7 +64,7 @@ export function WardrobeDock({
       // 줄 자체는 터치를 받지 않는다 — 버튼 사이의 빈자리 아래 카드가 눌려야 한다.
       pointerEvents="box-none"
       onLayout={(event) => onHeightChange(event.nativeEvent.layout.height)}
-      style={[styles.dock, { paddingBottom: insets.bottom + 12 }]}
+      style={[styles.dock, { paddingBottom: bottomPadding }]}
     >
       {wornOn === null ? (
         <View style={styles.row} pointerEvents="box-none">
