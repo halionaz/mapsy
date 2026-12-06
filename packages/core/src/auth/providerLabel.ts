@@ -15,7 +15,10 @@ export function providerLabel(user: Pick<User, 'app_metadata' | 'identities'>): 
       ? user.identities.map((identity) => identity.provider)
       : [user.app_metadata.provider].filter((provider) => provider != null),
   )
-  const names = [...providers].map((provider) => NAMES[provider]).filter(Boolean)
+  // `NAMES`의 순서로 — GoTrue가 연결을 순서 없이 읽어 같은 계정이 "Apple·Google"로도 보이지 않게.
+  const names = Object.keys(NAMES)
+    .filter((provider) => providers.has(provider))
+    .map((provider) => NAMES[provider])
 
   if (names.length === 0) return '로그인됨'
   if (names.length === 1) return `${names[0]} 계정으로 로그인됨`

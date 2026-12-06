@@ -22,6 +22,9 @@ describe('providerLabel', () => {
     expect(
       providerLabel({ app_metadata: {}, identities: [identity('google'), identity('apple')] }),
     ).toBe('Google·Apple 계정에 연결됨')
+    expect(
+      providerLabel({ app_metadata: {}, identities: [identity('apple'), identity('google')] }),
+    ).toBe('Google·Apple 계정에 연결됨')
   })
 
   it('연결 목록이 없으면 가입 공급자로 물러선다', () => {
