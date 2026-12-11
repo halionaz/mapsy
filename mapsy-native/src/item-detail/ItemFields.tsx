@@ -1,10 +1,12 @@
-import { Text, View } from 'react-native'
+import { Pressable, Text, View } from 'react-native'
+import * as WebBrowser from 'expo-web-browser'
 import { StyleSheet } from 'react-native-unistyles'
 
 import { categoryLabel, colorLabel, seasonLabel } from '@mapsy/core/config'
 import type { WardrobeItem } from '@mapsy/core/item'
 import { formatDate, formatDayAgo, formatPrice } from '@mapsy/core/lib'
 import type { Worn } from '@mapsy/core/wear'
+import { pageHost } from '@/product-import/shareLink'
 import { ColorDot } from '@/ui/ColorDot'
 
 type DetailItem = Worn<WardrobeItem>
@@ -52,13 +54,38 @@ const FIELDS: { label: string; value: (item: DetailItem, today: string) => React
   },
   { label: '가격', value: (item) => formatPrice(item.price) },
   { label: '구매일', value: (item) => formatDate(item.purchasedAt) },
-  { label: '구매처', value: (item) => item.purchasePlace },
+  {
+    label: '구매처',
+    // 링크로 등록한 옷은 구매처가 그 상품 페이지로 가는 링크다. 편집 폼에 링크 칸이 없어 따로 줄을
+    // 두지 않는다 — 대부분의 옷에서 채울 길 없는 `—` 줄이 된다.
+    value: (item) =>
+      item.sourceUrl ? (
+        <SourceLink url={item.sourceUrl} label={item.purchasePlace ?? pageHost(item.sourceUrl)} />
+      ) : (
+        item.purchasePlace
+      ),
+  },
   {
     label: '태그',
     value: (item) => (item.tags.length ? item.tags.map((tag) => `#${tag}`).join(' ') : null),
   },
   { label: '메모', value: (item) => item.memo },
 ]
+
+function SourceLink({ url, label }: { url: string; label: string | null }) {
+  return (
+    <Pressable
+      accessibilityRole="link"
+      // 화살표는 보이기만 한다 — 낭독기가 "북동쪽 화살표"까지 읽지 않게.
+      accessibilityLabel={label ?? '상품 페이지'}
+      accessibilityHint="상품 페이지를 열어요"
+      hitSlop={8}
+      onPress={() => void WebBrowser.openBrowserAsync(url)}
+    >
+      <Text style={[styles.value, styles.link]}>{`${label ?? '상품 페이지'} ↗`}</Text>
+    </Pressable>
+  )
+}
 
 export function ItemFields({ item, today }: { item: DetailItem; today: string }) {
   const rows = FIELDS.map((field) => {
@@ -117,6 +144,9 @@ const styles = StyleSheet.create((theme) => ({
   value: {
     ...theme.text.body,
     color: theme.colors.fg.DEFAULT,
+  },
+  link: {
+    color: theme.colors.accent.text,
   },
   colorList: {
     flexDirection: 'row',

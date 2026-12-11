@@ -11,6 +11,11 @@
    "beige",
    "gray"
   ],
+  "seasons": [
+   "spring",
+   "fall",
+   "winter"
+  ],
   "cover": [
    "https://sitem.ssgcdn.com/74/48/78/item/1000894784874_i1_250.jpg",
    "https://sitem.ssgcdn.com/74/48/78/item/1000894784874_i1_1200.jpg",

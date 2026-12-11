@@ -66,6 +66,7 @@ export function toItem(row: ItemRow): Item {
     purchasePlace: row.purchase_place,
     memo: row.memo,
     tags: row.tags,
+    sourceUrl: row.source_url,
     status: toStatus(row.status),
     isFavorite: row.is_favorite,
     createdAt: row.created_at,
@@ -112,8 +113,14 @@ function toItemFields(draft: ItemDraft) {
   }
 }
 
+/** `source_url`은 여기서만 쓴다 — 편집 폼이 소유하지 않는 것은 `is_favorite`와 같다. */
 export function toItemInsert(draft: ItemDraft, userId: string): ItemInsert {
-  return { ...toItemFields(draft), user_id: userId, is_favorite: draft.isFavorite ?? false }
+  return {
+    ...toItemFields(draft),
+    user_id: userId,
+    is_favorite: draft.isFavorite ?? false,
+    source_url: draft.sourceUrl ?? null,
+  }
 }
 
 /**

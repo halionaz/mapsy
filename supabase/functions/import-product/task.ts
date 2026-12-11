@@ -88,40 +88,46 @@ function isStringList(value: unknown, maxItems: number, maxLength: number): valu
  * 판단의 스키마 — core `ImportJudgment`의 모양. 세 회사의 구조화 출력이 공통으로 받는
  * 부분집합만 쓴다: null 대신 빈 값(`""`, `"unknown"`, `0`)을 쓰고, core의
  * `parseImportJudgment`가 그것을 null로 접는다.
+ *
+ * 프롬프트 버전마다 스키마가 따로다 — v1은 계절을 묻지 않는다. 스키마에 있는데 프롬프트가
+ * 설명하지 않는 키는 모델이 짐작으로 채운다.
  */
-export const JUDGMENT_SCHEMA = {
-  name: 'import_judgment',
-  schema: {
-    type: 'object',
-    properties: {
-      isProductPage: { type: 'boolean' },
-      title: { type: 'string' },
-      categoryId: { type: 'string', enum: [...VOCAB.categories.map((c) => c.id), 'unknown'] },
-      colors: { type: 'array', items: { type: 'string', enum: VOCAB.colors.map((c) => c.id) } },
-      imageIndexes: { type: 'array', items: { type: 'integer' } },
-      brand: { type: 'string' },
-      price: { type: 'integer' },
+const V1_PROPERTIES = {
+  isProductPage: { type: 'boolean' },
+  title: { type: 'string' },
+  categoryId: { type: 'string', enum: [...VOCAB.categories.map((c) => c.id), 'unknown'] },
+  colors: { type: 'array', items: { type: 'string', enum: VOCAB.colors.map((c) => c.id) } },
+  imageIndexes: { type: 'array', items: { type: 'integer' } },
+  brand: { type: 'string' },
+  price: { type: 'integer' },
+}
+
+function judgmentSchema(properties: Record<string, unknown>): LlmRequest['schema'] {
+  return {
+    name: 'import_judgment',
+    schema: {
+      type: 'object',
+      properties,
+      required: Object.keys(properties),
+      additionalProperties: false,
     },
-    required: ['isProductPage', 'title', 'categoryId', 'colors', 'imageIndexes', 'brand', 'price'],
-    additionalProperties: false,
-  },
+  }
 }
 
 interface Prompt {
   system: string
+  schema: LlmRequest['schema']
   render(request: ImportRequest, images: (LlmImage | null)[]): LlmPart[]
 }
 
 const CATEGORY_LINES = VOCAB.categories.map((c) => `- ${c.id}: ${c.label}`).join('\n')
 const COLOR_LINES = VOCAB.colors.map((c) => `- ${c.id}: ${c.label}`).join('\n')
+const SEASON_LINES = VOCAB.seasons.map((c) => `- ${c.id}: ${c.label}`).join('\n')
 
-/**
- * 프롬프트는 버전으로 쌓는다 — 고칠 때 덮어쓰지 않고 새 버전을 더해, 평가가 둘을 나란히 잰다.
- * 운영이 쓰는 버전은 `index.ts`의 기본값(또는 `IMPORT_PRODUCT_PROMPT`)이다.
- */
-export const PROMPTS: Record<string, Prompt> = {
-  v1: {
-    system: `You help a user add a fashion item to their digital wardrobe app from a shopping page they shared.
+const V1_BRAND =
+  '- brand: the brand name only if the facts lack it and the page states it. "" otherwise.'
+
+const V1_SYSTEM = `You help a user add a fashion item to their digital wardrobe app from a shopping page they shared.
 You get facts extracted from the page's structured data, the page's visible text (Korean, truncated), and candidate photos numbered #0, #1, ...
 Return JSON only, following the schema.
 
@@ -130,37 +136,81 @@ Return JSON only, following the schema.
 - categoryId: one id from the list below. "unknown" if the product is not clothing, shoes, a bag, or a fashion accessory, or if you are unsure.
 - colors: the product's own color ids, dominant first, at most ${VOCAB.maxColors}. If the facts give a color name, follow it; otherwise judge from the main product photo. Use "multi" for patterns or many colors. [] if unknown.
 - imageIndexes: up to ${VOCAB.maxPhotos} photo numbers to save with the item, best first. Put first a photo where this product alone is clearly the subject (product shot on a plain background, or a model shot showing the whole item). Then other angles or model shots of the same product. Never include photos of other products (recommendations, "you may also like"), size charts, text banners, logos, color swatch chips, or close-ups where the item cannot be recognized.
-- brand: the brand name only if the facts lack it and the page states it. "" otherwise.
-- price: the current selling price in KRW as an integer, only if the facts lack it and the page states it. 0 otherwise.
+${V1_BRAND}
+- price: the current selling price in KRW as an integer, only if the facts lack it and the page states it. 0 otherwise.`
+
+/**
+ * v2가 v1에 더하는 것. 브랜드: 쇼핑몰이 직접 만든 상품("자체제작")은 그 쇼핑몰이 브랜드다 —
+ * 오픈마켓이면 쇼핑몰이 아니라 판매자다. 계절: 사진과 이름으로 알 수 있을 때만.
+ */
+const V2_BRAND =
+  '- brand: the brand name only if the facts lack it and the page states it. If the page says the shop made the item itself (자체제작, 자체 제작), use the name of the shop that made it: the seller\'s store on a marketplace, otherwise the shop. "" otherwise.'
+const V2_SEASONS = `- seasons: the seasons the item is worn in, from the list below, only when the item itself makes it clear (padding or down coats: fall and winter; wool knits: fall, winter, spring; linen or sleeveless tops: summer). [] for items worn all year (most shoes, bags, jeans) or when unsure.`
+
+function renderPage(request: ImportRequest, images: (LlmImage | null)[]): LlmPart[] {
+  const facts = request.facts
+  const header = [
+    `URL: ${request.url}`,
+    `Shop: ${request.siteName ?? '(unknown)'}`,
+    'Facts:',
+    `- name: ${facts.name ?? '(none)'}`,
+    `- brand: ${facts.brand ?? '(none)'}`,
+    `- price: ${facts.price ?? '(none)'}`,
+    `- shop category: ${facts.categoryPath.join(' > ') || '(none)'}`,
+    `- color name: ${facts.colorName ?? '(none)'}`,
+    '',
+    'Page text:',
+    request.text || '(none)',
+    '',
+    images.some(Boolean) ? 'Photos:' : 'Photos: (none could be loaded)',
+  ].join('\n')
+  // 불러오지 못한 사진은 번호만 비운다 — 번호는 앱의 후보 목록의 것이라 당기면 안 된다.
+  const photos = images.flatMap((image, index): LlmPart[] =>
+    image ? [{ text: `#${index}` }, { image }] : [],
+  )
+  return [{ text: header }, ...photos]
+}
+
+/**
+ * v2는 v1에 계절과 "자체제작이면 쇼핑몰(입점몰이면 판매자)이 브랜드"를 더했다. 2026-12-12 무료 등급
+ * 평가는 모델 과부하(503)로 사례 일부만 답을 받았다 — 받은 것에서 계절은 대부분 맞고(긴소매 티를
+ * 비운 것 하나), 나머지 항목은 v1과 같은 자리에서 맞고 틀렸다.
+ */
+export const DEFAULT_PROMPT = 'v2'
+
+/**
+ * 프롬프트는 버전으로 쌓는다 — 고칠 때 덮어쓰지 않고 새 버전을 더해, 평가가 둘을 나란히 잰다.
+ * 운영이 쓰는 버전은 `DEFAULT_PROMPT`(또는 `IMPORT_PRODUCT_PROMPT`)이고, 평가도 이것으로 시작한다.
+ */
+export const PROMPTS: Record<string, Prompt> = {
+  v1: {
+    system: `${V1_SYSTEM}
 
 Categories:
 ${CATEGORY_LINES}
 
 Colors:
 ${COLOR_LINES}`,
-    render(request, images) {
-      const facts = request.facts
-      const header = [
-        `URL: ${request.url}`,
-        `Shop: ${request.siteName ?? '(unknown)'}`,
-        'Facts:',
-        `- name: ${facts.name ?? '(none)'}`,
-        `- brand: ${facts.brand ?? '(none)'}`,
-        `- price: ${facts.price ?? '(none)'}`,
-        `- shop category: ${facts.categoryPath.join(' > ') || '(none)'}`,
-        `- color name: ${facts.colorName ?? '(none)'}`,
-        '',
-        'Page text:',
-        request.text || '(none)',
-        '',
-        images.some(Boolean) ? 'Photos:' : 'Photos: (none could be loaded)',
-      ].join('\n')
-      // 불러오지 못한 사진은 번호만 비운다 — 번호는 앱의 후보 목록의 것이라 당기면 안 된다.
-      const photos = images.flatMap((image, index): LlmPart[] =>
-        image ? [{ text: `#${index}` }, { image }] : [],
-      )
-      return [{ text: header }, ...photos]
-    },
+    schema: judgmentSchema(V1_PROPERTIES),
+    render: renderPage,
+  },
+  v2: {
+    system: `${V1_SYSTEM.replace(V1_BRAND, V2_BRAND)}
+${V2_SEASONS}
+
+Categories:
+${CATEGORY_LINES}
+
+Colors:
+${COLOR_LINES}
+
+Seasons:
+${SEASON_LINES}`,
+    schema: judgmentSchema({
+      ...V1_PROPERTIES,
+      seasons: { type: 'array', items: { type: 'string', enum: VOCAB.seasons.map((c) => c.id) } },
+    }),
+    render: renderPage,
   },
 }
 
@@ -176,7 +226,7 @@ export function buildLlmRequest(
   return {
     system: prompt.system,
     parts: prompt.render(request, images),
-    schema: JUDGMENT_SCHEMA,
+    schema: prompt.schema,
     imageDetail,
     // 판단 JSON은 100토큰 안팎이다(평가 평균 90). 추론하는 경로만 추론할 자리를 더 준다 — 상한이
     // 곧 한 번의 호출이 쓸 수 있는 최대 비용이라, 페이지 글이 긴 답을 시켜도 여기서 멈춘다.
@@ -191,6 +241,7 @@ export function buildLlmRequest(
  */
 const CATEGORY_IDS = new Set<string>([...VOCAB.categories.map((c) => c.id), 'unknown'])
 const COLOR_IDS = new Set<string>(VOCAB.colors.map((c) => c.id))
+const SEASON_IDS = new Set<string>(VOCAB.seasons.map((c) => c.id))
 
 export function boundJudgment(output: unknown, loaded: readonly boolean[]): unknown {
   if (typeof output !== 'object' || output === null || Array.isArray(output)) return null
@@ -212,6 +263,10 @@ export function boundJudgment(output: unknown, loaded: readonly boolean[]): unkn
       .slice(0, VOCAB.maxPhotos),
     brand: clipped(raw.brand, VOCAB.maxBrand),
     price: Number.isSafeInteger(raw.price) ? raw.price : null,
+    // v1은 묻지 않는다 — 없으면 빈 목록, 앱에는 "모름"이다.
+    seasons: unique(raw.seasons)
+      .filter((season) => SEASON_IDS.has(season as string))
+      .slice(0, VOCAB.maxSeasons),
   }
 }
 

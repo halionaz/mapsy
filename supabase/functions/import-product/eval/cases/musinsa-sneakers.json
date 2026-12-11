@@ -8,6 +8,12 @@
   "colors": [
    "brown"
   ],
+  "seasons": [
+   "spring",
+   "summer",
+   "fall",
+   "winter"
+  ],
   "cover": [
    "https://image.msscdn.net/images/goods_img/20261110/7752895/7752895_17942892764485_500.jpg",
    "https://image.msscdn.net/images/prd_img/20261110/7752895/detail_7752895_17942892770556_500.jpg",

@@ -252,7 +252,26 @@ export const VOCAB = {
       "label": "멀티/패턴"
     }
   ],
+  "seasons": [
+    {
+      "id": "spring",
+      "label": "봄"
+    },
+    {
+      "id": "summer",
+      "label": "여름"
+    },
+    {
+      "id": "fall",
+      "label": "가을"
+    },
+    {
+      "id": "winter",
+      "label": "겨울"
+    }
+  ],
   "maxColors": 3,
+  "maxSeasons": 4,
   "maxPhotos": 5,
   "maxTitle": 100,
   "maxBrand": 100,

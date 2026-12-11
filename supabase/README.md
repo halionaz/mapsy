@@ -15,7 +15,9 @@ migrations/
 ├── 20260801000008_private_helper_grants.sql private 헬퍼 EXECUTE 정리
 ├── 20260815000001_item_wears.sql          착용 기록 · 미래 날짜 트리거 · set_item_wears RPC
 ├── 20260816000001_set_item_images.sql     사진 목록 재작성 RPC · 003의 두 함수 제거
-└── 20260816000002_set_item_images_null_guard.sql  NULL 목록이 전부 지우던 것 수정
+├── 20260816000002_set_item_images_null_guard.sql  NULL 목록이 전부 지우던 것 수정
+├── 20261212000001_item_source_url.sql     링크로 등록한 옷의 상품 주소(source_url)
+└── 20261212000002_import_product_quota.sql import-product 하루 호출 상한 · take_import_product_call RPC
 tests/
 ├── run.sh                                 컨테이너에 마이그레이션 적용 + 회귀 검사
 └── 03_wardrobe.sql                        단언 본체
@@ -166,10 +168,13 @@ supabase functions deploy delete-account --project-ref <your-project-ref> --no-v
 검사는 `pnpm test:functions`(Deno — 타입 검사와 테스트)다.
 
 링크로 옷 등록(`functions/import-product`)도 Edge Function이다. 앱이 웹뷰에서 모은 상품 페이지를 LLM에
-보여 판단을 받는다. **사용자별 호출 상한을 붙이기 전에는 배포하지 않는다** — 로그인한 누구나 모델 비용을
-쓸 수 있다.
+보여 판단을 받는다. 한 사람이 하루(서울 기준) 30번까지 부른다 — 셈은 `take_import_product_call`
+(service_role만 실행)이 하고, 넘으면 429를 돌려 앱이 규칙으로만 채운다. 그래서 **마이그레이션
+(`db push`)이 함수보다 먼저다** — RPC가 없으면 함수는 모든 호출에 502를 낸다. 같은 이유로 `source_url`을
+쓰는 앱도 `db push` 뒤에 내보낸다.
 
 ```bash
+supabase db push
 supabase secrets set --project-ref <your-project-ref> GEMINI_API_KEY=… # 경로의 회사 것만
 supabase functions deploy import-product --project-ref <your-project-ref> --no-verify-jwt
 ```
@@ -187,7 +192,7 @@ supabase functions deploy import-product --project-ref <your-project-ref> --no-v
 - 배포 출력의 번들 크기
 
 모델·프롬프트는 배포 없이 시크릿으로 바꾼다: `IMPORT_PRODUCT_ROUTE`(`회사/모델/effort`),
-`IMPORT_PRODUCT_PROMPT`(`v1` …). 무엇으로 바꿀지는 평가로 정한다:
+`IMPORT_PRODUCT_PROMPT`(`v1`, `v2` — 기본 `v2`는 계절과 자체제작 브랜드를 더 묻는다). 무엇으로 바꿀지는 평가로 정한다:
 
 ```bash
 pnpm eval:import -- --route rules --route google/gemini-3.1-flash-lite/minimal --rpm 12

@@ -17,6 +17,7 @@ function item(overrides: Partial<Item> & { id: string }): Item {
     purchasePlace: null,
     memo: null,
     tags: [],
+    sourceUrl: null,
     status: 'owned',
     isFavorite: false,
     createdAt: '2026-01-01T00:00:00Z',

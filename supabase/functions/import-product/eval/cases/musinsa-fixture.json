@@ -9,6 +9,11 @@
    "sky",
    "green"
   ],
+  "seasons": [
+   "spring",
+   "fall",
+   "winter"
+  ],
   "cover": [
    "https://image.msscdn.net/images/goods_img/20261104/7703944/7703944_17937700075614_500.jpg",
    "https://image.msscdn.net/images/prd_img/20261104/7703944/detail_7703944_17937700082578_500.jpg",

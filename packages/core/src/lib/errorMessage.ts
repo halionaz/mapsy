@@ -24,6 +24,8 @@ const CONSTRAINT_MESSAGES: Record<string, string> = {
   items_fit_length: '핏 표기가 너무 길어요.',
   items_price_max: '가격이 너무 커요.',
   items_purchase_place_length: '구매처가 너무 길어요.',
+  items_source_url_length: '상품 링크가 너무 길어요.',
+  items_source_url_https: '상품 링크는 https 주소여야 해요.',
   items_tags_limit: '태그가 너무 많아요.',
   items_tags_element_length: '태그 하나가 너무 길어요.',
   items_tags_distinct: '같은 태그가 중복됐어요.',

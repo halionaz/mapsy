@@ -6,7 +6,7 @@ import {
 
 import { fetchImages, readCapped } from '../_shared/llm/images.ts'
 import { apiKeyEnv, parseRoute } from '../_shared/llm/router.ts'
-import { judge, parseImportRequest, PROMPTS } from './task.ts'
+import { DEFAULT_PROMPT, judge, parseImportRequest, PROMPTS } from './task.ts'
 
 /**
  * 앱이 기기 웹뷰에서 모은 상품 페이지(`ImportRequest`)를 LLM에 보여 판단(`ImportJudgment`)을
@@ -17,10 +17,9 @@ import { judge, parseImportRequest, PROMPTS } from './task.ts'
  * `IMPORT_PRODUCT_PROMPT`(예: `v1`). 무엇이 나은지는 `eval/`이 잰다.
  *
  * 응답: 200 `{ judgment, imageCount }` · 400 요청 모양이 아니다 · 401 세션이 아니다(익명 포함) ·
- * 502 모델이 답하지 않았거나(마감 포함) 답이 JSON이 아니다. 판단은 앱의 core가 검증한다 —
- * 서버는 각 키를 스키마의 값으로 좁히고 길이·개수를 묶는다(`boundJudgment`).
- *
- * TODO(배포 전): 사용자별 호출 상한. 지금은 로그인한 누구나 무제한으로 모델 비용을 쓸 수 있다.
+ * 429 오늘 쓸 수 있는 만큼 썼다(`DAILY_LIMIT`) · 502 모델이 답하지 않았거나(마감 포함) 답이
+ * JSON이 아니다. 판단은 앱의 core가 검증한다 — 서버는 각 키를 스키마의 값으로 좁히고
+ * 길이·개수를 묶는다(`boundJudgment`).
  */
 
 /**
@@ -31,7 +30,12 @@ import { judge, parseImportRequest, PROMPTS } from './task.ts'
  * 사례는 아직 두 건뿐이고, 이보다 비싼 모델은 끝까지 재지 못했다(3.8 Flash는 무료 한도에 걸림).
  */
 const DEFAULT_ROUTE = 'google/gemini-3.1-flash-lite/minimal'
-const DEFAULT_PROMPT = 'v1'
+
+/**
+ * 한 사람이 하루(서울 기준)에 부를 수 있는 횟수. 건당 약 $0.0011이라 매일 다 써도 한 달에 1달러
+ * 남짓이다. 넘으면 앱은 규칙으로만 채운다. 셈은 `take_import_product_call`(DB)이 한다.
+ */
+const DAILY_LIMIT = 30
 
 /** 정상 요청은 20KB 남짓이다(글 4000자, 사진 주소 5개). 큰 본문은 다 읽기 전에 끊는다. */
 const MAX_BODY_BYTES = 64 * 1024
@@ -69,10 +73,10 @@ Deno.serve(async (request) => {
   const jwt = request.headers.get('Authorization')?.replace(/^Bearer\s+/i, '')
   if (!jwt) return reply(401, { error: 'unauthorized' })
   // 게이트웨이의 JWT 검사는 끄고 Auth 서버에 묻는다 — 이유는 `delete-account`와 같다.
-  const auth = createClient(Deno.env.get('SUPABASE_URL')!, secretKey(), {
+  const admin = createClient(Deno.env.get('SUPABASE_URL')!, secretKey(), {
     auth: { persistSession: false, autoRefreshToken: false },
   })
-  const { data, error } = await auth.auth.getUser(jwt)
+  const { data, error } = await admin.auth.getUser(jwt)
   if (!data.user) {
     if (isAuthApiError(error) || isAuthSessionMissingError(error)) {
       return reply(401, { error: 'unauthorized' })
@@ -87,6 +91,18 @@ Deno.serve(async (request) => {
   const body = await readCapped(request, MAX_BODY_BYTES).catch(() => null)
   const importRequest = parseImportRequest(body && parseJson(new TextDecoder().decode(body)))
   if (!importRequest) return reply(400, { error: 'bad_request' })
+
+  // 모양을 본 뒤에 센다 — 잘못된 요청은 비용이 들지 않는다. 모델이 실패한 호출도 센다: 실패도
+  // 사진을 받고 모델을 부른 뒤의 일이고, 되돌려 주면 실패를 일으키는 요청으로 상한을 넘을 수 있다.
+  const { data: allowed, error: quotaError } = await admin.rpc('take_import_product_call', {
+    p_user_id: data.user.id,
+    p_daily_limit: DAILY_LIMIT,
+  })
+  if (quotaError) {
+    console.error('import-product quota', quotaError)
+    return reply(502, { error: 'quota_unavailable' })
+  }
+  if (allowed !== true) return reply(429, { error: 'daily_limit' })
 
   try {
     const images = await fetchImages(importRequest.images)

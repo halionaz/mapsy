@@ -9,6 +9,11 @@
    "green",
    "khaki"
   ],
+  "seasons": [
+   "spring",
+   "fall",
+   "winter"
+  ],
   "cover": [
    "https://image.msscdn.net/images/goods_img/20261110/7756095/7756095_17942997570819_500.jpg",
    "https://image.msscdn.net/thumbnails/images/goods_img/20261110/7756095/7756095_17942997570819_big.jpg?w=1200"

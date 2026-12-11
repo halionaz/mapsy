@@ -11,6 +11,12 @@
    "gray",
    "navy"
   ],
+  "seasons": [
+   "spring",
+   "summer",
+   "fall",
+   "winter"
+  ],
   "cover": [
    "https://spao-item.elandrs.com/r/image/oa/2026-09-03/238282d4-25e6-4365-ac09-8dc13ab1890b.jpg",
    "https://spao-item.elandrs.com/r/image/oa/2026-09-22/857c1659-7e32-48ad-bca4-5db14a84231f.jpg"

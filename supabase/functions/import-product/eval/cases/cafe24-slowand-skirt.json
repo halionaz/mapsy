@@ -9,6 +9,11 @@
    "black",
    "gray"
   ],
+  "seasons": [
+   "spring",
+   "fall",
+   "winter"
+  ],
   "cover": [
    "https://slowand.com/web/product/big/202611/437d3ca88657846a88aec37504f38f8e.webp",
    "https://slowand.com/web/product/extra/big/202611/9b171e3aecaa91f493c138f89dce2d73.jpg",

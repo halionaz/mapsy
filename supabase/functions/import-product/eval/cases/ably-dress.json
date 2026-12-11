@@ -8,6 +8,12 @@
   "colors": [
    "white"
   ],
+  "seasons": [
+   "spring",
+   "summer",
+   "fall",
+   "winter"
+  ],
   "cover": [
    "https://imgb.a-bly.com/data/goods/57b1149837b933e19d5ced1c057642cb.jpg",
    "https://d3ha2047wt6x28.cloudfront.net/PI6_P5krvmk/pr:NEW_GOODS_THUMB_STILL/czM6Ly9hYmx5LWltYWdlLWxlZ2FjeS9kYXRhL2dvb2RzLzI0ZDllNjg3ZDJmMjMwNGJiNjVmMWQ3Y2QwODcyM2YzLmdpZg",

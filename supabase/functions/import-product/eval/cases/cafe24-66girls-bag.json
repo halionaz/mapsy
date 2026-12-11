@@ -11,6 +11,12 @@
    "blue",
    "black"
   ],
+  "seasons": [
+   "spring",
+   "summer",
+   "fall",
+   "winter"
+  ],
   "cover": [
    "https://cafe24img.poxo.com/mall66/web/product/big/202602/26d536f4dc2dc7803fb58887f4fdd8fa.gif"
   ],

@@ -4,7 +4,10 @@ import {
   LIMITS,
   MAX_COLORS_PER_ITEM,
   MAX_PHOTOS,
+  MAX_SEASONS_PER_ITEM,
+  SEASON_IDS,
   type ColorId,
+  type SeasonId,
   type SubcategoryId,
 } from '../config'
 import {
@@ -33,9 +36,12 @@ export interface ImportJudgment {
   /** 사실(`facts`)에 없을 때만 쓴다. 페이지 글에서 읽은 것. */
   brand: string | null
   price: number | null
+  /** 사진과 이름으로 알 수 있을 때만. 사계절 옷이거나 모르면 빈 목록(프롬프트 v1은 묻지 않는다). */
+  seasons: SeasonId[]
 }
 
 const COLOR_ID_SET = new Set<string>(COLOR_IDS)
+const SEASON_ID_SET = new Set<string>(SEASON_IDS)
 
 /**
  * 서버가 돌려준 판단을 믿을 수 있는 모양으로. 스키마가 모양을 묶지만, 번호의 범위와 중복은
@@ -48,6 +54,9 @@ export function parseImportJudgment(value: unknown, imageCount: number): ImportJ
 
   const colors = Array.isArray(raw.colors)
     ? [...new Set(raw.colors.filter((color): color is ColorId => COLOR_ID_SET.has(color)))]
+    : []
+  const seasons = Array.isArray(raw.seasons)
+    ? [...new Set(raw.seasons.filter((season): season is SeasonId => SEASON_ID_SET.has(season)))]
     : []
   const imageIndexes = Array.isArray(raw.imageIndexes)
     ? [
@@ -71,6 +80,7 @@ export function parseImportJudgment(value: unknown, imageCount: number): ImportJ
         ? realBrand(clip(raw.brand, LIMITS.brand))
         : null,
     price: wonOf(raw.price),
+    seasons: seasons.slice(0, MAX_SEASONS_PER_ITEM),
   }
 }
 
@@ -79,7 +89,7 @@ export function parseImportJudgment(value: unknown, imageCount: number): ImportJ
  * 주소 모양으로 이미 상품임을 알아 규칙의 초깃값을 쓴다(판매가 끝난 상품도 옷장에는 넣는다).
  * 상품이 아니라고 본 페이지(로그인 화면, 추천 상품만 남은 페이지)에 대한 판단은 얹지 않는다.
  *
- * 판단은 판단할 것만 이긴다 — 이름·카테고리·색·사진. 브랜드와 가격은 페이지에 적힌 사실이
+ * 판단은 판단할 것만 이긴다 — 이름·카테고리·색·계절·사진. 브랜드와 가격은 페이지에 적힌 사실이
  * 있으면 그것이고, 판단은 사실이 없을 때(구조화 데이터가 없는 작은 쇼핑몰)만 쓴다. 페이지가
  * 가격을 밝혔는데 규칙이 비웠다면 일부러 비운 것이라 판단으로도 채우지 않는다. 판단이 비운
  * 자리는 규칙의 것이 남는다.
@@ -95,6 +105,7 @@ export function applyJudgment(
   if (judgment.title) draft.title = judgment.title
   if (judgment.categoryId) draft.categoryId = judgment.categoryId
   if (judgment.colors.length > 0) draft.colors = judgment.colors
+  if (judgment.seasons.length > 0) draft.seasons = judgment.seasons
   if (draft.brand === undefined && judgment.brand) draft.brand = judgment.brand
   if (!reading.priceListed && judgment.price !== null) draft.price = judgment.price
 

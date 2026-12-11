@@ -5,17 +5,20 @@ import { StyleSheet } from 'react-native-unistyles'
 
 import { useCurrentUserId } from '@mapsy/core/auth'
 import { useCreateItem } from '@mapsy/core/item'
+import { LIMITS } from '@mapsy/core/config'
 import { newId } from '@mapsy/core/lib'
 import { ItemForm, type ItemFormValues } from '@/item-form/ItemForm'
 import { subscribeImport, takeImport, type ImportResult } from '@/product-import/importInbox'
-import { filledNotice, LinkField } from '@/product-import/LinkField'
+import { filledNotice, LinkField, type Filled } from '@/product-import/LinkField'
 import { EmptyState } from '@/ui/EmptyState'
 
 interface Prefill {
   /** 폼을 새로 세우는 키 — 폼은 `initial`을 처음 한 번만 읽는다. */
   key: number
   initial: Partial<ItemFormValues>
-  photos: number
+  filled: Filled
+  /** 가져온 상품 페이지 — 폼에는 칸이 없고, 등록할 때 함께 저장한다. */
+  sourceUrl: string
 }
 
 /**
@@ -37,16 +40,16 @@ export default function ItemNewScreen() {
     const fill = () => {
       const result = takeImport()
       if (!result) return
+      const filled = { photos: result.photos.length, dailyLimitReached: result.dailyLimitReached }
       setPrefill((previous) => ({
         key: (previous?.key ?? 0) + 1,
         initial: formValuesOf(result),
-        photos: result.photos.length,
+        filled,
+        sourceUrl: result.product.sourceUrl,
       }))
       // 폼이 key로 통째로 다시 붙어 라이브 리전으로는 읽히지 않는다(Android). 링크 화면에서
       // 돌아오는 전환과 겹치니 줄을 세운다(`items/[id]/edit`와 같다).
-      AccessibilityInfo.announceForAccessibilityWithOptions(filledNotice(result.photos.length), {
-        queue: true,
-      })
+      AccessibilityInfo.announceForAccessibilityWithOptions(filledNotice(filled), { queue: true })
     }
     fill()
     return subscribeImport(fill)
@@ -68,7 +71,7 @@ export default function ItemNewScreen() {
     create.mutate({
       pending: {
         tempId: newId(),
-        draft,
+        draft: { ...draft, sourceUrl: sourceUrlOf(prefill) },
         // 새 옷에는 저장된 사진이 없다.
         photos: photos.flatMap((entry) => (entry.kind === 'picked' ? [entry.photo] : [])),
         userId,
@@ -83,11 +86,17 @@ export default function ItemNewScreen() {
     <ItemForm
       key={prefill?.key ?? 0}
       initial={prefill?.initial}
-      header={<LinkField filled={prefill && { photos: prefill.photos }} />}
+      header={<LinkField filled={prefill?.filled ?? null} />}
       submitLabel="등록"
       onSubmit={submit}
     />
   )
+}
+
+/** DB 상한(`items_source_url_length`)을 넘는 주소는 버린다 — 링크 하나 때문에 등록이 실패하지 않게. */
+function sourceUrlOf(prefill: Prefill | null): string | null {
+  const url = prefill?.sourceUrl
+  return url && url.length <= LIMITS.sourceUrl ? url : null
 }
 
 function formValuesOf({ product, photos }: ImportResult): Partial<ItemFormValues> {

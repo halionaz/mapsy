@@ -550,5 +550,51 @@ select tests.eq(
 select tests.eq(
   (select count(*)::text from public.item_wears), '0', '아이템 삭제 시 착용 기록도 사라짐');
 
+\echo '── 상품 링크 (source_url) ──'
+insert into public.items (id, user_id, title, category_id, source_url)
+values ('aaaa0000-0000-0000-0000-000000000009', :'A', '링크로 온 니트', 'top.knit',
+        'https://www.musinsa.com/products/1');
+select tests.eq(
+  (select source_url from public.items where id = 'aaaa0000-0000-0000-0000-000000000009'),
+  'https://www.musinsa.com/products/1', 'https 상품 링크가 저장됨');
+select tests.fails(
+  format('insert into public.items (user_id, title, category_id, source_url) values (%L, %L, %L, %L)',
+         :'A', '자바스크립트', 'top.knit', 'javascript:alert(1)'),
+  'items_source_url_https', 'https가 아닌 링크는 거절');
+select tests.fails(
+  format('insert into public.items (user_id, title, category_id, source_url) values (%L, %L, %L, %L)',
+         :'A', '긴 링크', 'top.knit', 'https://' || repeat('a', 2041)),
+  'items_source_url_length', '2048자를 넘는 링크는 거절');
+
+\echo '── 링크 판단 호출 상한 ──'
+-- 앱(authenticated)이 부를 수 있으면 남의 id로 남의 하루치를 써 버릴 수 있다.
+select tests.fails(
+  format('select public.take_import_product_call(%L, 30)', :'A'),
+  'permission denied for function', 'authenticated는 호출 상한 RPC를 부를 수 없음');
+select tests.fails(
+  'select count(*) from private.import_product_calls',
+  'permission denied', 'authenticated는 호출 기록을 읽을 수 없음');
+
+reset role;
+set role service_role;
+select tests.eq(
+  (select string_agg(public.take_import_product_call(:'A', 3)::text, ' ' order by n)
+   from generate_series(1, 4) as n),
+  'true true true false', '상한까지만 통과하고 넘으면 거절');
+select tests.eq(
+  public.take_import_product_call(:'B', 3)::text,
+  'true', '상한은 사용자마다 따로');
+reset role;
+select tests.eq(
+  (select calls::text from private.import_product_calls where user_id = :'A'),
+  '3', '거절된 호출은 세지 않음');
+select tests.eq(
+  (select day::text from private.import_product_calls where user_id = :'A'),
+  ((now() at time zone 'Asia/Seoul')::date)::text, '날짜는 서울 기준');
+delete from auth.users where id = :'B';
+select tests.eq(
+  (select count(*)::text from private.import_product_calls where user_id = :'B'),
+  '0', '계정을 지우면 호출 기록도 사라짐');
+
 \echo ''
 \echo '모든 검사 통과'

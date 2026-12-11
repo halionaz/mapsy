@@ -17,6 +17,7 @@ function item(overrides: Partial<SortableItem> & { id: string }): SortableItem {
     purchasePlace: null,
     memo: null,
     tags: [],
+    sourceUrl: null,
     status: 'owned',
     isFavorite: false,
     createdAt: '2026-01-01T00:00:00Z',

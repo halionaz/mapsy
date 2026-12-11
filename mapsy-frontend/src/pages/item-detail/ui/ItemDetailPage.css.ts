@@ -93,6 +93,15 @@ export const rowValue = css({ m: '0', flex: '1', textStyle: 'body', whiteSpace: 
 
 export const emptyValue = css({ color: 'fg.subtle' })
 
+/** 링크로 등록한 옷의 구매처 — 상품 페이지로 간다. */
+export const sourceLink = css({
+  color: 'accent.text',
+  textDecoration: 'underline',
+  textUnderlineOffset: '2px',
+  rounded: 'sm',
+  layerStyle: 'focusable',
+})
+
 export const srOnly = css({ srOnly: true })
 
 export const colorList = hstack({ gap: '3', flexWrap: 'wrap' })

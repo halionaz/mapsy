@@ -9,6 +9,12 @@
    "sky",
    "blue"
   ],
+  "seasons": [
+   "spring",
+   "summer",
+   "fall",
+   "winter"
+  ],
   "cover": [
    "https://product-image.wconcept.co.kr/productimg/image/img2/66/307187866_YQ21290.jpg",
    "https://product-image.wconcept.co.kr/productimg/image/img0/66/307187866_YQ21290.jpg",

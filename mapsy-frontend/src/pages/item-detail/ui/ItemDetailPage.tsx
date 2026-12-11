@@ -536,7 +536,21 @@ const DETAIL_FIELDS: {
   },
   { label: '가격', skeletonWidth: '45%', value: (item) => formatPrice(item.price) },
   { label: '구매일', skeletonWidth: '38%', value: (item) => formatDate(item.purchasedAt) },
-  { label: '구매처', skeletonWidth: '52%', value: (item) => item.purchasePlace },
+  {
+    label: '구매처',
+    skeletonWidth: '52%',
+    // 앱에서 링크로 등록한 옷은 구매처가 그 상품 페이지로 가는 링크다. 편집 폼에 링크 칸이 없어
+    // 따로 줄을 두지 않는다 — 대부분의 옷에서 채울 길 없는 `—` 줄이 된다.
+    value: (item) =>
+      item.sourceUrl ? (
+        <a className={styles.sourceLink} href={item.sourceUrl} target="_blank" rel="noreferrer">
+          {item.purchasePlace ?? '상품 페이지'}
+          <span aria-hidden="true"> ↗</span>
+        </a>
+      ) : (
+        item.purchasePlace
+      ),
+  },
   {
     label: '태그',
     skeletonWidth: '33%',
