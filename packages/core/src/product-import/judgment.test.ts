@@ -18,10 +18,11 @@ const judgment: ImportJudgment = {
   imageIndexes: [1, 0],
   brand: '모델이 읽은 브랜드',
   price: 99000,
+  seasons: ['spring', 'fall'],
 }
 
 describe('applyJudgment', () => {
-  it('판단은 이름·카테고리·색·사진을 정하고, 브랜드·가격은 페이지의 사실이 이긴다', () => {
+  it('판단은 이름·카테고리·색·계절·사진을 정하고, 브랜드·가격은 페이지의 사실이 이긴다', () => {
     expect(applyJudgment(reading, judgment)).toEqual({
       sourceUrl: 'https://m.a-bly.com/goods/78127381',
       draft: {
@@ -29,6 +30,7 @@ describe('applyJudgment', () => {
         title: '레이스 슬림 티',
         categoryId: 'top.tshirt_long',
         colors: ['white'],
+        seasons: ['spring', 'fall'],
         brand: '아이레브',
         price: 25080,
       },
@@ -55,6 +57,7 @@ describe('applyJudgment', () => {
         categoryId: null,
         colors: [],
         imageIndexes: [],
+        seasons: [],
       }),
     ).toEqual({
       sourceUrl: 'https://shop.example.kr/p/1',
@@ -111,6 +114,7 @@ describe('parseImportJudgment', () => {
           imageIndexes: [2, 2, -1, 1.5, 9, 0, 1, 3, 4, 5],
           brand: 'X',
           price: '1,000원',
+          seasons: ['winter', 'monsoon', 'winter', 'fall'],
         },
         8,
       ),
@@ -122,7 +126,12 @@ describe('parseImportJudgment', () => {
       imageIndexes: [2, 0, 1, 3, 4],
       brand: 'X',
       price: null,
+      seasons: ['winter', 'fall'],
     })
+  })
+
+  it('계절이 없으면(프롬프트 v1) 빈 목록 — 규칙도 비워 두므로 폼은 비어 있다', () => {
+    expect(parseImportJudgment({ isProductPage: true }, 0)?.seasons).toEqual([])
   })
 
   it('모델이 읽어 온 자리표시 브랜드는 버린다', () => {

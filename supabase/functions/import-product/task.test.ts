@@ -63,6 +63,34 @@ Deno.test('buildLlmRequest: 불러오지 못한 사진은 빼되 번호는 후�
   )
 })
 
+Deno.test('buildLlmRequest: v1은 계절을 묻지 않고, v2는 묻고 자체제작 규칙을 단다', () => {
+  const keys = (version: string) =>
+    Object.keys(
+      (
+        buildLlmRequest(request, [], version, 'low', 'minimal').schema.schema as {
+          properties: Record<string, unknown>
+        }
+      ).properties,
+    )
+  assertEquals(keys('v1').includes('seasons'), false)
+  assertEquals(keys('v2').includes('seasons'), true)
+  const v2 = buildLlmRequest(request, [], 'v2', 'low', 'minimal').system
+  assertEquals(v2.includes('자체제작'), true)
+  assertEquals(v2.includes('- seasons:'), true)
+})
+
+Deno.test('boundJudgment: 계절은 어휘 안의 것만, 중복 없이', () => {
+  assertEquals(
+    (
+      boundJudgment(
+        { seasons: ['fall', 'fall', 'winter', 'monsoon', 3, 'spring', 'summer'] },
+        [],
+      ) as { seasons: unknown }
+    ).seasons,
+    ['fall', 'winter', 'spring', 'summer'],
+  )
+})
+
 Deno.test('buildLlmRequest: 추론하지 않는 경로는 출력 상한이 작다', () => {
   assertEquals(buildLlmRequest(request, [], 'v1', 'low', 'minimal').maxOutputTokens, 512)
   assertEquals(buildLlmRequest(request, [], 'v1', 'low', 'high').maxOutputTokens, 4000)
@@ -91,6 +119,7 @@ Deno.test('boundJudgment: 글은 자르고, 모델이 보지 못한 사진 번�
       imageIndexes: [0, 2, 3, 4, 5],
       brand: 'B'.repeat(VOCAB.maxBrand),
       price: 0,
+      seasons: [],
     },
   )
   assertEquals(boundJudgment(null, []), null)
@@ -119,6 +148,7 @@ Deno.test('boundJudgment: 스키마의 값이 아니면 비운다', () => {
       imageIndexes: [],
       brand: null,
       price: null,
+      seasons: [],
     },
   )
   assertEquals(

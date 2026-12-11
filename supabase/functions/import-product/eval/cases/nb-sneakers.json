@@ -10,6 +10,12 @@
    "multi",
    "brown"
   ],
+  "seasons": [
+   "spring",
+   "summer",
+   "fall",
+   "winter"
+  ],
   "cover": [
    "https://image.nbkorea.com/NBRB_Product/20261201/NB20261201155411543001.jpg",
    "https://image.nbkorea.com/NBRB_Product/20261201/NB20261201155420497001.jpg",

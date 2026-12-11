@@ -11,6 +11,12 @@
    "beige",
    "multi"
   ],
+  "seasons": [
+   "spring",
+   "summer",
+   "fall",
+   "winter"
+  ],
   "cover": [
    "https://img.29cm.co.kr/item/202508/11f07cdc9bfffeda88939190afac95cd.jpg?width=1200&format=webp",
    "https://img.29cm.co.kr/item/202508/11f07cdc9bfffeda88939190afac95cd.jpg",

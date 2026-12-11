@@ -10,6 +10,12 @@
    "navy",
    "gray"
   ],
+  "seasons": [
+   "spring",
+   "summer",
+   "fall",
+   "winter"
+  ],
   "cover": [
    "https://shop-phinf.pstatic.net/20261203_89/17962852516413wd1a_GIF/3563155434154828_192662791.gif?type=o1000",
    "https://shop-phinf.pstatic.net/20261203_89/17962852516413wd1a_GIF/3563155434154828_192662791.gif?type=o1000_webp",

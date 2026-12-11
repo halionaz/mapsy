@@ -8,6 +8,11 @@
   "colors": [
    "gray"
   ],
+  "seasons": [
+   "spring",
+   "fall",
+   "winter"
+  ],
   "cover": [
    "https://images.kolonmall.com/Prod_Img/LC/2026/LS19/LYWCW26220GYM_LS19.jpg",
    "https://images.kolonmall.com/Prod_Img/LC/2026/LM16/LYWCW26220GYM_LM16.jpg",

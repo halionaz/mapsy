@@ -8,6 +8,12 @@
   "colors": [
    "white"
   ],
+  "seasons": [
+   "spring",
+   "summer",
+   "fall",
+   "winter"
+  ],
   "cover": [
    "https://kream-phinf.pstatic.net/MjAyNDA2MjJfMTMx/MDAxNzE5MDI5ODMzOTg2.8TsdHQrXy3-tcIMHceZOG5eBSdl_-ybtjFhLVIZDOXEg.TUQIZNOi5ptP4zsfcdsi3EBAgTwh2jruSeKGnbMekaQg.PNG/a_56586590956f4404862cbdaeff6a5e63.png",
    "https://kream-phinf.pstatic.net/MjAyNDA2MjJfMjI2/MDAxNzE5MDI5ODMzOTc1.sseSNUwicAPzvu_fO0oLsCTRlwEsHRvybBT0mLooUJMg.0Zm8gGIwFFm8OOm1fVcpBBw4b3ObcGXHYh-827hAsSYg.PNG/a_508230f8492343b1a2ab16972b6eaecd.png",

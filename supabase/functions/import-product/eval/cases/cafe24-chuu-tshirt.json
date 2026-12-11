@@ -11,6 +11,11 @@
    "navy",
    "gray"
   ],
+  "seasons": [
+   "spring",
+   "fall",
+   "winter"
+  ],
   "cover": [
    "https://chuu.co.kr/web/product/big/202610/e72d16506fa13074303bf3b5c99af48b.jpg",
    "https://chuu.co.kr/web/product/extra/big/202610/5b0ec01ee32abb2162dc2e619a2477c6.jpg",

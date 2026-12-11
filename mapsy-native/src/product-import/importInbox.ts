@@ -8,6 +8,8 @@ import type { ImportedProduct } from '@mapsy/core/product-import'
 export interface ImportResult {
   product: ImportedProduct
   photos: UploadablePhoto[]
+  /** 오늘 판단을 다 써서 규칙으로만 채웠다(`ImportOutcome`). */
+  dailyLimitReached: boolean
 }
 
 let held: ImportResult | null = null

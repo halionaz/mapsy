@@ -105,6 +105,7 @@ export type Database = {
           purchased_at: string | null
           seasons: string[]
           size: string | null
+          source_url: string | null
           status: string
           tags: string[]
           title: string
@@ -125,6 +126,7 @@ export type Database = {
           purchased_at?: string | null
           seasons?: string[]
           size?: string | null
+          source_url?: string | null
           status?: string
           tags?: string[]
           title: string
@@ -145,6 +147,7 @@ export type Database = {
           purchased_at?: string | null
           seasons?: string[]
           size?: string | null
+          source_url?: string | null
           status?: string
           tags?: string[]
           title?: string
@@ -181,6 +184,10 @@ export type Database = {
       set_item_wears: {
         Args: { p_item_ids: string[]; p_worn_on: string }
         Returns: undefined
+      }
+      take_import_product_call: {
+        Args: { p_daily_limit: number; p_user_id: string }
+        Returns: boolean
       }
     }
     Enums: {

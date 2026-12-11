@@ -11,6 +11,12 @@
    "khaki",
    "black"
   ],
+  "seasons": [
+   "spring",
+   "summer",
+   "fall",
+   "winter"
+  ],
   "cover": [
    "https://cdn-img.thehandsome.com/studio/goods/SY/2H/SS/SY2H1ABG126W_DB_W01.jpg?rs=684X1032",
    "https://cdn-img.thehandsome.com/studio/goods/SY/2H/SS/SY2H1ABG126W_DB_W02.jpg?rs=684X1032",

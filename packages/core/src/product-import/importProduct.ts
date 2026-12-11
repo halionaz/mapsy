@@ -1,3 +1,5 @@
+import { FunctionsHttpError } from '@supabase/supabase-js'
+
 import { getSupabase } from '../supabase'
 import { applyJudgment, parseImportJudgment } from './judgment'
 import type { ImportedProduct, ProductReading } from './readProductPage'
@@ -7,6 +9,15 @@ import type { ImportedProduct, ProductReading } from './readProductPage'
  * 확인과 왕복의 여유.
  */
 const JUDGE_TIMEOUT_MS = 25_000
+
+export interface ImportOutcome {
+  product: ImportedProduct
+  /**
+   * 오늘 판단을 다 써서(함수의 429, 하루 30번) 규칙으로만 채웠다. 다른 실패와 달리 알린다 —
+   * 이유를 모르면 같은 링크를 다시 넣어도 똑같이 덜 채워지는 것을 고장으로 읽는다.
+   */
+  dailyLimitReached: boolean
+}
 
 /**
  * 규칙으로 읽은 페이지에 서버의 판단(`import-product`)을 얹는다. null은 상품 페이지가 아니라는
@@ -19,20 +30,29 @@ const JUDGE_TIMEOUT_MS = 25_000
 export async function importProduct(
   reading: ProductReading,
   signal?: AbortSignal,
-): Promise<ImportedProduct | null> {
+): Promise<ImportOutcome | null> {
   let data: unknown = null
+  let dailyLimitReached = false
   try {
     const response = await getSupabase().functions.invoke('import-product', {
       body: reading.request,
       timeout: JUDGE_TIMEOUT_MS,
       signal,
     })
-    if (response.error) console.warn('상품 판단 실패:', response.error)
+    if (isDailyLimit(response.error)) dailyLimitReached = true
+    else if (response.error) console.warn('상품 판단 실패:', response.error)
     else data = response.data
   } catch (error) {
     console.warn('상품 판단 실패:', error)
   }
-  return judgedProduct(reading, data)
+  const product = judgedProduct(reading, data)
+  return product && { product, dailyLimitReached }
+}
+
+function isDailyLimit(error: unknown): boolean {
+  return (
+    error instanceof FunctionsHttpError && (error.context as { status?: number }).status === 429
+  )
 }
 
 /** 함수의 응답(`{ judgment, imageCount }`)을 얹는다. 사진 수는 응답이 아니라 보낸 요청의 것으로 본다. */

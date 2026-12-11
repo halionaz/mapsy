@@ -45,6 +45,11 @@ interface Expectation {
   exclude?: string[]
   brand?: string
   price?: number
+  /**
+   * 입을 수 있는 계절. 고른 계절이 모두 여기 있어야 맞다. 넷 다면 사계절 옷이라 비워도 맞고,
+   * 아니면 비우는 것도 틀리다 — 패딩에 계절이 없으면 채울 수 있었던 것을 놓친 것이다.
+   */
+  seasons?: string[]
   /** 사람이 읽을 참고용. 채점하지 않는다. */
   title?: string
 }
@@ -64,6 +69,7 @@ interface Score {
   excluded?: number
   brand?: boolean
   price?: boolean
+  seasons?: boolean
 }
 
 interface Run {
@@ -209,6 +215,7 @@ function score(expect: Expectation, product: ImportedProduct | null, failed = fa
     if (expect.cover) result.cover = false
     if (expect.brand !== undefined) result.brand = false
     if (expect.price !== undefined) result.price = false
+    if (expect.seasons) result.seasons = false
     return result
   }
   const draft = product.draft
@@ -225,6 +232,12 @@ function score(expect: Expectation, product: ImportedProduct | null, failed = fa
   }
   if (expect.brand !== undefined) result.brand = draft.brand === expect.brand
   if (expect.price !== undefined) result.price = draft.price === expect.price
+  if (expect.seasons) {
+    const chosen = draft.seasons ?? []
+    const allYear = expect.seasons.length === VOCAB.seasons.length
+    result.seasons =
+      (allYear || chosen.length > 0) && chosen.every((season) => expect.seasons!.includes(season))
+  }
   return result
 }
 
@@ -253,6 +266,7 @@ function summarize(route: string, runs: Run[]) {
     cover: rate('cover'),
     brand: rate('brand'),
     price: rate('price'),
+    seasons: rate('seasons'),
     excludedPicks: runs.reduce((sum, run) => sum + (run.score.excluded ?? 0), 0),
     fellBack: runs.filter((run) => run.fellBack).length,
     latencyP50: percentile(latencies, 0.5),
@@ -273,7 +287,7 @@ function percentile(sorted: number[], p: number): number | null {
 function printRuns(runs: Run[]) {
   const mark = (value: boolean | undefined) => (value === undefined ? '·' : value ? 'O' : 'X')
   console.log(`\n# ${runs[0]?.route}`)
-  console.log('case                      page cat col cov exc brd prc  ms     $        title')
+  console.log('case                      page cat col cov exc brd prc sea  ms     $        title')
   for (const run of runs) {
     const s = run.score
     console.log(
@@ -286,6 +300,7 @@ function printRuns(runs: Run[]) {
         String(s.excluded ?? '·').padStart(3),
         mark(s.brand).padStart(3),
         mark(s.price).padStart(3),
+        mark(s.seasons).padStart(3),
         String(run.latencyMs ?? '').padStart(5),
         (run.costUsd != null ? run.costUsd.toFixed(5) : '').padStart(8),
         run.error ? `!! ${run.error}` : (run.product?.draft.title ?? '(null)'),
@@ -306,6 +321,7 @@ function printSummaries(rows: ReturnType<typeof summarize>[]) {
     console.log(
       `  첫 사진 ${pct(row.cover)} · 금지 사진 고름 ${row.excludedPicks}회 · 브랜드 ${pct(row.brand)} · 가격 ${pct(row.price)}`,
     )
+    console.log(`  계절 ${pct(row.seasons)}`)
     console.log(`  규칙으로 떨어짐 ${row.fellBack}/${row.cases}`)
     if (row.costPerCall !== null || row.latencyP50 !== null) {
       console.log(

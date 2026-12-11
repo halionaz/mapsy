@@ -15,6 +15,8 @@ export const LIMITS = {
   size: 40,
   purchasePlace: 100,
   memo: 2000,
+  /** 폼에 칸은 없다. 링크로 등록할 때 이보다 긴 주소는 저장하지 않는다. */
+  sourceUrl: 2048,
   tagLength: 40,
   tagCount: 20,
   /**

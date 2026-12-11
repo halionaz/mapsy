@@ -105,5 +105,5 @@ $$;
 
 -- anon too: some assertions run as an anonymous session to check what it is
 -- allowed to call.
-grant usage on schema tests to authenticated, anon;
-grant execute on all functions in schema tests to authenticated, anon;
+grant usage on schema tests to authenticated, anon, service_role;
+grant execute on all functions in schema tests to authenticated, anon, service_role;

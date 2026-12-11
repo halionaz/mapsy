@@ -9,6 +9,7 @@ function result(title: string): ImportResult & { release: () => void } {
   return {
     product: { sourceUrl: 'https://a.kr/p', draft: { title }, imageUrls: [] },
     photos: [photo],
+    dailyLimitReached: false,
     release,
   }
 }

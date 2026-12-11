@@ -318,6 +318,24 @@ describe('readProductPage — 받는 것과 받지 않는 것', () => {
     expect(draft.brand).toBe('뉴발란스')
   })
 
+  it('"자체제작"이면 쇼핑몰이 브랜드다 — 입점몰이면 판매자의 것이라 비워 둔다', () => {
+    const brandAt = (url: string) =>
+      readProductPage({
+        url,
+        title: '',
+        meta: {
+          'og:site_name': '데일리쥬',
+          'og:title': '부츠컷 데님',
+          'product:brand': '자체 제작',
+        },
+        jsonLd: [],
+        images: [],
+        text: '',
+      })!.prefill.draft.brand
+    expect(brandAt('https://dailyjou.example.kr/p/1')).toBe('데일리쥬')
+    expect(brandAt('https://smartstore.naver.com/dailyjou/products/1')).toBeUndefined()
+  })
+
   it('품번뿐인 이름보다 다른 이름을, 품번은 낱말로 붙은 것만 뗀다', () => {
     const titleOf = (name: string, sku: string, ogTitle?: string) =>
       readProductPage({

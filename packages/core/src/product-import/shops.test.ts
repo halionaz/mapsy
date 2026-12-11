@@ -12,6 +12,7 @@ describe('locateProduct', () => {
       expect(locateProduct(url)).toEqual({
         url: 'https://www.musinsa.com/products/7703944',
         shopLabel: '무신사',
+        marketplace: true,
       })
     }
     expect(locateProduct('https://mobile.a-bly.com/goods/78127381')?.url).toBe(
@@ -24,6 +25,15 @@ describe('locateProduct', () => {
     expect(
       locateProduct('https://www.spao.com/i/item?lowerVendNo=LV26000002&itemNo=2607013428')?.url,
     ).toBe('https://www.spao.com/i/item?itemNo=2607013428&lowerVendNo=LV26000002')
+  })
+
+  it('입점몰은 도메인과 그 하위 도메인으로 안다 — 이름이 비슷한 남의 도메인은 아니다', () => {
+    expect(locateProduct('https://smartstore.naver.com/shop/products/1')?.marketplace).toBe(true)
+    expect(locateProduct('https://www.29cm.co.kr/products/1')?.marketplace).toBe(true)
+    expect(locateProduct('https://www.spao.com/i/item?itemNo=1&lowerVendNo=V')?.marketplace).toBe(
+      false,
+    )
+    expect(locateProduct('https://notnaver.com/p/1')?.marketplace).toBe(false)
   })
 
   it('아는 쇼핑몰의 상품이 아닌 페이지는 null', () => {
@@ -40,6 +50,7 @@ describe('locateProduct', () => {
     ).toEqual({
       url: 'https://shop.example.kr/product/detail.html?product_no=123',
       shopLabel: null,
+      marketplace: false,
     })
     expect(locateProduct('https://shop.example.kr/p/1?utm_medium=share')?.url).toBe(
       'https://shop.example.kr/p/1',

@@ -8,15 +8,25 @@ import { Button } from '@/ui/Button'
 import { TextField } from '@/ui/TextField'
 import { holdImportLink } from './shareLink'
 
+export interface Filled {
+  photos: number
+  dailyLimitReached: boolean
+}
+
 interface LinkFieldProps {
-  /** 방금 링크로 채웠다 — 맞는지 보라고 알린다. 사진을 하나도 받지 못했으면 그것도. */
-  filled: { photos: number } | null
+  /** 방금 링크로 채웠다 — 맞는지 보라고 알린다. 사진을 하나도 받지 못했거나 오늘 판단을 다 썼으면 그것도. */
+  filled: Filled | null
 }
 
 /** 채운 뒤의 안내. 화면에 보이는 것과 스크린 리더에 읽어 주는 것(`items/new`)이 같은 글이다. */
-export function filledNotice(photos: number): string {
-  const notice = '쇼핑몰에서 가져왔어요. 이름과 카테고리가 맞는지 확인해주세요.'
-  return photos === 0 ? `${notice} 사진은 받지 못해서 직접 추가해야 해요.` : notice
+export function filledNotice({ photos, dailyLimitReached }: Filled): string {
+  const notices = [
+    dailyLimitReached
+      ? '쇼핑몰에서 가져왔어요. 오늘은 자동 분류를 다 써서 페이지에 적힌 것만 채웠어요. 카테고리와 색을 확인해주세요.'
+      : '쇼핑몰에서 가져왔어요. 이름과 카테고리가 맞는지 확인해주세요.',
+  ]
+  if (photos === 0) notices.push('사진은 받지 못해서 직접 추가해야 해요.')
+  return notices.join(' ')
 }
 
 /**
@@ -61,7 +71,7 @@ export function LinkField({ filled }: LinkFieldProps) {
       {filled && (
         // 라이브 리전이 아니다 — 폼이 통째로 다시 붙어 Android가 읽지 않는다. `items/new`가 알린다.
         <View style={styles.notice}>
-          <Text style={styles.noticeText}>{filledNotice(filled.photos)}</Text>
+          <Text style={styles.noticeText}>{filledNotice(filled)}</Text>
         </View>
       )}
     </View>

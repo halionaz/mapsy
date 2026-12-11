@@ -59,6 +59,35 @@ export interface ProductLocation {
   url: string
   /** 아는 쇼핑몰이면 "무신사" 같은 이름 — 구매처로 채운다. 모르는 곳이면 null. */
   shopLabel: string | null
+  /**
+   * 여러 판매자가 입점한 곳(`MARKETPLACE_DOMAINS`)인가. 거기서 "자체제작"은 판매자의 것이라 쇼핑몰
+   * 이름을 브랜드로 쓰면 틀린다.
+   */
+  marketplace: boolean
+}
+
+/**
+ * 입점 판매자가 상품을 올리는 곳. 도메인 자체이거나 그 하위 도메인이면 맞다. 목록에 없는 곳은 그
+ * 쇼핑몰이 직접 파는 곳으로 본다 — 틀려도 브랜드 칸에 쇼핑몰 이름이 들어갈 뿐이고, 폼에서 고친다.
+ */
+const MARKETPLACE_DOMAINS = [
+  'musinsa.com',
+  'a-bly.com',
+  '29cm.co.kr',
+  'zigzag.kr',
+  'wconcept.co.kr',
+  'naver.com',
+  'coupang.com',
+  'kream.co.kr',
+  'ssg.com',
+  'lotteon.com',
+  '11st.co.kr',
+  'gmarket.co.kr',
+  'auction.co.kr',
+]
+
+function isMarketplace(host: string): boolean {
+  return MARKETPLACE_DOMAINS.some((domain) => host === domain || host.endsWith(`.${domain}`))
 }
 
 /** 광고·공유 추적용 쿼리. 같은 상품이 공유 경로마다 다른 주소가 되지 않게 뗀다. */
@@ -86,11 +115,14 @@ export function locateProduct(url: string): ProductLocation | null {
   for (const def of Object.values(SHOPS)) {
     if (!def.hosts.includes(host)) continue
     const canonical = def.canonical(pathAndQuery)
-    return canonical ? { url: canonical, shopLabel: def.label } : null
+    return canonical
+      ? { url: canonical, shopLabel: def.label, marketplace: isMarketplace(host) }
+      : null
   }
   return {
     url: `https://${host}${port}${withoutTracking(pathAndQuery)}${hashRoute}`,
     shopLabel: null,
+    marketplace: isMarketplace(host),
   }
 }
 

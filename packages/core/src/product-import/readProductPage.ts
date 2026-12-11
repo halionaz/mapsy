@@ -1,4 +1,4 @@
-import { LIMITS, MAX_PHOTOS, type ColorId, type SubcategoryId } from '../config'
+import { LIMITS, MAX_PHOTOS, type ColorId, type SeasonId, type SubcategoryId } from '../config'
 import { inferCategory } from './category'
 import type { PageImage, RawPageMeta } from './collect'
 import { colorFromName } from './color'
@@ -11,6 +11,8 @@ export interface ProductPrefill {
   brand?: string
   price?: number
   colors?: ColorId[]
+  /** 규칙은 채우지 않는다 — 판단만 채운다. */
+  seasons?: SeasonId[]
   purchasePlace?: string
 }
 
@@ -116,10 +118,16 @@ export function readProductPage(page: RawPageMeta): ProductReading | null {
     named.find((candidate) => shortTitle(candidate, sku) !== sku) ??
     named[0] ??
     (isName(pageTitle) ? pageTitle : null)
+  const brandCandidates = [
+    text(firstOf(product?.brand)),
+    text(asRecord(firstOf(product?.brand))?.name),
+    text(page.meta['product:brand']),
+  ]
+  // "자체제작"은 그 쇼핑몰이 만들었다는 뜻이라 쇼핑몰이 브랜드다. 입점몰에서는 판매자의 것이라
+  // 비워 두고 판단(판매자 이름을 읽는다)에 맡긴다.
   const brand =
-    realBrand(text(firstOf(product?.brand))) ??
-    realBrand(text(asRecord(firstOf(product?.brand))?.name)) ??
-    realBrand(text(page.meta['product:brand']))
+    brandCandidates.map(realBrand).find((candidate) => candidate !== null) ??
+    (brandCandidates.some(isSelfMade) && !location.marketplace ? siteName : null)
   const { price, listed: priceListed } = priceOf(product, page.meta)
   const colorName = text(product?.color)
   const shopCategory = text(product?.category)
@@ -279,6 +287,7 @@ const PLACEHOLDER_BRANDS = new Set([
   '자체제작',
   '자체제작상품',
   '자체브랜드',
+  '자체상품',
   'NOBRAND',
   'OEM',
   'ETC',
@@ -289,6 +298,13 @@ const PLACEHOLDER_BRANDS = new Set([
   '-',
   '—',
 ])
+
+/** 쇼핑몰이 직접 만들었다는 자리표시. `PLACEHOLDER_BRANDS`의 일부다. */
+const SELF_MADE_BRANDS = new Set(['자체제작', '자체제작상품', '자체브랜드', '자체상품'])
+
+function isSelfMade(brand: string | null): boolean {
+  return brand !== null && SELF_MADE_BRANDS.has(brand.replace(/\s+/g, ''))
+}
 
 /** 자리표시 브랜드면 null. 페이지의 것에도, 모델이 페이지에서 읽어 온 것에도 쓴다. */
 export function realBrand(brand: string | null): string | null {

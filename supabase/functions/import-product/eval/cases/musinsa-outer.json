@@ -8,6 +8,10 @@
   "colors": [
    "black"
   ],
+  "seasons": [
+   "fall",
+   "winter"
+  ],
   "cover": [
    "https://image.msscdn.net/images/goods_img/20261016/7539666/7539666_17945485512473_500.jpg",
    "https://image.msscdn.net/images/prd_img/20261016/7539666/detail_7539666_17945485518553_500.jpg",

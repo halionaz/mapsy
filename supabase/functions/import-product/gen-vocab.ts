@@ -11,6 +11,8 @@ import {
   LIMITS,
   MAX_COLORS_PER_ITEM,
   MAX_PHOTOS,
+  MAX_SEASONS_PER_ITEM,
+  SEASONS,
 } from '../../../packages/core/src/config/index.ts'
 import { IMPORT_REQUEST_LIMITS } from '../../../packages/core/src/product-import/readProductPage.ts'
 
@@ -20,7 +22,9 @@ export function buildVocab() {
       group.subcategories.map((sub) => ({ id: sub.id, label: `${group.label} > ${sub.label}` })),
     ),
     colors: CLOTHING_COLORS.map(({ id, label }) => ({ id, label })),
+    seasons: SEASONS.map(({ id, label }) => ({ id, label })),
     maxColors: MAX_COLORS_PER_ITEM,
+    maxSeasons: MAX_SEASONS_PER_ITEM,
     maxPhotos: MAX_PHOTOS,
     maxTitle: LIMITS.title,
     maxBrand: LIMITS.brand,

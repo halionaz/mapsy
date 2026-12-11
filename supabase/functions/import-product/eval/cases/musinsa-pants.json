@@ -10,6 +10,10 @@
    "sky",
    "navy"
   ],
+  "seasons": [
+   "fall",
+   "winter"
+  ],
   "cover": [
    "https://image.msscdn.net/images/goods_img/20261113/7788122/7788122_17951580887094_500.jpg",
    "https://image.msscdn.net/images/prd_img/20261113/7788122/detail_7788122_17951580894201_500.jpg",

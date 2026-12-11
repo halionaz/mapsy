@@ -11,7 +11,7 @@
  */
 
 export { findProductUrl } from './findProductUrl'
-export { importProduct } from './importProduct'
+export { importProduct, type ImportOutcome } from './importProduct'
 export { COLLECT_PAGE_META, parseRawPageMeta, type PageImage, type RawPageMeta } from './collect'
 export { applyJudgment, parseImportJudgment, type ImportJudgment } from './judgment'
 export {

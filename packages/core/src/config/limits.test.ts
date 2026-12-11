@@ -73,6 +73,7 @@ const MIRRORED: Record<string, number> = {
   items_size_length: LIMITS.size,
   items_purchase_place_length: LIMITS.purchasePlace,
   items_memo_length: LIMITS.memo,
+  items_source_url_length: LIMITS.sourceUrl,
   items_tags_element_length: LIMITS.tagLength,
   items_tags_limit: LIMITS.tagCount,
   items_price_max: LIMITS.price,

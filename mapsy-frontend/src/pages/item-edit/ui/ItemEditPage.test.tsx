@@ -69,6 +69,7 @@ const item: WardrobeItem = {
   purchasePlace: null,
   memo: null,
   tags: [],
+  sourceUrl: null,
   status: 'owned',
   isFavorite: false,
   createdAt: '2026-08-01T00:00:00Z',

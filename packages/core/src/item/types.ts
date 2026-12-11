@@ -61,6 +61,8 @@ export interface Item {
   purchasePlace: string | null
   memo: string | null
   tags: string[]
+  /** 링크로 등록한 옷의 쇼핑몰 상품 주소(https). 등록할 때만 정해지고 편집 폼은 건드리지 않는다. */
+  sourceUrl: string | null
 
   status: ItemStatus
   isFavorite: boolean
@@ -101,5 +103,6 @@ export type ItemDraft = Pick<Item, 'title' | 'categoryId'> &
       | 'memo'
       | 'tags'
       | 'isFavorite'
+      | 'sourceUrl'
     >
   >

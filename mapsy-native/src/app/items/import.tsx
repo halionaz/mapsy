@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Alert, Platform, Text, View } from 'react-native'
+import { AccessibilityInfo, Alert, Platform, Text, View } from 'react-native'
 import { randomUUID } from 'expo-crypto'
 import { router, Stack, useLocalSearchParams } from 'expo-router'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -18,7 +18,11 @@ import { heldImportLink, pageHost } from '@/product-import/shareLink'
 import { Button } from '@/ui/Button'
 import { EmptyState } from '@/ui/EmptyState'
 
-type Phase = 'browsing' | 'reading' | 'judging' | 'photos'
+/**
+ * `waiting`은 저절로 읽기 전 — 페이지가 뜨기를 기다린다. `browsing`은 저절로 읽지 못해 사용자가
+ * 누르기를 기다린다. 나머지는 읽는 중이고, 누가 시작했든 같다.
+ */
+type Phase = 'waiting' | 'browsing' | 'reading' | 'judging' | 'photos'
 
 /**
  * react-native-webview 14.0.1의 선언은 `WebView<P = undefined>`라 props가 `WebViewProps & undefined`,
@@ -27,6 +31,7 @@ type Phase = 'browsing' | 'reading' | 'judging' | 'photos'
 const PageView = WebView<Record<never, never>>
 
 const PHASE_LABEL: Record<Phase, string> = {
+  waiting: '페이지를 여는 중',
   browsing: '이 상품으로 채우기',
   reading: '페이지를 읽는 중',
   judging: '상품을 알아보는 중',
@@ -37,12 +42,32 @@ const PHASE_LABEL: Record<Phase, string> = {
 const COLLECT_TIMEOUT_MS = 5000
 
 /**
- * 쇼핑몰 링크로 등록 — 상품 페이지를 앱 안에서 열어 보여주고, 사용자가 누르면 그 페이지에서
- * 모은다(`COLLECT_PAGE_META`). 서버가 아니라 기기에서 여는 이유는 `@mapsy/core/product-import`.
+ * 페이지가 다 뜬 뒤 저절로 읽기까지. 상품 정보(JSON-LD·OG)를 스크립트로 늦게 채우는 쇼핑몰이 있다.
+ * 못 찾으면 `RETRY_MS` 뒤에 다시, 모두 `AUTO_TRIES`번. 그래도 안 되면 버튼으로 넘긴다 — 로그인 벽이나
+ * 팝업은 사람이 넘겨야 한다.
+ */
+const SETTLE_MS = 600
+const RETRY_MS = 1500
+const AUTO_TRIES = 3
+/**
+ * 다 뜬 뒤 다시 이동이 시작됐는데 완료 알림이 오지 않을 때 기다리는 한도. Android는 SPA의 주소 바뀜도
+ * 시작 알림으로 오지만 완료 알림은 오지 않는다 — 기다리기만 하면 "페이지를 여는 중"에 멈춘다.
+ */
+const NAVIGATION_SETTLE_MS = 2000
+
+const AUTO_HINT = '상품 정보를 읽어서 등록 폼을 채워요'
+
+/**
+ * 쇼핑몰 링크로 등록 — 상품 페이지를 앱 안에서 열고, 다 뜨면 저절로 모은다(`COLLECT_PAGE_META`).
+ * 서버가 아니라 기기에서 여는 이유는 `@mapsy/core/product-import`.
  *
- * 보여주는 것은 로그인 벽·팝업·옵션 선택을 사용자가 넘길 수 있어서다. 모은 뒤에는 규칙으로 읽고,
- * 서버의 판단을 얹고, 고른 사진을 받아 등록 폼에 넘긴다(`importInbox`). 아래에 등록 폼이 있으면
- * 그리로 돌아가고(그 폼이 채워져 있다), 없으면 폼을 새로 연다.
+ * 모은 뒤에는 규칙으로 읽고, 서버의 판단을 얹고, 고른 사진을 받아 등록 폼에 넘긴다(`importInbox`).
+ * 아래에 등록 폼이 있으면 그리로 돌아가고(그 폼이 채워져 있다), 없으면 폼을 새로 연다. 확인 버튼이
+ * 없다 — 사람이 확인하는 곳은 폼이다.
+ *
+ * 저절로 읽지 못하면(상품 정보가 없다, 상품 페이지가 아니라는 판단, 스크립트가 답하지 않음) 페이지를
+ * 그대로 두고 버튼을 낸다. 로그인 벽·팝업·옵션 선택은 사람이 넘긴 뒤 누른다. 저절로 읽는 도중에
+ * 페이지가 다른 곳으로 가면(단축 주소의 리다이렉트) 하던 것을 버리고 새 페이지에서 다시 읽는다.
  *
  * 제목은 지금 페이지의 호스트다 — 앱 화면 안에 남의 페이지를 띄우므로, 앱처럼 꾸민 로그인 폼이
  * 어디의 것인지 보이게. 이동이 확정된 주소만 쓴다 — iOS의 시작 알림은 이동을 허락하기 전에
@@ -60,11 +85,17 @@ export default function ItemImportScreen() {
   const [host, setHost] = useState<string | null>(null)
   const insets = useSafeAreaInsets()
   const web = useRef<InstanceType<typeof PageView>>(null)
-  const [phase, setPhaseState] = useState<Phase>('browsing')
-  const phaseRef = useRef<Phase>('browsing')
+  const [phase, setPhaseState] = useState<Phase>('waiting')
+  const phaseRef = useRef<Phase>('waiting')
   const [loaded, setLoaded] = useState(false)
+  const loadedOnce = useRef(false)
+  const [hint, setHint] = useState(AUTO_HINT)
+  // 저절로 읽는 중인가 — 버튼으로 넘어가면 다시 저절로 읽지 않는다.
+  const auto = useRef(true)
+  const autoTries = useRef(0)
   const work = useRef<AbortController | null>(null)
   const collectTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const autoTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   // 누를 때마다 새로 — 페이지의 다른 스크립트나 iframe이 같은 통로로 보낸 것과 가린다.
   const collectNonce = useRef('')
 
@@ -78,6 +109,7 @@ export default function ItemImportScreen() {
     () => () => {
       work.current?.abort()
       if (collectTimer.current) clearTimeout(collectTimer.current)
+      if (autoTimer.current) clearTimeout(autoTimer.current)
     },
     [],
   )
@@ -93,17 +125,66 @@ export default function ItemImportScreen() {
     )
   }
 
-  function fail(title: string, message: string) {
-    if (collectTimer.current) clearTimeout(collectTimer.current)
+  /** 버튼으로 넘긴다. 저절로 읽다 실패한 이유를 힌트에 남긴다. */
+  function toManual(reason: string) {
+    auto.current = false
+    if (autoTimer.current) clearTimeout(autoTimer.current)
     setPhase('browsing')
-    Alert.alert(title, message)
+    setHint(reason)
+    AccessibilityInfo.announceForAccessibility(reason)
+  }
+
+  /**
+   * 읽지 못했다. 저절로 읽던 중이면 — 다시 해 볼 만한 실패(`retry`)는 조금 뒤 다시, 아니면 버튼으로.
+   * 사용자가 누른 것이면 알림창으로 알리고 버튼을 돌려준다.
+   */
+  function fail(title: string, message: string, retry = false) {
+    if (collectTimer.current) clearTimeout(collectTimer.current)
+    if (!auto.current) {
+      setPhase('browsing')
+      Alert.alert(title, message)
+    } else if (retry) {
+      setPhase('waiting')
+      scheduleAuto(RETRY_MS)
+    } else {
+      toManual(`${title}. ${message}`)
+    }
+  }
+
+  /** 저절로 읽기를 예약한다. 다시 예약하면 앞의 것은 취소된다. 횟수는 `AUTO_TRIES`까지 — 판단 한 번이 돈이다. */
+  function scheduleAuto(delay: number) {
+    if (autoTimer.current) clearTimeout(autoTimer.current)
+    autoTimer.current = setTimeout(() => {
+      if (!auto.current || phaseRef.current !== 'waiting') return
+      if (autoTries.current >= AUTO_TRIES) {
+        toManual('상품 정보를 찾지 못했어요. 상품 하나가 보이는 페이지에서 눌러주세요.')
+        return
+      }
+      autoTries.current += 1
+      collect()
+    }, delay)
+  }
+
+  /**
+   * 이동이 시작됐다. 모으는 중이었으면 그 답은 이전 페이지의 것이라 버린다. 판단을 받는 중이면 두고
+   * 간다 — 이미 상품을 읽었고, 그 뒤의 주소 바뀜(옵션 고르기, 추적 쿼리)에 판단을 다시 사지 않는다.
+   */
+  function navigated() {
+    if (!auto.current) return
+    if (phaseRef.current === 'reading') {
+      if (collectTimer.current) clearTimeout(collectTimer.current)
+      setPhase('waiting')
+    }
+    // 처음 뜨는 중이면 완료 알림을 기다린다 — 느린 페이지에서 반쯤 뜬 것을 읽어 횟수를 쓰지 않게.
+    if (phaseRef.current === 'waiting' && loadedOnce.current) scheduleAuto(NAVIGATION_SETTLE_MS)
   }
 
   function collect() {
-    if (phaseRef.current !== 'browsing') return
+    const from = auto.current ? 'waiting' : 'browsing'
+    if (phaseRef.current !== from) return
     setPhase('reading')
     collectTimer.current = setTimeout(
-      () => fail('페이지를 읽지 못했어요', '페이지가 다 뜬 뒤에 다시 눌러주세요.'),
+      () => fail('페이지를 읽지 못했어요', '페이지가 다 뜬 뒤에 다시 눌러주세요.', true),
       COLLECT_TIMEOUT_MS,
     )
     collectNonce.current = randomUUID()
@@ -129,25 +210,29 @@ export default function ItemImportScreen() {
   async function fill(message: string) {
     const page = parseRawPageMeta(message)
     const reading = page && readProductPage(page)
-    if (!reading) {
-      fail('상품 정보를 찾지 못했어요', '상품 하나가 보이는 페이지에서 다시 눌러주세요.')
+    // 이름도 사진도 없으면 아직 덜 떴거나(단축 주소의 중간 페이지, 늦게 채우는 SPA) 상품이 아니다.
+    // 저절로 읽는 중이면 판단을 사지 않고 기다린다. 사용자가 누른 것이면 판단에 맡긴다.
+    const blank = reading && !reading.prefill.draft.title && reading.prefill.imageUrls.length === 0
+    if (!reading || (auto.current && blank)) {
+      fail('상품 정보를 찾지 못했어요', '상품 하나가 보이는 페이지에서 눌러주세요.', true)
       return
     }
 
     const controller = new AbortController()
     work.current = controller
     setPhase('judging')
-    const product = await importProduct(reading, controller.signal)
+    const outcome = await importProduct(reading, controller.signal)
     if (controller.signal.aborted) return
-    if (!product) {
-      fail('상품 페이지가 아닌 것 같아요', '상품 하나가 보이는 페이지에서 다시 눌러주세요.')
+    if (!outcome) {
+      fail('상품 페이지가 아닌 것 같아요', '상품 하나가 보이는 페이지에서 눌러주세요.')
       return
     }
 
+    const { product, dailyLimitReached } = outcome
     setPhase('photos')
     const photos = await downloadPhotos(product.imageUrls, product.sourceUrl, controller.signal)
     if (controller.signal.aborted) return
-    deliverImport({ product, photos })
+    deliverImport({ product, photos, dailyLimitReached })
     // 아래에 등록 폼이 있으면 그 사이를 닫고, 없으면 이 화면을 폼으로 바꾼다.
     router.dismissTo('/items/new')
   }
@@ -175,20 +260,25 @@ export default function ItemImportScreen() {
           /^https?:/i.test(request.url) ||
           (!request.isTopFrame && /^(about|data|blob):/i.test(request.url))
         }
-        onLoadStart={(event) =>
+        onLoadStart={(event) => {
           setHost(Platform.OS === 'android' ? pageHost(event.nativeEvent.url) : null)
-        }
+          navigated()
+        }}
         onLoad={(event) => {
           // iOS의 이 알림은 페이지가 history 통로로 아무 때나 부를 수 있고, 주소는 확정 전이면
           // 걸어 둔 이동의 목적지다. 이동이 걸려 있는 동안(`loading`)은 믿지 않는다.
           if (Platform.OS === 'ios' && event.nativeEvent.loading) return
           setHost(pageHost(event.nativeEvent.url))
         }}
-        onLoadEnd={() => setLoaded(true)}
+        onLoadEnd={() => {
+          setLoaded(true)
+          loadedOnce.current = true
+          if (auto.current && phaseRef.current === 'waiting') scheduleAuto(SETTLE_MS)
+        }}
         onMessage={(event) => void receive(event)}
       />
       <View style={[styles.bar, { paddingBottom: insets.bottom + 12 }]}>
-        <Text style={styles.hint}>상품 하나가 보이는 페이지에서 눌러주세요</Text>
+        <Text style={styles.hint}>{phase === 'browsing' ? hint : AUTO_HINT}</Text>
         <Button
           variant="solid"
           label={PHASE_LABEL[phase]}

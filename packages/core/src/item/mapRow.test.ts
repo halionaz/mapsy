@@ -16,6 +16,7 @@ const baseRow: ItemRow = {
   purchase_place: '무신사',
   memo: null,
   tags: ['출근용'],
+  source_url: null,
   status: 'owned',
   is_favorite: false,
   created_at: '2026-01-01T00:00:00Z',
