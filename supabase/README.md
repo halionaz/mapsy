@@ -129,8 +129,26 @@ iOS 앱만 쓴다 — Google 같은 제3자 로그인만 있는 앱은 이메일
 같은 이메일의 Google 계정이 이미 있으면 Supabase가 한 계정으로 잇는다. "이메일 가리기"를 고르면
 Apple의 중계 주소라 새 계정이 된다.
 
-로그인에는 비밀 키가 필요 없지만, 계정 삭제 때 Apple 토큰을 철회하려면 Apple의 Sign in with Apple 키
-(.p8)가 함수 시크릿으로 있어야 한다 — 스토어 심사 전에 해야 하는 일이다(MAPSY-36).
+로그인에는 비밀 키가 필요 없지만, 계정을 지울 때는 이 앱과 Apple ID의 연결을 끊어야 한다(App Review
+5.1.1(v)). iOS 앱이 삭제 직전에 Apple 시트로 인증 코드를 받아 `delete-account`에 보내고, 함수가 그 코드를
+토큰으로 바꿔 철회한다(`functions/delete-account/appleRevoke.ts`). 그러려면 Sign in with Apple 키가
+함수 시크릿으로 있어야 한다.
+
+1. **Apple Developer** → Keys → + → Sign in with Apple → Configure에서 Primary App ID `com.halion.mapsy`.
+   받은 `.p8`은 다시 받을 수 없다.
+2. 시크릿을 넣는다. 키 파일은 줄바꿈째로 넣는다.
+
+```bash
+supabase secrets set --project-ref <your-project-ref> \
+  APPLE_TEAM_ID=3A7CC3FPCQ APPLE_CLIENT_ID=com.halion.mapsy APPLE_KEY_ID=<키 ID> \
+  APPLE_PRIVATE_KEY="$(cat AuthKey_<키 ID>.p8)"
+```
+
+끊기는 시도일 뿐 삭제를 막지 않는다. 시크릿이 없거나, 기기의 Apple ID가 계정의 것과 다르거나, Apple이
+거절하거나 5초 안에 답하지 않으면 연결을 남긴 채 지우고 함수 로그에 `Apple 연결을 끊지 못한 채 지움`을 남긴다. 그래서 첫 배포 뒤
+Apple로 가입한 계정을 iOS에서 한 번 지워 보고, 그 줄이 없는지와 iOS 설정 → Apple ID → Apple로 로그인
+목록에서 mapsy가 사라졌는지 본다. 웹·Android는 Apple 시트가 없어 코드 없이 보내고, 연결을 끊지 않고
+지운다.
 
 ### 5. Edge Function 배포
 

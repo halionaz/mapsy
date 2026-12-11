@@ -5,7 +5,6 @@ import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
 import {
   DELETE_ACCOUNT_KEY,
-  deleteAccount,
   providerLabel,
   SIGN_OUT_KEY,
   useDeleteAccountBlocked,
@@ -15,6 +14,7 @@ import { isSupabaseConfigured } from '@mapsy/core/supabase'
 import { useWardrobe } from '@mapsy/core/item'
 import { errorMessage, formatDayAgo, useToday } from '@mapsy/core/lib'
 import { attachWears, useWears } from '@mapsy/core/wear'
+import { deleteAccountOnDevice } from '@/auth/deleteAccount'
 import { useSignOut } from '@/auth/signIn'
 import { subscribeAppResume } from '@/lib/appResume'
 import { Button } from '@/ui/Button'
@@ -115,7 +115,7 @@ function AccountActions() {
   // 돌리고, 남은 캐시와 사진은 `useForgetOnSignOut`이 `SIGNED_OUT`에서 치운다.
   const remove = useMutation({
     mutationKey: DELETE_ACCOUNT_KEY,
-    mutationFn: deleteAccount,
+    mutationFn: deleteAccountOnDevice,
     onError: () => Alert.alert('계정을 삭제하지 못했어요', '잠시 후 다시 시도해주세요.'),
   })
   const signingOut = useIsMutating({ mutationKey: SIGN_OUT_KEY }) > 0
@@ -138,7 +138,8 @@ function AccountActions() {
     ])
   }
 
-  // 계정 삭제(App Review 5.1.1(v)). 무엇이 지워지는지는 core의 `deleteAccount`.
+  // 계정 삭제(App Review 5.1.1(v)). 무엇이 지워지는지는 core의 `deleteAccount`. Apple ID가 이어진
+  // 계정이면 '삭제'를 누른 뒤 Apple 시트가 한 번 더 뜬다(`deleteAccountOnDevice`).
   function confirmDelete() {
     Alert.alert(
       '계정을 삭제할까요?',

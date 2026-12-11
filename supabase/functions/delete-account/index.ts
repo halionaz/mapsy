@@ -4,6 +4,7 @@ import {
   isAuthSessionMissingError,
 } from 'npm:@supabase/supabase-js@2.111.0'
 
+import { appleKeyFromEnv, revokeAppleAuthorization } from './appleRevoke.ts'
 import { deleteAccount } from './deleteAccount.ts'
 
 /**
@@ -14,6 +15,11 @@ import { deleteAccount } from './deleteAccount.ts'
  * 세션은 비대칭 서명 키로 서명되는데, 게이트웨이 검사는 예전 대칭 키를 전제한다.
  *
  * 비밀 키는 함수 런타임이 넣어 주는 `SUPABASE_SECRET_KEYS`에서 읽는다. 앱에는 절대 실리지 않는다.
+ *
+ * Apple ID가 이어진 계정이면 iOS 앱이 본문에 `appleAuthorizationCode`를 실어 보낸다. 그 연결부터 끊고
+ * 지운다(`appleRevoke.ts`). 끊기는 시도일 뿐 삭제를 막지 않는다 — 실패(다른 Apple ID, Apple 오류, 시크릿
+ * 없음)는 로그에 남기고 지운다. 코드가 없는 웹·Android와 같은 결과이고, 막으면 그 기기에서는 계정을 지울
+ * 길이 없다. 남은 연결은 그 사람이 Apple ID 설정에서 끊을 수 있다.
  *
  * 응답:
  * - 200 지웠다.
@@ -66,6 +72,21 @@ Deno.serve(async (request) => {
     return reply(502, { error: 'auth_unavailable' })
   }
 
+  const appleCode = await appleAuthorizationCode(request)
+  if (appleCode) {
+    const subjects = (data.user.identities ?? [])
+      .filter((identity) => identity.provider === 'apple')
+      .flatMap((identity) => [identity.id, identity.identity_data?.sub])
+      .filter((subject): subject is string => typeof subject === 'string')
+    const key = appleKeyFromEnv((name) => Deno.env.get(name))
+    try {
+      if (!key) throw new Error('APPLE_* 시크릿이 없음')
+      await revokeAppleAuthorization(key, appleCode, subjects)
+    } catch (failure) {
+      console.error('delete-account: Apple 연결을 끊지 못한 채 지움', data.user.id, failure)
+    }
+  }
+
   try {
     await deleteAccount(admin, data.user.id)
     return reply(200, { deleted: true })
@@ -75,3 +96,10 @@ Deno.serve(async (request) => {
     return reply(500, { error: 'delete_failed' })
   }
 })
+
+/** 본문이 없거나 JSON이 아니면 코드가 없는 것이다 — 웹·Android는 본문 없이 보낸다. */
+async function appleAuthorizationCode(request: Request): Promise<string | null> {
+  const body = await request.json().catch(() => null)
+  const code = (body as { appleAuthorizationCode?: unknown } | null)?.appleAuthorizationCode
+  return typeof code === 'string' && code.length > 0 ? code : null
+}
