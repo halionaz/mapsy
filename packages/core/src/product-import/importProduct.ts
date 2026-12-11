@@ -55,7 +55,8 @@ export async function importProduct(
 /** 상태만 보지 않는다 — 플랫폼이 낸 429(요청 과다)를 "오늘 다 썼다"로 알리지 않게. */
 export async function isDailyLimit(error: unknown): Promise<boolean> {
   if (!(error instanceof FunctionsHttpError)) return false
-  const response = error.context as Response
+  // core는 DOM 타입 없이 돈다(`lib: ES2023`) — 쓰는 것만 적는다.
+  const response = error.context as { status: number; json(): Promise<unknown> }
   if (response.status !== 429) return false
   const body: unknown = await response.json().catch(() => null)
   return (body as { error?: unknown } | null)?.error === 'daily_limit'
