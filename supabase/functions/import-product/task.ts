@@ -172,8 +172,15 @@ function renderPage(request: ImportRequest, images: (LlmImage | null)[]): LlmPar
 }
 
 /**
+ * v2는 v1에 계절과 "자체제작이면 쇼핑몰(입점몰이면 판매자)이 브랜드"를 더했다. 2026-12-12 무료 등급
+ * 평가는 모델 과부하(503)로 사례 일부만 답을 받았다 — 받은 것에서 계절은 대부분 맞고(긴소매 티를
+ * 비운 것 하나), 나머지 항목은 v1과 같은 자리에서 맞고 틀렸다.
+ */
+export const DEFAULT_PROMPT = 'v2'
+
+/**
  * 프롬프트는 버전으로 쌓는다 — 고칠 때 덮어쓰지 않고 새 버전을 더해, 평가가 둘을 나란히 잰다.
- * 운영이 쓰는 버전은 `index.ts`의 기본값(또는 `IMPORT_PRODUCT_PROMPT`)이다.
+ * 운영이 쓰는 버전은 `DEFAULT_PROMPT`(또는 `IMPORT_PRODUCT_PROMPT`)이고, 평가도 이것으로 시작한다.
  */
 export const PROMPTS: Record<string, Prompt> = {
   v1: {

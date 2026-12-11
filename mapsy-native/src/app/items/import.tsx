@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AccessibilityInfo, Alert, Platform, Text, View } from 'react-native'
 import { randomUUID } from 'expo-crypto'
-import { router, Stack, useLocalSearchParams } from 'expo-router'
+import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { StyleSheet } from 'react-native-unistyles'
 import { WebView, type WebViewMessageEvent } from 'react-native-webview'
@@ -56,6 +56,7 @@ const AUTO_TRIES = 3
 const NAVIGATION_SETTLE_MS = 2000
 
 const AUTO_HINT = '상품 정보를 읽어서 등록 폼을 채워요'
+const PAUSED_HINT = '다른 화면이 열려서 멈췄어요. 이 상품이 맞으면 눌러주세요.'
 
 /**
  * 쇼핑몰 링크로 등록 — 상품 페이지를 앱 안에서 열고, 다 뜨면 저절로 모은다(`COLLECT_PAGE_META`).
@@ -65,9 +66,10 @@ const AUTO_HINT = '상품 정보를 읽어서 등록 폼을 채워요'
  * 아래에 등록 폼이 있으면 그리로 돌아가고(그 폼이 채워져 있다), 없으면 폼을 새로 연다. 확인 버튼이
  * 없다 — 사람이 확인하는 곳은 폼이다.
  *
- * 저절로 읽지 못하면(상품 정보가 없다, 상품 페이지가 아니라는 판단, 스크립트가 답하지 않음) 페이지를
- * 그대로 두고 버튼을 낸다. 로그인 벽·팝업·옵션 선택은 사람이 넘긴 뒤 누른다. 저절로 읽는 도중에
- * 페이지가 다른 곳으로 가면(단축 주소의 리다이렉트) 하던 것을 버리고 새 페이지에서 다시 읽는다.
+ * 저절로 읽지 못하면(상품 정보가 없다, 상품 페이지가 아니라는 판단, 판단을 받지 못함, 스크립트가
+ * 답하지 않음, 다른 화면에 가려짐) 페이지를 그대로 두고 버튼을 낸다. 로그인 벽·팝업·옵션 선택은
+ * 사람이 넘긴 뒤 누른다. 저절로 읽는 도중에 페이지가 다른 곳으로 가면(단축 주소의 리다이렉트) 하던
+ * 것을 버리고 새 페이지에서 다시 읽는다.
  *
  * 제목은 지금 페이지의 호스트다 — 앱 화면 안에 남의 페이지를 띄우므로, 앱처럼 꾸민 로그인 폼이
  * 어디의 것인지 보이게. 이동이 확정된 주소만 쓴다 — iOS의 시작 알림은 이동을 허락하기 전에
@@ -98,6 +100,8 @@ export default function ItemImportScreen() {
   const autoTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   // 누를 때마다 새로 — 페이지의 다른 스크립트나 iframe이 같은 통로로 보낸 것과 가린다.
   const collectNonce = useRef('')
+  // 폼에 넘겼다 — 이 화면이 닫히며 가려지는 것은 멈출 일이 아니다.
+  const delivered = useRef(false)
 
   const setPhase = (next: Phase) => {
     phaseRef.current = next
@@ -112,6 +116,24 @@ export default function ItemImportScreen() {
       if (autoTimer.current) clearTimeout(autoTimer.current)
     },
     [],
+  )
+
+  // 가려지면(위에 다른 링크 화면이 쌓였다) 하던 것을 멈추고 버튼으로 넘긴다. 그대로 두면 가려진 채
+  // 끝나 `dismissTo`로 위 화면을 닫고, 사용자가 방금 연 것이 아닌 상품을 폼에 채운다.
+  useFocusEffect(
+    useCallback(
+      () => () => {
+        if (delivered.current || phaseRef.current === 'browsing') return
+        work.current?.abort()
+        if (collectTimer.current) clearTimeout(collectTimer.current)
+        if (autoTimer.current) clearTimeout(autoTimer.current)
+        auto.current = false
+        phaseRef.current = 'browsing'
+        setPhaseState('browsing')
+        setHint(PAUSED_HINT)
+      },
+      [],
+    ),
   )
 
   if (!start) {
@@ -229,9 +251,20 @@ export default function ItemImportScreen() {
     }
 
     const { product, dailyLimitReached } = outcome
+    // 판단 없이 규칙으로만 읽은 것은 저절로 넘기지 않는다 — 로그인 벽이나 중간 페이지가 상품처럼
+    // 폼에 들어간다. 사람이 페이지를 보고 누르면 넘긴다.
+    if (auto.current && !outcome.judged) {
+      toManual(
+        dailyLimitReached
+          ? '오늘은 자동 분류를 다 썼어요. 이 상품이 맞으면 눌러주세요.'
+          : '상품인지 알아보지 못했어요. 이 상품이 맞으면 눌러주세요.',
+      )
+      return
+    }
     setPhase('photos')
     const photos = await downloadPhotos(product.imageUrls, product.sourceUrl, controller.signal)
     if (controller.signal.aborted) return
+    delivered.current = true
     deliverImport({ product, photos, dailyLimitReached })
     // 아래에 등록 폼이 있으면 그 사이를 닫고, 없으면 이 화면을 폼으로 바꾼다.
     router.dismissTo('/items/new')

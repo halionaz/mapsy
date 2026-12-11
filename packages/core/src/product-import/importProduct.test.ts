@@ -1,6 +1,7 @@
+import { FunctionsHttpError } from '@supabase/supabase-js'
 import { describe, expect, it } from 'vitest'
 
-import { judgedProduct } from './importProduct'
+import { isDailyLimit, judgedProduct } from './importProduct'
 import { readProductPage } from './readProductPage'
 
 const unknownShop = readProductPage({
@@ -43,5 +44,17 @@ describe('judgedProduct', () => {
     expect(
       judgedProduct(unknownShop, { judgment: { ...judgment, isProductPage: false } }),
     ).toBeNull()
+  })
+})
+
+describe('isDailyLimit', () => {
+  const failed = (status: number, body: unknown) =>
+    new FunctionsHttpError(new Response(JSON.stringify(body), { status }))
+
+  it('함수가 낸 daily_limit만 오늘 다 쓴 것이다 — 플랫폼의 429는 아니다', async () => {
+    expect(await isDailyLimit(failed(429, { error: 'daily_limit' }))).toBe(true)
+    expect(await isDailyLimit(failed(429, { message: 'Too Many Requests' }))).toBe(false)
+    expect(await isDailyLimit(failed(502, { error: 'daily_limit' }))).toBe(false)
+    expect(await isDailyLimit(new Error('network'))).toBe(false)
   })
 })

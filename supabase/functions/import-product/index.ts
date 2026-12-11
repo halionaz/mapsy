@@ -6,7 +6,7 @@ import {
 
 import { fetchImages, readCapped } from '../_shared/llm/images.ts'
 import { apiKeyEnv, parseRoute } from '../_shared/llm/router.ts'
-import { judge, parseImportRequest, PROMPTS } from './task.ts'
+import { DEFAULT_PROMPT, judge, parseImportRequest, PROMPTS } from './task.ts'
 
 /**
  * 앱이 기기 웹뷰에서 모은 상품 페이지(`ImportRequest`)를 LLM에 보여 판단(`ImportJudgment`)을
@@ -30,12 +30,6 @@ import { judge, parseImportRequest, PROMPTS } from './task.ts'
  * 사례는 아직 두 건뿐이고, 이보다 비싼 모델은 끝까지 재지 못했다(3.8 Flash는 무료 한도에 걸림).
  */
 const DEFAULT_ROUTE = 'google/gemini-3.1-flash-lite/minimal'
-/**
- * v2는 v1에 계절과 "자체제작이면 쇼핑몰(입점몰이면 판매자)이 브랜드"를 더했다. 2026-12-12 무료 등급
- * 평가는 모델 과부하(503)로 사례 일부만 답을 받았다 — 받은 것에서 계절은 대부분 맞고(긴소매 티를
- * 비운 것 하나), 나머지 항목은 v1과 같은 자리에서 맞고 틀렸다.
- */
-const DEFAULT_PROMPT = 'v2'
 
 /**
  * 한 사람이 하루(서울 기준)에 부를 수 있는 횟수. 건당 약 $0.0011이라 매일 다 써도 한 달에 1달러

@@ -30,7 +30,7 @@ import {
 import { fetchImages, sniffImage } from '../../_shared/llm/images.ts'
 import { parseRoute } from '../../_shared/llm/router.ts'
 import type { LlmImage, LlmUsage } from '../../_shared/llm/types.ts'
-import { judge, parseImportRequest } from '../task.ts'
+import { DEFAULT_PROMPT, judge, parseImportRequest } from '../task.ts'
 import { VOCAB } from '../vocab.generated.ts'
 
 interface Expectation {
@@ -102,7 +102,7 @@ const args = parseArgs(Deno.args[0] === '--' ? Deno.args.slice(1) : Deno.args, {
   ],
   collect: ['route'],
   default: {
-    prompt: 'v1',
+    prompt: DEFAULT_PROMPT,
     images: String(VOCAB.request.images),
     detail: 'low',
     repeat: '1',
