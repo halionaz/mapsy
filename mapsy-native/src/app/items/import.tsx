@@ -220,16 +220,20 @@ export default function ItemImportScreen() {
     const nonce = collectNonce.current
     if (phaseRef.current !== 'reading' || !data.startsWith(nonce)) return
     if (collectTimer.current) clearTimeout(collectTimer.current)
+    // 이 실행의 것 — 가려져 멈춘 뒤 다시 누르면 `work`가 새 실행을 가리킨다. 지난 실행의 실패가 새
+    // 실행을 끊거나, 새 실행의 실패가 지난 것의 취소에 가려 "읽는 중"에 멈추지 않게.
+    const controller = new AbortController()
+    work.current = controller
     try {
-      await fill(data.slice(nonce.length))
+      await fill(data.slice(nonce.length), controller.signal)
     } catch (error) {
       // 사진 폴더를 못 만들었거나 하는 기기 쪽 실패 — 버튼이 "받는 중"에 멈춰 있지 않게.
       console.warn('링크로 채우기 실패:', error)
-      if (!work.current?.signal.aborted) fail('가져오지 못했어요', '잠시 후 다시 눌러주세요.')
+      if (!controller.signal.aborted) fail('가져오지 못했어요', '잠시 후 다시 눌러주세요.')
     }
   }
 
-  async function fill(message: string) {
+  async function fill(message: string, signal: AbortSignal) {
     const page = parseRawPageMeta(message)
     const reading = page && readProductPage(page)
     // 이름도 사진도 없으면 아직 덜 떴거나(단축 주소의 중간 페이지, 늦게 채우는 SPA) 상품이 아니다.
@@ -240,11 +244,9 @@ export default function ItemImportScreen() {
       return
     }
 
-    const controller = new AbortController()
-    work.current = controller
     setPhase('judging')
-    const outcome = await importProduct(reading, controller.signal)
-    if (controller.signal.aborted) return
+    const outcome = await importProduct(reading, signal)
+    if (signal.aborted) return
     if (!outcome) {
       fail('상품 페이지가 아닌 것 같아요', '상품 하나가 보이는 페이지에서 눌러주세요.')
       return
@@ -262,8 +264,8 @@ export default function ItemImportScreen() {
       return
     }
     setPhase('photos')
-    const photos = await downloadPhotos(product.imageUrls, product.sourceUrl, controller.signal)
-    if (controller.signal.aborted) return
+    const photos = await downloadPhotos(product.imageUrls, product.sourceUrl, signal)
+    if (signal.aborted) return
     delivered.current = true
     deliverImport({ product, photos, dailyLimitReached })
     // 아래에 등록 폼이 있으면 그 사이를 닫고, 없으면 이 화면을 폼으로 바꾼다.
