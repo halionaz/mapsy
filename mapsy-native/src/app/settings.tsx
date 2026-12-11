@@ -3,8 +3,6 @@ import { useIsMutating, useMutation } from '@tanstack/react-query'
 import { ActivityIndicator, Alert, ScrollView, Text, View } from 'react-native'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
-import type { User } from '@supabase/supabase-js'
-
 import {
   DELETE_ACCOUNT_KEY,
   providerLabel,
@@ -101,7 +99,7 @@ export default function SettingsScreen() {
         )}
       </View>
 
-      {user && <AccountActions user={user} />}
+      {signedIn && <AccountActions />}
     </ScrollView>
   )
 }
@@ -110,14 +108,14 @@ export default function SettingsScreen() {
  * 로그아웃과 계정 삭제. 둘은 서로를 막는다 — 삭제하는 동안 로그아웃하면 로그인 화면으로 간 뒤 삭제가
  * 실패해도 알릴 곳이 없다. 진행 여부는 뮤테이션 키로 읽어, 화면을 떠났다 돌아와도 이어진다.
  */
-function AccountActions({ user }: { user: User }) {
+function AccountActions() {
   const signOut = useSignOut()
   // 실패 알림은 `mutate` 콜백이 아니라 옵션에 — 삭제를 기다리다 화면을 떠나도 알린다(TanStack은
   // 언마운트된 관찰자의 `mutate` 콜백을 부르지 않는다). 성공은 로그아웃과 같이 게이트가 로그인 화면으로
   // 돌리고, 남은 캐시와 사진은 `useForgetOnSignOut`이 `SIGNED_OUT`에서 치운다.
   const remove = useMutation({
     mutationKey: DELETE_ACCOUNT_KEY,
-    mutationFn: () => deleteAccountOnDevice(user),
+    mutationFn: deleteAccountOnDevice,
     onError: () => Alert.alert('계정을 삭제하지 못했어요', '잠시 후 다시 시도해주세요.'),
   })
   const signingOut = useIsMutating({ mutationKey: SIGN_OUT_KEY }) > 0

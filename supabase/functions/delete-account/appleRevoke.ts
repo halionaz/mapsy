@@ -7,7 +7,7 @@
  * 보내고, 여기서 그 코드를 토큰으로 바꿔 바로 철회한다.
  *
  * 바꾼 토큰의 `sub`이 이 계정에 이어진 Apple ID인지 본다 — 다른 Apple ID로 시트를 통과하면 끊어야 할
- * 연결은 그대로 남는다.
+ * 연결은 그대로 남는다. 그래도 방금 그 다른 Apple ID에 생긴 연결은 철회한다. 삭제가 연결을 늘리지 않게.
  */
 
 const APPLE = 'https://appleid.apple.com'
@@ -19,15 +19,6 @@ export interface AppleKey {
   keyId: string
   /** Sign in with Apple 키(.p8)의 PEM. */
   privateKey: string
-}
-
-export class AppleRevokeError extends Error {
-  constructor(
-    readonly reason: 'mismatch' | 'apple',
-    message: string,
-  ) {
-    super(message)
-  }
 }
 
 /** 함수 시크릿에서 읽는다. 하나라도 없으면 null — 철회할 수 없다. */
@@ -56,18 +47,17 @@ export async function revokeAppleAuthorization(
   })
   const { refresh_token, access_token, id_token } = (await tokens.json()) as Record<string, string>
 
-  // Apple에서 TLS로 바로 받은 토큰이라 서명을 다시 확인하지 않는다.
-  const subject = jwtPayload(id_token).sub
-  if (!subjects.includes(subject)) {
-    throw new AppleRevokeError('mismatch', '이 계정에 이어진 Apple ID가 아님')
-  }
-
   await post(fetchFn, '/auth/revoke', {
     client_id: key.clientId,
     client_secret: clientSecret,
     token: refresh_token ?? access_token,
     token_type_hint: refresh_token ? 'refresh_token' : 'access_token',
   })
+
+  // Apple에서 TLS로 바로 받은 토큰이라 서명을 다시 확인하지 않는다.
+  if (!subjects.includes(jwtPayload(id_token).sub)) {
+    throw new Error('이 계정에 이어진 Apple ID가 아님 — 그 연결은 남음')
+  }
 }
 
 async function post(
@@ -81,10 +71,7 @@ async function post(
     body: new URLSearchParams(form),
   })
   if (!response.ok) {
-    throw new AppleRevokeError(
-      'apple',
-      `Apple ${path} ${response.status}: ${await response.text()}`,
-    )
+    throw new Error(`Apple ${path} ${response.status}: ${await response.text()}`)
   }
   return response
 }

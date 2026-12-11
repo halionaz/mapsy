@@ -113,9 +113,10 @@ describe('requestAppleAuthorizationCode', () => {
     expect(await requestAppleAuthorizationCode()).toBeNull()
   })
 
-  it('코드가 없으면 한국어 한 문장으로 던진다', async () => {
-    apple.signInAsync.mockResolvedValue({ authorizationCode: null })
+  it('취소가 아닌 실패는 그대로 던진다 — 삭제를 이어 갈지는 부른 쪽이 정한다', async () => {
+    const failure = Object.assign(new Error('x'), { code: 'ERR_REQUEST_UNKNOWN' })
+    apple.signInAsync.mockRejectedValue(failure)
 
-    await expect(requestAppleAuthorizationCode()).rejects.toThrow('Apple 계정을 확인하지 못했어요.')
+    await expect(requestAppleAuthorizationCode()).rejects.toBe(failure)
   })
 })

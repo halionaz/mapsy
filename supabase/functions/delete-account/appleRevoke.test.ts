@@ -2,7 +2,6 @@ import { assertEquals, assertRejects } from 'jsr:@std/assert@1.0.19'
 
 import {
   type AppleKey,
-  AppleRevokeError,
   appleKeyFromEnv,
   clientSecretFor,
   revokeAppleAuthorization,
@@ -105,31 +104,35 @@ Deno.test('코드를 토큰으로 바꾸고 갱신 토큰을 철회한다', asyn
   assertEquals(calls[1].form.token_type_hint, 'refresh_token')
 })
 
-Deno.test('다른 Apple ID의 코드면 철회하지 않고 거절한다', async () => {
+Deno.test('다른 Apple ID의 코드면 방금 생긴 그 연결만 끊고 실패를 알린다', async () => {
   const { key } = await testKey()
   const { fetchFn, calls } = fakeApple({
     '/auth/token': Response.json({ refresh_token: 'refresh', id_token: idToken('someone-else') }),
+    '/auth/revoke': new Response(null, { status: 200 }),
   })
 
-  const error = await assertRejects(
+  await assertRejects(
     () => revokeAppleAuthorization(key, 'code-1', ['apple-sub'], fetchFn),
-    AppleRevokeError,
+    Error,
+    '이 계정에 이어진 Apple ID가 아님',
   )
-  assertEquals(error.reason, 'mismatch')
-  assertEquals(calls.length, 1)
+  assertEquals(
+    calls.map((call) => call.path),
+    ['/auth/token', '/auth/revoke'],
+  )
 })
 
-Deno.test('Apple이 거절하면 실패다 — 계정을 지우기 전에 멈추도록', async () => {
+Deno.test('Apple이 거절하면 실패다 — 이유는 로그에 남도록 응답 본문째', async () => {
   const { key } = await testKey()
   const { fetchFn } = fakeApple({
     '/auth/token': Response.json({ error: 'invalid_grant' }, { status: 400 }),
   })
 
-  const error = await assertRejects(
+  await assertRejects(
     () => revokeAppleAuthorization(key, 'expired', ['apple-sub'], fetchFn),
-    AppleRevokeError,
+    Error,
+    'invalid_grant',
   )
-  assertEquals(error.reason, 'apple')
 })
 
 Deno.test('시크릿이 하나라도 없으면 키가 없다', () => {

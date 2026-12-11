@@ -144,9 +144,11 @@ supabase secrets set --project-ref <your-project-ref> \
   APPLE_PRIVATE_KEY="$(cat AuthKey_<키 ID>.p8)"
 ```
 
-시크릿이 없으면 Apple ID가 이어진 계정을 iOS에서 지울 때 500으로 실패한다 — 계정은 남는다. 그래서
-**시크릿과 함수 배포가 앱 빌드보다 먼저다.** 웹·Android에서는 Apple 시트가 없어 코드 없이 보내고,
-함수는 연결을 끊지 않고 지운다.
+끊기는 시도일 뿐 삭제를 막지 않는다. 시크릿이 없거나, 기기의 Apple ID가 계정의 것과 다르거나, Apple이
+거절하면 연결을 남긴 채 지우고 함수 로그에 `Apple 연결을 끊지 못한 채 지움`을 남긴다. 그래서 첫 배포 뒤
+Apple로 가입한 계정을 iOS에서 한 번 지워 보고, 그 줄이 없는지와 iOS 설정 → Apple ID → Apple로 로그인
+목록에서 mapsy가 사라졌는지 본다. 웹·Android는 Apple 시트가 없어 코드 없이 보내고, 연결을 끊지 않고
+지운다.
 
 ### 5. Edge Function 배포
 
