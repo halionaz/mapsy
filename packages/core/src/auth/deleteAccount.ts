@@ -14,12 +14,17 @@ import { getSupabase } from '../supabase'
  * 계정이 없어 돌아오는 거절은 무시하고 지운다. 이것이 `SIGNED_OUT`을 내고, 남은 캐시를 치우는 것은
  * 그 이벤트를 듣는 쪽이다 — 로그아웃과 같은 길이다.
  *
+ * `appleAuthorizationCode`는 Apple ID가 이어진 계정을 iOS에서 지울 때 — 함수가 그 연결을 먼저 끊는다.
+ *
  * 실패의 이유는 사람에게 보이지 않는다. 함수는 이유를 로그에만 남기고, 여기서 던지는 것은
  * 한국어 한 문장이다.
  */
-export async function deleteAccount(): Promise<void> {
+export async function deleteAccount(appleAuthorizationCode?: string): Promise<void> {
   const supabase = getSupabase()
-  const { error } = await supabase.functions.invoke('delete-account', { method: 'POST' })
+  const { error } = await supabase.functions.invoke('delete-account', {
+    method: 'POST',
+    body: appleAuthorizationCode ? { appleAuthorizationCode } : undefined,
+  })
   if (error && !isGone(error)) {
     console.warn('계정 삭제 실패:', error)
     throw new Error('계정을 삭제하지 못했어요. 잠시 후 다시 시도해주세요.')

@@ -1,0 +1,156 @@
+import { assertEquals, assertRejects } from 'jsr:@std/assert@1.0.19'
+
+import {
+  type AppleKey,
+  AppleRevokeError,
+  appleKeyFromEnv,
+  clientSecretFor,
+  revokeAppleAuthorization,
+} from './appleRevoke.ts'
+
+/** 테스트마다 새 P-256 키 — Apple의 .p8과 같은 PKCS#8 PEM. */
+async function testKey(): Promise<{ key: AppleKey; publicKey: CryptoKey }> {
+  const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, [
+    'sign',
+    'verify',
+  ])
+  const der = new Uint8Array(await crypto.subtle.exportKey('pkcs8', pair.privateKey))
+  const body = btoa(String.fromCharCode(...der)).replace(/(.{64})/g, '$1\n')
+  return {
+    key: {
+      teamId: 'TEAM123456',
+      clientId: 'com.halion.mapsy',
+      keyId: 'KEY1234567',
+      privateKey: `-----BEGIN PRIVATE KEY-----\n${body}\n-----END PRIVATE KEY-----\n`,
+    },
+    publicKey: pair.publicKey,
+  }
+}
+
+function decode(part: string): Uint8Array<ArrayBuffer> {
+  const base64 = part.replace(/-/g, '+').replace(/_/g, '/')
+  return Uint8Array.from(atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, '=')), (c) =>
+    c.charCodeAt(0),
+  )
+}
+
+function idToken(sub: string): string {
+  const payload = btoa(JSON.stringify({ sub })).replace(/=+$/, '')
+  return `header.${payload}.signature`
+}
+
+/** Apple을 흉내 낸다. 받은 요청을 경로와 폼으로 남긴다. */
+function fakeApple(responses: Record<string, Response>) {
+  const calls: { path: string; form: Record<string, string> }[] = []
+  const fetchFn = (async (url: string, init: RequestInit) => {
+    const path = new URL(url).pathname
+    calls.push({ path, form: Object.fromEntries(init.body as URLSearchParams) })
+    return responses[path]
+  }) as typeof fetch
+  return { fetchFn, calls }
+}
+
+Deno.test('클라이언트 비밀은 그 키로 서명한 ES256 JWT다', async () => {
+  const { key, publicKey } = await testKey()
+
+  const jwt = await clientSecretFor(key, 1_700_000_000_000)
+  const [header, payload, signature] = jwt.split('.')
+
+  assertEquals(JSON.parse(new TextDecoder().decode(decode(header))), {
+    alg: 'ES256',
+    kid: 'KEY1234567',
+  })
+  assertEquals(JSON.parse(new TextDecoder().decode(decode(payload))), {
+    iss: 'TEAM123456',
+    iat: 1_700_000_000,
+    exp: 1_700_000_300,
+    aud: 'https://appleid.apple.com',
+    sub: 'com.halion.mapsy',
+  })
+  const valid = await crypto.subtle.verify(
+    { name: 'ECDSA', hash: 'SHA-256' },
+    publicKey,
+    decode(signature),
+    new TextEncoder().encode(`${header}.${payload}`),
+  )
+  assertEquals(valid, true)
+})
+
+Deno.test('시크릿에서 줄바꿈이 \\n 글자로 와도 키를 읽는다', async () => {
+  const { key } = await testKey()
+  await clientSecretFor({ ...key, privateKey: key.privateKey.replace(/\n/g, '\\n') })
+})
+
+Deno.test('코드를 토큰으로 바꾸고 갱신 토큰을 철회한다', async () => {
+  const { key } = await testKey()
+  const { fetchFn, calls } = fakeApple({
+    '/auth/token': Response.json({
+      access_token: 'access',
+      refresh_token: 'refresh',
+      id_token: idToken('apple-sub'),
+    }),
+    '/auth/revoke': new Response(null, { status: 200 }),
+  })
+
+  await revokeAppleAuthorization(key, 'code-1', ['apple-sub'], fetchFn)
+
+  assertEquals(
+    calls.map((call) => call.path),
+    ['/auth/token', '/auth/revoke'],
+  )
+  assertEquals(calls[0].form.code, 'code-1')
+  assertEquals(calls[0].form.grant_type, 'authorization_code')
+  assertEquals(calls[0].form.client_id, 'com.halion.mapsy')
+  assertEquals(calls[1].form.token, 'refresh')
+  assertEquals(calls[1].form.token_type_hint, 'refresh_token')
+})
+
+Deno.test('다른 Apple ID의 코드면 철회하지 않고 거절한다', async () => {
+  const { key } = await testKey()
+  const { fetchFn, calls } = fakeApple({
+    '/auth/token': Response.json({ refresh_token: 'refresh', id_token: idToken('someone-else') }),
+  })
+
+  const error = await assertRejects(
+    () => revokeAppleAuthorization(key, 'code-1', ['apple-sub'], fetchFn),
+    AppleRevokeError,
+  )
+  assertEquals(error.reason, 'mismatch')
+  assertEquals(calls.length, 1)
+})
+
+Deno.test('Apple이 거절하면 실패다 — 계정을 지우기 전에 멈추도록', async () => {
+  const { key } = await testKey()
+  const { fetchFn } = fakeApple({
+    '/auth/token': Response.json({ error: 'invalid_grant' }, { status: 400 }),
+  })
+
+  const error = await assertRejects(
+    () => revokeAppleAuthorization(key, 'expired', ['apple-sub'], fetchFn),
+    AppleRevokeError,
+  )
+  assertEquals(error.reason, 'apple')
+})
+
+Deno.test('시크릿이 하나라도 없으면 키가 없다', () => {
+  const env: Record<string, string> = {
+    APPLE_TEAM_ID: 't',
+    APPLE_CLIENT_ID: 'c',
+    APPLE_KEY_ID: 'k',
+    APPLE_PRIVATE_KEY: 'p',
+  }
+  assertEquals(
+    appleKeyFromEnv((name) => env[name]),
+    {
+      teamId: 't',
+      clientId: 'c',
+      keyId: 'k',
+      privateKey: 'p',
+    },
+  )
+  delete env.APPLE_KEY_ID
+  assertEquals(
+    appleKeyFromEnv((name) => env[name]),
+    null,
+  )
+})

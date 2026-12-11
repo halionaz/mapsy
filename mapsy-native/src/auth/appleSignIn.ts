@@ -70,3 +70,24 @@ export async function signInWithApple(
   }
   return 'signed-in'
 }
+
+/**
+ * 계정 삭제 직전에 Apple 시트를 한 번 더 띄워 인증 코드를 받는다. 삭제 함수가 그 코드로 이 앱과 Apple ID의
+ * 연결을 끊는다(App Review 5.1.1(v), `supabase/functions/delete-account/appleRevoke.ts`). 로그인 때의
+ * 토큰은 보관하지 않아 지금 새로 받아야 한다. 코드는 5분짜리라 받자마자 보낸다.
+ *
+ * 시트를 닫으면 null — 삭제를 그만둔 것이다.
+ */
+export async function requestAppleAuthorizationCode(): Promise<string | null> {
+  let credential: AppleAuthentication.AppleAuthenticationCredential
+  try {
+    credential = await AppleAuthentication.signInAsync({ requestedScopes: [] })
+  } catch (error) {
+    if ((error as { code?: string }).code === 'ERR_REQUEST_CANCELED') return null
+    console.warn('삭제 전 Apple 확인 실패:', error)
+    throw new Error('Apple 계정을 확인하지 못했어요. 다시 시도해주세요.')
+  }
+  if (!credential.authorizationCode)
+    throw new Error('Apple 계정을 확인하지 못했어요. 다시 시도해주세요.')
+  return credential.authorizationCode
+}

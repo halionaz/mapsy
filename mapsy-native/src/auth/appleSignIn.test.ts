@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { signInWithApple } from './appleSignIn'
+import { requestAppleAuthorizationCode, signInWithApple } from './appleSignIn'
 
 const { apple, auth } = vi.hoisted(() => ({
   apple: { signInAsync: vi.fn() },
@@ -94,5 +94,28 @@ describe('signInWithApple', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
 
     await expect(signInWithApple()).rejects.toThrow('Apple로 로그인하지 못했어요.')
+  })
+})
+
+describe('requestAppleAuthorizationCode', () => {
+  it('시트가 준 인증 코드를 돌려준다 — 이름·이메일은 묻지 않는다', async () => {
+    apple.signInAsync.mockResolvedValue({ authorizationCode: 'code-1' })
+
+    expect(await requestAppleAuthorizationCode()).toBe('code-1')
+    expect(apple.signInAsync).toHaveBeenCalledWith({ requestedScopes: [] })
+  })
+
+  it('시트를 닫으면 null — 삭제를 그만둔 것이다', async () => {
+    apple.signInAsync.mockRejectedValue(
+      Object.assign(new Error('x'), { code: 'ERR_REQUEST_CANCELED' }),
+    )
+
+    expect(await requestAppleAuthorizationCode()).toBeNull()
+  })
+
+  it('코드가 없으면 한국어 한 문장으로 던진다', async () => {
+    apple.signInAsync.mockResolvedValue({ authorizationCode: null })
+
+    await expect(requestAppleAuthorizationCode()).rejects.toThrow('Apple 계정을 확인하지 못했어요.')
   })
 })
