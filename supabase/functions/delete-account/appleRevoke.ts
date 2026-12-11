@@ -6,11 +6,13 @@
  * 남지 않는다. 대신 앱이 삭제 직전에 Apple 시트를 한 번 더 띄워 받은 인증 코드(5분짜리, 한 번 쓰는 것)를
  * 보내고, 여기서 그 코드를 토큰으로 바꿔 바로 철회한다.
  *
- * 바꾼 토큰의 `sub`이 이 계정에 이어진 Apple ID인지 본다 — 다른 Apple ID로 시트를 통과하면 끊어야 할
- * 연결은 그대로 남는다. 그래도 방금 그 다른 Apple ID에 생긴 연결은 철회한다. 삭제가 연결을 늘리지 않게.
+ * 바꾼 토큰의 `sub`이 이 계정에 이어진 Apple ID일 때만 철회한다. 다른 Apple ID(가족 공용 기기 등)면
+ * 철회하지 않는다 — 철회는 그 Apple ID와 이 앱의 인가 전체를 끊어서, 그 사람이 따로 쓰는 mapsy 계정의
+ * 연결까지 끊는다. 그 경우 지우는 계정의 연결은 남는다.
  */
 
 const APPLE = 'https://appleid.apple.com'
+const TIMEOUT_MS = 5_000
 
 export interface AppleKey {
   teamId: string
@@ -47,17 +49,17 @@ export async function revokeAppleAuthorization(
   })
   const { refresh_token, access_token, id_token } = (await tokens.json()) as Record<string, string>
 
+  // Apple에서 TLS로 바로 받은 토큰이라 서명을 다시 확인하지 않는다.
+  if (!subjects.includes(jwtPayload(id_token).sub)) {
+    throw new Error('이 계정에 이어진 Apple ID가 아님 — 철회하지 않음')
+  }
+
   await post(fetchFn, '/auth/revoke', {
     client_id: key.clientId,
     client_secret: clientSecret,
     token: refresh_token ?? access_token,
     token_type_hint: refresh_token ? 'refresh_token' : 'access_token',
   })
-
-  // Apple에서 TLS로 바로 받은 토큰이라 서명을 다시 확인하지 않는다.
-  if (!subjects.includes(jwtPayload(id_token).sub)) {
-    throw new Error('이 계정에 이어진 Apple ID가 아님 — 그 연결은 남음')
-  }
 }
 
 async function post(
@@ -69,6 +71,8 @@ async function post(
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams(form),
+    // Apple이 붙잡고 있으면 함수 실행 한도에 걸려 계정을 지우기 전에 죽는다. 끊기는 삭제를 막지 않는다.
+    signal: AbortSignal.timeout(TIMEOUT_MS),
   })
   if (!response.ok) {
     throw new Error(`Apple ${path} ${response.status}: ${await response.text()}`)

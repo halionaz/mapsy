@@ -44,6 +44,8 @@ function fakeApple(responses: Record<string, Response>) {
   const fetchFn = (async (url: string, init: RequestInit) => {
     const path = new URL(url).pathname
     calls.push({ path, form: Object.fromEntries(init.body as URLSearchParams) })
+    // 응답이 걸려도 삭제가 이어지도록 모든 요청에 시한이 있다.
+    assertEquals(init.signal instanceof AbortSignal, true)
     return responses[path]
   }) as typeof fetch
   return { fetchFn, calls }
@@ -104,11 +106,10 @@ Deno.test('코드를 토큰으로 바꾸고 갱신 토큰을 철회한다', asyn
   assertEquals(calls[1].form.token_type_hint, 'refresh_token')
 })
 
-Deno.test('다른 Apple ID의 코드면 방금 생긴 그 연결만 끊고 실패를 알린다', async () => {
+Deno.test('다른 Apple ID의 코드면 철회하지 않는다 — 그 사람의 다른 mapsy 계정 연결을 끊지 않게', async () => {
   const { key } = await testKey()
   const { fetchFn, calls } = fakeApple({
     '/auth/token': Response.json({ refresh_token: 'refresh', id_token: idToken('someone-else') }),
-    '/auth/revoke': new Response(null, { status: 200 }),
   })
 
   await assertRejects(
@@ -118,7 +119,7 @@ Deno.test('다른 Apple ID의 코드면 방금 생긴 그 연결만 끊고 실�
   )
   assertEquals(
     calls.map((call) => call.path),
-    ['/auth/token', '/auth/revoke'],
+    ['/auth/token'],
   )
 })
 

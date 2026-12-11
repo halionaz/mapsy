@@ -17,10 +17,12 @@ import { requestAppleAuthorizationCode } from './appleSignIn'
 export async function deleteAccountOnDevice(): Promise<void> {
   if (Platform.OS !== 'ios') return deleteAccount()
 
+  // 묻지 못하면 코드 없이 지운다. 이미 지운 계정의 세션이면 여기서 `user_not_found`가 오는데, 그때
+  // 함수가 410으로 답해야 core가 성공으로 보고 로그아웃한다 — 여기서 멈추면 빈 옷장에 갇힌다.
   const { data, error } = await getSupabase().auth.getUserIdentities()
   if (error) {
-    console.warn('계정 삭제 전 연결 확인 실패:', error.message)
-    throw new Error('계정을 삭제하지 못했어요. 잠시 후 다시 시도해주세요.')
+    console.warn('계정 삭제 전 연결 확인 실패 — 연결을 끊지 않고 지움:', error.message)
+    return deleteAccount()
   }
   if (!data.identities.some((identity) => identity.provider === 'apple')) return deleteAccount()
 

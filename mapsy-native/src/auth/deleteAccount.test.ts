@@ -64,12 +64,14 @@ describe('deleteAccountOnDevice', () => {
     expect(core.deleteAccount).toHaveBeenCalledWith()
   })
 
-  it('이어진 연결을 서버에 묻지 못하면 지우지 않는다', async () => {
-    auth.getUserIdentities.mockResolvedValue({ data: null, error: new Error('offline') })
+  it('이어진 연결을 묻지 못하면 코드 없이 지운다 — 이미 지운 계정이면 함수의 410이 로그아웃시킨다', async () => {
+    auth.getUserIdentities.mockResolvedValue({ data: null, error: new Error('user_not_found') })
     vi.spyOn(console, 'warn').mockImplementation(() => {})
 
-    await expect(deleteAccountOnDevice()).rejects.toThrow('계정을 삭제하지 못했어요.')
-    expect(core.deleteAccount).not.toHaveBeenCalled()
+    await deleteAccountOnDevice()
+
+    expect(apple.requestAppleAuthorizationCode).not.toHaveBeenCalled()
+    expect(core.deleteAccount).toHaveBeenCalledWith()
   })
 
   it('Android에는 Apple 시트가 없어 묻지 않고 지운다', async () => {
