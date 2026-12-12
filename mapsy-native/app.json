@@ -45,7 +45,7 @@
       "expo-image",
       "expo-web-browser",
       "expo-sqlite",
-      "expo-secure-store",
+      ["expo-secure-store", { "faceIDPermission": false }],
       "expo-apple-authentication",
       [
         "expo-image-picker",

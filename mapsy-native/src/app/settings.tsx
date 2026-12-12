@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useIsMutating, useMutation } from '@tanstack/react-query'
-import { ActivityIndicator, Alert, ScrollView, Text, View } from 'react-native'
+import * as WebBrowser from 'expo-web-browser'
+import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from 'react-native'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
 import {
@@ -100,6 +101,15 @@ export default function SettingsScreen() {
       </View>
 
       {signedIn && <AccountActions />}
+
+      <Pressable
+        accessibilityRole="link"
+        hitSlop={8}
+        style={styles.policyLink}
+        onPress={() => void WebBrowser.openBrowserAsync(PRIVACY_POLICY_URL)}
+      >
+        <Text style={styles.policyLinkText}>개인정보 처리방침</Text>
+      </Pressable>
     </ScrollView>
   )
 }
@@ -180,6 +190,9 @@ function DisposedLoading() {
   )
 }
 
+/** 웹의 `mapsy-frontend/public/privacy.html`. App Store Connect에 적는 주소와 같다. */
+const PRIVACY_POLICY_URL = 'https://mapsy.samhsj.workers.dev/privacy'
+
 /** 격자의 칸 간격은 옷장과 같다 — 셀이 양옆 6을 두르고 격자가 그만큼 덜 들여 쓴다. */
 const CELL_GUTTER = 6
 
@@ -254,5 +267,16 @@ const styles = StyleSheet.create((theme) => ({
   loading: {
     paddingVertical: theme.space(6),
     alignItems: 'center',
+  },
+  // 글자 높이에 여백과 hitSlop을 더해 44pt를 넘긴다.
+  policyLink: {
+    alignSelf: 'center',
+    paddingVertical: theme.space(2),
+    paddingHorizontal: theme.space(2),
+  },
+  policyLinkText: {
+    ...theme.text.caption,
+    color: theme.colors.fg.muted,
+    textDecorationLine: 'underline',
   },
 }))

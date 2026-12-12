@@ -17,6 +17,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       workbox: {
+        // 정적 문서(public/privacy.html)는 SPA 셸로 받지 않는다. `/privacy` 자체는 프리캐시 라우트가
+        // 먼저 받아 오프라인에도 열리고, 쿼리나 끝 슬래시가 붙은 주소는 네트워크로 간다.
+        navigateFallbackDenylist: [/^\/privacy/],
         runtimeCaching: [
           {
             /**
