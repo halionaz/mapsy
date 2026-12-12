@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useIsMutating, useMutation } from '@tanstack/react-query'
 import * as WebBrowser from 'expo-web-browser'
-import { ActivityIndicator, Alert, ScrollView, Text, View } from 'react-native'
+import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from 'react-native'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
 import {
@@ -102,13 +102,14 @@ export default function SettingsScreen() {
 
       {signedIn && <AccountActions />}
 
-      <Text
+      <Pressable
         accessibilityRole="link"
+        hitSlop={8}
         style={styles.policyLink}
         onPress={() => void WebBrowser.openBrowserAsync(PRIVACY_POLICY_URL)}
       >
-        개인정보 처리방침
-      </Text>
+        <Text style={styles.policyLinkText}>개인정보 처리방침</Text>
+      </Pressable>
     </ScrollView>
   )
 }
@@ -267,10 +268,14 @@ const styles = StyleSheet.create((theme) => ({
     paddingVertical: theme.space(6),
     alignItems: 'center',
   },
+  // 글자 높이에 여백과 hitSlop을 더해 44pt를 넘긴다.
   policyLink: {
-    ...theme.text.caption,
     alignSelf: 'center',
     paddingVertical: theme.space(2),
+    paddingHorizontal: theme.space(2),
+  },
+  policyLinkText: {
+    ...theme.text.caption,
     color: theme.colors.fg.muted,
     textDecorationLine: 'underline',
   },
