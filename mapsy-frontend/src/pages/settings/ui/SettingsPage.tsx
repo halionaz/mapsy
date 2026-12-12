@@ -151,6 +151,11 @@ export function SettingsPage() {
             )}
           </div>
         )}
+
+        {/* SPA 라우트가 아니라 정적 문서(public/privacy.html)라 전체 이동으로 연다. */}
+        <a className={styles.policyLink} href="/privacy" target="_blank" rel="noopener">
+          개인정보 처리방침
+        </a>
       </div>
 
       <ConfirmDialog

@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { useIsMutating, useMutation } from '@tanstack/react-query'
+import * as WebBrowser from 'expo-web-browser'
 import { ActivityIndicator, Alert, ScrollView, Text, View } from 'react-native'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
@@ -100,6 +101,14 @@ export default function SettingsScreen() {
       </View>
 
       {signedIn && <AccountActions />}
+
+      <Text
+        accessibilityRole="link"
+        style={styles.policyLink}
+        onPress={() => void WebBrowser.openBrowserAsync(PRIVACY_POLICY_URL)}
+      >
+        개인정보 처리방침
+      </Text>
     </ScrollView>
   )
 }
@@ -180,6 +189,9 @@ function DisposedLoading() {
   )
 }
 
+/** 웹의 `mapsy-frontend/public/privacy.html`. App Store Connect에 적는 주소와 같다. */
+const PRIVACY_POLICY_URL = 'https://mapsy.samhsj.workers.dev/privacy'
+
 /** 격자의 칸 간격은 옷장과 같다 — 셀이 양옆 6을 두르고 격자가 그만큼 덜 들여 쓴다. */
 const CELL_GUTTER = 6
 
@@ -254,5 +266,12 @@ const styles = StyleSheet.create((theme) => ({
   loading: {
     paddingVertical: theme.space(6),
     alignItems: 'center',
+  },
+  policyLink: {
+    ...theme.text.caption,
+    alignSelf: 'center',
+    paddingVertical: theme.space(2),
+    color: theme.colors.fg.muted,
+    textDecorationLine: 'underline',
   },
 }))
