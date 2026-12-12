@@ -13,7 +13,7 @@ import { scheduleOnRN } from 'react-native-worklets'
 
 import { MAX_PHOTOS, photoEntryKey, type PhotoEntry } from '@mapsy/core/item'
 import { SquarePhoto, type StoredPhoto } from '@/ui/SquarePhoto'
-import { pickPhotos, processPhoto, type PhotoSource } from './photo'
+import { discardPickedOriginal, pickPhotos, processPhoto, type PhotoSource } from './photo'
 import { displaySlot, moveItem, slotAt, slotOrigin, type Grid } from './photoGeometry'
 
 interface PhotoPickerProps {
@@ -124,6 +124,7 @@ export function PhotoPicker({ photos, onChange, onBusyChange, storedPhotos }: Ph
         console.warn('사진을 만들지 못함:', error)
         failed += 1
       } finally {
+        discardPickedOriginal(uri)
         setProcessing((n) => n - 1)
       }
     }

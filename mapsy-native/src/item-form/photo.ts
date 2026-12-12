@@ -1,5 +1,5 @@
 import { Alert, Linking } from 'react-native'
-import { File } from 'expo-file-system'
+import { File, Paths } from 'expo-file-system'
 import { ImageManipulator, SaveFormat, type ImageRef } from 'expo-image-manipulator'
 import * as ImagePicker from 'expo-image-picker'
 
@@ -53,6 +53,21 @@ export async function processPhoto(uri: string): Promise<UploadablePhoto> {
         if (file.exists) file.delete()
       }
     },
+  }
+}
+
+/**
+ * 피커가 캐시 폴더에 복사해 둔 원본(촬영 위치 등 EXIF가 남아 있을 수 있음)을 지운다. 올리는 것은
+ * `processPhoto`가 새로 쓴 파일뿐이라, 다 쓴 원본을 OS가 캐시를 비울 때까지 둘 이유가 없다.
+ * 캐시 폴더 밖의 주소는 건드리지 않는다.
+ */
+export function discardPickedOriginal(uri: string) {
+  try {
+    if (!uri.startsWith(Paths.cache.uri)) return
+    const file = new File(uri)
+    if (file.exists) file.delete()
+  } catch (error) {
+    console.warn('고른 사진의 사본을 지우지 못함:', error)
   }
 }
 
