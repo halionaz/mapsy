@@ -20,7 +20,10 @@
         "usesNonExemptEncryption": false
       },
       "usesAppleSignIn": true,
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "infoPlist": {
+        "CFBundleDisplayName": "맵시"
+      }
     },
     "android": {
       "package": "com.halion.mapsy",
@@ -79,7 +82,10 @@
     "locales": {
       "ko": {
         "ios": {
-          "CFBundleDisplayName": "mapsy"
+          "CFBundleDisplayName": "맵시"
+        },
+        "android": {
+          "app_name": "맵시"
         }
       }
     },
