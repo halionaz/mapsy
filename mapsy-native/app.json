@@ -77,15 +77,13 @@
             ]
           }
         }
-      ]
+      ],
+      ["./plugins/withDisplayName", "맵시"]
     ],
     "locales": {
       "ko": {
         "ios": {
           "CFBundleDisplayName": "맵시"
-        },
-        "android": {
-          "app_name": "맵시"
         }
       }
     },
