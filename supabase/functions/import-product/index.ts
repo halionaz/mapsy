@@ -29,6 +29,8 @@ import { DEFAULT_PROMPT, judge, parseImportRequest, PROMPTS } from './task.ts'
  * 무료 등급에서는 실행마다 0~1건이 15초 마감에 걸려 규칙으로 떨어진다. 상품 아님을 가려야 하는
  * 사례는 아직 두 건뿐이고, 이보다 비싼 모델은 끝까지 재지 못했다(3.8 Flash는 무료 한도에 걸림).
  */
+// 개인정보 처리방침(mapsy-frontend/public/privacy.html 4번)은 Google Gemini API **유료 등급**을
+// 전제로 한다. 무료 등급 키를 넣거나 다른 회사로 경로를 바꾸면 방침부터 고친다.
 const DEFAULT_ROUTE = 'google/gemini-3.1-flash-lite/minimal'
 
 /**
